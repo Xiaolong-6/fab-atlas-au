@@ -70,6 +70,16 @@ class AuditTest(unittest.TestCase):
             self.assertEqual(transport_retry(url.replace('locations','nanometrology-equipment'),failure)['result'],'expected content absent')
             self.assertEqual(parse_pdf('test.pdf',b'<html>',200)['result'],'non-PDF response')
 
+    def test_compare_runners(self):
+        from check import compare_runners
+        good=dict(result='ok',http=200,digest='b'*64,terms=['AFM'])
+        error=dict(result='HTTP 403',http=403)
+        results={'a':error,'b':good,'c':error}
+        log=compare_runners(results,{'a':good,'b':error,'c':dict(good,digest=''),'d':good})
+        self.assertEqual(results,{'a':good,'b':good,'c':error})
+        self.assertEqual(log['a']['ubuntu'],'HTTP 403')
+        self.assertEqual(log['a']['used'],'macos')
+
 class DirectoryTest(unittest.TestCase):
     def test_ui_icon_and_node_filter(self):
         from pathlib import Path

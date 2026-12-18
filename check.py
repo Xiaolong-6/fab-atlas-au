@@ -576,17 +576,16 @@ def supporting_sources(results):
                 docs[url]=dict(doc)
     return docs
 
-def main():
+def collect(only=None):
     facilities=json.loads(Path('facilities.json').read_text())
     groups={}
     for row in facilities:
         for url in row['sources']:
+            if only is not None and url not in only:
+                continue
             parsed=urlsplit(url)
             assert parsed.scheme=='https' and parsed.hostname
             groups.setdefault(parsed.hostname,set()).add(url)
-    path=Path('audit.json')
-    prev=json.loads(path.read_text())
-    stamp=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     results={}
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         for batch in pool.map(audit,[sorted(group) for group in sorted(groups.values(),key=len,reverse=True)]):
@@ -600,6 +599,44 @@ def main():
                 if retry['result']=='ok':
                     results[url]=retry
                 time.sleep(2)
+    return results
+
+def compare_runners(results,second):
+    # Compare only the same source URL, never a supporting page.
+    comparisons={}
+    for url,other in second.items():
+        if url not in results:
+            continue
+        first=results[url]
+        comparisons[url]={'ubuntu':first['result'],'macos':other['result']}
+        if first['result']!='ok' and other['result']=='ok':
+            if (other.get('http')==200 and re.fullmatch('[a-f0-9]{64}',other.get('digest',''))
+                and isinstance(other.get('terms'),list) and set(other['terms'])<=set(terms)):
+                results[url]=other
+                comparisons[url]['used']='macos'
+    return comparisons
+
+def main():
+    path=Path('audit.json')
+    prev=json.loads(path.read_text())
+    stamp=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+    if os.environ.get('FAB_RECHECK')=='1':
+        failed={url for url,status in prev['runs'][0]['results'].items() if status!='ok'}
+        Path('secondary.json').write_text(json.dumps(collect(failed)))
+        return
+    snapshot=Path('primary.json')
+    if os.environ.get('FAB_FINALIZE')=='1':
+        snapshot_data=json.loads(snapshot.read_text())
+        results=snapshot_data['results']
+        stamp=snapshot_data['at']
+    else:
+        results=collect()
+    if os.environ.get('FAB_COLLECT_ONLY')=='1':
+        Path('primary.json').write_text(json.dumps({'at':stamp,'results':results}))
+        return
+    comparisons={}
+    if os.environ.get('FAB_FINALIZE')=='1' and Path('secondary.json').exists():
+        comparisons=compare_runners(results,json.loads(Path('secondary.json').read_text()))
     records,events={},{}
     for url,new in sorted(results.items()):
         records[url],status=compare(prev['sources'].get(url,{}),new,stamp)
@@ -610,6 +647,8 @@ def main():
     if not read:
         raise RuntimeError('No readable sources. Keeping previous audit.')
     report={'at':stamp,'read':read,'total':total,'events':events}
+    if comparisons:
+        report['runnerChecks']=comparisons
     report['support']=supporting_sources(results)
     for url,doc in report['support'].items():
         last=next((r['support'][url] for r in prev['runs'] if r.get('support',{}).get(url,{}).get('digest')),None)
