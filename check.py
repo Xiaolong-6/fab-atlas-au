@@ -7,7 +7,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
-terms = ['ICP-RIE','DRIE','RIE','ALD','LPCVD','PECVD','MOCVD','EBL','SEM','TEM',
+terms = ['RFI','RFP','construction','commissioning','operator','funding','procurement','packaging','pilot production','ICP-RIE','DRIE','RIE','ALD','LPCVD','PECVD','MOCVD','EBL','SEM','TEM',
          'AFM','FIB','FTIR','DLTS','Raman','photolithography','photoluminescence',
          'probe station','four point probe','ellipsometer','sputtering','etching',
          'lithography','evaporation','profilometer','epitaxy','deposition','microscope',
@@ -79,7 +79,7 @@ def render_page(url):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         try:
             proc=subprocess.run([chrome,'--headless','--disable-gpu','--disable-background-networking',
-                         '--user-data-dir='+profile,'--virtual-time-budget=9000','--dump-dom',url],
+                         '--user-data-dir='+profile,'--virtual-time-budget=9000','--timeout=15000','--dump-dom',url],
                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,timeout=27,
                          env={key:os.environ[key] for key in ('HOME','PATH','LANG') if key in os.environ})
             html=proc.stdout.decode('utf8','replace')
@@ -140,6 +140,17 @@ def fetch(url):
     try:
         req = Request(url,headers={'User-Agent':'FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'})
         with urlopen(req, timeout=14) as res:
+            if url.endswith('.pdf'):
+                import subprocess
+                data=res.read(10000001)
+                if len(data)>10000000 or not data.startswith(b'%PDF'):
+                    return {'result':'invalid PDF'}
+                proc=subprocess.run(['pdftotext','-','-'],input=data,capture_output=True,timeout=15,check=True)
+                body=' '.join(proc.stdout.decode('utf8','replace').lower().split())
+                if 'semiconductor' not in body or 'toowoomba' not in body:
+                    return {'result':'project PDF needs review'}
+                return dict(result='ok',http=res.status,digest=hashlib.sha256(body.encode()).hexdigest(),
+                            terms=sorted(k for k,v in patterns.items() if v.search(body)))
             if res.headers.get_content_type() not in ('text/html','application/xhtml+xml'):
                 return {'result':'unsupported format'}
             raw=res.read(5000001)

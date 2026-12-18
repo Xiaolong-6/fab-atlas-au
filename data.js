@@ -21,6 +21,7 @@ function summary(i){
   let msg='Record reviewed '+dateLabel(facility.reviewed)
   if(run){
     const affected=facility.sources.filter(url=>['missing','unconfirmed','changed'].includes(run.events[url]))
+    if(facility.sources.some(url=>!run.events[url]))return msg+' · New source check pending'
     msg+=' · Checked '+dateLabel(run.at)
     if(affected.length)msg+=' · '+affected.length+' to review'
   }

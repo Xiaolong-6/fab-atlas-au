@@ -15,3 +15,7 @@ Run locally with `python3 -m http.server 8000` and open http://localhost:8000. T
 The hosted audit uses Playwright with the runner's installed Chrome and a fresh context per host. Targeted records must contain matching page-specific phrases. Access errors stay unconfirmed. Separate supporting documents for CSIRO, QUT and BluGlass have their own results and never count as a successful primary check. PDF comparisons cover the first ten pages using pdftotext. They are historical context only.
 
 To rerun on a checker change include `[audit]` in the commit message, or use Run workflow. To reproduce locally use Chrome, Playwright 1.56.0 and poppler-utils.
+
+### Projects
+
+Existing records describe documented facilities. Projects use separate stage, highlight, milestones and planned fields. Do not copy planned processes into fabrication or equipment without evidence of commissioning. The weekly audit monitors source text and flags differences. Review dated project sources before changing stages. The QSi AIP plan is read with pdftotext and checked for the project and location.

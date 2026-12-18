@@ -31,7 +31,8 @@
       "https://www.anff-sa.com/make-a-booking",
       "https://anff.org.au/services/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Brisbane",
@@ -65,7 +66,8 @@
       "https://anff-qld.org.au/access/inductions-and-training/",
       "https://anff.org.au/services/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Perth",
@@ -98,7 +100,8 @@
       "https://www.uwa.edu.au/schools/engineering/microelectronics-research-group",
       "https://anff.org.au/services/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Adelaide",
@@ -125,7 +128,8 @@
       "https://www.anff-sa.com/make-a-booking",
       "https://anff.org.au/services/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Adelaide",
@@ -147,7 +151,8 @@
       "https://adelaide.edu.au/research/optofab-adelaide/our-services/",
       "https://anff.org.au/services/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Brisbane",
@@ -189,7 +194,8 @@
       "https://anff-qld.org.au/facilities/synthesis/",
       "https://anff.org.au/services/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Brisbane",
@@ -216,7 +222,8 @@
       "https://anff-qld.org.au/access/inductions-and-training/",
       "https://anff.org.au/services/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Brisbane",
@@ -243,7 +250,8 @@
     "sources": [
       "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Brisbane",
@@ -262,7 +270,8 @@
       "https://silanna.com/silanna-uv/",
       "https://silanna.com/about-us/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Perth",
@@ -286,7 +295,8 @@
     "sources": [
       "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Perth",
@@ -312,7 +322,8 @@
     "sources": [
       "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Canberra",
@@ -338,7 +349,8 @@
       "https://anff.org.au/locations/act-node/",
       "https://anff.org.au/services/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Sydney",
@@ -376,7 +388,8 @@
       "https://anff.org.au/locations/nsw-node/",
       "https://anff.org.au/services/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Sydney",
@@ -406,7 +419,8 @@
       "https://anff.org.au/locations/nsw-node/",
       "https://anff.org.au/services/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Sydney",
@@ -426,7 +440,8 @@
     "sources": [
       "https://bluglass.com/foundry-services-by-epiblu/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Sydney",
@@ -448,7 +463,8 @@
       "https://www.ansto.gov.au/facilities/centre-for-accelerator-science/expertise-and-infrastructure/accelerators-and-1",
       "https://www.ansto.gov.au/facilities/user-access"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Melbourne",
@@ -475,7 +491,8 @@
       "https://anff.org.au/equipment/fourier-transform-infrared-ftir-spectroscopy/",
       "https://anff.org.au/services/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Melbourne",
@@ -510,7 +527,8 @@
       "https://anff.org.au/locations/vic-node/",
       "https://anff.org.au/services/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Melbourne",
@@ -529,7 +547,8 @@
     "sources": [
       "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
   },
   {
     "city": "Melbourne",
@@ -548,6 +567,71 @@
     "sources": [
       "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/"
     ],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "stage": "Existing"
+  },
+  {
+    "reviewed": "2026-12-18",
+    "fabrication": [],
+    "equipment": [],
+    "optical": [],
+    "electrical": [],
+    "name": "AMRF Semiconductor Advanced Packaging Facility",
+    "city": "Sydney",
+    "host": "NSW Government · Bradfield City",
+    "type": "Government",
+    "stage": "Under construction",
+    "overview": "AMRF confirms construction is underway in Western Sydney. The operating partner and final tool list are unconfirmed.",
+    "access": "Future industry and research access envisaged. The RFI solicits input only. No bookings confirmed.",
+    "planned": [
+      "Flip-chip assembly",
+      "Fan-out wafer-level packaging",
+      "2.5D and 3D packaging",
+      "Package testing and qualification"
+    ],
+    "milestones": [
+      "Industry RFI deadline · 29 January 2027",
+      "Operator market sounding · early 2027 target",
+      "Request for proposals · mid 2027 target",
+      "Operating partner selection · late 2027 target",
+      "Opening · 2028 target"
+    ],
+    "highlight": "Industry RFI closes 29 Jan 2027 · Opening targeted for 2028",
+    "sources": [
+      "https://www.amrf.sydney/semiconductor-advanced-packaging-facility-rfi",
+      "https://www.amrf.sydney/explore-our-capabilities/semiconductor-technology"
+    ]
+  },
+  {
+    "reviewed": "2026-12-18",
+    "fabrication": [],
+    "equipment": [],
+    "optical": [],
+    "electrical": [],
+    "name": "QSi Fab 1 · Sovereign Semiconductor Manufacturing Facility",
+    "city": "Toowoomba",
+    "host": "Queensland Semiconductor Initiative",
+    "type": "Commercial",
+    "stage": "Planning",
+    "overview": "The Australian Industry Participation plan names Toowoomba. Approval of that plan on 9 March 2026 does not establish funding, site acquisition, construction approval or a start on site.",
+    "access": "Proposed prototyping and short-run foundry services. No bookings confirmed.",
+    "planned": [
+      "150 mm compound semiconductor wafers (SiC, GaN)",
+      "200 mm silicon wafers",
+      "Lithography, etching and deposition",
+      "Metrology and test",
+      "1,000 m² cleanroom"
+    ],
+    "milestones": [
+      "Funding, site acquisition and approvals · 2026 plan, completion unconfirmed",
+      "Construction and fit-out · Q1 2027 target",
+      "Tool installation and pilot readiness · late 2027 plan, subject to delivery",
+      "Opening date · unconfirmed"
+    ],
+    "highlight": "Construction targeted for Q1 2027 · Funding and site acquisition unconfirmed",
+    "sources": [
+      "https://www.industry.gov.au/sites/default/files/aip/2026-03/sovereign-semiconductor-manufacturing-facility-aipp-summary.pdf",
+      "https://www.qld-semi.com/"
+    ]
   }
 ]
