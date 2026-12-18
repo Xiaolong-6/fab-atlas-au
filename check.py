@@ -1,4 +1,5 @@
 """Weekly source audit. Persist fingerprints and terms, never external page HTML."""
+import shutil, subprocess, tempfile
 import concurrent.futures, datetime, hashlib, json, os, re, time
 from html.parser import HTMLParser
 from pathlib import Path
@@ -33,12 +34,32 @@ def parse(html):
     parser = Text()
     parser.feed(html)
     body = ' '.join(' '.join(parser.parts).lower().split())
-    if len(body)<120 or re.search('verify you are human|just a moment[.]{3}|checking your browser|access denied|enable javascript and cookies',body[:500]):
+    if re.search('verify (you are|you are a|that you are) human|just a moment[.]{3}|checking your browser|access denied|enable javascript and cookies|please verify you are a human|request rejected|security check required|human verification|blocked request|checking if the site connection is secure',body[:500]):
+        return {'result':'access check'}
+    if len(body)<120:
         return {'result':'unreadable'}
     if re.search('page not found|404 not found|page could not be found',body[:240]):
         return {'result':'possible 404'}
     return dict(result='ok', digest=hashlib.sha256(body.encode()).hexdigest(),
                 terms=sorted(k for k,v in patterns.items() if v.search(body)))
+
+def render_page(url):
+    # A disposable browser for public scripted pages. No login, challenges or credentials.
+    chrome=shutil.which('google-chrome') or shutil.which('chromium')
+    if not chrome:
+        return {'result':'unreadable'}
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+        try:
+            proc=subprocess.run([chrome,'--headless','--disable-gpu','--disable-background-networking',
+                         '--user-data-dir='+profile,'--virtual-time-budget=9000','--dump-dom',url],
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,timeout=27,
+                         env={key:os.environ[key] for key in ('HOME','PATH','LANG') if key in os.environ})
+            html=proc.stdout.decode('utf8','replace')
+            if proc.returncode or 'chrome-error://' in html or 'net::ERR_' in html:
+                return {'result':'render failed'}
+            return parse(html)
+        except subprocess.TimeoutExpired:
+            return {'result':'render timeout'}
 
 def fetch(url):
     try:
@@ -49,7 +70,12 @@ def fetch(url):
             raw=res.read(5000001)
             if len(raw)>5000000:
                 return {'result':'oversize'}
-            return {**parse(raw.decode(res.headers.get_content_charset() or 'utf8','replace')), 'http':res.status}
+            result=parse(raw.decode(res.headers.get_content_charset() or 'utf8','replace'))
+            if result['result']=='unreadable' and res.status in (200,202):
+                result=render_page(url)
+            if result['result']=='unreadable':
+                result['result']='no readable text (HTTP '+str(res.status)+')'
+            return {**result,'http':res.status}
     except HTTPError as err:
         return {'result':'HTTP '+str(err.code),'http':err.code}
     except Exception as err:
@@ -61,9 +87,10 @@ def audit(group):
         if output:
             time.sleep(1)
         result=fetch(url)
-        if result['result']!='ok' and result.get('http') not in (401,403,404,410,429):
+        if result['result']!='ok' and result.get('http') in (None,500,502,503,504):
             time.sleep(2)
             result=fetch(url)
+        print(url,result['result'],flush=True)
         output[url]=result
     return output
 
