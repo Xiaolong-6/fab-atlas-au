@@ -34,6 +34,22 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(validate(url,menu+'Heidelberg photolithography')['result'],'ok')
         self.assertNotEqual(validate(url,'Access denied '+menu+'Heidelberg photolithography')['result'],'ok')
 
+    def test_instrument_archive(self):
+        from check import validate
+        url='https://anff-qld.org.au/instrument/'
+        menu='Instrument list and contacts Nanoscribe Leica Mask Aligner '*8
+        self.assertNotEqual(validate(url,menu)['result'],'ok')
+        rows='Make and Model: Veeco Wyko NT1100 Campus: St Lucia. Make and Model: Agilent CARY 630 FTIR Campus: St Lucia'
+        self.assertEqual(validate(url,menu+rows)['result'],'ok')
+
+    def test_related_does_not_replace_primary(self):
+        from check import RELATED,supporting_sources
+        url=next(u for u,v in RELATED.items() if not v[2])
+        link=RELATED[url][0]
+        results={url:{'result':'HTTP 403'},link:{'result':'ok','digest':'123'}}
+        self.assertEqual(supporting_sources(results)[url]['url'],link)
+        self.assertEqual(results[url]['result'],'HTTP 403')
+
 class DirectoryTest(unittest.TestCase):
     def test_ui_icon_and_node_filter(self):
         from pathlib import Path

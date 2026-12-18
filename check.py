@@ -65,7 +65,7 @@ QLD = {
     'imaging-surface-characterisation': ('microscope','afm','material systems'),
     'lithography': ('lithography','heidelberg','photolithography'),
     'synthesis': ('synthesis','thermal processor','specifications'),
-    'instrument': ('leica','mask aligner','nanoscribe'),
+    'instrument': ('instrument list and contacts','make and model','campus','st lucia'),
 }
 
 def validate(url,html):
@@ -78,6 +78,10 @@ def validate(url,html):
     signals=SIGNALS.get(urlsplit(url).path.strip('/').split('/')[-1],()) if urlsplit(url).hostname in ('anff.org.au','www.csiro.au','www.qut.edu.au','bluglass.com') else ()
     if urlsplit(url).hostname=='anff-qld.org.au':
         signals=QLD[urlsplit(url).path.strip('/').split('/')[-1]]
+        if urlsplit(url).path.rstrip('/')=='/instrument':
+            # Dynamic archives can paginate. Require real model rows on the first page.
+            if body.count('make and model')<2 or not any(m in body for m in ('nt1100','cary 630','1260 infinity','cypher afm')):
+                return {'result':'instrument rows absent'}
     if not all(s in body for s in signals):
         return {'result':'expected content absent'}
     return result
@@ -126,6 +130,10 @@ def render_group(urls):
                                     result={'result':'other host'}
                                     break
                                 result=validate(url,page.content())
+                                if url=='https://anff-qld.org.au/instrument/' and result['result'] in ('instrument rows absent','expected content absent'):
+                                    from html import escape
+                                    visible=page.locator('body').inner_text(timeout=3000)
+                                    result=validate(url,'<main>'+escape(visible)+'</main>')
                             except Exception:
                                 continue
                             if result['result'] in ('access check','possible 404'):
@@ -136,7 +144,8 @@ def render_group(urls):
                                 stable=result['digest']
                         result['http']=status
                 except Exception as exc:
-                    result={'result':'browser '+type(exc).__name__}
+                    reason=re.search(r'net::(ERR_[A-Z_]+)',str(exc))
+                    result={'result':reason[1] if reason else 'browser '+type(exc).__name__}
                 finally:
                     page.close()
                 if result['result']=='unreadable' and result.get('http')==200:
@@ -195,7 +204,7 @@ def audit(group):
         print(url,result['result'],flush=True)
         output[url]=result
         if not urlsplit(url).path.lower().endswith(('.pdf','/download')) and (
-            result['result'] in ('unreadable','expected content absent','TimeoutError','HTTP 403')
+            result['result'] in ('unreadable','expected content absent','instrument rows absent','TimeoutError','HTTP 403')
         ):
             browser_urls.append(url)
     if browser_urls:
@@ -239,20 +248,220 @@ SUPPORT = {
     ]
 }
 
+# Empty signals reuse the independently audited status of a related primary URL.
+RELATED = {
+  "https://www.industry.gov.au/national-measurement-institute/about-us/locations": [
+    "https://nata.com.au/accredited-organisation/length-and-dimensional-standards-project-1-14319/",
+    "NATA · Lindfield dimensional calibration accreditation",
+    [
+      "lindfield",
+      "dimensional"
+    ]
+  ],
+  "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services": [
+    "https://nata.com.au/accredited-organisation/length-and-dimensional-standards-project-1-14319/",
+    "NATA · Lindfield dimensional calibration accreditation",
+    [
+      "lindfield",
+      "dimensional"
+    ]
+  ],
+  "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services/nanometrology-equipment": [
+    "https://nata.com.au/accredited-organisation/length-and-dimensional-standards-project-1-14319/",
+    "NATA · Lindfield dimensional calibration accreditation",
+    [
+      "lindfield",
+      "dimensional"
+    ]
+  ],
+  "https://www.industry.gov.au/news/69-million-manufacturing-printed-solar-and-semiconductor-packaging-tool": [
+    "https://kardiniaenergy.com/",
+    "Kardinia · PRINCEPS demonstration manufacturing",
+    [
+      "princeps",
+      "manufacturing"
+    ]
+  ],
+  "https://www.nzea.gov.au/new-manufacturing-facility-coming-hunter": [
+    "https://kardiniaenergy.com/",
+    "Kardinia · PRINCEPS demonstration manufacturing",
+    [
+      "princeps",
+      "manufacturing"
+    ]
+  ],
+  "https://www.csiro.au/en/news/all/news/2026/september/qapp-facility-launch": [
+    "https://statements.qld.gov.au/statements/101515",
+    "Queensland · photonic packaging investment",
+    [
+      "csiro",
+      "packaging",
+      "photonic"
+    ]
+  ],
+  "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities": [
+    "https://statements.qld.gov.au/statements/101515",
+    "Queensland · photonic packaging investment",
+    [
+      "csiro",
+      "packaging",
+      "photonic"
+    ]
+  ],
+  "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory": [
+    "https://arena.gov.au/assets/2024/07/ACAP-Australian-Centre-for-Advanced-Photovoltaics-Appendix-to-Annual-Report-2023.pdf#page=73",
+    "ARENA · ACAP report, Monash laboratory (2023)",
+    [
+      "renewable energy laboratory",
+      "monash"
+    ]
+  ],
+  "https://www.utas.edu.au/across/about": [
+    "https://www.utas.edu.au/about/news-and-stories/articles/2021/1093-a-tiny-world-printed-on-a-chip",
+    "UTAS · ACROSS chip fabrication",
+    [
+      "microfluidic",
+      "across"
+    ]
+  ],
+  "https://www.utas.edu.au/across/resources": [
+    "https://www.utas.edu.au/about/news-and-stories/articles/2021/1093-a-tiny-world-printed-on-a-chip",
+    "UTAS · ACROSS chip fabrication",
+    [
+      "microfluidic",
+      "across"
+    ]
+  ],
+  "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility": [
+    "https://www.ecu.edu.au/newsroom/articles/campus-and-community/ecu-launches-spectroscopy-and-surface-science-research-facility",
+    "ECU · facility launch",
+    [
+      "spectroscopy",
+      "surface science"
+    ]
+  ],
+  "https://researchportalplus.anu.edu.au/en/projects/3d-nanofabrication-facility/": [
+    "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE260100016",
+    "ARC · UTS-led multi-institution project LE260100016",
+    [
+      "3d nanofabrication",
+      "australian national university"
+    ]
+  ],
+  "https://dbis.vic.gov.au/news-and-articles/quantum-sensing-company-nomad-atomics-expands-in-victoria": [
+    "https://www.premier.vic.gov.au/quantum-leap-local-manufacturing",
+    "Victoria · Nomad Atomics expansion",
+    [
+      "nomad atomics",
+      "richmond"
+    ]
+  ],
+  "https://buy.nsw.gov.au/supplier/profile/12462134": [
+    "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3",
+    "Coherent · quality certificate, Rosebery site",
+    [
+      "rosebery",
+      "wavelength"
+    ]
+  ],
+  "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients": [
+    "https://www.nsw.gov.au/grants-and-funding/tech-central-research-and-innovation-infrastructure-fund/recipients",
+    "NSW · Tech Central funding recipients",
+    [
+      "advanced prototype packaging facility"
+    ]
+  ],
+  "https://www.industry.gov.au/sites/default/files/aip/2026-03/sovereign-semiconductor-manufacturing-facility-aipp-summary.pdf": [
+    "https://www.qld-semi.com/",
+    "QSi · project website",
+    []
+  ],
+  "https://www.csiro.au/en/research/health-medical/biomedical/BMTF": [
+    "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+    "MCN · CSIRO facilities",
+    []
+  ],
+  "https://www.csiro.au/en/research/production/materials/thin-film-coating-technologies": [
+    "https://people.csiro.au/b/a/avi-bendavid",
+    "CSIRO · thin films researcher profile",
+    []
+  ],
+  "https://www.monash.edu/researchinfrastructure/mcem/access": [
+    "https://nanomelbourne.com/about-us/governance-and-network/monash-university/",
+    "MCN · Monash microscopy",
+    []
+  ],
+  "https://www.monash.edu/researchinfrastructure/mcem/facilities": [
+    "https://nanomelbourne.com/about-us/governance-and-network/monash-university/",
+    "MCN · Monash microscopy",
+    []
+  ],
+  "https://www.newcastle.edu.au/__data/assets/pdf_file/0009/712278/Equipment-List-with-photos-1.pdf": [
+    "https://anff.org.au/locations/materials-node/",
+    "ANFF · Materials node",
+    []
+  ],
+  "https://www.newcastle.edu.au/research/centre/anff": [
+    "https://anff.org.au/locations/materials-node/",
+    "ANFF · Materials node",
+    []
+  ],
+  "https://eng.unimelb.edu.au/nanomaterials/access": [
+    "https://nanomelbourne.com/about-us/governance-and-network/university-of-melbourne/",
+    "MCN · University of Melbourne",
+    []
+  ],
+  "https://www.deakin.edu.au/ifm": [
+    "https://nanomelbourne.com/about-us/governance-and-network/deakin-university/",
+    "MCN · Deakin",
+    []
+  ],
+  "https://www.latrobe.edu.au/research/centres/surface/analytical-services": [
+    "https://nanomelbourne.com/about-us/governance-and-network/la-trobe-university/",
+    "MCN · La Trobe",
+    []
+  ],
+  "https://sasic.sa.gov.au/space-ecosystem/industry-directory/norseld-photonics/": [
+    "https://norseld.com/norseld-photonics/capabilities/",
+    "Norseld · manufacturing capabilities",
+    []
+  ],
+  "https://www.adelaide.edu.au/ipas/system/files/media/documents/2020-06/IPAS%20Annual%20Report%202019.pdf#page=31": [
+    "https://www.ansto.gov.au/media/9687/download",
+    "ANSTO · semiconductor landscape, figure 3.2",
+    []
+  ],
+  "https://research-repository.uwa.edu.au/en/equipments/electron-microscopy-fei-helios-fib-sem/": [
+    "https://www.uwa.edu.au/cmca/microscopy-and-analysis/sem",
+    "UWA · CMCA microscopy",
+    []
+  ],
+  "https://www.jcu.edu.au/college-of-science-and-engineering/CSE-Research/engineering-research/electrical-and-electronic": [
+    "https://researchonline.jcu.edu.au/82317/1/82317.pdf",
+    "JCU · research publication",
+    []
+  ],
+  "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/": [
+    "https://dtb.solutions/news/announcement/trailblazer-boosts-defence-industry-manufacturing-capability-through-csiro-partnership/",
+    "Defence Trailblazer · CSIRO partnership",
+    []
+  ]
+}
+
 def support_attempt(item):
     url,(link,label,signal)=item
     try:
-        if link.endswith('.pdf'):
+        if urlsplit(link).path.endswith('.pdf'):
             import subprocess
             req=Request(link,headers={'User-Agent':'FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'})
             with urlopen(req,timeout=22) as response:
-                data=response.read(16000001)
-            if not data.startswith(b'%PDF') or len(data)>16000000:
+                data=response.read(64000001)
+            if not data.startswith(b'%PDF') or len(data)>64000000:
                 raise ValueError('Not a PDF')
-            proc=subprocess.run(['pdftotext','-f','1','-l','10','-','-'],input=data,
+            proc=subprocess.run(['pdftotext','-','-'],input=data,
                                 capture_output=True,timeout=16,check=True)
             plain=' '.join(proc.stdout.decode('utf8','replace').lower().split())
-            valid=signal in plain
+            valid=all(t in plain for t in signal) if isinstance(signal,list) else signal in plain
             digest=hashlib.sha256(plain.encode()).hexdigest()
         else:
             req=Request(link,headers={'User-Agent':'FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'})
@@ -261,7 +470,8 @@ def support_attempt(item):
             parser=Text()
             parser.feed(html)
             plain=' '.join(' '.join(parser.parts).lower().split())
-            valid=parse(html)['result']=='ok' and signal in plain and ('csiro' if 'arena.gov.au' in link else 'microscopy') in plain
+            required=signal if isinstance(signal,list) else [signal,'csiro' if 'arena.gov.au' in link else 'microscopy']
+            valid=parse(html)['result']=='ok' and all(t in plain for t in required)
             digest=hashlib.sha256(plain.encode()).hexdigest()
         status='readable' if valid else 'content unconfirmed'
     except HTTPError as exc:
@@ -281,6 +491,25 @@ def support_check(item):
             record=other
     return url,record
 
+def supporting_sources(results):
+    docs={}
+    requests={}
+    for url,(link,label,terms) in {**SUPPORT,**RELATED}.items():
+        if url not in results or results[url]['result']=='ok':
+            continue
+        if not terms:
+            item=results.get(link,{})
+            if item.get('result')=='ok':
+                docs[url]=dict(url=link,label=label,status='readable',digest=item['digest'])
+            continue
+        requests.setdefault(link,[]).append((url,(link,label,terms)))
+    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+        for first,doc in pool.map(support_check,[group[0] for group in requests.values()]):
+            link=({**SUPPORT,**RELATED})[first][0]
+            for url,_ in requests[link]:
+                docs[url]=dict(doc)
+    return docs
+
 def main():
     facilities=json.loads(Path('facilities.json').read_text())
     groups={}
@@ -299,7 +528,7 @@ def main():
     # Retry only temporary failures after other hosts finish. Never retry a denial.
     for host in ('anff-qld.org.au','silanna.com','amio.net.au','dtb.solutions'):
         for url in sorted(groups.get(host,())):
-            if results[url]['result'] in ('render timeout','browser TimeoutError','unreadable','render failed','browser Error','expected content absent'):
+            if results[url]['result'] in ('render timeout','browser TimeoutError','unreadable','render failed','browser Error','instrument rows absent','expected content absent'):
                 retry=fetch(url)
                 print('Recheck',url,retry['result'],flush=True)
                 if retry['result']=='ok':
@@ -315,8 +544,7 @@ def main():
     if not read:
         raise RuntimeError('No readable sources. Keeping previous audit.')
     report={'at':stamp,'read':read,'total':total,'events':events}
-    with concurrent.futures.ThreadPoolExecutor(3) as pool:
-        report['support']=dict(pool.map(support_check,[item for item in SUPPORT.items() if item[0] in results]))
+    report['support']=supporting_sources(results)
     for url,doc in report['support'].items():
         last=next((r['support'][url] for r in prev['runs'] if r.get('support',{}).get(url,{}).get('digest')),None)
         if last and last['url']==doc['url'] and doc['digest'] and last['digest']!=doc['digest']:
