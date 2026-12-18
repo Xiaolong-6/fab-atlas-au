@@ -231,7 +231,7 @@ def support_attempt(item):
             parser=Text()
             parser.feed(html)
             plain=' '.join(' '.join(parser.parts).lower().split())
-            valid=parse(html)['result']=='ok' and signal in plain and ('microscopy' if 'qld.gov.au' in link else 'csiro') in plain
+            valid=parse(html)['result']=='ok' and signal in plain and ('csiro' if 'arena.gov.au' in link else 'microscopy') in plain
             digest=hashlib.sha256(plain.encode()).hexdigest()
         status='readable' if valid else 'content unconfirmed'
     except HTTPError as exc:
