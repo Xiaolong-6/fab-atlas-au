@@ -19,3 +19,11 @@ To rerun on a checker change include `[audit]` in the commit message, or use Run
 ### Projects
 
 Existing records describe documented facilities. Projects use separate stage, highlight, milestones and planned fields. Do not copy planned processes into fabrication or equipment without evidence of commissioning. The weekly audit monitors source text and flags differences. Review dated project sources before changing stages. The QSi AIP plan is read with pdftotext and checked for the project and location.
+
+### National survey · 18 December 2026
+
+The directory covers six states, the ACT and NT. Use **ANFF hubs** to trace the 22 institutional memberships to operator records and official node pages. The eight nodes are ACT (1), Materials (2), NSW (3), OptoFab (4), QLD (2), SA (2), VIC (7) and WA (1). Memberships are keyed by node and institution. The University of Sydney covers two memberships in a single directory record. UQ offers several services at one institutional hub. Shared platforms are not additive tool inventories.
+
+The About panel describes the screening scope. The eight specialisations distinguish direct fabrication from supporting capabilities. Public evidence varies. The weekly checker flags source changes and does not discover new records or decide project status automatically. The source list is broader than the semiconductor fabrication subset. Select a specialisation or node to narrow the results.
+
+References include the [2026 ANFF Casebook](https://anff.org.au/wp-content/uploads/2026/10/ANFF-2026-Casebook.pdf#page=4), [ANFF network](https://anff.org.au/location/) and [national semiconductor infrastructure map](https://www.ansto.gov.au/media/9687/download#page=14). Each record has operator or government references.

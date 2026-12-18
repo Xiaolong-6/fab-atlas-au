@@ -66,7 +66,7 @@ def validate(url,html):
     parser=Text()
     parser.feed(html)
     body=' '.join(re.findall('[a-z0-9]+',' '.join(parser.parts).lower()))
-    signals=SIGNALS.get(urlsplit(url).path.strip('/').split('/')[-1],())
+    signals=SIGNALS.get(urlsplit(url).path.strip('/').split('/')[-1],()) if urlsplit(url).hostname in ('anff.org.au','www.csiro.au','www.qut.edu.au','bluglass.com') else ()
     if not all(s in body for s in signals):
         return {'result':'expected content absent'}
     return result
@@ -139,15 +139,18 @@ def render_group(urls):
 def fetch(url):
     try:
         req = Request(url,headers={'User-Agent':'FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'})
-        with urlopen(req, timeout=45 if url.endswith('.pdf') else 14) as res:
-            if url.endswith('.pdf'):
+        pdf=urlsplit(url).path.lower().endswith(('.pdf','/download'))
+        with urlopen(req, timeout=30 if pdf else 14) as res:
+            if pdf or res.headers.get_content_type()=='application/pdf':
                 import subprocess
                 data=res.read(10000001)
                 if len(data)>10000000 or not data.startswith(b'%PDF'):
                     return {'result':'invalid PDF'}
                 proc=subprocess.run(['pdftotext','-','-'],input=data,capture_output=True,timeout=15,check=True)
                 body=' '.join(proc.stdout.decode('utf8','replace').lower().split())
-                if 'semiconductor' not in body or 'toowoomba' not in body:
+                if len(body)<120:
+                    return {'result':'no readable PDF text'}
+                if 'aipp-summary.pdf' in url and ('semiconductor' not in body or 'toowoomba' not in body):
                     return {'result':'project PDF needs review'}
                 return dict(result='ok',http=res.status,digest=hashlib.sha256(body.encode()).hexdigest(),
                             terms=sorted(k for k,v in patterns.items() if v.search(body)))
@@ -167,7 +170,7 @@ def audit(group):
     output={}
     browser_urls=[]
     for url in group:
-        if urlsplit(url).hostname in ('anff.org.au','www.qut.edu.au','www.csiro.au','bluglass.com'):
+        if urlsplit(url).hostname in ('anff.org.au','www.qut.edu.au','www.csiro.au','bluglass.com') and not urlsplit(url).path.endswith('.pdf'):
             browser_urls.append(url)
             continue
         if output:
@@ -274,8 +277,8 @@ def main():
     prev=json.loads(path.read_text())
     stamp=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     results={}
-    with concurrent.futures.ThreadPoolExecutor(6) as pool:
-        for batch in pool.map(audit,[sorted(group) for group in groups.values()]):
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        for batch in pool.map(audit,[sorted(group) for group in sorted(groups.values(),key=len,reverse=True)]):
             results.update(batch)
     records,events={},{}
     for url,new in sorted(results.items()):

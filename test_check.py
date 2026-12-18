@@ -25,3 +25,20 @@ class AuditTest(unittest.TestCase):
         self.assertNotEqual(validate(url,intro+'</main>')['result'],'ok')
         self.assertEqual(validate(url,intro+'microelectronic device fabrication</main>')['result'],'ok')
         self.assertNotEqual(validate(url,'Access denied '+intro+'microelectronic</main>')['result'],'ok')
+
+class DirectoryTest(unittest.TestCase):
+    def test_inventory(self):
+        import json
+        from pathlib import Path
+        from urllib.parse import urlsplit
+        from collections import Counter
+        data=json.loads(Path('facilities.json').read_text())
+        self.assertEqual(len(data),len(set((r['name'],r['city']) for r in data)))
+        hubs={(h['node'],h['host']) for r in data for h in r.get('hubs',[])}
+        self.assertEqual(Counter(node for node,_ in hubs),dict(ACT=1,Materials=2,NSW=3,OptoFab=4,QLD=2,SA=2,VIC=7,WA=1))
+        for r in data:
+            self.assertTrue(r['category'] and r['sources'])
+            self.assertTrue(all(urlsplit(u).scheme=='https' for u in r['sources']))
+            if r['stage']!='Existing':
+                self.assertTrue(r['planned'] and r['highlight'] and r['milestones'])
+                self.assertFalse(any(r[k] for k in ('fabrication','optical','electrical','equipment')))

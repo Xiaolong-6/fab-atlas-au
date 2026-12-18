@@ -1,7 +1,7 @@
 [
   {
     "city": "Adelaide",
-    "name": "ANFF South Australia",
+    "name": "ANFF South Australia · Mawson Lakes",
     "host": "Adelaide University · Mawson Lakes",
     "type": "ANFF · University",
     "fabrication": [
@@ -29,10 +29,18 @@
       "https://www.anff-sa.com/facilities",
       "https://www.anff-sa.com/instrument-list-contacts",
       "https://www.anff-sa.com/make-a-booking",
-      "https://anff.org.au/services/"
+      "https://anff.org.au/services/",
+      "https://anff.org.au/locations/sa-node/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "SA",
+        "host": "Adelaide University"
+      }
+    ],
+    "category": "Semiconductor fabrication"
   },
   {
     "city": "Brisbane",
@@ -65,10 +73,18 @@
       "https://anff-qld.org.au/facilities/imaging-surface-characterisation/",
       "https://anff-qld.org.au/access/inductions-and-training/",
       "https://anff.org.au/services/",
-      "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities"
+      "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
+      "https://anff.org.au/locations/qld-node/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "QLD",
+        "host": "Griffith University"
+      }
+    ],
+    "category": "Semiconductor fabrication"
   },
   {
     "city": "Perth",
@@ -86,7 +102,8 @@
       "Packaging"
     ],
     "optical": [
-      "Optical microscope: Nomarski"
+      "Optical microscope: Nomarski",
+      "Optical microscope: Olympus LEXT OLS5000"
     ],
     "electrical": [
       "DLTS: Deep-level transient spectroscopy"
@@ -95,14 +112,23 @@
       "Mask aligner"
     ],
     "access": "Contact charles.musca@uwa.edu.au for ANFF projects. Confirm individual tool access.",
-    "overview": "Semiconductor cleanroom for II–VI growth, infrared devices and MEMS.",
+    "overview": "Semiconductor cleanroom for II–VI growth, infrared devices and MEMS. Also listed as the UWA Microelectronic Clean Room.",
     "sources": [
       "https://anff.org.au/locations/wa-node/",
       "https://www.uwa.edu.au/schools/engineering/microelectronics-research-group",
-      "https://anff.org.au/services/"
+      "https://anff.org.au/services/",
+      "https://www.uwa.edu.au/facilities/microelectronic-clean-room",
+      "https://anff.org.au/equipment/optical-microscopy/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "WA",
+        "host": "University of Western Australia"
+      }
+    ],
+    "category": "Semiconductor fabrication"
   },
   {
     "city": "Adelaide",
@@ -127,10 +153,18 @@
       "https://www.anff-sa.com/facilities",
       "https://www.anff-sa.com/instrument-list-contacts",
       "https://www.anff-sa.com/make-a-booking",
-      "https://anff.org.au/services/"
+      "https://anff.org.au/services/",
+      "https://anff.org.au/locations/sa-node/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "SA",
+        "host": "Flinders University"
+      }
+    ],
+    "category": "Microfluidics & materials"
   },
   {
     "city": "Adelaide",
@@ -142,7 +176,9 @@
       "Preform extrusion",
       "Optical glass fabrication"
     ],
-    "optical": [],
+    "optical": [
+      "FTIR spectrometer: PerkinElmer Spectrum 400"
+    ],
     "electrical": [],
     "equipment": [],
     "access": "Request a quote, training, prototyping or testing via optofab@adelaide.edu.au.",
@@ -150,10 +186,19 @@
     "sources": [
       "https://adelaide.edu.au/research/optofab-adelaide/",
       "https://adelaide.edu.au/research/optofab-adelaide/our-services/",
-      "https://anff.org.au/services/"
+      "https://anff.org.au/services/",
+      "https://anff.org.au/equipment/fourier-transform-infrared-ftir-spectroscopy/",
+      "https://anff.org.au/locations/optofab-node/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "OptoFab",
+        "host": "Adelaide University"
+      }
+    ],
+    "category": "Photonics & optical coatings"
   },
   {
     "city": "Brisbane",
@@ -185,7 +230,7 @@
       "3D printer: Nanoscribe"
     ],
     "access": "Consultation and induction followed by supervised training and independent bookings.",
-    "overview": "AIBN building 75 and COPE building 68.",
+    "overview": "AIBN building 75 and shared COPE instruments in building 68. See the COPE entry for its device cleanroom.",
     "sources": [
       "https://anff-qld.org.au/instrument/",
       "https://anff-qld.org.au/facilities/lithography/",
@@ -193,10 +238,18 @@
       "https://anff-qld.org.au/facilities/imaging-surface-characterisation/",
       "https://anff-qld.org.au/access/inductions-and-training/",
       "https://anff-qld.org.au/facilities/synthesis/",
-      "https://anff.org.au/services/"
+      "https://anff.org.au/services/",
+      "https://anff.org.au/locations/qld-node/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "QLD",
+        "host": "University of Queensland"
+      }
+    ],
+    "category": "Semiconductor fabrication"
   },
   {
     "city": "Brisbane",
@@ -221,10 +274,18 @@
       "https://anff-qld.org.au/facilities/deposition/",
       "https://anff-qld.org.au/facilities/imaging-surface-characterisation/",
       "https://anff-qld.org.au/access/inductions-and-training/",
-      "https://anff.org.au/services/"
+      "https://anff.org.au/services/",
+      "https://anff.org.au/locations/qld-node/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "QLD",
+        "host": "University of Queensland"
+      }
+    ],
+    "category": "Microfluidics & materials"
   },
   {
     "city": "Brisbane",
@@ -252,7 +313,8 @@
       "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "category": "Characterisation & device testing"
   },
   {
     "city": "Brisbane",
@@ -272,7 +334,8 @@
       "https://silanna.com/about-us/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "category": "Semiconductor fabrication"
   },
   {
     "city": "Perth",
@@ -297,7 +360,8 @@
       "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "category": "Characterisation & device testing"
   },
   {
     "city": "Perth",
@@ -324,7 +388,8 @@
       "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "category": "Microfluidics & materials"
   },
   {
     "city": "Canberra",
@@ -351,7 +416,14 @@
       "https://anff.org.au/services/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "ACT",
+        "host": "Australian National University"
+      }
+    ],
+    "category": "Semiconductor fabrication"
   },
   {
     "city": "Sydney",
@@ -365,7 +437,8 @@
       "Laser writing",
       "3D printing",
       "Dicing",
-      "Wafer bonding"
+      "Wafer bonding",
+      "Fibre drawing"
     ],
     "optical": [
       "Ellipsometer: J.A. Woollam M2000",
@@ -380,17 +453,30 @@
       "FIB-SEM",
       "Stylus profiler: Dektak",
       "Laser writer: DWL66+ and MLA100",
-      "3D printer: Nanoscribe PPGT2"
+      "3D printer: Nanoscribe PPGT2",
+      "Fibre draw tower: Heathway, 6 m dual-sided"
     ],
     "access": "Enquire through ANFF for training or fee-for-service work. Confirm eligibility and tool availability with the hub.",
-    "overview": "Optical chips, electronics and photomask fabrication.",
+    "overview": "Optical chips, electronics and photomask fabrication. Formerly Research and Prototype Foundry. Includes OptoFab Sydney fibre services under the same facility listing.",
     "sources": [
       "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry/our-capabilities.html",
       "https://anff.org.au/locations/nsw-node/",
-      "https://anff.org.au/services/"
+      "https://anff.org.au/services/",
+      "https://anff.org.au/locations/optofab-node/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "NSW",
+        "host": "University of Sydney"
+      },
+      {
+        "node": "OptoFab",
+        "host": "University of Sydney"
+      }
+    ],
+    "category": "Semiconductor fabrication"
   },
   {
     "city": "Sydney",
@@ -421,7 +507,14 @@
       "https://anff.org.au/services/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "NSW",
+        "host": "UNSW Sydney"
+      }
+    ],
+    "category": "Semiconductor fabrication"
   },
   {
     "city": "Sydney",
@@ -442,36 +535,44 @@
       "https://bluglass.com/foundry-services-by-epiblu/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "category": "Semiconductor fabrication"
   },
   {
     "city": "Sydney",
-    "name": "SIRIUS 6 MV Accelerator",
+    "name": "Centre for Accelerator Science · SIRIUS and ANTARES",
     "host": "ANSTO · Lucas Heights",
     "type": "Government",
     "fabrication": [
       "Ion implantation"
     ],
     "optical": [],
-    "electrical": [],
+    "electrical": [
+      "Ion beam induced charge (IBIC)",
+      "Radiation effects testing"
+    ],
     "equipment": [
       "Heavy ion microprobe",
-      "Accelerator mass spectrometer"
+      "Accelerator mass spectrometer",
+      "Low-energy ion implanter"
     ],
     "access": "Contact a scientist, then submit a research proposal via the ANSTO User Office.",
-    "overview": "Specialist heavy ion implantation beamline.",
+    "overview": "SIRIUS (6 MV) and ANTARES (10 MV) support focused ion irradiation of electronics. Implantation and charge mapping are centre-wide services. Confirm the beamline with the scientist.",
     "sources": [
       "https://www.ansto.gov.au/facilities/centre-for-accelerator-science/expertise-and-infrastructure/accelerators-and-1",
-      "https://www.ansto.gov.au/facilities/user-access"
+      "https://www.ansto.gov.au/facilities/user-access",
+      "https://www.ansto.gov.au/science/capabilities",
+      "https://www.ansto.gov.au/our-science/capabilities/high-energy-heavy-ion-microbeam"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "category": "Characterisation & device testing"
   },
   {
     "city": "Melbourne",
     "name": "Melbourne Centre for Nanofabrication",
-    "host": "ANFF Victoria · Clayton",
-    "type": "ANFF",
+    "host": "Monash University · ANFF Victoria · Clayton",
+    "type": "ANFF · University",
     "fabrication": [
       "Electron beam lithography (EBL)",
       "Nanoimprint lithography"
@@ -490,10 +591,18 @@
       "https://anff.org.au/equipment/nano-imprint-lithography/",
       "https://anff.org.au/equipment/optical-profilometry/",
       "https://anff.org.au/equipment/fourier-transform-infrared-ftir-spectroscopy/",
-      "https://anff.org.au/services/"
+      "https://anff.org.au/services/",
+      "https://nanomelbourne.com/about-us/governance-and-network/monash-university/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "VIC",
+        "host": "MCN · Monash University"
+      }
+    ],
+    "category": "Semiconductor fabrication"
   },
   {
     "city": "Melbourne",
@@ -529,7 +638,14 @@
       "https://anff.org.au/services/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "VIC",
+        "host": "RMIT University"
+      }
+    ],
+    "category": "Semiconductor fabrication"
   },
   {
     "city": "Melbourne",
@@ -549,7 +665,8 @@
       "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "category": "Solar & printed electronics"
   },
   {
     "city": "Melbourne",
@@ -569,7 +686,8 @@
       "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/"
     ],
     "reviewed": "2026-12-18",
-    "stage": "Existing"
+    "stage": "Existing",
+    "category": "Semiconductor fabrication"
   },
   {
     "reviewed": "2026-12-18",
@@ -601,7 +719,8 @@
     "sources": [
       "https://www.amrf.sydney/semiconductor-advanced-packaging-facility-rfi",
       "https://www.amrf.sydney/explore-our-capabilities/semiconductor-technology"
-    ]
+    ],
+    "category": "Packaging & integration"
   },
   {
     "reviewed": "2026-12-18",
@@ -633,7 +752,8 @@
     "sources": [
       "https://www.industry.gov.au/sites/default/files/aip/2026-03/sovereign-semiconductor-manufacturing-facility-aipp-summary.pdf",
       "https://www.qld-semi.com/"
-    ]
+    ],
+    "category": "Semiconductor fabrication"
   },
   {
     "city": "Wagga Wagga",
@@ -659,7 +779,8 @@
     "optical": [],
     "electrical": [],
     "equipment": [],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "category": "Solar & printed electronics"
   },
   {
     "city": "Canberra",
@@ -686,7 +807,8 @@
     "optical": [],
     "electrical": [],
     "equipment": [],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "category": "Semiconductor fabrication"
   },
   {
     "city": "Sydney",
@@ -712,7 +834,8 @@
     "optical": [],
     "electrical": [],
     "equipment": [],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "category": "Materials supply"
   },
   {
     "city": "Melbourne",
@@ -738,7 +861,8 @@
     "optical": [],
     "electrical": [],
     "equipment": [],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "category": "Related manufacturing"
   },
   {
     "city": "Brisbane",
@@ -763,7 +887,8 @@
     ],
     "electrical": [],
     "equipment": [],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "category": "Characterisation & device testing"
   },
   {
     "city": "Brisbane",
@@ -787,7 +912,8 @@
     "optical": [],
     "electrical": [],
     "equipment": [],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "category": "Packaging & integration"
   },
   {
     "city": "Brisbane",
@@ -795,7 +921,7 @@
     "host": "University of Queensland · CMM and ANFF-Q partners",
     "type": "University",
     "stage": "Existing",
-    "overview": "NAPF provides design-to-chip processing for integrated photonics and optomechanics. The electron beam writer is at partner CMM. This service shares infrastructure with UQ facilities.",
+    "overview": "NAPF provides design-to-chip processing for integrated photonics and optomechanics. The electron beam writer is at partner CMM. This service shares infrastructure with UQ facilities. See CMM for the shared instrument listing.",
     "access": "Research and industry service. Confirm process design kit availability and run dates.",
     "sources": [
       "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability",
@@ -811,10 +937,9 @@
     ],
     "optical": [],
     "electrical": [],
-    "equipment": [
-      "E-beam writer: Raith EBPG5150, 100 kV at CMM"
-    ],
-    "reviewed": "2026-12-18"
+    "equipment": [],
+    "reviewed": "2026-12-18",
+    "category": "Photonics & optical coatings"
   },
   {
     "city": "Brisbane",
@@ -837,6 +962,1430 @@
       "Cryogenic electronics testing"
     ],
     "equipment": [],
-    "reviewed": "2026-12-18"
+    "reviewed": "2026-12-18",
+    "category": "Characterisation & device testing"
+  },
+  {
+    "city": "Sydney",
+    "name": "ANFF NSW – UTS",
+    "host": "University of Technology Sydney · Ultimo",
+    "type": "ANFF · University",
+    "fabrication": [
+      "Microwave plasma CVD",
+      "Reactive ion etching (RIE)",
+      "ICP-RIE"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [
+      "ICP-RIE system: Trion Phantom and Phantom Minilock",
+      "Microwave plasma CVD system: Astex PDS-17 and Seki",
+      "SEM: Thermo Fisher Phenom Pharos"
+    ],
+    "access": "Contact the UTS technical coordinator at toby.shanley-1@uts.edu.au to discuss access or staff support.",
+    "overview": "ANFF hub at UTS Science, Building 7. Microwave plasma deposition and plasma etching tools are listed specifically for this site.",
+    "sources": [
+      "https://anff.org.au/locations/nsw-node/",
+      "https://www.anff-nsw.org/about-us/contact-us/",
+      "https://anff.org.au/equipment/reactive-ion-etching-rie/",
+      "https://anff.org.au/equipment/scanning-electron-microscopy-sem/",
+      "https://anff.org.au/equipment/microwave-plasma-enhanced-chemical-vapour-deposition-mpcvd-2/",
+      "https://anff.org.au/services/"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "NSW",
+        "host": "University of Technology Sydney"
+      }
+    ],
+    "category": "Semiconductor fabrication"
+  },
+  {
+    "city": "Sydney",
+    "name": "OptoFab Macquarie",
+    "host": "Macquarie University · North Ryde",
+    "type": "ANFF · University",
+    "fabrication": [
+      "Laser micromachining",
+      "Dicing",
+      "Microwave plasma CVD"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [
+      "Laser machining system: Pulsar Photonics RDX800",
+      "Dicing saw: Disco DAD 3350",
+      "Microwave plasma CVD system: Seki AX6300",
+      "SEM: Hitachi TM3030 and JEOL JSM 7100F"
+    ],
+    "access": "Request rapid prototyping or laser machining via the OptoFab node at benjamin.johnston@mq.edu.au.",
+    "overview": "OptoFab headquarters at the Australian Hearing Hub. Laser machining, rapid prototyping and wafer processing.",
+    "sources": [
+      "https://anff.org.au/locations/optofab-node/",
+      "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-mathematical-and-physical-sciences/our-research/facilities",
+      "https://anff.org.au/equipment/wafer-dicing-2/",
+      "https://anff.org.au/equipment/computer-numerical-control-cnc-milling/",
+      "https://anff.org.au/equipment/microwave-plasma-enhanced-chemical-vapour-deposition-mpcvd-2/",
+      "https://anff.org.au/equipment/scanning-electron-microscopy-sem/",
+      "https://anff.org.au/services/"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "OptoFab",
+        "host": "Macquarie University"
+      }
+    ],
+    "category": "Photonics & optical coatings"
+  },
+  {
+    "city": "Canberra",
+    "name": "OptoFab ANU",
+    "host": "Australian National University · Research School of Physics",
+    "type": "ANFF · University",
+    "fabrication": [
+      "Photolithography",
+      "Sputtering",
+      "Thermal evaporation"
+    ],
+    "optical": [
+      "Optical profiler: Wyko NT9100 white-light interferometer",
+      "Optical microscope: Olympus BX60M"
+    ],
+    "electrical": [],
+    "equipment": [
+      "Mask aligner: Karl Suss MA6",
+      "Sputtering system: Veeco Spector ion beam and Pfeiffer DC",
+      "Thermal evaporator: Angstrom Engineering Evovac"
+    ],
+    "access": "Academics and industry can enquire through ANFF about trained access or staff services. Confirm tool availability with the hub.",
+    "overview": "Optical coatings and metrology at ANU, Building 160. Separate ANFF service at the same institution as ANFF ACT. Shared infrastructure is possible.",
+    "sources": [
+      "https://anff.org.au/locations/optofab-node/",
+      "https://anff.org.au/equipment/optical-profilometry/",
+      "https://anff.org.au/equipment/thermal-evaporation-2/",
+      "https://anff.org.au/equipment/sputtering/",
+      "https://anff.org.au/equipment/multiple-mask-lithography/",
+      "https://anff.org.au/equipment/optical-microscopy/",
+      "https://anff.org.au/services/"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "OptoFab",
+        "host": "Australian National University"
+      }
+    ],
+    "category": "Photonics & optical coatings"
+  },
+  {
+    "city": "Newcastle",
+    "name": "ANFF Materials – Newcastle",
+    "host": "University of Newcastle · Callaghan",
+    "type": "ANFF · University",
+    "fabrication": [
+      "Roll-to-roll printing",
+      "Sputtering",
+      "Thermal evaporation",
+      "Spin coating",
+      "Slot-die coating",
+      "Lamination"
+    ],
+    "optical": [
+      "UV-Vis spectrometer: Agilent Cary 6000i",
+      "Spectrofluorometer: Shimadzu RF-6000"
+    ],
+    "electrical": [
+      "Probe station: sensor testing",
+      "Solar cell testing: EQE and AM1.5"
+    ],
+    "equipment": [
+      "Stylus profiler: Dektak XT-S",
+      "Glove box",
+      "Roll-to-roll coater: GM Solar 1",
+      "XPS/UPS"
+    ],
+    "access": "Industry, research and student access by arrangement. Request equipment hire and project support via anff@newcastle.edu.au.",
+    "overview": "Functional printing and testing of thin-film devices, printed solar cells and sensors. Equipment models are from the university inventory. Confirm availability before booking.",
+    "sources": [
+      "https://anff.org.au/locations/materials-node/",
+      "https://www.newcastle.edu.au/research/centre/anff",
+      "https://www.newcastle.edu.au/__data/assets/pdf_file/0009/712278/Equipment-List-with-photos-1.pdf",
+      "https://www.anffmaterials.com.au/access-pricing",
+      "https://anff.org.au/services/"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "Materials",
+        "host": "University of Newcastle"
+      }
+    ],
+    "category": "Solar & printed electronics"
+  },
+  {
+    "city": "Wollongong",
+    "name": "ANFF Materials – Wollongong",
+    "host": "University of Wollongong · Innovation Campus",
+    "type": "ANFF · University",
+    "fabrication": [
+      "3D printing",
+      "Hot embossing"
+    ],
+    "optical": [
+      "FTIR spectrometer: Shimadzu IR-Prestige 21",
+      "Optical microscope: Olympus DSX1000"
+    ],
+    "electrical": [],
+    "equipment": [
+      "3D printer: Lynxter S300X and Lithoz Ceramics",
+      "Hot press: Carver"
+    ],
+    "access": "Academic and commercial fee schedules apply. Contact ANFF Materials for training, consultation and AIIM booking access.",
+    "overview": "Materials fabrication and spectroscopy at the AIIM facility, Building 231, North Wollongong. This record groups the university’s Materials Node services.",
+    "sources": [
+      "https://anff.org.au/locations/materials-node/",
+      "https://anff.org.au/equipment/hot-embossing/",
+      "https://anff.org.au/equipment/fourier-transform-infrared-ftir-spectroscopy/",
+      "https://anff.org.au/equipment/multi-material-printing/",
+      "https://anff.org.au/equipment/optical-microscopy/",
+      "https://www.anffmaterials.com.au/access-pricing",
+      "https://anff.org.au/services/"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "Materials",
+        "host": "University of Wollongong"
+      }
+    ],
+    "category": "Microfluidics & materials"
+  },
+  {
+    "name": "Materials Characterisation and Fabrication Platform",
+    "city": "Melbourne",
+    "host": "University of Melbourne · Parkville",
+    "type": "ANFF · University",
+    "fabrication": [
+      "Ion implantation",
+      "Photolithography",
+      "Sputtering",
+      "Focused ion beam (FIB)"
+    ],
+    "optical": [
+      "Ellipsometer: white light",
+      "UV–Vis spectrophotometer: Cary 4000 with diffuse reflectance",
+      "Raman microscope: inVia",
+      "FTIR spectrometer: Varian 7000",
+      "Confocal microscope: Olympus"
+    ],
+    "electrical": [
+      "DLTS: SULA",
+      "Ion beam induced charge measurement (IBIC)"
+    ],
+    "equipment": [
+      "Mask aligner: Neutronix Quintel Q4000-6",
+      "Ion implanter: Colutron",
+      "AFM: Asylum Research MFP-3D",
+      "FIB-SEM: Orsay Physics"
+    ],
+    "access": "External academics and industry can apply through MCFP. Confirm which partner lab handles ion implantation and electrical measurements.",
+    "overview": "The ANFF Victoria partner inventory spans the MCFP and other University of Melbourne labs. Confirm tool location with the platform. Access to the separate MCN in Clayton is excluded from this list.",
+    "sources": [
+      "https://nanomelbourne.com/about-us/governance-and-network/university-of-melbourne/",
+      "https://eng.unimelb.edu.au/nanomaterials/access",
+      "https://anff.org.au/locations/vic-node/",
+      "https://anff.org.au/services/"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "VIC",
+        "host": "University of Melbourne"
+      }
+    ],
+    "category": "Semiconductor fabrication"
+  },
+  {
+    "name": "Institute for Frontier Materials",
+    "city": "Geelong",
+    "host": "Deakin University · Waurn Ponds",
+    "type": "ANFF · University",
+    "fabrication": [
+      "Electrospinning",
+      "Melt blowing"
+    ],
+    "optical": [
+      "UV–Vis spectrophotometer: Cary 5000"
+    ],
+    "electrical": [],
+    "equipment": [
+      "FIB-SEM: FEI Quanta 3D",
+      "TEM: JEOL 2100",
+      "Scanning probe microscope: Cypher",
+      "Electrospinner: polymer nanofibres"
+    ],
+    "access": "ANFF research and industry enquiries through the Deakin hub. Confirm instrument availability and training before booking.",
+    "overview": "Functional fibres and nanomaterials at the Waurn Ponds campus. The ANFF hub supports polymer nanofibre processing and microscopy. Wafer-device fabrication is unconfirmed.",
+    "sources": [
+      "https://nanomelbourne.com/about-us/governance-and-network/deakin-university/",
+      "https://www.deakin.edu.au/ifm",
+      "https://anff.org.au/locations/vic-node/",
+      "https://anff.org.au/services/"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "VIC",
+        "host": "Deakin University"
+      }
+    ],
+    "category": "Microfluidics & materials"
+  },
+  {
+    "name": "Centre for Materials and Surface Science",
+    "city": "Melbourne",
+    "host": "La Trobe University · Bundoora",
+    "type": "ANFF · University",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [],
+    "equipment": [
+      "ToF-SIMS: DSC/EDR and GCIS",
+      "XPS: Nova and Ultra",
+      "AFM: Asylum",
+      "Scanning Auger nanoprobe",
+      "X-ray microtomography: Xradia"
+    ],
+    "access": "Industry and research organisations can request an analytical service via the CMSS enquiry form or cmss@latrobe.edu.au.",
+    "overview": "Specialist surface and thin-film analysis hub for composition, depth profiles and nanoscale structure. Standalone device processing is unconfirmed.",
+    "sources": [
+      "https://nanomelbourne.com/about-us/governance-and-network/la-trobe-university/",
+      "https://www.latrobe.edu.au/research/centres/surface/analytical-services",
+      "https://anff.org.au/locations/vic-node/",
+      "https://anff.org.au/services/"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "VIC",
+        "host": "La Trobe University"
+      }
+    ],
+    "category": "Characterisation & device testing"
+  },
+  {
+    "name": "Biointerface Engineering Hub and Nano Lab",
+    "city": "Melbourne",
+    "host": "Swinburne University of Technology · Hawthorn",
+    "type": "ANFF · University",
+    "fabrication": [
+      "Electron beam lithography (EBL)",
+      "ICP-RIE",
+      "Femtosecond laser micromachining",
+      "Photolithography",
+      "Ion beam lithography",
+      "Nanoimprint lithography",
+      "Sputtering",
+      "E-beam evaporation",
+      "Plasma polymerisation",
+      "Dip coating"
+    ],
+    "optical": [
+      "Ellipsometer: J.A. Woollam M2000-XI, 210–1690 nm",
+      "Optical profiler: 3D",
+      "Optical microscope: polarising",
+      "Confocal microscope"
+    ],
+    "electrical": [],
+    "equipment": [
+      "E-beam writer: Raith 150two",
+      "Ion beam writer: Raith IonLiNE",
+      "ICP-RIE system: Samco RIE-101iPH",
+      "Femtosecond laser: WoP FemtoLAB with Carbide",
+      "Mask aligner",
+      "Nanoimprint tool: Nanonex NX-B200",
+      "PVD system: KJ Lesker AXXIS",
+      "Quartz crystal microbalance: Q-Sense E4"
+    ],
+    "access": "Contact the Biointerface Hub for coatings. The Nano Lab offers fee-for-service or collaboration subject to an agreement and project number. Enquiries to sjuodkazis@swinburne.edu.au.",
+    "overview": "One university hub with separate labs. The Biointerface Hub provides surface coatings and ellipsometry. The Advanced Technologies Centre Nano Lab houses lithography, ICP-RIE and laser tools and reports black silicon research.",
+    "sources": [
+      "https://nanomelbourne.com/about-us/governance-and-network/swinburne-university/",
+      "https://www.swinburne.edu.au/research/facilities-equipment/nano-lab/",
+      "https://www.swinburne.edu.au/research/strengths-achievements/specialist-facilities/anff-vic-biointerface-engineering-hub/",
+      "https://anff.org.au/locations/vic-node/",
+      "https://anff.org.au/services/"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "VIC",
+        "host": "Swinburne University of Technology"
+      }
+    ],
+    "category": "Semiconductor fabrication"
+  },
+  {
+    "name": "Biomedical Materials Translational Facility",
+    "city": "Melbourne",
+    "host": "CSIRO · Clayton",
+    "type": "ANFF · Government",
+    "fabrication": [
+      "Parylene coating",
+      "Spin coating",
+      "Spray coating",
+      "Dip coating",
+      "UV grafting",
+      "3D printing"
+    ],
+    "optical": [
+      "FTIR spectrometer: shared CSIRO access"
+    ],
+    "electrical": [],
+    "equipment": [
+      "Parylene coater: SCS",
+      "SEM: shared CSIRO access",
+      "XPS: shared CSIRO access",
+      "AFM: shared CSIRO access",
+      "TEM: shared CSIRO access"
+    ],
+    "access": "Companies can request fee-for-service work or partner on R&D with CSIRO. Individual operator access is unconfirmed.",
+    "overview": "An ISO 7 cleanroom for prototype coatings, polymer processing and pilot-scale manufacturing. Separate from CSIRO printed photovoltaics. Characterisation instruments listed here are shared CSIRO resources.",
+    "sources": [
+      "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+      "https://www.csiro.au/en/research/health-medical/biomedical/BMTF",
+      "https://anff.org.au/equipment/parylene-coating/",
+      "https://anff.org.au/locations/vic-node/",
+      "https://anff.org.au/services/"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "hubs": [
+      {
+        "node": "VIC",
+        "host": "CSIRO"
+      }
+    ],
+    "category": "Microfluidics & materials"
+  },
+  {
+    "name": "Monash Centre for Electron Microscopy",
+    "city": "Melbourne",
+    "host": "Monash University · Clayton",
+    "type": "University",
+    "fabrication": [
+      "Focused ion beam (FIB)"
+    ],
+    "optical": [
+      "Optical microscope: Nikon Eclipse Ni and Leica M165C"
+    ],
+    "electrical": [],
+    "equipment": [
+      "FIB-SEM: Thermo Scientific Helios 5 UX and FEI Quanta 3D",
+      "TEM: Thermo Scientific Spectra and FEI Titan3",
+      "SEM: JEOL IT800 SHL and Thermo Scientific Verios 5 UC"
+    ],
+    "access": "External users can register via iLab, submit a new project request and arrange training with MCEM at mcem@monash.edu.",
+    "overview": "A microscopy and sample preparation centre supporting ANFF users. Separate from the Melbourne Centre for Nanofabrication and counted as a supporting facility, not another ANFF hub.",
+    "sources": [
+      "https://nanomelbourne.com/about-us/governance-and-network/monash-university/",
+      "https://www.monash.edu/researchinfrastructure/mcem/facilities",
+      "https://www.monash.edu/researchinfrastructure/mcem/access"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "category": "Characterisation & device testing"
+  },
+  {
+    "city": "Adelaide",
+    "name": "Norseld Photonics · Thin-film cleanroom",
+    "host": "Norseld",
+    "type": "Commercial",
+    "fabrication": [
+      "E-beam evaporation",
+      "Sputtering",
+      "Ion beam sputtering",
+      "Optical coating"
+    ],
+    "optical": [
+      "Interferometer: Zygo",
+      "Optical profiler: Zygo",
+      "Visible and infrared collimators"
+    ],
+    "electrical": [],
+    "equipment": [],
+    "access": "Contract optical design, coating and manufacturing from prototypes to production. Direct tool access unknown.",
+    "overview": "Optical coatings from UV to far infrared. The company confirms a cleanroom, with no class specified.",
+    "sources": [
+      "https://norseld.com/norseld-photonics/capabilities/",
+      "https://sasic.sa.gov.au/space-ecosystem/industry-directory/norseld-photonics/"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "category": "Photonics & optical coatings"
+  },
+  {
+    "city": "Adelaide",
+    "name": "Silanna picoFAB",
+    "host": "Silanna · University of Adelaide collaboration",
+    "type": "Commercial",
+    "fabrication": [
+      "Molecular beam epitaxy"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [
+      "MBE system: Veeco, original installation"
+    ],
+    "access": "University–industry collaboration. Third-party access unknown.",
+    "overview": "Semiconductor growth laboratory listed in the 2026 national roadmap. The original host report documents a custom Veeco molecular beam epitaxy tool with three ultra-high-vacuum deposition chambers. Confirm present configuration. Separate from Silanna’s Brisbane factory. Possible overlap with Adelaide University quantum materials infrastructure. Do not sum growth tools across the two records.",
+    "sources": [
+      "https://www.ansto.gov.au/media/9687/download",
+      "https://www.adelaide.edu.au/ipas/system/files/media/documents/2020-06/IPAS%20Annual%20Report%202019.pdf#page=31"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "category": "Semiconductor fabrication"
+  },
+  {
+    "city": "Brisbane",
+    "name": "PsiQuantum · Asia-Pacific Test & Validation Lab",
+    "host": "PsiQuantum · Griffith University, Nathan",
+    "type": "Commercial",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [],
+    "equipment": [
+      "Cryogenic test platform: Poseidon"
+    ],
+    "access": "Industry–university collaboration. External bookings unconfirmed.",
+    "overview": "Dedicated photonic quantum chip and subsystem testing centre launched in May 2026. A tenant at Nathan, separate from the QMF fabrication line and the Moreton Bay computing project.",
+    "sources": [
+      "https://news.griffith.edu.au/2026/05/27/cutting-edge-quantum-lab-launches-at-griffith/",
+      "https://www.psiquantum.com/about"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "category": "Characterisation & device testing"
+  },
+  {
+    "city": "Brisbane",
+    "name": "PsiQuantum · Moreton Bay Central",
+    "host": "PsiQuantum · Greater Brisbane",
+    "type": "Commercial",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "External facility and instrument access unknown.",
+    "overview": "Related infrastructure for a photonic quantum computer. Construction is confirmed. No local wafer fabrication line or public cleanroom is confirmed at this site.",
+    "sources": [
+      "https://www.psiquantum.com/about",
+      "https://www.psiquantum.com/"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Under construction",
+    "planned": [
+      "Photonic quantum computer integration"
+    ],
+    "milestones": [
+      "Site announced · May 2026",
+      "Groundbreaking · June 2026",
+      "Opening date · unconfirmed"
+    ],
+    "highlight": "System integration · Groundbreaking confirmed June 2026",
+    "category": "Related manufacturing"
+  },
+  {
+    "city": "Sydney",
+    "name": "SQC · Silicon quantum chip manufacturing",
+    "host": "Silicon Quantum Computing",
+    "type": "Commercial",
+    "fabrication": [
+      "Atomic-precision fabrication"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "Commercial R&D. External fabrication and equipment access unknown.",
+    "overview": "In-house atomic-precision chip fabrication and measurement. The December 2026 Maybell agreement describes a cooling expansion, with installation status unconfirmed. Distinct from Silex silicon material supply.",
+    "sources": [
+      "https://sqc.com/news/silicon-quantum-computing-awarded-darpa-qbi-contract",
+      "https://sqc.com/news/sqc-maybell-partner-to-scale-cryogenic-infrastructure"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "category": "Semiconductor fabrication"
+  },
+  {
+    "city": "Sydney",
+    "name": "Diraq · Commercial Quantum Laboratory",
+    "host": "Diraq · UNSW campus",
+    "type": "Commercial",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [
+      "Cryogenic electronics testing: silicon quantum devices"
+    ],
+    "equipment": [],
+    "access": "Commercial R&D. Third-party bookings unconfirmed.",
+    "overview": "A 200 m² low-vibration lab for silicon quantum devices. Diraq uses partner foundries. This record covers measurement rather than an independent CMOS line.",
+    "sources": [
+      "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing",
+      "https://www.diraq.com/about"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "category": "Characterisation & device testing"
+  },
+  {
+    "city": "Sydney",
+    "name": "SunDrive Solar · Pilot production facility",
+    "host": "SunDrive Solar · Kurnell",
+    "type": "Commercial",
+    "fabrication": [
+      "Copper plating",
+      "Solar cell metallisation"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "Commercial development with equipment partners. Public tool access unknown.",
+    "overview": "Solar-cell development and commercialisation facility opened in 2023. The current development programme concerns copper metallisation equipment. Commercial tool capacity is not attributed to this pilot site.",
+    "sources": [
+      "https://arena.gov.au/projects/sundrive-technology-development/",
+      "https://www.sundrivesolar.com/news-page-posts/today-the-prime-minister-the-hon-anthony-albanese-mp-and-minister-for-climate-change-and-energy-the-hon-chris-bowen-mp-officially-opened-sundrives-solar-manufacturing-pilot-production-and-commercialisation-facility-in-kurnell-nsw-today"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "category": "Solar & printed electronics"
+  },
+  {
+    "city": "Sydney",
+    "name": "Finisar Australia · Wavelength management",
+    "host": "Finisar Australia · Rosebery",
+    "type": "Commercial",
+    "fabrication": [
+      "Wavelength selective switch manufacturing"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "Commercial supplier. External tool access unknown.",
+    "overview": "Related photonics manufacturing site for wavelength selective switches and wavelength management instruments. In-house semiconductor fabrication and cleanroom grade are unconfirmed.",
+    "sources": [
+      "https://buy.nsw.gov.au/supplier/profile/12462134"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "category": "Related manufacturing"
+  },
+  {
+    "city": "Sydney",
+    "name": "Syenta · Semiconductor cleanroom",
+    "host": "Syenta",
+    "type": "Commercial",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "Internal and external users mentioned. Eligibility, fees and general availability unknown.",
+    "overview": "Syenta describes a new Sydney cleanroom in its recruitment material for process development. Commissioning, individual tools and production readiness remain unverified.",
+    "sources": [
+      "https://www.syenta.com/careers",
+      "https://jobs.ashbyhq.com/syenta/da3ddd8d-41fd-4665-a169-488ab403cfef"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Active project",
+    "planned": [
+      "Localised electrochemical manufacturing",
+      "Interconnect patterning and metallisation",
+      "Advanced packaging"
+    ],
+    "milestones": [
+      "Operations recruitment and process setup documented",
+      "Opening date and scale · unconfirmed"
+    ],
+    "highlight": "New cleanroom · Operations setup documented, completion unconfirmed",
+    "category": "Packaging & integration"
+  },
+  {
+    "city": "Melbourne",
+    "name": "SCHOTT MINIFAB · Microfluidics",
+    "host": "SCHOTT MINIFAB · Scoresby",
+    "type": "Commercial",
+    "fabrication": [
+      "Microfluidic device fabrication"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "Commercial development and production contracts. Direct instrument access unknown.",
+    "overview": "Contract development and manufacturing of microfluidic consumables for diagnostics and research. Local semiconductor wafer processing is unconfirmed.",
+    "sources": [
+      "https://www.schott.com/en-ie/about-us/company/regions-and-locations/melbourne",
+      "https://www.schott.com/en-au/minifab"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "category": "Microfluidics & materials"
+  },
+  {
+    "city": "Melbourne",
+    "name": "Quoba Systems · Laser micromachining",
+    "host": "Quoba Systems · Carnegie contact office",
+    "type": "Commercial",
+    "fabrication": [
+      "Laser micromachining"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "Proof-of-concept trials, process development and contract manufacturing by enquiry.",
+    "overview": "Laser microfabrication process development and contract manufacturing. Metro location uses the published business address. Confirm processing site and tool configuration with the company.",
+    "sources": [
+      "https://quobasystems.com.au/"
+    ],
+    "reviewed": "2026-12-18",
+    "stage": "Existing",
+    "category": "Photonics & optical coatings"
+  },
+  {
+    "city": "Adelaide",
+    "name": "Centre for Quantum Materials and Quantum Technologies",
+    "host": "Adelaide University · Physics",
+    "overview": "III–V semiconductor crystal growth in a 140 m² lab. The centre lists Class 100, 1,000 and 10,000 cleanroom infrastructure and 10 nm resolution lithography. Confirm individual tool locations. Shared equipment with Silanna picoFAB is possible. Counts are not additive.",
+    "access": "Enquire with CQMQT about collaboration. Independent external equipment use is unconfirmed.",
+    "fabrication": [
+      "Molecular beam epitaxy",
+      "Wet processing",
+      "Lithography"
+    ],
+    "optical": [],
+    "electrical": [
+      "Hall measurements: variable temperature down to 4 K",
+      "C–V measurements: variable temperature and etching C–V"
+    ],
+    "equipment": [
+      "MBE: three III–V systems",
+      "AFM",
+      "XRD"
+    ],
+    "sources": [
+      "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/",
+      "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/quantum-nanophotonics/"
+    ],
+    "type": "University",
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Semiconductor fabrication"
+  },
+  {
+    "city": "Adelaide",
+    "name": "Adelaide Microscopy",
+    "host": "Adelaide University · Multiple sites",
+    "overview": "Semiconductor analysis and focused ion beam sample preparation across the university network. Confirm instrument location.",
+    "access": "Industry services, operator assistance and training. Request pricing via microscopy@adelaide.edu.au.",
+    "fabrication": [
+      "Focused ion beam (FIB)"
+    ],
+    "optical": [
+      "Cathodoluminescence imaging"
+    ],
+    "electrical": [
+      "Electron beam induced current (EBIC)"
+    ],
+    "equipment": [
+      "SEM",
+      "TEM",
+      "EBSD",
+      "EDS",
+      "XPS",
+      "XRD"
+    ],
+    "sources": [
+      "https://adelaide.edu.au/research/adelaide-microscopy/facilities-and-services/"
+    ],
+    "type": "University",
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Characterisation & device testing"
+  },
+  {
+    "city": "Perth",
+    "name": "CMCA · FIB Nanofabrication",
+    "host": "University of Western Australia · Crawley",
+    "overview": "The Centre for Microscopy, Characterisation and Analysis offers focused ion beam patterning, local deposition and imaging at the Physics facility.",
+    "access": "SEM training, project consultation and industry collaboration through CMCA. Confirm direct FIB access.",
+    "fabrication": [
+      "Focused ion beam (FIB)",
+      "Ion beam deposition"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [
+      "FIB-SEM: FEI Helios NanoLab G3 CX",
+      "EDS",
+      "STEM detector"
+    ],
+    "sources": [
+      "https://www.uwa.edu.au/cmca/microscopy-and-analysis/sem",
+      "https://research-repository.uwa.edu.au/en/equipments/electron-microscopy-fei-helios-fib-sem/"
+    ],
+    "type": "University",
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Characterisation & device testing"
+  },
+  {
+    "city": "Brisbane",
+    "name": "COPE · Device Fabrication Cleanroom",
+    "host": "University of Queensland · St Lucia",
+    "overview": "Class 1,000 facility for organic and perovskite solar cells, photodiodes and OLEDs. Some instruments, including glovebox PV testing, are shared with ANFF-Q St Lucia.",
+    "access": "Contact COPE about facility access. ANFF-Q induction applies to shared ANFF tools.",
+    "fabrication": [
+      "Thermal evaporation",
+      "Sputtering",
+      "Solution coating",
+      "OLED fabrication",
+      "Photodiode fabrication"
+    ],
+    "optical": [
+      "Solar simulator",
+      "OLED EQE: Hamamatsu C9920-12",
+      "Optical multichannel analyser: PMA-12, 200–950 nm"
+    ],
+    "electrical": [
+      "Probe station: semiautomatic, in glovebox",
+      "Device analyser: Agilent B1500A",
+      "Solar cell testing: I–V and IPCE"
+    ],
+    "equipment": [
+      "Glove box",
+      "Thermal evaporator"
+    ],
+    "sources": [
+      "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication",
+      "https://anff-qld.org.au/access/inductions-and-training/",
+      "https://anff.org.au/locations/qld-node/"
+    ],
+    "type": "ANFF · University",
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "hubs": [
+      {
+        "node": "QLD",
+        "host": "University of Queensland"
+      }
+    ],
+    "category": "Solar & printed electronics"
+  },
+  {
+    "city": "Brisbane",
+    "name": "CMM · Electron Beam Lithography Cleanroom",
+    "host": "University of Queensland · St Lucia",
+    "overview": "Hawken Engineering building, 100 m² Class 10,000 cleanroom. The EBPG 5150 also supports the National Advanced Photonics Facility.",
+    "access": "CMM offers electron beam lithography as a service and fabrication consultation. Contact h.cheng@uq.edu.au.",
+    "fabrication": [
+      "Electron beam lithography (EBL)",
+      "Spin coating",
+      "XeF₂ etching",
+      "In situ deposition"
+    ],
+    "optical": [
+      "Reflectometer: Filmtek 2000M"
+    ],
+    "electrical": [],
+    "equipment": [
+      "E-beam writer: Raith EBPG 5150 and eLINE Plus",
+      "Stylus profiler: Dektak XT",
+      "Plasma cleaner: Diener Atto"
+    ],
+    "sources": [
+      "https://research.uq.edu.au/facilities/nanofabrication",
+      "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability"
+    ],
+    "type": "University",
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Semiconductor fabrication"
+  },
+  {
+    "city": "Townsville",
+    "name": "Electronic Materials Engineering",
+    "host": "James Cook University · College of Science and Engineering",
+    "overview": "University research capability for organic semiconductor, graphene, polymer and metal thin films. Electrical testing, device calibration and cryogenic materials characterisation are documented. Specific tool models are unconfirmed.",
+    "access": "External access arrangements unknown.",
+    "fabrication": [
+      "Plasma-enhanced CVD (PECVD)"
+    ],
+    "optical": [],
+    "electrical": [
+      "Device electrical testing"
+    ],
+    "equipment": [],
+    "sources": [
+      "https://www.jcu.edu.au/college-of-science-and-engineering/CSE-Research/engineering-research/electrical-and-electronic",
+      "https://researchonline.jcu.edu.au/82317/1/82317.pdf"
+    ],
+    "type": "University",
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Semiconductor fabrication"
+  },
+  {
+    "city": "Darwin",
+    "name": "Energy and Resources Institute · Thin Films",
+    "host": "Charles Darwin University",
+    "overview": "Thin-film deposition and fabrication of organic photovoltaic devices through the institute’s advanced manufacturing equipment. Confirm equipment location.",
+    "access": "ERI offers consultancy and contract research. Direct instrument access is unconfirmed.",
+    "fabrication": [
+      "Thermal evaporation",
+      "Spin coating",
+      "Annealing"
+    ],
+    "optical": [
+      "Solar simulator",
+      "FTIR spectrometer"
+    ],
+    "electrical": [],
+    "equipment": [
+      "Thermal evaporator: Plasmionique EVD32B-TT",
+      "Spin coater",
+      "Hot plate"
+    ],
+    "sources": [
+      "https://www.cdu.edu.au/eri/consultancy-services/equipment-list",
+      "https://www.cdu.edu.au/eri/consultancy-services"
+    ],
+    "type": "University",
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Solar & printed electronics"
+  },
+  {
+    "city": "Hobart",
+    "name": "ACROSS · Microfluidic Chip Fabrication",
+    "host": "University of Tasmania",
+    "overview": "The Australian Centre for Research on Separation Science documents polymer microchip fabrication in PDMS and PMMA and fabrication of dry-film and SU-8 templates. Confirm the exact lab location.",
+    "access": "External access arrangements unknown.",
+    "fabrication": [
+      "Spin coating",
+      "Embossing",
+      "Lamination",
+      "3D printing",
+      "Microfluidic chip fabrication"
+    ],
+    "optical": [
+      "Optical profiler: Wyko NT9100",
+      "Fluorescence microscope: Nikon Eclipse",
+      "Spectrometer: Ocean Optics USB2000+"
+    ],
+    "electrical": [],
+    "equipment": [
+      "Spin coater",
+      "UV lamp",
+      "Embosser",
+      "3D printer: Miicraft and Felix 3.0"
+    ],
+    "sources": [
+      "https://www.utas.edu.au/across/resources",
+      "https://www.utas.edu.au/across/about"
+    ],
+    "type": "University",
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Microfluidics & materials"
+  },
+  {
+    "city": "Sydney",
+    "name": "OPAL · Silicon Irradiation Service",
+    "host": "ANSTO · Lucas Heights",
+    "type": "Government",
+    "stage": "Existing",
+    "overview": "Upstream semiconductor processing for silicon ingots. The OPAL service is separate from accelerator-based implantation at the same campus.",
+    "access": "Commercial service for silicon manufacturers. Discuss dimensions, target resistivity and order terms with ANSTO.",
+    "sources": [
+      "https://www.ansto.gov.au/services/irradiation/silicon-irradiation",
+      "https://www.ansto.gov.au/facilities/opal-multi-purpose-reactor"
+    ],
+    "fabrication": [
+      "Neutron transmutation doping"
+    ],
+    "equipment": [],
+    "optical": [],
+    "electrical": [],
+    "reviewed": "2026-12-18",
+    "category": "Materials supply"
+  },
+  {
+    "city": "Sydney",
+    "name": "Quantum Device Packaging Laboratory",
+    "host": "CSIRO · Sydney",
+    "type": "Government",
+    "stage": "Existing",
+    "overview": "Defence Trailblazer partnership for quantum computing and sensing device assembly. CSIRO lists Lindfield for associated quantum device work. Confirm the bonding tool location before visiting.",
+    "access": "Project partners have access to bonding tools. General external booking terms are unconfirmed.",
+    "sources": [
+      "https://dtb.solutions/news/announcement/trailblazer-boosts-defence-industry-manufacturing-capability-through-csiro-partnership/",
+      "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/",
+      "https://www.ansto.gov.au/media/9687/download"
+    ],
+    "fabrication": [
+      "Packaging",
+      "Device bonding"
+    ],
+    "equipment": [
+      "Bonding tools"
+    ],
+    "optical": [],
+    "electrical": [],
+    "reviewed": "2026-12-18",
+    "category": "Packaging & integration"
+  },
+  {
+    "city": "Sydney",
+    "name": "Thin Film Coating Technologies",
+    "host": "CSIRO · Lindfield contact",
+    "type": "Government",
+    "stage": "Existing",
+    "overview": "Specialist coating service for optical, insulating and superconducting films. The scientific contact is in Lindfield. Confirm site and substrate compatibility for the selected process.",
+    "access": "Contact CSIRO for commissioned coating work. Direct tool operation is unconfirmed.",
+    "sources": [
+      "https://www.csiro.au/en/research/production/materials/thin-film-coating-technologies",
+      "https://people.csiro.au/b/a/avi-bendavid"
+    ],
+    "fabrication": [
+      "Filtered arc deposition",
+      "Plasma-assisted CVD",
+      "Optical coatings"
+    ],
+    "equipment": [
+      "Filtered arc deposition system"
+    ],
+    "optical": [],
+    "electrical": [],
+    "reviewed": "2026-12-18",
+    "category": "Photonics & optical coatings"
+  },
+  {
+    "city": "Sydney",
+    "name": "Nanometrology Laboratory",
+    "host": "National Measurement Institute · Lindfield",
+    "type": "Government",
+    "stage": "Existing",
+    "overview": "Specialist characterisation and calibration laboratory for nanoscale dimensions and material properties. Device fabrication is unconfirmed.",
+    "access": "Measurement services and facility access for clients, collaborators and students. Contact NMI to scope the work.",
+    "sources": [
+      "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services",
+      "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services/nanometrology-equipment"
+    ],
+    "fabrication": [],
+    "equipment": [
+      "AFM: Asylum Research MFP-3D"
+    ],
+    "optical": [
+      "Optical microscope: Leica DM6000",
+      "Stereo microscope: Leica M125"
+    ],
+    "electrical": [],
+    "reviewed": "2026-12-18",
+    "category": "Characterisation & device testing"
+  },
+  {
+    "city": "Melbourne",
+    "name": "BRIGHT · Nanoprobe beamline (NANO)",
+    "host": "ANSTO · Australian Synchrotron, Clayton",
+    "type": "Government",
+    "stage": "Under construction",
+    "overview": "ANSTO lists the beamline as under construction. Intended for hard X-ray analysis of nanoscale structures, including integrated circuit imaging.",
+    "access": "Expert access and general user operations are future milestones. Booking availability unconfirmed.",
+    "sources": [
+      "https://www.ansto.gov.au/x-ray-fluorescence-nanoprobe-beamline"
+    ],
+    "fabrication": [],
+    "equipment": [],
+    "optical": [],
+    "electrical": [],
+    "reviewed": "2026-12-18",
+    "planned": [
+      "X-ray fluorescence mapping",
+      "X-ray ptychography",
+      "60–300 nm X-ray focus"
+    ],
+    "milestones": [
+      "Cold commissioning · November 2026 target, completion unconfirmed",
+      "First light at endstation · May 2027 target",
+      "Expert user operations · September 2027 target",
+      "Full-time user operations · September 2028 target"
+    ],
+    "highlight": "X-ray characterisation · Expert user operation targeted for September 2027",
+    "category": "Characterisation & device testing"
+  },
+  {
+    "city": "Newcastle",
+    "name": "Kardinia Energy · Printed solar pilot",
+    "host": "Kardinia Energy · Hunter region, NSW",
+    "type": "Commercial",
+    "stage": "Planning",
+    "overview": "Hunter region proposal. Newcastle is a regional reference, not a confirmed plant address. Federal grant for a new printed solar pilot facility in the Hunter. Newcastle marks the company base. The exact factory site is unconfirmed. Separate from Newcastle University’s research hub.",
+    "access": "Industrial scale-up project. No external bookings confirmed.",
+    "sources": [
+      "https://www.nzea.gov.au/new-manufacturing-facility-coming-hunter",
+      "https://www.industry.gov.au/news/69-million-manufacturing-printed-solar-and-semiconductor-packaging-tool"
+    ],
+    "fabrication": [],
+    "equipment": [],
+    "optical": [],
+    "electrical": [],
+    "reviewed": "2026-12-18",
+    "planned": [
+      "Printed photovoltaics",
+      "High-resolution printing on flexible substrates"
+    ],
+    "milestones": [
+      "Federal grant of A$2.15 million reported · 9 March 2026",
+      "Site commissioning and first production · unconfirmed"
+    ],
+    "highlight": "Grant awarded · Pilot facility proposed in the Hunter region",
+    "category": "Solar & printed electronics"
+  },
+  {
+    "city": "Sydney",
+    "name": "Advanced Prototype Packaging Facility (APPF)",
+    "host": "UTS and University of Sydney · Tech Central",
+    "type": "University",
+    "stage": "Active project",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "overview": "NSW awarded UTS $3 million for a two-site facility shared with the University of Sydney. This prototype project is distinct from Bradfield’s AMRF and is counted once across the two universities.",
+    "planned": [
+      "Semiconductor and photonic prototype packaging",
+      "Package testing and qualification"
+    ],
+    "milestones": [
+      "Tech Central infrastructure funding · $3 million awarded",
+      "Commissioning and opening dates · unconfirmed"
+    ],
+    "highlight": "NSW funding awarded · Two sites, one project. Opening unconfirmed.",
+    "access": "Intended for industry prototype development at low to medium volumes. External bookings unconfirmed.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients",
+      "https://www.uts.edu.au/for-industry/tech-central"
+    ],
+    "category": "Packaging & integration"
+  },
+  {
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "type": "University",
+    "fabrication": [],
+    "electrical": [],
+    "optical": [],
+    "equipment": [
+      "Space irradiation beamline: HIAF-SIBL"
+    ],
+    "sources": [
+      "https://physics.anu.edu.au/news_events/?NewsID=436",
+      "https://physics.anu.edu.au/news_events/?NewsID=447"
+    ],
+    "overview": "Heavy Ion Accelerator Facility beamline for radiation testing of electronic components, including Hall sensors. Distinct from the university ion implantation laboratory.",
+    "name": "HIAF · Space Irradiation Beamline",
+    "host": "Australian National University",
+    "city": "Canberra",
+    "access": "Research and industry users can discuss radiation testing with the HIAF team.",
+    "category": "Characterisation & device testing"
+  },
+  {
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "type": "University",
+    "fabrication": [
+      "Biosensor prototyping"
+    ],
+    "electrical": [],
+    "optical": [],
+    "equipment": [],
+    "sources": [
+      "https://www.rmit.edu.au/news/all-news/2026/apr/d2d-facility",
+      "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/medtech-hub/facilities"
+    ],
+    "overview": "MedTech prototyping facility opened April 2026 for wearable electronics, diagnostic tools and biosensors. Listed as related device engineering. Wafer processing is unconfirmed.",
+    "name": "Discovery to Device · D2D",
+    "host": "RMIT University",
+    "city": "Melbourne",
+    "access": "Industry collaborations welcome. Confirm project fit with D2D.",
+    "category": "Related manufacturing"
+  },
+  {
+    "city": "Sydney",
+    "name": "Solar Industrial Research Facility (SIRF) and SPREE labs",
+    "host": "UNSW Sydney · Kensington",
+    "type": "University",
+    "overview": "Industrial silicon cell and module pilot line. Hydrogenation and plating are at SIRF. Other equipment is reported for SPREE as a whole. Confirm the building for each tool.",
+    "access": "SPREE works with industry on process transfer and qualification. Direct tool access unknown.",
+    "sources": [
+      "https://www.unsw.edu.au/engineering/our-schools/photovoltaic-and-renewable-energy-engineering/our-research/facilities-spaces",
+      "https://www.unsw.edu.au/research/energy/capabilities/renewable-generation-at-unsw"
+    ],
+    "fabrication": [
+      "Silicon solar cells",
+      "Hydrogenation",
+      "Plating",
+      "Screen printing",
+      "Diffusion",
+      "PECVD",
+      "Atomic layer deposition (ALD)",
+      "Physical vapour deposition (PVD)"
+    ],
+    "optical": [
+      "Photoluminescence imaging",
+      "Solar simulator"
+    ],
+    "electrical": [
+      "Solar cell testing: internal and external quantum efficiency"
+    ],
+    "equipment": [
+      "Diffusion furnace: boron and phosphorus",
+      "Screen printer"
+    ],
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Solar & printed electronics"
+  },
+  {
+    "city": "Sydney",
+    "name": "Micro & Nanomechatronic Systems Lab",
+    "host": "UTS Tech Lab · Centre for Audio, Acoustics and Vibration",
+    "type": "University",
+    "overview": "MEMS, ultrasonic and acoustic devices and RF resonators. Design and test lab with packaging expertise. Confirm on-site process availability.",
+    "access": "Industry projects by enquiry to UTS Tech Lab. Independent access unknown.",
+    "sources": [
+      "https://techlab.uts.edu.au/lab/micro-nanomechatronic-systems/"
+    ],
+    "fabrication": [
+      "MEMS fabrication",
+      "Packaging"
+    ],
+    "optical": [
+      "Laser Doppler vibrometer: Polytec MSA-100-3D 25 MHz",
+      "Optical microscope"
+    ],
+    "electrical": [
+      "Probe station: MEMS coaxial C–V and I–V",
+      "Impedance analyser: Zurich Instruments MFIA 5 MHz",
+      "Lock-in amplifier: Zurich Instruments HF2LI"
+    ],
+    "equipment": [
+      "AFM: Nanosurf DriveAFM"
+    ],
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Semiconductor fabrication"
+  },
+  {
+    "city": "Sydney",
+    "name": "Microstructural Analysis Unit",
+    "host": "University of Technology Sydney",
+    "type": "University",
+    "overview": "UTS microscopy and patterning instruments. Distinct tool listing from the ANFF NSW plasma processing hub.",
+    "access": "Contact science.physics@uts.edu.au for instrument access.",
+    "sources": [
+      "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities"
+    ],
+    "fabrication": [
+      "Electron beam lithography (EBL)",
+      "Focused ion beam (FIB)"
+    ],
+    "optical": [
+      "Cathodoluminescence spectroscopy: FEI Quanta 200 ESEM and Moran mapping"
+    ],
+    "electrical": [],
+    "equipment": [
+      "FIB-SEM: Helios G4 PFIB UXe DualBeam",
+      "SEM: Zeiss Supra 55VP with RAITH EBL and EBSD",
+      "AFM: Park XE7",
+      "TEM: JEOL JEM F200",
+      "XRD: Bruker D8 Discover"
+    ],
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Characterisation & device testing"
+  },
+  {
+    "city": "Canberra",
+    "name": "Solar Cell and Mini-Module Laboratories",
+    "host": "Australian National University · Photovoltaics",
+    "type": "University",
+    "overview": "Solar cell fabrication, mini-module testing and optoelectronic measurements.",
+    "access": "External access arrangements unknown.",
+    "sources": [
+      "https://solar.anu.edu.au/facilities",
+      "https://solar.anu.edu.au/kp-technology-f4-uhv-kelvin-probe"
+    ],
+    "fabrication": [
+      "Sputtering",
+      "Evaporation",
+      "Inkjet printing",
+      "Solar cell fabrication"
+    ],
+    "optical": [
+      "UV–Vis–NIR spectrophotometer: PerkinElmer Lambda 1050",
+      "Surface photovoltage spectroscopy"
+    ],
+    "electrical": [
+      "Kelvin probe: KP Technology Φ4 UHV"
+    ],
+    "equipment": [
+      "Sputter system: AJA International",
+      "Evaporator: Angstrom Engineering EvoVac",
+      "Materials printer: Dimatix DMP-2850"
+    ],
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Solar & printed electronics"
+  },
+  {
+    "city": "Canberra",
+    "name": "Ion Implantation Lab (iiLab)",
+    "host": "Australian National University · Electronic Materials Engineering",
+    "type": "University",
+    "overview": "Heavy Ion Accelerator network node for semiconductor materials modification and ion beam analysis. Also listed as AFAiiR.",
+    "access": "Research and industry users can request beam time or implantation services. Pricing by application.",
+    "sources": [
+      "https://iilab.edu.au/",
+      "https://physics.anu.edu.au/research/facilities/"
+    ],
+    "fabrication": [
+      "Ion implantation"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [
+      "Ion implanter: 150 kV and 1.7 MV tandem",
+      "Ion beam analysis system: 1.7 MV tandem"
+    ],
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Semiconductor fabrication"
+  },
+  {
+    "city": "Melbourne",
+    "name": "Renewable Energy Laboratory",
+    "host": "Monash University · New Horizons, Clayton",
+    "type": "University",
+    "overview": "Dye-sensitised, organic and perovskite thin-film solar cells. The laboratory reports optoelectronic testing without specifying instruments.",
+    "access": "External access arrangements unknown.",
+    "sources": [
+      "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory"
+    ],
+    "fabrication": [
+      "Thin-film solar cell fabrication",
+      "Perovskite processing"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Solar & printed electronics"
+  },
+  {
+    "city": "Melbourne",
+    "name": "3D Laser Fabrication Laboratories",
+    "host": "Swinburne University of Technology",
+    "type": "University",
+    "overview": "3D Nano-Printing Industry Hub and CUDOS laser laboratory. Nanophotonic structures in photosensitive polymers including SU8.",
+    "access": "Researchers from other universities may request access through the laboratory team. Industry terms unknown.",
+    "sources": [
+      "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/"
+    ],
+    "fabrication": [
+      "3D printing",
+      "Laser writing"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [
+      "Femtosecond laser: Fianium FemtoPower 532",
+      "Laser amplifier: Coherent Libra HE"
+    ],
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Photonics & optical coatings"
+  },
+  {
+    "city": "Melbourne",
+    "name": "School of Physics Cleanrooms",
+    "host": "University of Melbourne · Parkville",
+    "type": "University",
+    "overview": "Materials fabrication and a separate particle detector assembly cleanroom grouped by school. Some infrastructure may be shared with MCFP.",
+    "access": "Direct cleanroom access terms unknown.",
+    "sources": [
+      "https://physics.unimelb.edu.au/research/facilities-and-services"
+    ],
+    "fabrication": [
+      "Pulsed laser deposition",
+      "Wire bonding",
+      "Detector assembly"
+    ],
+    "optical": [
+      "UV Raman spectrometer"
+    ],
+    "electrical": [],
+    "equipment": [
+      "Focused ion beam microscope",
+      "AFM: UHV AFM/STM",
+      "Wire bonder"
+    ],
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Semiconductor fabrication"
+  },
+  {
+    "city": "Melbourne",
+    "name": "Centre for Atomaterials and Nanomanufacturing",
+    "host": "RMIT University",
+    "type": "University",
+    "overview": "CAN research platform for laser fabrication and advanced imaging. Confirm tool allocation with CAN as processing may use shared RMIT infrastructure.",
+    "access": "Academic collaborators and industry partners may enquire about the open laboratory. Confirm individual capabilities.",
+    "sources": [
+      "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing"
+    ],
+    "fabrication": [
+      "3D laser nanoprinting",
+      "Laser patterning"
+    ],
+    "optical": [
+      "Optical profiler",
+      "Confocal microscope",
+      "Optical diffraction tomography"
+    ],
+    "electrical": [
+      "Solar cell testing: external quantum efficiency, electrical properties and lifetime"
+    ],
+    "equipment": [
+      "SEM",
+      "TEM",
+      "AFM",
+      "Magnetic force microscope"
+    ],
+    "stage": "Existing",
+    "reviewed": "2026-12-18",
+    "category": "Photonics & optical coatings"
   }
 ]
