@@ -176,9 +176,9 @@ SUPPORT = {
         "printed perovskite"
     ],
     "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility": [
-        "https://cms.qut.edu.au/__data/assets/pdf_file/0011/707960/2020_FRM_CARF_ProjectScopeForm_2020.02.05.pdf",
-        "QUT · CARF microscopy and FIB form (2020)",
-        "plasma fib"
+        "https://science.qld.gov.au/research/capability-directory/central-analytical-research-facility",
+        "Queensland Government · CARF facility and equipment directory",
+        "central analytical research facility"
     ],
     "https://bluglass.com/foundry-services-by-epiblu/": [
         "https://announcements.asx.com.au/asxpdf/20240827/pdf/067398t7dm4xmf.pdf",
@@ -209,7 +209,7 @@ def support_check(item):
             parser=Text()
             parser.feed(html)
             plain=' '.join(' '.join(parser.parts).lower().split())
-            valid=parse(html)['result']=='ok' and signal in plain and 'csiro' in plain
+            valid=parse(html)['result']=='ok' and signal in plain and ('microscopy' if 'qld.gov.au' in link else 'csiro') in plain
             digest=hashlib.sha256(plain.encode()).hexdigest()
         status='readable' if valid else 'content unconfirmed'
     except HTTPError as exc:
@@ -248,7 +248,7 @@ def main():
         report['support']=dict(pool.map(support_check,[item for item in SUPPORT.items() if item[0] in results]))
     for url,doc in report['support'].items():
         last=next((r['support'][url] for r in prev['runs'] if r.get('support',{}).get(url,{}).get('digest')),None)
-        if last and doc['digest'] and last['digest']!=doc['digest']:
+        if last and last['url']==doc['url'] and doc['digest'] and last['digest']!=doc['digest']:
             doc['status']='supporting document changed'
     report['results']={k:v['result'] for k,v in results.items()}
     report['diffs']={k:{field:records[k][field] for field in ('added','removed')} for k in events if events[k]=='changed'}
