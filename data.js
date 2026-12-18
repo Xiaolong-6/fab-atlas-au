@@ -1,4 +1,5 @@
 const rows=[],facilities=[]
+let independent=null
 let marks={}
 let audit={runs:[],sources:{}}
 async function loadJSON(file){
@@ -7,7 +8,8 @@ async function loadJSON(file){
   return res.json()
 }
 async function start(){
-  const [records,report,icons]=await Promise.all([loadJSON('facilities.json'),loadJSON('audit.json').catch(()=>null),loadJSON('marks.json').catch(()=>({}))])
+  const [records,report,icons,review]=await Promise.all([loadJSON('facilities.json'),loadJSON('audit.json').catch(()=>null),loadJSON('marks.json').catch(()=>({})),loadJSON('independent.json').catch(()=>null)])
+  independent=review
   marks=icons
   if(report)audit=report
   for(const d of records){
@@ -221,6 +223,18 @@ function reviewNote(url,run,state){
   if(!item||!['missing','unconfirmed'].includes(state)||run.at.slice(0,10)<'2026-12-18')return ''
   return '<p class=small>'+item[0]+' · 18 Dec 2026 · '+item[1]+'</p>'
 }
+const readingLabels=new Map([['body','Page text retrieved'],['indexed','Search index only'],['redirect','Redirected away from source'],['unknown','Unconfirmed']])
+function independentStatus(run,url){
+  if(!independent || independent.auditAt!==run.at || !['missing','unconfirmed'].includes(run.events[url]))return ''
+  const code=independent.results?.[url]
+  return readingLabels.has(code)?code:''
+}
+function independentSummary(run){
+  const values=Object.keys(run.events).map(url=>independentStatus(run,url)).filter(Boolean)
+  if(!values.length)return ''
+  const counts=[...readingLabels].map(([key,title])=>[values.filter(v=>v===key).length,title]).filter(([n])=>n).map(([n,title])=>n+' '+title.toLowerCase())
+  return '<p class=small><strong>Independent web review · '+dateLabel(independent.reviewed)+'</strong><br>'+counts.join(' · ')+'<br>Web retrieval may use cached pages. These results do not change GitHub’s direct checks.</p>'
+}
 function reportView(){
   const runs=audit.runs
   const intro='<p>Weekly checks compare official webpage text. Dated review notes and supporting documents are separate from the automatic totals. Indexed sources may reflect older versions. Changes in wording or equipment terms need human review. Access errors do not establish that a facility or instrument is unavailable.</p>'
@@ -229,7 +243,7 @@ function reportView(){
     const supported=entries.filter(([url,state])=>['missing','unconfirmed'].includes(state)&&run.support?.[url]?.digest).length
     const changes=entries.filter(([,state])=>state==='changed').length
     return '<details '+(i===0?'open':'')+'><summary>'+dateLabel(run.at)+' · '+run.at.slice(11,16)+' UTC · '+run.read+'/'+run.total+' readable · '+changes+' changed</summary>'+(supported?'<p class=small>'+supported+' incomplete checks have readable supporting material. These are excluded from the primary success count.</p>':'')+
-      entries.sort((a,b)=>['missing','unconfirmed','changed','restored','baseline','unchanged'].indexOf(a[1])-['missing','unconfirmed','changed','restored','baseline','unchanged'].indexOf(b[1])).map(([url,state])=>{
+      independentSummary(run)+entries.sort((a,b)=>['missing','unconfirmed','changed','restored','baseline','unchanged'].indexOf(a[1])-['missing','unconfirmed','changed','restored','baseline','unchanged'].indexOf(b[1])).map(([url,state])=>{
         const rec=audit.sources[url]||{}
         const names=facilities.filter(f=>f.sources.includes(url)).map(f=>f.name)
         const diff=run.diffs?.[url]
@@ -237,9 +251,10 @@ function reportView(){
         return '<div class="source"><b>'+states[state]+'</b> · '+(run.results?.[url]||'')+
         '<a href="'+url+'" rel="noopener" target="_blank">'+url+'</a>'+
         '<small>'+(names.length>4?names.length+' facilities':names.join(' · '))+'</small>'+
+        (independentStatus(run,url)?'<p class=small>Independent review · '+readingLabels.get(independentStatus(run,url))+'</p>':'')+
         reviewNote(url,run,state)+(doc?'<p class=small>Supplementary source · '+doc.status+'</p><a href="'+doc.url+'" target="_blank" rel="noopener">'+doc.label+'</a><small>Background only. This does not confirm the current equipment list.</small>':'')+
         (diff?'<p>'+['added','removed'].map(k=>diff[k].length?k+' terms: '+diff[k].join(', '):'').filter(Boolean).join(' · ')+'</p>':'')+
-        (!i&&rec.result!=='ok'?'<p class=small>Last readable: '+(rec.read?dateLabel(rec.read):'No successful reading')+'</p>':'')+'</div>'
+        (!i&&rec.result!=='ok'?'<p class=small>Last readable by GitHub: '+(rec.read?dateLabel(rec.read):'No successful reading')+'</p>':'')+'</div>'
       }).join('')+'</details>'
   })
   show('Source updates',intro+(panels.join('')||'<h3>First check pending</h3>')+'<a href="https://github.com/Xiaolong-6/fab-atlas-au/actions" target="_blank" rel="noopener">View GitHub Actions history</a>')
