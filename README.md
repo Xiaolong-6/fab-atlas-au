@@ -1,13 +1,11 @@
 # Fab Atlas Australia
 
-[Explore the directory](https://xiaolong-6.github.io/fab-atlas-au/)
+[Explore the directory](https://xiaolong-6.github.io/fab-atlas-au/) · [Weekly checks](https://github.com/Xiaolong-6/fab-atlas-au/actions/workflows/audit.yml)
 
-Interactive Australian semiconductor cleanroom and micro/nanofabrication directory. Filter by city, process, equipment or facility type and compare selected facilities.
+Run locally with `python3 -m http.server 8000` and open http://localhost:8000. Test with `python3 -B -m unittest`.
 
-Open index.html in a browser. No build or dependencies are required. GitHub Pages serves the root of main.
-
-- index.html contains the page layout, styles and schematic metro map.
-- app.js implements filtering, comparisons and map controls.
-- data.js contains the facility records and official references.
-
-Sources reviewed 18 December 2026. Blank capability fields appear as Unknown. Confirm tool availability, campus and access conditions with the operator before booking.
+- facilities.json contains curated records and manual review dates. Update reviewed only after checking the relevant sources. Empty fields mean unknown.
+- check.py checks unique official HTML sources every Sunday at 22:17 UTC (Monday morning in Australia). Run manually from Actions → Fab Atlas updates → Run workflow on main.
+- audit.json stores the last successful text fingerprints, selected keywords and up to 52 reports. Initial readings establish a baseline. No third-party page text is republished. Text changes and term differences require review, including changes to unrelated content. The checker cannot read JavaScript-only pages reliably, PDFs or protected pages.
+- A failed request preserves the previous fingerprint. If no pages are readable the check fails without publishing. See Actions for failures. A 404 or 410 flags a missing link, not a closed facility.
+- index.html, data.js and app.js render the directory and reports. The workflow publishes these files and the two JSON files using GitHub Pages. Pushes to main publish without fetching sites. Scheduled and manual runs also commit the report. No API key required.

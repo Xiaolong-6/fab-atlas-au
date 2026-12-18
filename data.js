@@ -1,23 +1,55 @@
-const an='https://anff.org.au/',sa='https://www.anff-sa.com/',q='https://anff-qld.org.au/',a='ANFF · University',u='University',c='Commercial',g='Government',standard='Enquire through ANFF for training or fee-for-service work. Confirm eligibility and tool availability with the hub.',south=[sa+'facilities',sa+'instrument-list-contacts',sa+'make-a-booking'],que=['instrument/','facilities/lithography/','facilities/deposition/','facilities/imaging-surface-characterisation/','access/inductions-and-training/'].map(x=>q+x)
-const rows=[
-['Adelaide','ANFF South Australia','Adelaide University · Mawson Lakes',a,'Photolithography|Deep reactive ion etching (DRIE)|Sputtering|Laser writing|Hot embossing|Dicing','Optical profiler: Wyko NT9100|Confocal microscope: Olympus LEXT OLS 5000','','Mask aligner: EVG 620|SEM|Laser writer: Kloe Dilase 650|DRIE system: ULVAC NLD-570','Academic and industry projects. Request staff services or equipment access via ANFF-SA@adelaide.edu.au.','Class 100 and 1,000 cleanrooms. Tools shown from the SA inventory. Confirm campus before booking.',south],
-['Brisbane','Queensland Microtechnology Facility','Griffith University · Nathan',a,'Photolithography|SiC epitaxy|LPCVD|ICP-CVD|Sputtering|E-beam evaporation','Ellipsometer: J.A. Woollam VUV-VASE GEN-II|Raman microscope: Renishaw inVia|Reflectometer: Filmetrics F40-NSR','','Epitaxy reactor: EpiFlx','Discuss the process with the Griffith hub manager to arrange induction and training.','150 mm lithography and 3C-SiC growth on silicon at Nathan N74.',que],
-['Perth','Microelectronics Research Group','University of Western Australia · Crawley',a,'Molecular beam epitaxy|Reactive ion etching (RIE)|Photolithography|CVD|E-beam evaporation|Thermal evaporation|Rapid thermal annealing|Packaging','Optical microscope: Nomarski','DLTS: Deep-level transient spectroscopy','Mask aligner','Contact charles.musca@uwa.edu.au for ANFF projects. Confirm individual tool access.','Semiconductor cleanroom for II–VI growth, infrared devices and MEMS.',[an+'locations/wa-node/','https://www.uwa.edu.au/schools/engineering/microelectronics-research-group']],
-['Adelaide','Flinders University Cleanroom','Flinders University · Tonsley',a,'Nanoparticle deposition','Raman microscope: Nanonics-Horiba AFM-Raman with TERS','','Tube furnace|Glove box|AFM','Contact jason.gascooke@flinders.edu.au to arrange a booking.','Class 1,000 cleanroom. Flinders tools may be in separate buildings.',south],
-['Adelaide','OptoFab Adelaide','Adelaide University',a,'Fibre drawing|Preform extrusion|Optical glass fabrication','','','','Request a quote, training, prototyping or testing via optofab@adelaide.edu.au.','Microstructured optical fibres in glass, silica and polymer.',['https://adelaide.edu.au/research/optofab-adelaide/','https://adelaide.edu.au/research/optofab-adelaide/our-services/']],
-['Brisbane','ANFF Queensland – St Lucia','University of Queensland · St Lucia',a,'Photolithography|Atomic layer deposition (ALD)|Deep reactive ion etching (DRIE)|Sputtering|E-beam evaporation|3D printing','Ellipsometer: RC2|Optical profiler: Zeta 300|Confocal microscope: Leica SP8','Four-point probe: Keithlink|Probe station: Semiprobe SA-6|Solar cell testing: QE, IPCE and I–V','Mask aligner: SUSS MA/BA6|Laser writer: MLA150|DRIE system: Plasma-Therm Versaline|3D printer: Nanoscribe','Consultation and induction followed by supervised training and independent bookings.','AIBN building 75 and COPE building 68.',[...que,q+'facilities/synthesis/']],
-['Brisbane','ANFF Queensland – Long Pocket','University of Queensland · Long Pocket',a,'Soft lithography|Spin coating|Silicon oxidation','Optical microscope: Zeiss','','','Complete AIBN induction, then local induction and training.','PDMS microfluidics in Pandanus building 1022.',que],
-['Brisbane','Central Analytical Research Facility','Queensland University of Technology',u,'Electron beam lithography (EBL)|Ion beam lithography|Focused ion beam (FIB)','Raman microscope: Renishaw Qontor|Photoluminescence microscope|FTIR spectrometer','','SEM: TESCAN Mira3|FIB-SEM: TESCAN S8000x','External researchers and businesses can request training or staff services at carf@qut.edu.au.','Multi-campus facility based at Gardens Point. He/Ne lithography and xenon plasma FIB.',['https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility']],
-['Brisbane','Silanna UV LED Facility','Silanna',c,'UV LED fabrication','','','','','UV LED production. Individual fabrication processes are unconfirmed.',['https://silanna.com/silanna-uv/','https://silanna.com/about-us/']],
-['Perth','Focused Ion Beam Facility','Curtin University · John de Laeter Centre',u,'Focused ion beam (FIB)|Platinum deposition','','','FIB-SEM: Tescan LYRA3 GM|ToF-SIMS|EDS|EBSD','Enquire about consultancy, training or collaborative research.','Sub-100 nm focused ion beam fabrication.',['https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/']],
-['Perth','Spectroscopy and Surface Science Research Facility','Edith Cowan University',u,'Sputtering|E-beam evaporation|Laser ablation','IR spectrometer: Matrix|Fluorescence spectroscopy: nanosecond time resolution','','SEM|XRD','Unknown. Enquiries to m.wajrak@ecu.edu.au.','Thin-film research including RF magnetron sputtering.',['https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility']],
-['Canberra','ANFF ACT','Australian National University',a,'Electron beam lithography (EBL)|Sputtering|Dry etching|Nanoimprint lithography|Focused ion beam (FIB)','','','Dual beam FIB|Etch and deposition cluster',standard,'Photonic devices, waveguides and photonic crystals.',[an+'locations/act-node/']],
-['Sydney','Sydney Nano Foundry','University of Sydney',a,'Electron beam lithography (EBL)|Photolithography|Soft lithography|Laser writing|3D printing|Dicing|Wafer bonding','Ellipsometer: J.A. Woollam M2000|Reflectometer|Optical microscope: Leica DCM8','Probe station: Suss PM 5','AFM: Bruker|FIB-SEM|Stylus profiler: Dektak|Laser writer: DWL66+ and MLA100|3D printer: Nanoscribe PPGT2',standard,'Optical chips, electronics and photomask fabrication.',['https://www.sydney.edu.au/research/facilities/sydney-nano-foundry/our-capabilities.html',an+'locations/nsw-node/']],
-['Sydney','ANFF NSW – UNSW','UNSW Sydney',a,'Electron beam lithography (EBL)|Photolithography|Silicon oxidation|Diffusion|Annealing|Packaging|Etching|Deposition','','','E-beam writer: Raith 150TWO|Furnace',standard,'ISO 5, 6 and 7 cleanroom areas for nanoelectronics including Si-MOS and GaAs.',['https://www.unsw.edu.au/research/fqt/about-us/nanofabrication-facilities',an+'locations/nsw-node/']],
-['Sydney','EpiBlu Foundry','BluGlass',c,'MOCVD|RPCVD|GaN epitaxy','','','','Contract R&D, custom wafers, prototyping and characterisation services. Direct tool access unknown.','Custom nitride epitaxy.',['https://bluglass.com/foundry-services-by-epiblu/']],
-['Sydney','SIRIUS 6 MV Accelerator','ANSTO · Lucas Heights',g,'Ion implantation','','','Heavy ion microprobe|Accelerator mass spectrometer','Contact a scientist, then submit a research proposal via the ANSTO User Office.','Specialist heavy ion implantation beamline.',['https://www.ansto.gov.au/facilities/centre-for-accelerator-science/expertise-and-infrastructure/accelerators-and-1','https://www.ansto.gov.au/facilities/user-access']],
-['Melbourne','Melbourne Centre for Nanofabrication','ANFF Victoria · Clayton','ANFF','Electron beam lithography (EBL)|Nanoimprint lithography','Optical profiler|FTIR spectrometer','','',standard,'Open-access cleanroom serving researchers and industry.',[an+'locations/vic-node/',...['electron-beam-lithography-ebl','nano-imprint-lithography','optical-profilometry','fourier-transform-infrared-ftir-spectroscopy'].map(x=>an+'equipment/'+x+'/')]],
-['Melbourne','MicroNano Research Facility','RMIT University',a,'Laser writing|Atomic layer deposition (ALD)|Deep reactive ion etching (DRIE)|Sputtering|E-beam evaporation|CVD|Nanoimprint lithography','Confocal microscope: Nikon N-STORM|Laser Doppler vibrometer: Polytec MSA-500 and UHF-120|Microphotospectrometer: CRAIC 20/30 PV','','Mask aligner: SUSS MA6 and EVG 610|AFM: Dimension Icon|SEM: Agilent FE8500|Laser writer: Nanoscribe',standard,'Microfabrication and surface metrology.',['https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities/micronano-research-facility/complete-equipment-list',an+'locations/vic-node/']],
-['Melbourne','Printed Photovoltaics Facility','CSIRO · Clayton',g,'Roll-to-roll printing|Lamination','','','','Industry R&D partnerships for equipment and expertise.','Flexible perovskite solar cells and automated test cell production.',['https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world']],
-['Melbourne','Quantum Diamond Foundry','Quantum Brilliance',c,'Diamond synthesis|Diamond device fabrication','','','','Commercial supply. External tool access unknown.','Quantum-grade synthetic diamonds.',['https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/']]
-]
+const rows=[],facilities=[]
+let audit={runs:[],sources:{}}
+async function loadJSON(file){
+  const res=await fetch(file,{cache:'no-cache'})
+  if(!res.ok)throw Error(file)
+  return res.json()
+}
+async function start(){
+  const [records,report]=await Promise.all([loadJSON('facilities.json'),loadJSON('audit.json').catch(()=>null)])
+  if(report)audit=report
+  for(const d of records){
+    facilities.push(d)
+    rows.push([d.city,d.name,d.host,d.type,...[d.fabrication,d.optical,d.electrical,d.equipment].map(a=>a.join('|')),d.access,d.overview,d.sources])
+  }
+  setup()
+}
+const dateLabel=s=>s?new Date(s).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Pending'
+const states={baseline:'First reading',missing:'Link missing',unconfirmed:'Check incomplete',changed:'Text changed',restored:'Access restored',unchanged:'No change'}
+function summary(i){
+  const run=audit.runs[0],facility=facilities[i]
+  let msg='Record reviewed '+dateLabel(facility.reviewed)
+  if(run){
+    const affected=facility.sources.filter(url=>['missing','unconfirmed','changed'].includes(run.events[url]))
+    msg+=' · Checked '+dateLabel(run.at)
+    if(affected.length)msg+=' · '+affected.length+' to review'
+  }
+  return msg
+}
+function reportView(){
+  const runs=audit.runs
+  const intro='<p>Weekly checks compare official webpage text. Changes in wording or equipment terms need human review. Access errors do not establish that a facility or instrument is unavailable.</p>'
+  const panels=runs.map((run,i)=>{
+    const entries=Object.entries(run.events)
+    const changes=entries.filter(([,state])=>state==='changed').length
+    return '<details '+(i===0?'open':'')+'><summary>'+dateLabel(run.at)+' · '+run.at.slice(11,16)+' UTC · '+run.read+'/'+run.total+' readable · '+changes+' changed</summary>'+
+      entries.sort((a,b)=>['missing','unconfirmed','changed','restored','baseline','unchanged'].indexOf(a[1])-['missing','unconfirmed','changed','restored','baseline','unchanged'].indexOf(b[1])).map(([url,state])=>{
+        const rec=audit.sources[url]||{}
+        const names=facilities.filter(f=>f.sources.includes(url)).map(f=>f.name)
+        const diff=run.diffs?.[url]
+        return '<div class="source"><b>'+states[state]+'</b> · '+(run.results?.[url]||'')+
+        '<a href="'+url+'" rel="noopener" target="_blank">'+url+'</a>'+
+        '<small>'+(names.length>4?names.length+' facilities':names.join(' · '))+'</small>'+
+        (diff?'<p>'+['added','removed'].map(k=>diff[k].length?k+' terms: '+diff[k].join(', '):'').filter(Boolean).join(' · ')+'</p>':'')+
+        (!i&&rec.result!=='ok'?'<p class=small>Last readable: '+(rec.read?dateLabel(rec.read):'No successful reading')+'</p>':'')+'</div>'
+      }).join('')+'</details>'
+  })
+  show('Source updates',intro+(panels.join('')||'<h3>First check pending</h3>')+'<a href="https://github.com/Xiaolong-6/fab-atlas-au/actions" target="_blank" rel="noopener">View GitHub Actions history</a>')
+}
+function setup(){
+  initialise()
+  const run=audit.runs[0]
+  $('updates').textContent='Source updates'+(run?' · '+dateLabel(run.at):'')
+  $('updates').onclick=reportView
+  render()
+}
