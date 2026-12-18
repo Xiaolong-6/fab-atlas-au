@@ -82,6 +82,8 @@ def validate(url,html):
             # Dynamic archives can paginate. Require real model rows on the first page.
             if body.count('make and model')<2 or not any(m in body for m in ('nt1100','cary 630','1260 infinity','cypher afm')):
                 return {'result':'instrument rows absent'}
+    if urlsplit(url).hostname in GOV_HOSTS:
+        signals=GOV_EVIDENCE.get(urlsplit(url).path.rstrip('/').split('/')[-1],())
     if not all(s in body for s in signals):
         return {'result':'expected content absent'}
     return result
@@ -156,6 +158,63 @@ def render_group(urls):
         finally:
             browser.close()
 
+def parse_pdf(url,data,status):
+    if len(data)>64000000:
+        return {'result':'PDF over 64 MB'}
+    if not data.startswith(b'%PDF'):
+        return {'result':'non-PDF response','http':status}
+    proc=subprocess.run(['pdftotext','-','-'],input=data,capture_output=True,timeout=40,check=True)
+    body=' '.join(proc.stdout.decode('utf8','replace').lower().split())
+    if len(body)<120:
+        return {'result':'no readable PDF text'}
+    if 'aipp-summary.pdf' in url and ('semiconductor' not in body or 'toowoomba' not in body):
+        return {'result':'project PDF needs review'}
+    return dict(result='ok',http=status,digest=hashlib.sha256(body.encode()).hexdigest(),
+                terms=sorted(k for k,v in patterns.items() if v.search(body)))
+
+GOV_HOSTS={'www.industry.gov.au','www.nzea.gov.au'}
+GOV_EVIDENCE={
+    'locations':('bradfield','lindfield'),
+    'nanometrology-client-services':('nanometrology','services','measurement'),
+    'nanometrology-equipment':('nanometrology','equipment','microscope'),
+    '69-million-manufacturing-printed-solar-and-semiconductor-packaging-tool':('kardinia','solar','packaging'),
+    'new-manufacturing-facility-coming-hunter':('kardinia','hunter','solar'),
+}
+
+def transport_retry(url,previous):
+    # Retry only network failures, never HTTP denials, challenges or invalid content.
+    host=urlsplit(url).hostname
+    if host not in GOV_HOSTS or previous.get('http') is not None or previous['result'] not in (
+        'ERR_HTTP2_PROTOCOL_ERROR','TimeoutError','browser TimeoutError','ERR_TIMED_OUT'):
+        return previous
+    pdf=urlsplit(url).path.endswith('.pdf')
+    limit=64000000 if pdf else 5000000
+    try:
+        with tempfile.TemporaryDirectory() as work:
+            dest=Path(work)/'response'
+            cmd=['curl','-q','--http1.1','--proto','=https','--silent','--show-error',
+                 '--connect-timeout','12','--max-time','35','--max-filesize',str(limit),
+                 '--compressed','--user-agent','FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)',
+                 '--output',str(dest),'--write-out','%{http_code} %{content_type}',url]
+            p=subprocess.run(cmd,capture_output=True,timeout=40)
+            if p.returncode:
+                return {**previous,'retry':'curl '+str(p.returncode)}
+            code,_,kind=p.stdout.decode('ascii','replace').partition(' ')
+            if code!='200':
+                return {'result':'HTTP '+code,'http':int(code)}
+            if dest.stat().st_size>limit:
+                return {'result':'oversize'}
+            data=dest.read_bytes()
+            if pdf:
+                result=parse_pdf(url,data,200)
+            elif kind.lower().startswith(('text/html','application/xhtml+xml')):
+                result=validate(url,data.decode('utf8','replace'))
+            else:
+                return {'result':'unsupported format'}
+            return {**result,'http':200,'transport':'HTTP/1.1'}
+    except Exception as exc:
+        return {**previous,'retry':type(exc).__name__}
+
 def fetch(url):
     try:
         req = Request(url,headers={'User-Agent':'FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'})
@@ -164,18 +223,7 @@ def fetch(url):
             if pdf or res.headers.get_content_type()=='application/pdf':
                 import subprocess
                 data=res.read(64000001)
-                if len(data)>64000000:
-                    return {'result':'PDF over 64 MB'}
-                if not data.startswith(b'%PDF'):
-                    return {'result':'non-PDF response','http':res.status}
-                proc=subprocess.run(['pdftotext','-','-'],input=data,capture_output=True,timeout=40,check=True)
-                body=' '.join(proc.stdout.decode('utf8','replace').lower().split())
-                if len(body)<120:
-                    return {'result':'no readable PDF text'}
-                if 'aipp-summary.pdf' in url and ('semiconductor' not in body or 'toowoomba' not in body):
-                    return {'result':'project PDF needs review'}
-                return dict(result='ok',http=res.status,digest=hashlib.sha256(body.encode()).hexdigest(),
-                            terms=sorted(k for k,v in patterns.items() if v.search(body)))
+                return parse_pdf(url,data,res.status)
             if res.headers.get_content_type() not in ('text/html','application/xhtml+xml'):
                 return {'result':'unsupported format'}
             raw=res.read(5000001)
@@ -198,7 +246,7 @@ def audit(group):
         if output:
             time.sleep(1)
         result=fetch(url)
-        if result['result']!='ok' and result.get('http') in (None,500,502,503,504):
+        if urlsplit(url).hostname not in GOV_HOSTS and result['result']!='ok' and result.get('http') in (None,500,502,503,504):
             time.sleep(2)
             result=fetch(url)
         print(url,result['result'],flush=True)
@@ -216,6 +264,12 @@ def audit(group):
         for url in browser_urls:
             if url not in output:
                 output[url]=fetch(url)
+    for url,doc in output.items():
+        retry=transport_retry(url,doc)
+        if retry is not doc:
+            print('Transport retry',url,retry['result'],retry.get('retry',''),flush=True)
+            output[url]=retry
+            time.sleep(1)
     return output
 
 def compare(old,new,stamp):

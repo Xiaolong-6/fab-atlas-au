@@ -50,6 +50,26 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(supporting_sources(results)[url]['url'],link)
         self.assertEqual(results[url]['result'],'HTTP 403')
 
+    def test_transport(self):
+        from unittest.mock import patch
+        from pathlib import Path
+        import subprocess
+        from check import transport_retry,parse_pdf
+        url='https://www.industry.gov.au/national-measurement-institute/about-us/locations'
+        failure={'result':'ERR_HTTP2_PROTOCOL_ERROR'}
+        def respond(cmd,**kwargs):
+            self.assertIn('--http1.1',cmd)
+            Path(cmd[cmd.index('--output')+1]).write_text('NMI Bradfield Road, Lindfield. '*10)
+            return subprocess.CompletedProcess(cmd,0,stdout=b'200 text/html')
+        with patch('check.subprocess.run',side_effect=respond) as run:
+            denied={'http':403,'result':'HTTP 403'}
+            self.assertIs(transport_retry(url,denied),denied)
+            self.assertIs(transport_retry('https://example.org/',failure),failure)
+            run.assert_not_called()
+            self.assertEqual(transport_retry(url,failure)['result'],'ok')
+            self.assertEqual(transport_retry(url.replace('locations','nanometrology-equipment'),failure)['result'],'expected content absent')
+            self.assertEqual(parse_pdf('test.pdf',b'<html>',200)['result'],'non-PDF response')
+
 class DirectoryTest(unittest.TestCase):
     def test_ui_icon_and_node_filter(self):
         from pathlib import Path
