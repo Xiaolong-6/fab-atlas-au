@@ -23,8 +23,11 @@ jobs:
       - name: Test change detection
         run: python3 -B -m unittest && node --check app.js && node --check data.js
       - name: Check official sources
-        if: github.event_name != 'push'
-        run: python3 check.py
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[audit]')
+        run: |
+          python3 -m venv "$RUNNER_TEMP/monitor"
+          "$RUNNER_TEMP/monitor/bin/pip" install --quiet playwright==1.56.0
+          "$RUNNER_TEMP/monitor/bin/python" check.py
       - name: Save audit history
         run: |
           git config user.name 'github-actions[bot]'

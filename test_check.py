@@ -17,3 +17,11 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(compare(first,{'result':'HTTP 403','http':403},'6')[1],'unconfirmed')
         self.assertEqual(parse('Just a moment...')['result'],'access check')
         self.assertEqual(parse('<body><script>init()</script></body>')['result'],'unreadable')
+
+    def test_require_correct_facility(self):
+        from check import validate
+        url='https://anff.org.au/locations/wa-node/'
+        intro='<main>WA Node '+'Research services and analysis. '*10
+        self.assertNotEqual(validate(url,intro+'</main>')['result'],'ok')
+        self.assertEqual(validate(url,intro+'microelectronic device fabrication</main>')['result'],'ok')
+        self.assertNotEqual(validate(url,'Access denied '+intro+'microelectronic</main>')['result'],'ok')

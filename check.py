@@ -1,5 +1,4 @@
 """Weekly source audit. Persist fingerprints and terms, never external page HTML."""
-import shutil, subprocess, tempfile
 import concurrent.futures, datetime, hashlib, json, os, re, time
 from html.parser import HTMLParser
 from pathlib import Path
@@ -43,23 +42,77 @@ def parse(html):
     return dict(result='ok', digest=hashlib.sha256(body.encode()).hexdigest(),
                 terms=sorted(k for k,v in patterns.items() if v.search(body)))
 
-def render_page(url):
-    # A disposable browser for public scripted pages. No login, challenges or credentials.
-    chrome=shutil.which('google-chrome') or shutil.which('chromium')
-    if not chrome:
-        return {'result':'unreadable'}
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+# Require page-specific evidence, not just a long HTML response.
+SIGNALS = {
+    'electron-beam-lithography-ebl':('electron beam lithography','available equipment'),
+    'fourier-transform-infrared-ftir-spectroscopy':('fourier transform infrared','available equipment'),
+    'nano-imprint-lithography':('nano imprint lithography','available equipment'),
+    'optical-profilometry':('optical profilometry','available equipment'),
+    'act-node':('act node','photonic'),
+    'nsw-node':('nsw node','lithography'),
+    'wa-node':('wa node','microelectronic'),
+    'vic-node':('vic node','melbourne centre'),
+    'services':('anff','fee for service'),
+    'foundry-services-by-epiblu':('epiblu','epitaxy'),
+    'central-analytical-research-facility':('central analytical research facility','carf'),
+    'new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world':('printed','solar','csiro'),
+}
+
+def validate(url,html):
+    result=parse(html)
+    if result['result']!='ok':
+        return result
+    parser=Text()
+    parser.feed(html)
+    body=' '.join(re.findall('[a-z0-9]+',' '.join(parser.parts).lower()))
+    signals=SIGNALS.get(urlsplit(url).path.strip('/').split('/')[-1],())
+    if not all(s in body for s in signals):
+        return {'result':'expected content absent'}
+    return result
+
+def render_group(urls):
+    # One fresh, nonpersistent browser session per host. Do not interact with interstitials.
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(channel='chrome',headless=True,chromium_sandbox=True)
         try:
-            proc=subprocess.run([chrome,'--headless','--disable-gpu','--disable-background-networking',
-                         '--user-data-dir='+profile,'--virtual-time-budget=9000','--dump-dom',url],
-                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,timeout=27,
-                         env={key:os.environ[key] for key in ('HOME','PATH','LANG') if key in os.environ})
-            html=proc.stdout.decode('utf8','replace')
-            if proc.returncode or 'chrome-error://' in html or 'net::ERR_' in html:
-                return {'result':'render failed'}
-            return parse(html)
-        except subprocess.TimeoutExpired:
-            return {'result':'render timeout'}
+            ctx=browser.new_context(accept_downloads=False)
+            for url in urls:
+                page=ctx.new_page()
+                result={'result':'render timeout'}
+                try:
+                    response=page.goto(url,wait_until='commit',timeout=20000)
+                    status=response.status if response else None
+                    if status and status>=400:
+                        result={'result':f'HTTP {status}','http':status}
+                    else:
+                        end=time.monotonic()+26
+                        stable=None
+                        while time.monotonic()<end:
+                            page.wait_for_timeout(1000)
+                            try:
+                                if urlsplit(page.url).hostname!=urlsplit(url).hostname:
+                                    result={'result':'other host'}
+                                    break
+                                result=validate(url,page.content())
+                            except Exception:
+                                continue
+                            if result['result'] in ('access check','possible 404'):
+                                break
+                            if result['result']=='ok':
+                                if stable==result['digest']:
+                                    break
+                                stable=result['digest']
+                        result['http']=status
+                except Exception as exc:
+                    result={'result':'browser '+type(exc).__name__}
+                finally:
+                    page.close()
+                print('Browser',url,result['result'],flush=True)
+                yield url,result
+                time.sleep(1)
+        finally:
+            browser.close()
 
 def fetch(url):
     try:
@@ -70,11 +123,7 @@ def fetch(url):
             raw=res.read(5000001)
             if len(raw)>5000000:
                 return {'result':'oversize'}
-            result=parse(raw.decode(res.headers.get_content_charset() or 'utf8','replace'))
-            if result['result']=='unreadable' and res.status in (200,202):
-                result=render_page(url)
-            if result['result']=='unreadable':
-                result['result']='no readable text (HTTP '+str(res.status)+')'
+            result=validate(url,raw.decode(res.headers.get_content_charset() or 'utf8','replace'))
             return {**result,'http':res.status}
     except HTTPError as err:
         return {'result':'HTTP '+str(err.code),'http':err.code}
@@ -83,7 +132,11 @@ def fetch(url):
 
 def audit(group):
     output={}
+    browser_urls=[]
     for url in group:
+        if urlsplit(url).hostname in ('anff.org.au','www.qut.edu.au','www.csiro.au','bluglass.com'):
+            browser_urls.append(url)
+            continue
         if output:
             time.sleep(1)
         result=fetch(url)
@@ -92,6 +145,16 @@ def audit(group):
             result=fetch(url)
         print(url,result['result'],flush=True)
         output[url]=result
+        if result['result'] in ('unreadable','expected content absent') and result.get('http') in (200,202):
+            browser_urls.append(url)
+    if browser_urls:
+        try:
+            output.update(render_group(browser_urls))
+        except Exception as error:
+            print('Browser unavailable:',str(error)[:350],flush=True)
+        for url in browser_urls:
+            if url not in output:
+                output[url]=fetch(url)
     return output
 
 def compare(old,new,stamp):
