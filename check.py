@@ -1,4 +1,5 @@
 """Weekly source audit. Persist fingerprints and terms, never external page HTML."""
+import shutil, subprocess, tempfile
 import concurrent.futures, datetime, hashlib, json, os, re, time
 from html.parser import HTMLParser
 from pathlib import Path
@@ -70,6 +71,25 @@ def validate(url,html):
         return {'result':'expected content absent'}
     return result
 
+def render_page(url):
+    # A disposable browser for public scripted pages. No login, challenges or credentials.
+    chrome=shutil.which('google-chrome') or shutil.which('chromium')
+    if not chrome:
+        return {'result':'unreadable'}
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+        try:
+            proc=subprocess.run([chrome,'--headless','--disable-gpu','--disable-background-networking',
+                         '--user-data-dir='+profile,'--virtual-time-budget=9000','--dump-dom',url],
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,timeout=27,
+                         env={key:os.environ[key] for key in ('HOME','PATH','LANG') if key in os.environ})
+            html=proc.stdout.decode('utf8','replace')
+            if proc.returncode or 'chrome-error://' in html or 'net::ERR_' in html:
+                return {'result':'render failed'}
+            return validate(url,html)
+        except subprocess.TimeoutExpired:
+            return {'result':'render timeout'}
+
+
 def render_group(urls):
     # One fresh, nonpersistent browser session per host. Do not interact with interstitials.
     from playwright.sync_api import sync_playwright
@@ -86,7 +106,7 @@ def render_group(urls):
                     if status and status>=400:
                         result={'result':f'HTTP {status}','http':status}
                     else:
-                        end=time.monotonic()+26
+                        end=time.monotonic()+(26 if urlsplit(url).hostname=="anff.org.au" else 10)
                         stable=None
                         while time.monotonic()<end:
                             page.wait_for_timeout(1000)
@@ -108,6 +128,8 @@ def render_group(urls):
                     result={'result':'browser '+type(exc).__name__}
                 finally:
                     page.close()
+                if result['result']=='unreadable' and result.get('http')==200:
+                    result={**render_page(url),'http':200}
                 print('Browser',url,result['result'],flush=True)
                 yield url,result
                 time.sleep(1)
@@ -187,7 +209,7 @@ SUPPORT = {
     ]
 }
 
-def support_check(item):
+def support_attempt(item):
     url,(link,label,signal)=item
     try:
         if link.endswith('.pdf'):
@@ -218,6 +240,16 @@ def support_check(item):
         status=type(exc).__name__
     print('Supporting document',link,status,flush=True)
     return url,dict(url=link,label=label,status=status,digest=digest if status=='readable' else None)
+
+def support_check(item):
+    url,record=support_attempt(item)
+    if record['status']!='readable' and 'science.qld.gov.au' in record['url']:
+        secondary=('https://cmm.centre.uq.edu.au/article/2019/03/qut-and-uq-join-forces-optimise-research-efforts',
+                   'University of Queensland · CARF and CMM collaboration (2019)','central analytical research facility')
+        _,other=support_attempt((url,secondary))
+        if other['status']=='readable':
+            record=other
+    return url,record
 
 def main():
     facilities=json.loads(Path('facilities.json').read_text())
