@@ -1,1 +1,367 @@
-{"sources":{},"runs":[]}
+{
+  "sources": {
+    "https://adelaide.edu.au/research/optofab-adelaide/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "ok",
+      "http": 200,
+      "digest": "a8b269313ede5cb799242b783be1e97ac6b77f09532c875b1deede48cb02f0ef",
+      "terms": [],
+      "read": "2026-12-18T08:01:08+00:00"
+    },
+    "https://adelaide.edu.au/research/optofab-adelaide/our-services/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "ok",
+      "http": 200,
+      "digest": "9053fc36ad31965830567b0d60a59cd3b8eaaa308b037a401f81ec8735114a7e",
+      "terms": [
+        "training"
+      ],
+      "read": "2026-12-18T08:01:08+00:00"
+    },
+    "https://anff-qld.org.au/access/inductions-and-training/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 200
+    },
+    "https://anff-qld.org.au/facilities/deposition/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 200
+    },
+    "https://anff-qld.org.au/facilities/imaging-surface-characterisation/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 200
+    },
+    "https://anff-qld.org.au/facilities/lithography/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 200
+    },
+    "https://anff-qld.org.au/facilities/synthesis/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 200
+    },
+    "https://anff-qld.org.au/instrument/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 200
+    },
+    "https://anff.org.au/equipment/electron-beam-lithography-ebl/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 202
+    },
+    "https://anff.org.au/equipment/fourier-transform-infrared-ftir-spectroscopy/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 202
+    },
+    "https://anff.org.au/equipment/nano-imprint-lithography/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 202
+    },
+    "https://anff.org.au/equipment/optical-profilometry/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 202
+    },
+    "https://anff.org.au/locations/act-node/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 202
+    },
+    "https://anff.org.au/locations/nsw-node/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 202
+    },
+    "https://anff.org.au/locations/vic-node/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 202
+    },
+    "https://anff.org.au/locations/wa-node/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 202
+    },
+    "https://anff.org.au/services/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 202
+    },
+    "https://bluglass.com/foundry-services-by-epiblu/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 200
+    },
+    "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "ok",
+      "http": 200,
+      "digest": "a910e100fa55b6526e85a713673153e307543236ff1a87a5e93bdefec2eff76e",
+      "terms": [
+        "FIB",
+        "SEM",
+        "TEM",
+        "deposition",
+        "training"
+      ],
+      "read": "2026-12-18T08:01:08+00:00"
+    },
+    "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "ok",
+      "http": 200,
+      "digest": "c122bbd7d2d33377d7f55bde71b0363fe94578b191cfd4770a3a4b9d27413c16",
+      "terms": [
+        "industry"
+      ],
+      "read": "2026-12-18T08:01:08+00:00"
+    },
+    "https://silanna.com/about-us/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 200
+    },
+    "https://silanna.com/silanna-uv/": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "unreadable",
+      "http": 200
+    },
+    "https://www.anff-sa.com/facilities": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "ok",
+      "http": 200,
+      "digest": "c8ab7dd58e8eaced3f54231a9091f6f3466ce16f477f3f92d454f13d44d32a1b",
+      "terms": [
+        "deposition",
+        "etching",
+        "industry",
+        "lithography",
+        "photolithography"
+      ],
+      "read": "2026-12-18T08:01:08+00:00"
+    },
+    "https://www.anff-sa.com/instrument-list-contacts": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "ok",
+      "http": 200,
+      "digest": "f22231acbcffafd4bd15f0a79f6fcde7347118425e3d3b60919de6b97ab56a0c",
+      "terms": [
+        "AFM",
+        "Raman",
+        "SEM",
+        "deposition",
+        "etching",
+        "lithography",
+        "microscope",
+        "profilometer"
+      ],
+      "read": "2026-12-18T08:01:08+00:00"
+    },
+    "https://www.anff-sa.com/make-a-booking": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "ok",
+      "http": 200,
+      "digest": "beca21513c309ed3d70476ade8dc4732edea3370baddcdf1a8992da80d5bf6d1",
+      "terms": [
+        "AFM",
+        "Raman",
+        "booking",
+        "deposition"
+      ],
+      "read": "2026-12-18T08:01:08+00:00"
+    },
+    "https://www.ansto.gov.au/facilities/centre-for-accelerator-science/expertise-and-infrastructure/accelerators-and-1": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "ok",
+      "http": 200,
+      "digest": "3806cc31ffc829fc4580a622f259561ae399f42aff64cad63a8e171ba2787e95",
+      "terms": [],
+      "read": "2026-12-18T08:01:08+00:00"
+    },
+    "https://www.ansto.gov.au/facilities/user-access": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "ok",
+      "http": 200,
+      "digest": "821129899b6a8f508d5dc32f5bc7298aab1ce410e5c9c75e66e11cfc69c923ae",
+      "terms": [],
+      "read": "2026-12-18T08:01:08+00:00"
+    },
+    "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "HTTP 403",
+      "http": 403
+    },
+    "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "HTTP 403",
+      "http": 403
+    },
+    "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "HTTP 403",
+      "http": 403
+    },
+    "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities/micronano-research-facility/complete-equipment-list": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "ok",
+      "http": 200,
+      "digest": "f0260090f655adda1e0e2590bf5ca93c7b1eb4e23733ad256f59c2750391a31d",
+      "terms": [
+        "AFM",
+        "ALD",
+        "DRIE",
+        "FIB",
+        "PECVD",
+        "SEM",
+        "booking",
+        "deposition",
+        "industry",
+        "lithography",
+        "microscope",
+        "training"
+      ],
+      "read": "2026-12-18T08:01:08+00:00"
+    },
+    "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry/our-capabilities.html": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "ok",
+      "http": 200,
+      "digest": "5e74972661c4146bd57653026dc769aeedd9dc7954085085822517ae256c2213",
+      "terms": [
+        "AFM",
+        "EBL",
+        "FIB",
+        "PECVD",
+        "RIE",
+        "SEM",
+        "deposition",
+        "dicing",
+        "ellipsometer",
+        "etching",
+        "lithography",
+        "microscope",
+        "photolithography",
+        "probe station",
+        "profilometer",
+        "reflectometer"
+      ],
+      "read": "2026-12-18T08:01:08+00:00"
+    },
+    "https://www.unsw.edu.au/research/fqt/about-us/nanofabrication-facilities": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "ok",
+      "http": 200,
+      "digest": "b36bc3e4390cd85b730af75908374e5fccfeb47932d6fda8b71062941b04eea8",
+      "terms": [
+        "EBL",
+        "deposition",
+        "etching",
+        "lithography",
+        "training"
+      ],
+      "read": "2026-12-18T08:01:08+00:00"
+    },
+    "https://www.uwa.edu.au/schools/engineering/microelectronics-research-group": {
+      "checked": "2026-12-18T08:01:08+00:00",
+      "result": "ok",
+      "http": 200,
+      "digest": "6ede705d80a41bdd02c4163c8f9f4726f6620050796b454c08e9688fe0b0a48f",
+      "terms": [
+        "booking",
+        "deposition",
+        "epitaxy",
+        "etching",
+        "industry",
+        "microscope",
+        "photolithography"
+      ],
+      "read": "2026-12-18T08:01:08+00:00"
+    }
+  },
+  "runs": [
+    {
+      "at": "2026-12-18T08:01:08+00:00",
+      "read": 13,
+      "total": 34,
+      "events": {
+        "https://adelaide.edu.au/research/optofab-adelaide/": "baseline",
+        "https://adelaide.edu.au/research/optofab-adelaide/our-services/": "baseline",
+        "https://anff-qld.org.au/access/inductions-and-training/": "unconfirmed",
+        "https://anff-qld.org.au/facilities/deposition/": "unconfirmed",
+        "https://anff-qld.org.au/facilities/imaging-surface-characterisation/": "unconfirmed",
+        "https://anff-qld.org.au/facilities/lithography/": "unconfirmed",
+        "https://anff-qld.org.au/facilities/synthesis/": "unconfirmed",
+        "https://anff-qld.org.au/instrument/": "unconfirmed",
+        "https://anff.org.au/equipment/electron-beam-lithography-ebl/": "unconfirmed",
+        "https://anff.org.au/equipment/fourier-transform-infrared-ftir-spectroscopy/": "unconfirmed",
+        "https://anff.org.au/equipment/nano-imprint-lithography/": "unconfirmed",
+        "https://anff.org.au/equipment/optical-profilometry/": "unconfirmed",
+        "https://anff.org.au/locations/act-node/": "unconfirmed",
+        "https://anff.org.au/locations/nsw-node/": "unconfirmed",
+        "https://anff.org.au/locations/vic-node/": "unconfirmed",
+        "https://anff.org.au/locations/wa-node/": "unconfirmed",
+        "https://anff.org.au/services/": "unconfirmed",
+        "https://bluglass.com/foundry-services-by-epiblu/": "unconfirmed",
+        "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/": "baseline",
+        "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/": "baseline",
+        "https://silanna.com/about-us/": "unconfirmed",
+        "https://silanna.com/silanna-uv/": "unconfirmed",
+        "https://www.anff-sa.com/facilities": "baseline",
+        "https://www.anff-sa.com/instrument-list-contacts": "baseline",
+        "https://www.anff-sa.com/make-a-booking": "baseline",
+        "https://www.ansto.gov.au/facilities/centre-for-accelerator-science/expertise-and-infrastructure/accelerators-and-1": "baseline",
+        "https://www.ansto.gov.au/facilities/user-access": "baseline",
+        "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world": "unconfirmed",
+        "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility": "unconfirmed",
+        "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility": "unconfirmed",
+        "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities/micronano-research-facility/complete-equipment-list": "baseline",
+        "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry/our-capabilities.html": "baseline",
+        "https://www.unsw.edu.au/research/fqt/about-us/nanofabrication-facilities": "baseline",
+        "https://www.uwa.edu.au/schools/engineering/microelectronics-research-group": "baseline"
+      },
+      "results": {
+        "https://www.anff-sa.com/facilities": "ok",
+        "https://www.anff-sa.com/instrument-list-contacts": "ok",
+        "https://www.anff-sa.com/make-a-booking": "ok",
+        "https://anff.org.au/equipment/electron-beam-lithography-ebl/": "unreadable",
+        "https://anff.org.au/equipment/fourier-transform-infrared-ftir-spectroscopy/": "unreadable",
+        "https://anff.org.au/equipment/nano-imprint-lithography/": "unreadable",
+        "https://anff.org.au/equipment/optical-profilometry/": "unreadable",
+        "https://anff.org.au/locations/act-node/": "unreadable",
+        "https://anff.org.au/locations/nsw-node/": "unreadable",
+        "https://anff.org.au/locations/vic-node/": "unreadable",
+        "https://anff.org.au/locations/wa-node/": "unreadable",
+        "https://anff.org.au/services/": "unreadable",
+        "https://anff-qld.org.au/access/inductions-and-training/": "unreadable",
+        "https://anff-qld.org.au/facilities/deposition/": "unreadable",
+        "https://anff-qld.org.au/facilities/imaging-surface-characterisation/": "unreadable",
+        "https://anff-qld.org.au/facilities/lithography/": "unreadable",
+        "https://anff-qld.org.au/facilities/synthesis/": "unreadable",
+        "https://anff-qld.org.au/instrument/": "unreadable",
+        "https://www.uwa.edu.au/schools/engineering/microelectronics-research-group": "ok",
+        "https://adelaide.edu.au/research/optofab-adelaide/": "ok",
+        "https://adelaide.edu.au/research/optofab-adelaide/our-services/": "ok",
+        "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility": "HTTP 403",
+        "https://silanna.com/about-us/": "unreadable",
+        "https://silanna.com/silanna-uv/": "unreadable",
+        "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/": "ok",
+        "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility": "HTTP 403",
+        "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry/our-capabilities.html": "ok",
+        "https://www.unsw.edu.au/research/fqt/about-us/nanofabrication-facilities": "ok",
+        "https://bluglass.com/foundry-services-by-epiblu/": "unreadable",
+        "https://www.ansto.gov.au/facilities/centre-for-accelerator-science/expertise-and-infrastructure/accelerators-and-1": "ok",
+        "https://www.ansto.gov.au/facilities/user-access": "ok",
+        "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities/micronano-research-facility/complete-equipment-list": "ok",
+        "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world": "HTTP 403",
+        "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/": "ok"
+      },
+      "diffs": {}
+    }
+  ]
+}
