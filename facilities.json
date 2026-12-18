@@ -40,7 +40,13 @@
         "host": "Adelaide University"
       }
     ],
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "ANFF",
+    "address": {
+      "level": "Campus",
+      "address": "Future Industries Institute, Mawson Lakes Campus, Adelaide University, Mawson Lakes SA 5095 (institute contact at Building X)",
+      "url": "https://adelaide.edu.au/research/future-industries-institute/our-facilities/"
+    }
   },
   {
     "city": "Brisbane",
@@ -84,7 +90,13 @@
         "host": "Griffith University"
       }
     ],
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "GU",
+    "address": {
+      "address": "Building N74, Griffith University, 170 Kessels Road, Nathan QLD 4111",
+      "level": "Building",
+      "url": "https://anff-qld.org.au/access/inductions-and-training/"
+    }
   },
   {
     "city": "Perth",
@@ -128,7 +140,13 @@
         "host": "University of Western Australia"
       }
     ],
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "UWA",
+    "address": {
+      "address": "University of Western Australia, 35 Stirling Highway, Crawley WA 6009",
+      "level": "Campus",
+      "url": "https://anff.org.au/locations/wa-node/"
+    }
   },
   {
     "city": "Adelaide",
@@ -164,7 +182,13 @@
         "host": "Flinders University"
       }
     ],
-    "category": "Microfluidics & materials"
+    "category": "Microfluidics & materials",
+    "brand": "FU",
+    "address": {
+      "level": "Campus",
+      "address": "Flinders at Tonsley, Tonsley Innovation District, 1284 South Road, Tonsley SA 5042 (cleanroom site)",
+      "url": "https://www.flinders.edu.au/about/contact-us"
+    }
   },
   {
     "city": "Adelaide",
@@ -198,7 +222,13 @@
         "host": "Adelaide University"
       }
     ],
-    "category": "Photonics & optical coatings"
+    "category": "Photonics & optical coatings",
+    "brand": "AU",
+    "address": {
+      "level": "Building",
+      "address": "Ground floor, The Braggs Building, North Terrace Campus, Adelaide University, Adelaide SA 5005",
+      "url": "https://adelaide.edu.au/research/optofab-adelaide/contact-us/"
+    }
   },
   {
     "city": "Brisbane",
@@ -249,7 +279,13 @@
         "host": "University of Queensland"
       }
     ],
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "ANFF",
+    "address": {
+      "address": "Levels 2 and 4, AIBN Building 75, and Level 9, Chemistry Building 68, University of Queensland, St Lucia QLD 4072",
+      "level": "Building",
+      "url": "https://anff-qld.org.au/about-us/locations/"
+    }
   },
   {
     "city": "Brisbane",
@@ -285,7 +321,13 @@
         "host": "University of Queensland"
       }
     ],
-    "category": "Microfluidics & materials"
+    "category": "Microfluidics & materials",
+    "brand": "ANFF",
+    "address": {
+      "address": "Level 3, Pandanus Building 1022, UQ Long Pocket, 80 Meiers Road, Indooroopilly QLD 4068",
+      "level": "Facility",
+      "url": "https://anff-qld.org.au/facilities/deposition/"
+    }
   },
   {
     "city": "Brisbane",
@@ -314,7 +356,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "QUT",
+    "address": {
+      "address": "Main node, Science and Engineering Centre, QUT Gardens Point, 2 George Street, Brisbane QLD",
+      "level": "Building",
+      "url": "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility"
+    }
   },
   {
     "city": "Brisbane",
@@ -335,7 +383,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "SL",
+    "address": {
+      "address": "Brisbane QLD",
+      "level": "Area only",
+      "url": "https://silanna.com/silanna-to-accelerate-future-technology-advances-with-unification-of-semiconductor-and-uv-businesses-2/"
+    }
   },
   {
     "city": "Perth",
@@ -361,7 +415,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "CU",
+    "address": {
+      "address": "John de Laeter Centre, Curtin University, Bentley WA",
+      "level": "Campus",
+      "url": "https://jdlc.curtin.edu.au/contact/"
+    }
   },
   {
     "city": "Perth",
@@ -389,7 +449,11 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Microfluidics & materials"
+    "category": "Microfluidics & materials",
+    "brand": "ECU",
+    "address": {
+      "level": "Unconfirmed"
+    }
   },
   {
     "city": "Canberra",
@@ -423,7 +487,13 @@
         "host": "Australian National University"
       }
     ],
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "ANFF",
+    "address": {
+      "address": "Level 3, Building 160, Research School of Physics, end of Mills Road, Australian National University, Canberra ACT 2601",
+      "level": "Building",
+      "url": "https://anff-act.anu.edu.au/HTML/Contact_us.html"
+    }
   },
   {
     "city": "Sydney",
@@ -476,7 +546,13 @@
         "host": "University of Sydney"
       }
     ],
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "USYD",
+    "address": {
+      "address": "Research wing, Sydney Nanoscience Hub (A31), Physics Road, University of Sydney NSW 2006",
+      "level": "Building",
+      "url": "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry.html"
+    }
   },
   {
     "city": "Sydney",
@@ -514,7 +590,13 @@
         "host": "UNSW Sydney"
       }
     ],
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "ANFF",
+    "address": {
+      "address": "Level 3, Newton Building (J12), UNSW Sydney, Kensington NSW 2052",
+      "level": "Building",
+      "url": "https://anff.org.au/locations/nsw-node/"
+    }
   },
   {
     "city": "Sydney",
@@ -536,7 +618,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "BLG",
+    "address": {
+      "address": "Silverwater, NSW",
+      "level": "Area only",
+      "url": "https://bluglass.com/app/uploads/BluGlass-Limited-App-4D-and-Half-Year-Financial-Statements-31-December-2020-signed1.pdf#page=8"
+    }
   },
   {
     "city": "Sydney",
@@ -566,7 +654,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "ANSTO",
+    "address": {
+      "address": "ANSTO Sydney campus, New Illawarra Road, Lucas Heights NSW 2234",
+      "level": "Campus",
+      "url": "https://www.ansto.gov.au/about/locations/visit-our-sydney-facilities"
+    }
   },
   {
     "city": "Melbourne",
@@ -602,7 +696,13 @@
         "host": "MCN · Monash University"
       }
     ],
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "MCN",
+    "address": {
+      "address": "151 Wellington Road, Clayton VIC 3168",
+      "level": "Facility",
+      "url": "https://anff.org.au/locations/vic-node/"
+    }
   },
   {
     "city": "Melbourne",
@@ -645,7 +745,13 @@
         "host": "RMIT University"
       }
     ],
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "RMIT",
+    "address": {
+      "address": "Micro Nano Research Facility, Bowen Street, Melbourne VIC 3000",
+      "level": "Facility",
+      "url": "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities/micronano-research-facility"
+    }
   },
   {
     "city": "Melbourne",
@@ -666,7 +772,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Solar & printed electronics"
+    "category": "Solar & printed electronics",
+    "brand": "CSIRO",
+    "address": {
+      "address": "CSIRO Clayton, Research Way, Clayton VIC 3168",
+      "level": "Campus",
+      "url": "https://www.csiro.au/en/about/locations/state-locations/VIC/Clayton"
+    }
   },
   {
     "city": "Melbourne",
@@ -687,7 +799,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "QB",
+    "address": {
+      "address": "Co-Labs, Unit 2, 2 Acacia Place, Notting Hill VIC 3168",
+      "level": "Building",
+      "url": "https://www.premier.vic.gov.au/world-first-lab-grown-diamonds-transform-tech"
+    }
   },
   {
     "reviewed": "2026-12-18",
@@ -720,7 +838,13 @@
       "https://www.amrf.sydney/semiconductor-advanced-packaging-facility-rfi",
       "https://www.amrf.sydney/explore-our-capabilities/semiconductor-technology"
     ],
-    "category": "Packaging & integration"
+    "category": "Packaging & integration",
+    "brand": "AMRF",
+    "address": {
+      "address": "AMRF Building 2 development site, 215 Badgerys Creek Road, Bradfield NSW",
+      "level": "Building",
+      "url": "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=PMA-100689712%2120251205T032831.623+GMT#page=6"
+    }
   },
   {
     "reviewed": "2026-12-18",
@@ -753,7 +877,13 @@
       "https://www.industry.gov.au/sites/default/files/aip/2026-03/sovereign-semiconductor-manufacturing-facility-aipp-summary.pdf",
       "https://www.qld-semi.com/"
     ],
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "QSi",
+    "address": {
+      "address": "Toowoomba QLD 4350 (proposed)",
+      "level": "Area only",
+      "url": "https://www.industry.gov.au/sites/default/files/aip/2026-03/sovereign-semiconductor-manufacturing-facility-aipp-summary.pdf"
+    }
   },
   {
     "city": "Wagga Wagga",
@@ -780,7 +910,13 @@
     "electrical": [],
     "equipment": [],
     "reviewed": "2026-12-18",
-    "category": "Solar & printed electronics"
+    "category": "Solar & printed electronics",
+    "brand": "HC",
+    "address": {
+      "address": "Bomen, Wagga Wagga, NSW",
+      "level": "Area only",
+      "url": "https://www.energy.nsw.gov.au/business-and-industry/programs-grants-and-schemes/clean-technology-innovation/about-our-clean"
+    }
   },
   {
     "city": "Canberra",
@@ -808,7 +944,11 @@
     "electrical": [],
     "equipment": [],
     "reviewed": "2026-12-18",
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "ANU",
+    "address": {
+      "level": "Unconfirmed"
+    }
   },
   {
     "city": "Sydney",
@@ -835,7 +975,13 @@
     "electrical": [],
     "equipment": [],
     "reviewed": "2026-12-18",
-    "category": "Materials supply"
+    "category": "Materials supply",
+    "brand": "SLX",
+    "address": {
+      "address": "Lucas Heights Science & Technology Centre, New Illawarra Road, Lucas Heights NSW 2234",
+      "level": "Campus",
+      "url": "https://announcements.asx.com.au/asxpdf/20260827/pdf/0739cqyqk94kz0.pdf#page=8"
+    }
   },
   {
     "city": "Melbourne",
@@ -862,7 +1008,13 @@
     "electrical": [],
     "equipment": [],
     "reviewed": "2026-12-18",
-    "category": "Related manufacturing"
+    "category": "Related manufacturing",
+    "brand": "NA",
+    "address": {
+      "address": "Richmond, Victoria",
+      "level": "Area only",
+      "url": "https://dbis.vic.gov.au/news-and-articles/quantum-sensing-company-nomad-atomics-expands-in-victoria"
+    }
   },
   {
     "city": "Brisbane",
@@ -888,7 +1040,13 @@
     "electrical": [],
     "equipment": [],
     "reviewed": "2026-12-18",
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "UQ",
+    "address": {
+      "address": "University of Queensland, Brisbane QLD (specific laboratory unconfirmed)",
+      "level": "Area only",
+      "url": "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities"
+    }
   },
   {
     "city": "Brisbane",
@@ -913,7 +1071,13 @@
     "electrical": [],
     "equipment": [],
     "reviewed": "2026-12-18",
-    "category": "Packaging & integration"
+    "category": "Packaging & integration",
+    "brand": "CSIRO",
+    "address": {
+      "address": "CSIRO QCAT, 1 Technology Court, Pullenvale QLD 4069",
+      "level": "Campus",
+      "url": "https://www.csiro.au/en/about/locations/state-locations/QLD/Pullenvale"
+    }
   },
   {
     "city": "Brisbane",
@@ -939,7 +1103,13 @@
     "electrical": [],
     "equipment": [],
     "reviewed": "2026-12-18",
-    "category": "Photonics & optical coatings"
+    "category": "Photonics & optical coatings",
+    "brand": "UQ",
+    "address": {
+      "address": "University of Queensland, St Lucia QLD 4072 (shared CMM lithography site)",
+      "level": "Campus",
+      "url": "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability"
+    }
   },
   {
     "city": "Brisbane",
@@ -963,7 +1133,13 @@
     ],
     "equipment": [],
     "reviewed": "2026-12-18",
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "UniSQ",
+    "address": {
+      "address": "UniSQ Springfield, 37 Sinnathamby Boulevard, Springfield Central QLD 4300",
+      "level": "Campus",
+      "url": "https://www.unisq.edu.au/about-unisq/locations/springfield"
+    }
   },
   {
     "city": "Sydney",
@@ -1000,7 +1176,13 @@
         "host": "University of Technology Sydney"
       }
     ],
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "ANFF",
+    "address": {
+      "address": "UTS Science, Building 7, Thomas Street, Ultimo NSW 2007",
+      "level": "Building",
+      "url": "https://anff.org.au/locations/nsw-node/"
+    }
   },
   {
     "city": "Sydney",
@@ -1039,7 +1221,13 @@
         "host": "Macquarie University"
       }
     ],
-    "category": "Photonics & optical coatings"
+    "category": "Photonics & optical coatings",
+    "brand": "ANFF",
+    "address": {
+      "address": "Level 4, Australian Hearing Hub (W1A), 16 University Avenue, Macquarie University, North Ryde NSW 2109",
+      "level": "Building",
+      "url": "https://anff.org.au/locations/optofab-node/"
+    }
   },
   {
     "city": "Canberra",
@@ -1080,12 +1268,18 @@
         "host": "Australian National University"
       }
     ],
-    "category": "Photonics & optical coatings"
+    "category": "Photonics & optical coatings",
+    "brand": "ANFF",
+    "address": {
+      "address": "Level 3, Building 160, Research School of Physics, end of Mills Road, Australian National University, Canberra ACT 2601",
+      "level": "Building",
+      "url": "https://anff.org.au/locations/optofab-node/"
+    }
   },
   {
     "city": "Newcastle",
     "name": "ANFF Materials – Newcastle",
-    "host": "University of Newcastle · Callaghan",
+    "host": "University of Newcastle · Shortland",
     "type": "ANFF · University",
     "fabrication": [
       "Roll-to-roll printing",
@@ -1126,7 +1320,13 @@
         "host": "University of Newcastle"
       }
     ],
-    "category": "Solar & printed electronics"
+    "category": "Solar & printed electronics",
+    "brand": "ANFF",
+    "address": {
+      "address": "NIER A Block, Newcastle Institute for Energy and Resources, 70 Vale Street, Shortland NSW",
+      "level": "Building",
+      "url": "https://www.newcastle.edu.au/research/centre/anff/contact"
+    }
   },
   {
     "city": "Wollongong",
@@ -1165,7 +1365,13 @@
         "host": "University of Wollongong"
       }
     ],
-    "category": "Microfluidics & materials"
+    "category": "Microfluidics & materials",
+    "brand": "ANFF",
+    "address": {
+      "address": "AIIM Facility, Building 231, Innovation Campus, Squires Way, North Wollongong NSW 2500",
+      "level": "Building",
+      "url": "https://www.anffmaterials.com.au/contact"
+    }
   },
   {
     "name": "Materials Characterisation and Fabrication Platform",
@@ -1211,7 +1417,13 @@
         "host": "University of Melbourne"
       }
     ],
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "UM",
+    "address": {
+      "address": "University of Melbourne, Parkville campus, Parkville VIC 3010",
+      "level": "Campus",
+      "url": "https://eng.unimelb.edu.au/nanomaterials/access"
+    }
   },
   {
     "name": "Institute for Frontier Materials",
@@ -1248,7 +1460,13 @@
         "host": "Deakin University"
       }
     ],
-    "category": "Microfluidics & materials"
+    "category": "Microfluidics & materials",
+    "brand": "DU",
+    "address": {
+      "address": "Deakin University, 75 Pigdons Road, Waurn Ponds VIC 3216",
+      "level": "Campus",
+      "url": "https://www.deakin.edu.au/about-deakin/locations/campuses/geelong-waurn-ponds"
+    }
   },
   {
     "name": "Centre for Materials and Surface Science",
@@ -1281,7 +1499,13 @@
         "host": "La Trobe University"
       }
     ],
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "LTU",
+    "address": {
+      "address": "La Trobe University, Bundoora VIC 3086",
+      "level": "Campus",
+      "url": "https://anff.org.au/locations/vic-node/"
+    }
   },
   {
     "name": "Biointerface Engineering Hub and Nano Lab",
@@ -1334,7 +1558,13 @@
         "host": "Swinburne University of Technology"
       }
     ],
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "SUT",
+    "address": {
+      "address": "Swinburne University of Technology, John Street, Hawthorn VIC 3122",
+      "level": "Campus",
+      "url": "https://anff.org.au/locations/vic-node/"
+    }
   },
   {
     "name": "Biomedical Materials Translational Facility",
@@ -1377,7 +1607,13 @@
         "host": "CSIRO"
       }
     ],
-    "category": "Microfluidics & materials"
+    "category": "Microfluidics & materials",
+    "brand": "CSIRO",
+    "address": {
+      "address": "CSIRO Clayton Central precinct, Research Way, Clayton VIC 3168",
+      "level": "Campus",
+      "url": "https://www.csiro.au/en/research/health-medical/biomedical/BMTF"
+    }
   },
   {
     "name": "Monash Centre for Electron Microscopy",
@@ -1405,7 +1641,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "MU",
+    "address": {
+      "address": "Monash Centre for Electron Microscopy, 10 Innovation Walk, Monash University, Clayton VIC 3800",
+      "level": "Facility",
+      "url": "https://www.monash.edu/researchinfrastructure/mcem/about-us/contact-us/contact-mcem"
+    }
   },
   {
     "city": "Adelaide",
@@ -1433,7 +1675,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Photonics & optical coatings"
+    "category": "Photonics & optical coatings",
+    "brand": "NS",
+    "address": {
+      "level": "Contact only",
+      "address": "18 Lowe Street, Adelaide SA 5000 (company contact, cleanroom address unconfirmed)",
+      "url": "https://norseld.com/norseld-photonics/"
+    }
   },
   {
     "city": "Adelaide",
@@ -1456,7 +1704,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "SL",
+    "address": {
+      "level": "Campus",
+      "address": "University of Adelaide, North Terrace campus, Adelaide SA (2019 location, confirm before visiting)",
+      "url": "https://www.adelaide.edu.au/ipas/system/files/media/documents/2020-06/IPAS%20Annual%20Report%202019.pdf#page=31"
+    }
   },
   {
     "city": "Brisbane",
@@ -1477,7 +1731,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "PQ",
+    "address": {
+      "address": "Griffith University, Brisbane South campus, 170 Kessels Road, Nathan QLD 4111",
+      "level": "Campus",
+      "url": "https://news.griffith.edu.au/2026/05/27/cutting-edge-quantum-lab-launches-at-griffith/"
+    }
   },
   {
     "city": "Brisbane",
@@ -1505,7 +1765,13 @@
       "Opening date · unconfirmed"
     ],
     "highlight": "System integration · Groundbreaking confirmed June 2026",
-    "category": "Related manufacturing"
+    "category": "Related manufacturing",
+    "brand": "PQ",
+    "address": {
+      "address": "Moreton Bay Central, City of Moreton Bay QLD",
+      "level": "Area only",
+      "url": "https://www.psiquantum.com/about/"
+    }
   },
   {
     "city": "Sydney",
@@ -1526,7 +1792,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "SQC",
+    "address": {
+      "address": "UNSW Sydney, Kensington, NSW",
+      "level": "Campus",
+      "url": "https://www.unsw.edu.au/science/engage-with-us/industry-opportunities/co-location"
+    }
   },
   {
     "city": "Sydney",
@@ -1547,7 +1819,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "DQ",
+    "address": {
+      "address": "UNSW Sydney, Kensington, NSW",
+      "level": "Campus",
+      "url": "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing"
+    }
   },
   {
     "city": "Sydney",
@@ -1569,7 +1847,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Solar & printed electronics"
+    "category": "Solar & printed electronics",
+    "brand": "SD",
+    "address": {
+      "address": "Kurnell NSW 2231",
+      "level": "Area only",
+      "url": "https://www.sundrivesolar.com/news-page-posts/today-the-prime-minister-the-hon-anthony-albanese-mp-and-minister-for-climate-change-and-energy-the-hon-chris-bowen-mp-officially-opened-sundrives-solar-manufacturing-pilot-production-and-commercialisation-facility-in-kurnell-nsw-today"
+    }
   },
   {
     "city": "Sydney",
@@ -1589,7 +1873,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Related manufacturing"
+    "category": "Related manufacturing",
+    "brand": "FIN",
+    "address": {
+      "address": "Level 1, 21 Rosebery Avenue, Rosebery NSW 2018",
+      "level": "Facility",
+      "url": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3"
+    }
   },
   {
     "city": "Sydney",
@@ -1618,7 +1908,13 @@
       "Opening date and scale · unconfirmed"
     ],
     "highlight": "New cleanroom · Operations setup documented, completion unconfirmed",
-    "category": "Packaging & integration"
+    "category": "Packaging & integration",
+    "brand": "SY",
+    "address": {
+      "address": "Sydney, NSW",
+      "level": "Area only",
+      "url": "https://jobs.ashbyhq.com/syenta/da3ddd8d-41fd-4665-a169-488ab403cfef"
+    }
   },
   {
     "city": "Melbourne",
@@ -1639,7 +1935,13 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Microfluidics & materials"
+    "category": "Microfluidics & materials",
+    "brand": "SCH",
+    "address": {
+      "address": "1 Dalmore Drive, Scoresby VIC 3179",
+      "level": "Facility",
+      "url": "https://www.schott.com/en-ie/about-us/company/regions-and-locations/melbourne"
+    }
   },
   {
     "city": "Melbourne",
@@ -1659,7 +1961,11 @@
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
-    "category": "Photonics & optical coatings"
+    "category": "Photonics & optical coatings",
+    "brand": "QS",
+    "address": {
+      "level": "Unconfirmed"
+    }
   },
   {
     "city": "Adelaide",
@@ -1689,7 +1995,13 @@
     "type": "University",
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "AU",
+    "address": {
+      "level": "Contact only",
+      "address": "Physics Building, City Campus, Adelaide University, Adelaide SA (centre contact, laboratory address unconfirmed)",
+      "url": "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/"
+    }
   },
   {
     "city": "Adelaide",
@@ -1720,7 +2032,13 @@
     "type": "University",
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "AU",
+    "address": {
+      "level": "Reception",
+      "address": "Room NG13, ground floor, Helen Mayo North Building, Adelaide University, Adelaide SA 5005 (multiple sites)",
+      "url": "https://adelaide.edu.au/research/adelaide-microscopy/contact-us/"
+    }
   },
   {
     "city": "Perth",
@@ -1746,7 +2064,13 @@
     "type": "University",
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "UWA",
+    "address": {
+      "address": "CMCA @ Physics 245, University of Western Australia, 35 Stirling Highway, Crawley WA 6009",
+      "level": "Building",
+      "url": "https://research-repository.uwa.edu.au/en/equipments/electron-microscopy-fei-helios-fib-sem/"
+    }
   },
   {
     "city": "Brisbane",
@@ -1789,7 +2113,13 @@
         "host": "University of Queensland"
       }
     ],
-    "category": "Solar & printed electronics"
+    "category": "Solar & printed electronics",
+    "brand": "UQ",
+    "address": {
+      "address": "Level 9, Chemistry Building 68, University of Queensland, St Lucia QLD 4072",
+      "level": "Facility",
+      "url": "https://cope.centre.uq.edu.au/contact"
+    }
   },
   {
     "city": "Brisbane",
@@ -1819,7 +2149,13 @@
     "type": "University",
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "UQ",
+    "address": {
+      "address": "Cleanroom L117, Hawken Building 50, University of Queensland, St Lucia QLD 4072 (EBPG 5150)",
+      "level": "Facility",
+      "url": "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl"
+    }
   },
   {
     "city": "Townsville",
@@ -1842,7 +2178,13 @@
     "type": "University",
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "JCU",
+    "address": {
+      "address": "James Cook University, Townsville QLD 4811",
+      "level": "Area only",
+      "url": "https://researchonline.jcu.edu.au/82317/1/82317.pdf"
+    }
   },
   {
     "city": "Darwin",
@@ -1872,7 +2214,13 @@
     "type": "University",
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Solar & printed electronics"
+    "category": "Solar & printed electronics",
+    "brand": "CDU",
+    "address": {
+      "address": "Pink 7, Charles Darwin University, Casuarina campus, Darwin, NT",
+      "level": "Building",
+      "url": "https://www.cdu.edu.au/files/2025-09/CASmap_Blue%208.pdf#page=1"
+    }
   },
   {
     "city": "Hobart",
@@ -1906,7 +2254,13 @@
     "type": "University",
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Microfluidics & materials"
+    "category": "Microfluidics & materials",
+    "brand": "UTAS",
+    "address": {
+      "address": "University of Tasmania, Sandy Bay campus, Hobart, TAS",
+      "level": "Campus",
+      "url": "https://www.utas.edu.au/across/contact"
+    }
   },
   {
     "city": "Sydney",
@@ -1927,7 +2281,13 @@
     "optical": [],
     "electrical": [],
     "reviewed": "2026-12-18",
-    "category": "Materials supply"
+    "category": "Materials supply",
+    "brand": "ANSTO",
+    "address": {
+      "address": "ANSTO Sydney campus, New Illawarra Road, Lucas Heights NSW 2234",
+      "level": "Campus",
+      "url": "https://www.ansto.gov.au/about/locations/visit-our-sydney-facilities"
+    }
   },
   {
     "city": "Sydney",
@@ -1952,7 +2312,13 @@
     "optical": [],
     "electrical": [],
     "reviewed": "2026-12-18",
-    "category": "Packaging & integration"
+    "category": "Packaging & integration",
+    "brand": "CSIRO",
+    "address": {
+      "address": "CSIRO Lindfield, 36 Bradfield Road, Lindfield NSW 2070",
+      "level": "Campus",
+      "url": "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/"
+    }
   },
   {
     "city": "Sydney",
@@ -1977,7 +2343,11 @@
     "optical": [],
     "electrical": [],
     "reviewed": "2026-12-18",
-    "category": "Photonics & optical coatings"
+    "category": "Photonics & optical coatings",
+    "brand": "CSIRO",
+    "address": {
+      "level": "Unconfirmed"
+    }
   },
   {
     "city": "Sydney",
@@ -2001,7 +2371,13 @@
     ],
     "electrical": [],
     "reviewed": "2026-12-18",
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "NMI",
+    "address": {
+      "address": "NMI laboratories, 36 Bradfield Road, West Lindfield NSW 2070",
+      "level": "Campus",
+      "url": "https://www.industry.gov.au/national-measurement-institute/about-us/locations"
+    }
   },
   {
     "city": "Melbourne",
@@ -2031,7 +2407,13 @@
       "Full-time user operations · September 2028 target"
     ],
     "highlight": "X-ray characterisation · Expert user operation targeted for September 2027",
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "ANSTO",
+    "address": {
+      "address": "Australian Synchrotron, 800 Blackburn Road, Clayton VIC 3168",
+      "level": "Facility",
+      "url": "https://www.ansto.gov.au/about/locations/visit-australian-synchrotron"
+    }
   },
   {
     "city": "Newcastle",
@@ -2059,7 +2441,13 @@
       "Site commissioning and first production · unconfirmed"
     ],
     "highlight": "Grant awarded · Pilot facility proposed in the Hunter region",
-    "category": "Solar & printed electronics"
+    "category": "Solar & printed electronics",
+    "brand": "KE",
+    "address": {
+      "address": "Hunter region, NSW",
+      "level": "Area only",
+      "url": "https://www.nzea.gov.au/new-manufacturing-facility-coming-hunter"
+    }
   },
   {
     "city": "Sydney",
@@ -2087,7 +2475,13 @@
       "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients",
       "https://www.uts.edu.au/for-industry/tech-central"
     ],
-    "category": "Packaging & integration"
+    "category": "Packaging & integration",
+    "brand": "UTS",
+    "address": {
+      "address": "Tech Central, Sydney NSW · two planned sites at UTS and the University of Sydney",
+      "level": "Area only",
+      "url": "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients"
+    }
   },
   {
     "stage": "Existing",
@@ -2108,7 +2502,13 @@
     "host": "Australian National University",
     "city": "Canberra",
     "access": "Research and industry users can discuss radiation testing with the HIAF team.",
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "ANU",
+    "address": {
+      "address": "Heavy Ion Accelerator Facility, 58A Garran Road, Australian National University, Canberra ACT 2600",
+      "level": "Facility",
+      "url": "https://www.anu.edu.au/maps/heavy-ion-accelerator-facility"
+    }
   },
   {
     "stage": "Existing",
@@ -2129,7 +2529,13 @@
     "host": "RMIT University",
     "city": "Melbourne",
     "access": "Industry collaborations welcome. Confirm project fit with D2D.",
-    "category": "Related manufacturing"
+    "category": "Related manufacturing",
+    "brand": "RMIT",
+    "address": {
+      "address": "RMIT City campus, Building 14, basement, 414–418 Swanston Street, Melbourne VIC 3000",
+      "level": "Building",
+      "url": "https://www.rmit.edu.au/content/dam/rmit/au/en/about/our-values/sustainability/rmit-sustainability-annual-report-2023.pdf#page=106"
+    }
   },
   {
     "city": "Sydney",
@@ -2165,7 +2571,13 @@
     ],
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Solar & printed electronics"
+    "category": "Solar & printed electronics",
+    "brand": "UNSW",
+    "address": {
+      "address": "Solar Industrial Research Facility (G23), UNSW Kensington Campus, Kensington NSW 2052",
+      "level": "Building",
+      "url": "https://www.unsw.edu.au/content/dam/pdfs/estate-management/general/2026-10-kensington-campus.pdf#page=1"
+    }
   },
   {
     "city": "Sydney",
@@ -2195,7 +2607,13 @@
     ],
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "UTS",
+    "address": {
+      "address": "UTS Tech Lab, 32–34 Lord Street, Botany NSW 2019",
+      "level": "Building",
+      "url": "https://techlab.uts.edu.au/contact/"
+    }
   },
   {
     "city": "Sydney",
@@ -2224,7 +2642,13 @@
     ],
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Characterisation & device testing"
+    "category": "Characterisation & device testing",
+    "brand": "UTS",
+    "address": {
+      "address": "MAU labs CB04.02.310, UTS Building 4, 745 Harris Street, Ultimo NSW 2007",
+      "level": "Facility",
+      "url": "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit"
+    }
   },
   {
     "city": "Canberra",
@@ -2257,7 +2681,13 @@
     ],
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Solar & printed electronics"
+    "category": "Solar & printed electronics",
+    "brand": "ANU",
+    "address": {
+      "address": "Australian National University, School of Engineering, Acton campus, Canberra ACT 2601",
+      "level": "Campus",
+      "url": "https://eng.anu.edu.au/about"
+    }
   },
   {
     "city": "Canberra",
@@ -2281,7 +2711,13 @@
     ],
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "ANU",
+    "address": {
+      "address": "Research School of Physics, Building 60, Garran Road, Acton ACT",
+      "level": "Building",
+      "url": "https://iilab.edu.au/"
+    }
   },
   {
     "city": "Melbourne",
@@ -2302,7 +2738,13 @@
     "equipment": [],
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Solar & printed electronics"
+    "category": "Solar & printed electronics",
+    "brand": "MU",
+    "address": {
+      "address": "New Horizons, Building 82, 20 Research Way, Monash University, Clayton VIC 3168",
+      "level": "Building",
+      "url": "https://www.monash.edu/engineering/our-research/facilities/new-horizons/faq"
+    }
   },
   {
     "city": "Melbourne",
@@ -2326,7 +2768,13 @@
     ],
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Photonics & optical coatings"
+    "category": "Photonics & optical coatings",
+    "brand": "SUT",
+    "address": {
+      "address": "Swinburne Hawthorn, VIC 3122 · 3D Nano-Printing Hub AMDC1002, 463–477 Burwood Road · CUDOS Lab AS115",
+      "level": "Building",
+      "url": "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/"
+    }
   },
   {
     "city": "Melbourne",
@@ -2354,7 +2802,13 @@
     ],
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Semiconductor fabrication"
+    "category": "Semiconductor fabrication",
+    "brand": "UM",
+    "address": {
+      "address": "University of Melbourne, Parkville campus, Parkville VIC 3010",
+      "level": "Campus",
+      "url": "https://physics.unimelb.edu.au/about/contact-us"
+    }
   },
   {
     "city": "Melbourne",
@@ -2386,6 +2840,10 @@
     ],
     "stage": "Existing",
     "reviewed": "2026-12-18",
-    "category": "Photonics & optical coatings"
+    "category": "Photonics & optical coatings",
+    "brand": "RMIT",
+    "address": {
+      "level": "Unconfirmed"
+    }
   }
 ]

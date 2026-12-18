@@ -48,7 +48,7 @@ jobs:
       - name: Prepare public site
         run: |
           mkdir public
-          cp index.html app.js data.js facilities.json audit.json public/
+          cp index.html app.js data.js facilities.json audit.json marks.json public/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public

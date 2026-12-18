@@ -10,6 +10,11 @@ details{margin-top:16px;border:1px solid #dfe8eb;border-radius:10px;padding:12px
 #filters{grid-template-columns:repeat(5,minmax(0,1fr));margin:22px 0 16px}.search{grid-column:span 2}#reset{justify-content:center}#stages{margin:0}.stageRow{justify-content:flex-start;flex-wrap:wrap}#phase{height:36px;font-size:14px}.focusName{font-size:13px;font-weight:bold;color:#496771;margin-top:8px}.meta{margin:10px 0}article{padding:16px 18px}.nodeGroup{margin:18px 0;padding:16px;border:1px solid #dfe8eb;border-radius:10px}.nodeGroup h3{margin:0;font-size:18px}.hubCard{border-top:1px solid #e6eeee;padding:10px 0}.hubCard button{text-align:left;margin:6px 0;color:#00796e}.hubCard small{display:block}.hubgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.hubgrid a{margin:0}.city text{font-size:14px}.city .num{font-size:13px}#hubs{white-space:nowrap}#updates{margin-left:10px}.city:focus-visible circle{stroke:#f6b744;stroke-width:4}
 @media(max-width:1050px){#filters{grid-template-columns:repeat(3,minmax(0,1fr))}#reset{grid-area:auto}.search{grid-column:span 2}nav span{display:none}}
 @media(max-width:760px){#filters{grid-template-columns:repeat(2,minmax(0,1fr))}nav{flex-wrap:wrap;height:auto;padding:10px 0}#updates{order:4;justify-content:center;width:auto;margin:auto}#hubs{order:3;margin:auto}#compare{margin-left:auto}.hubgrid{display:block}.map>svg{height:auto}.stageRow{gap:7px}#stages button{padding:6px 9px}.maphead small{font-size:12px}#filters select{font-size:14px}#phase{width:100%}.controls{top:4px;right:4px}.controls button{width:30px;height:30px}}
+.tile{font-size:13px;font-weight:700;overflow:hidden}
+.tile:has(img){background:white;border:1px solid #e0e9ed}
+.tile img{object-fit:contain;border-radius:4px}
+.addressMeta{display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap;font-size:13px}
+.addressMeta a{margin:0}
 </style>
 <header><nav><svg width="37" height="38" viewBox="0 0 40 40"><path fill="#123d50" d="M1 27L20 17 39 27 20 38Z"/><path fill="#008779" stroke="white" stroke-width="2" d="M0 20L20 9 40 20 20 31Z"/><path fill="#24b8a4" stroke="white" stroke-width="2" d="M0 12L20 1 40 12 20 23Z"/></svg><strong>Fab Atlas</strong><span>Australia</span><button class="push link" id=hubs>ANFF hubs</button><button class=link id=updates>Source updates</button><button id=compare></button></nav></header>
 <main><h1>Facility explorer</h1><p><span id=scope>Explore Australian cleanrooms, specialist services and projects.</span></p>
@@ -27,4 +32,4 @@ details{margin-top:16px;border:1px solid #dfe8eb;border-radius:10px;padding:12px
 <g fill="#889fa3" font-family="Arial" font-weight="bold" font-size="15" letter-spacing="2"><text x="134" y="270">WA</text><text x="293" y="170">NT</text><text x="443" y="222">QLD</text><text x="305" y="314">SA</text><text x="466" y="347">NSW</text><text x="435" y="425">VIC</text><text x="442" y="489" font-size="13">TAS</text></g><g id=pins></g></svg>
 <div class="controls box"><button aria-label="Zoom in" id=plus>+</button><button aria-label="Zoom out" id=minus>−</button><button aria-label="Reset map" id=fit>⌖</button></div></div>
 <div class="flex legend"><i class=dot></i>Records per city<button class=push id=about>About the data</button></div></aside></section></main>
-<dialog id=modal></dialog><script src="data.js?v=6"></script><script src="app.js?v=6"></script></html>
+<dialog id=modal></dialog><script src="data.js?v=7"></script><script src="app.js?v=7"></script></html>

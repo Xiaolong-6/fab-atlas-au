@@ -1,4 +1,5 @@
 const rows=[],facilities=[]
+let marks={}
 let audit={runs:[],sources:{}}
 async function loadJSON(file){
   const res=await fetch(file,{cache:'no-cache'})
@@ -6,7 +7,8 @@ async function loadJSON(file){
   return res.json()
 }
 async function start(){
-  const [records,report]=await Promise.all([loadJSON('facilities.json'),loadJSON('audit.json').catch(()=>null)])
+  const [records,report,icons]=await Promise.all([loadJSON('facilities.json'),loadJSON('audit.json').catch(()=>null),loadJSON('marks.json').catch(()=>({}))])
+  marks=icons
   if(report)audit=report
   for(const d of records){
     facilities.push(d)
