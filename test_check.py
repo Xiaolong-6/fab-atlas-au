@@ -15,4 +15,5 @@ class AuditTest(unittest.TestCase):
         self.assertEqual((kind,missing['read']),('missing','3'))
         self.assertEqual(compare(missing,b,'5')[1],'restored')
         self.assertEqual(compare(first,{'result':'HTTP 403','http':403},'6')[1],'unconfirmed')
-        self.assertEqual(parse('Just a moment...')['result'],'unreadable')
+        self.assertEqual(parse('Just a moment...')['result'],'access check')
+        self.assertEqual(parse('<body><script>init()</script></body>')['result'],'unreadable')
