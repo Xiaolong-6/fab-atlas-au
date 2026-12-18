@@ -29,13 +29,20 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/monitor"
           "$RUNNER_TEMP/monitor/bin/pip" install --quiet playwright==1.56.0
           "$RUNNER_TEMP/monitor/bin/python" check.py
+      - name: Collect institution icons for review
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[marks]')
+        run: |
+          python3 -m venv "$RUNNER_TEMP/marks"
+          "$RUNNER_TEMP/marks/bin/pip" install --quiet Pillow
+          "$RUNNER_TEMP/marks/bin/python" refresh_marks.py
+          git add marks.json
       - name: Save audit history
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add audit.json
           if ! git diff --cached --quiet; then
-            git commit -m "Refresh weekly facility source report"
+            git commit -m "Update generated directory assets"
             git push origin HEAD:main
           fi
       - name: Prepare public site
