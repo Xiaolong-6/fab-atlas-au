@@ -32,6 +32,9 @@ $('stages').onclick=ev=>{
 function render(){
 const futureOnly=stage && stage!=='Existing'
 for(const id of ['tool','tech'])$(id).disabled=!!futureOnly
+const nodeEl=$('node'),typeEl=$('type')
+nodeEl.disabled=typeEl.value!=='ANFF'
+if(nodeEl.disabled)nodeEl.value=''
 for(const button of $('stages').querySelectorAll('button')){
  const v=button.dataset.stage
  button.setAttribute('aria-pressed',String(stage===v||(v==='Projects'&&!!futureOnly)))
@@ -51,7 +54,8 @@ $('pins').innerHTML=Object.entries(loc).map(([name,[x,y,dx,dy]])=>{let group=mat
 const modal=$('modal'),unknown='<span class=unknown>Unknown</span>'
 function show(title,html,wide=false){modal.style.width=wide?'min(1200px,96vw)':'';modal.innerHTML='<div class="row head"><h2>'+title+'</h2><button aria-label="Close" onclick="modal.close()">'+icon('M5 5L19 19M5 19L19 5',24)+'</button></div><div class=body>'+html+'</div>';if(!modal.open)modal.showModal();modal.scrollTop=0}
 function brandMark(d){
-  // QSi currently publishes its hosting provider's default icon.
+  if(d.brand==='CSIRO')return '<img alt="CSIRO" width="36" height="36" src="assets/csiro-profile.jpg">'
+  // QSi uses an unverified hosting icon.
   const mark=d.brand==='QSi'?null:marks[d.brand]
   if(!mark)return d.brand||building
   const n=mark.width<30?26:36

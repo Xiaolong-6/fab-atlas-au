@@ -27,6 +27,13 @@ class AuditTest(unittest.TestCase):
         self.assertNotEqual(validate(url,'Access denied '+intro+'microelectronic</main>')['result'],'ok')
 
 class DirectoryTest(unittest.TestCase):
+    def test_ui_icon_and_node_filter(self):
+        from pathlib import Path
+        app=Path('app.js').read_text()
+        html=Path('index.html').read_text()
+        self.assertIn("nodeEl.disabled=typeEl.value!=='ANFF'",app)
+        self.assertLess(html.index('id=type'),html.index('id=node'))
+        self.assertTrue(Path('assets/csiro-profile.jpg').is_file())
     def test_inventory(self):
         import json
         from pathlib import Path

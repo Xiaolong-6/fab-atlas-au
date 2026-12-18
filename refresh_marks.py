@@ -6,7 +6,7 @@ from urllib.parse import urljoin,urlsplit
 from html.parser import HTMLParser
 from PIL import Image
 Image.MAX_IMAGE_PIXELS=8000000
-NO_MARK = {'QSi'}  # The site currently exposes a hosting-provider default icon.
+NO_MARK = {'QSi', 'CSIRO'}  # Maintain the unverified QSi fallback and supplied official CSIRO asset.
 
 class Links(HTMLParser):
     def __init__(self):
