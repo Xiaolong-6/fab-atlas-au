@@ -26,6 +26,14 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(validate(url,intro+'microelectronic device fabrication</main>')['result'],'ok')
         self.assertNotEqual(validate(url,'Access denied '+intro+'microelectronic</main>')['result'],'ok')
 
+    def test_queensland_requires_instrument_content(self):
+        from check import validate
+        url='https://anff-qld.org.au/facilities/lithography/'
+        menu='Lithography and equipment access. '*20
+        self.assertNotEqual(validate(url,menu)['result'],'ok')
+        self.assertEqual(validate(url,menu+'Heidelberg photolithography')['result'],'ok')
+        self.assertNotEqual(validate(url,'Access denied '+menu+'Heidelberg photolithography')['result'],'ok')
+
 class DirectoryTest(unittest.TestCase):
     def test_ui_icon_and_node_filter(self):
         from pathlib import Path

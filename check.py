@@ -59,6 +59,15 @@ SIGNALS = {
     'new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world':('printed','solar','csiro'),
 }
 
+QLD = {
+    'inductions-and-training': ('access and training','griffith','st lucia'),
+    'deposition': ('deposition','sic','specifications'),
+    'imaging-surface-characterisation': ('microscope','afm','material systems'),
+    'lithography': ('lithography','heidelberg','photolithography'),
+    'synthesis': ('synthesis','thermal processor','specifications'),
+    'instrument': ('leica','mask aligner','nanoscribe'),
+}
+
 def validate(url,html):
     result=parse(html)
     if result['result']!='ok':
@@ -67,6 +76,8 @@ def validate(url,html):
     parser.feed(html)
     body=' '.join(re.findall('[a-z0-9]+',' '.join(parser.parts).lower()))
     signals=SIGNALS.get(urlsplit(url).path.strip('/').split('/')[-1],()) if urlsplit(url).hostname in ('anff.org.au','www.csiro.au','www.qut.edu.au','bluglass.com') else ()
+    if urlsplit(url).hostname=='anff-qld.org.au':
+        signals=QLD[urlsplit(url).path.strip('/').split('/')[-1]]
     if not all(s in body for s in signals):
         return {'result':'expected content absent'}
     return result
@@ -80,7 +91,7 @@ def render_page(url):
         try:
             proc=subprocess.run([chrome,'--headless','--disable-gpu','--disable-background-networking',
                          '--user-data-dir='+profile,'--virtual-time-budget=9000','--timeout=15000','--dump-dom',url],
-                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,timeout=27,
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,timeout=45,
                          env={key:os.environ[key] for key in ('HOME','PATH','LANG') if key in os.environ})
             html=proc.stdout.decode('utf8','replace')
             if proc.returncode or 'chrome-error://' in html or 'net::ERR_' in html:
@@ -101,12 +112,12 @@ def render_group(urls):
                 page=ctx.new_page()
                 result={'result':'render timeout'}
                 try:
-                    response=page.goto(url,wait_until='commit',timeout=20000)
+                    response=page.goto(url,wait_until='commit',timeout=32000)
                     status=response.status if response else None
                     if status and status>=400:
                         result={'result':f'HTTP {status}','http':status}
                     else:
-                        end=time.monotonic()+(26 if urlsplit(url).hostname=="anff.org.au" else 10)
+                        end=time.monotonic()+(28 if urlsplit(url).hostname in ("anff.org.au","anff-qld.org.au") else 15)
                         stable=None
                         while time.monotonic()<end:
                             page.wait_for_timeout(1000)
@@ -132,7 +143,7 @@ def render_group(urls):
                     result={**render_page(url),'http':200}
                 print('Browser',url,result['result'],flush=True)
                 yield url,result
-                time.sleep(1)
+                time.sleep(2 if urlsplit(url).hostname=='anff-qld.org.au' else 1)
         finally:
             browser.close()
 
@@ -140,13 +151,15 @@ def fetch(url):
     try:
         req = Request(url,headers={'User-Agent':'FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'})
         pdf=urlsplit(url).path.lower().endswith(('.pdf','/download'))
-        with urlopen(req, timeout=30 if pdf else 14) as res:
+        with urlopen(req, timeout=50 if pdf else 24) as res:
             if pdf or res.headers.get_content_type()=='application/pdf':
                 import subprocess
-                data=res.read(10000001)
-                if len(data)>10000000 or not data.startswith(b'%PDF'):
-                    return {'result':'invalid PDF'}
-                proc=subprocess.run(['pdftotext','-','-'],input=data,capture_output=True,timeout=15,check=True)
+                data=res.read(64000001)
+                if len(data)>64000000:
+                    return {'result':'PDF over 64 MB'}
+                if not data.startswith(b'%PDF'):
+                    return {'result':'non-PDF response','http':res.status}
+                proc=subprocess.run(['pdftotext','-','-'],input=data,capture_output=True,timeout=40,check=True)
                 body=' '.join(proc.stdout.decode('utf8','replace').lower().split())
                 if len(body)<120:
                     return {'result':'no readable PDF text'}
@@ -170,7 +183,7 @@ def audit(group):
     output={}
     browser_urls=[]
     for url in group:
-        if urlsplit(url).hostname in ('anff.org.au','www.qut.edu.au','www.csiro.au','bluglass.com') and not urlsplit(url).path.endswith('.pdf'):
+        if urlsplit(url).hostname in ('anff.org.au','anff-qld.org.au','silanna.com','amio.net.au','dtb.solutions','www.industry.gov.au','www.nzea.gov.au') and not urlsplit(url).path.endswith('.pdf'):
             browser_urls.append(url)
             continue
         if output:
@@ -181,11 +194,14 @@ def audit(group):
             result=fetch(url)
         print(url,result['result'],flush=True)
         output[url]=result
-        if result['result'] in ('unreadable','expected content absent') and result.get('http') in (200,202):
+        if not urlsplit(url).path.lower().endswith(('.pdf','/download')) and (
+            result['result'] in ('unreadable','expected content absent','TimeoutError','HTTP 403')
+        ):
             browser_urls.append(url)
     if browser_urls:
         try:
-            output.update(render_group(browser_urls))
+            for link,doc in render_group(browser_urls):
+                output[link]=doc
         except Exception as error:
             print('Browser unavailable:',str(error)[:350],flush=True)
         for url in browser_urls:
@@ -280,6 +296,15 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         for batch in pool.map(audit,[sorted(group) for group in sorted(groups.values(),key=len,reverse=True)]):
             results.update(batch)
+    # Retry only temporary failures after other hosts finish. Never retry a denial.
+    for host in ('anff-qld.org.au','silanna.com','amio.net.au','dtb.solutions'):
+        for url in sorted(groups.get(host,())):
+            if results[url]['result'] in ('render timeout','browser TimeoutError','unreadable','render failed','browser Error','expected content absent'):
+                retry=fetch(url)
+                print('Recheck',url,retry['result'],flush=True)
+                if retry['result']=='ok':
+                    results[url]=retry
+                time.sleep(2)
     records,events={},{}
     for url,new in sorted(results.items()):
         records[url],status=compare(prev['sources'].get(url,{}),new,stamp)
