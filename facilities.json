@@ -57,14 +57,15 @@
       "Epitaxy reactor: EpiFlx"
     ],
     "access": "Discuss the process with the Griffith hub manager to arrange induction and training.",
-    "overview": "150 mm lithography and 3C-SiC growth on silicon at Nathan N74.",
+    "overview": "Industry-accessible low-volume compound semiconductor fabrication, up to 1,000 wafers per year. 150 mm lithography and 3C-SiC growth on silicon at Nathan N74.",
     "sources": [
       "https://anff-qld.org.au/instrument/",
       "https://anff-qld.org.au/facilities/lithography/",
       "https://anff-qld.org.au/facilities/deposition/",
       "https://anff-qld.org.au/facilities/imaging-surface-characterisation/",
       "https://anff-qld.org.au/access/inductions-and-training/",
-      "https://anff.org.au/services/"
+      "https://anff.org.au/services/",
+      "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities"
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing"
@@ -633,5 +634,209 @@
       "https://www.industry.gov.au/sites/default/files/aip/2026-03/sovereign-semiconductor-manufacturing-facility-aipp-summary.pdf",
       "https://www.qld-semi.com/"
     ]
+  },
+  {
+    "city": "Wagga Wagga",
+    "name": "Halocell · Perovskite line upgrade",
+    "host": "Halocell Energy · Existing factory",
+    "type": "Commercial",
+    "stage": "Funded upgrade",
+    "overview": "Expansion of an existing factory. An Industry Growth Program grant supports roll-to-roll production of flexible perovskite PV modules. Installation and commissioning remain unconfirmed.",
+    "access": "External equipment access unknown.",
+    "sources": [
+      "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant"
+    ],
+    "planned": [
+      "Roll-to-roll equipment",
+      "Perovskite PV module production"
+    ],
+    "milestones": [
+      "Grant announced · 22 May 2026",
+      "Installation, commissioning and capacity · unconfirmed"
+    ],
+    "highlight": "Grant announced May 2026 · Installation date unconfirmed",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "city": "Canberra",
+    "name": "3D Nanofabrication Facility",
+    "host": "Australian National University",
+    "type": "University",
+    "stage": "Active project",
+    "overview": "ANU lists a research infrastructure project for planar and non-planar fabrication. A project end date does not establish operational readiness or a separate new building.",
+    "access": "External bookings and commissioning unconfirmed.",
+    "sources": [
+      "https://researchportalplus.anu.edu.au/en/projects/3d-nanofabrication-facility/"
+    ],
+    "planned": [
+      "3D nanofabrication",
+      "Planar and non-planar patterning",
+      "Meta-optics and photovoltaics"
+    ],
+    "milestones": [
+      "Project period · 27 July to 31 December 2026",
+      "Opening date · unknown"
+    ],
+    "highlight": "Active research project · Project period ends 31 Dec 2026",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "city": "Sydney",
+    "name": "Silex · Quantum Silicon Production Plant",
+    "host": "Silex Systems · Semiconductor materials",
+    "type": "Commercial",
+    "stage": "Build complete",
+    "overview": "Upstream material supply for quantum chips. A silicon-28 production plant, distinct from Queensland’s QSi Fab 1. Silex reports construction complete. Routine production has not been confirmed.",
+    "access": "Commercial partner project with SQC and UNSW. No public tool access confirmed.",
+    "sources": [
+      "https://www.silex.com.au/silex-technology/silex-zs-si-production-for-quantum-computing/",
+      "https://sqc.com/news/silex-and-sqc-accelerate-production-of-quantum-silicon"
+    ],
+    "planned": [
+      "Quantum-grade silicon supply"
+    ],
+    "milestones": [
+      "Construction complete · June 2026",
+      "Sample production · Q1 2027 target"
+    ],
+    "highlight": "Materials supply · Construction complete, first samples targeted for Q1 2027",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "city": "Melbourne",
+    "name": "Nomad Atomics · Sovereign Manufacturing Facility",
+    "host": "Nomad Atomics · Richmond",
+    "type": "Commercial",
+    "stage": "Planning",
+    "overview": "Related industry project for quantum sensing instruments. The Victorian government announced local manufacturing in Richmond. Semiconductor processing and a cleanroom are unconfirmed.",
+    "access": "Industrial manufacturing project. External access unknown.",
+    "sources": [
+      "https://dbis.vic.gov.au/news-and-articles/quantum-sensing-company-nomad-atomics-expands-in-victoria"
+    ],
+    "planned": [
+      "Quantum sensor manufacturing"
+    ],
+    "milestones": [
+      "Victorian announcement · December 2026",
+      "Establishment planned over three years",
+      "Opening date · unconfirmed"
+    ],
+    "highlight": "Related industry · Three-year plan for quantum sensor manufacturing",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "city": "Brisbane",
+    "name": "Queensland Photon Detector Characterisation Facility",
+    "host": "University of Queensland · QUT collaboration",
+    "type": "University",
+    "stage": "Existing",
+    "overview": "QPDC supports visible and near-infrared semiconductor photodetector testing and prototype validation. Exact wavelength limits, including 1550 nm, are unconfirmed.",
+    "access": "Open for external testing enquiries. Confirm wavelengths, fees and sample compatibility with the team.",
+    "sources": [
+      "https://amio.net.au/news/queensland-photon-detector-characterisation-facility/",
+      "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities"
+    ],
+    "planned": [],
+    "milestones": [],
+    "highlight": "",
+    "fabrication": [],
+    "optical": [
+      "Continuous-wave detector testing",
+      "Transient detector testing",
+      "Single-photon measurements"
+    ],
+    "electrical": [],
+    "equipment": [],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "city": "Brisbane",
+    "name": "Queensland Advanced Photonics Packaging Centre",
+    "host": "CSIRO · QCAT, Pullenvale",
+    "type": "Government",
+    "stage": "Existing",
+    "overview": "Q-APP opened in September 2026 for photonic integrated circuit packaging and testing. Distinct from the Bradfield project.",
+    "access": "Researchers and companies can request packaging and test support. Confirm staff-assisted and direct access terms.",
+    "sources": [
+      "https://www.csiro.au/en/news/all/news/2026/september/qapp-facility-launch",
+      "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities"
+    ],
+    "planned": [],
+    "milestones": [],
+    "highlight": "",
+    "fabrication": [
+      "Packaging",
+      "Photonic chip assembly"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "city": "Brisbane",
+    "name": "National Advanced Photonics Facility",
+    "host": "University of Queensland · CMM and ANFF-Q partners",
+    "type": "University",
+    "stage": "Existing",
+    "overview": "NAPF provides design-to-chip processing for integrated photonics and optomechanics. The electron beam writer is at partner CMM. This service shares infrastructure with UQ facilities.",
+    "access": "Research and industry service. Confirm process design kit availability and run dates.",
+    "sources": [
+      "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability",
+      "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
+      "https://napf.services/"
+    ],
+    "planned": [],
+    "milestones": [],
+    "highlight": "",
+    "fabrication": [
+      "Electron beam lithography (EBL)",
+      "Integrated photonics"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [
+      "E-beam writer: Raith EBPG5150, 100 kV at CMM"
+    ],
+    "reviewed": "2026-12-18"
+  },
+  {
+    "city": "Brisbane",
+    "name": "Quantum Cryo Lab",
+    "host": "University of Southern Queensland · Springfield",
+    "type": "University",
+    "stage": "Existing",
+    "overview": "Opened April 2026. Specialist measurement facility in Greater Brisbane for superconducting, semiconductor and photonic devices. Cleanroom status unknown.",
+    "access": "Industry and researchers can enquire with UniSQ about cryogenic measurement access.",
+    "sources": [
+      "https://www.unisq.edu.au/news/2026/04/cryo-lab",
+      "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities"
+    ],
+    "planned": [],
+    "milestones": [],
+    "highlight": "",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [
+      "Cryogenic electronics testing"
+    ],
+    "equipment": [],
+    "reviewed": "2026-12-18"
   }
 ]

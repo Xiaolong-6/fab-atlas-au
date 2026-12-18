@@ -139,7 +139,7 @@ def render_group(urls):
 def fetch(url):
     try:
         req = Request(url,headers={'User-Agent':'FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'})
-        with urlopen(req, timeout=14) as res:
+        with urlopen(req, timeout=45 if url.endswith('.pdf') else 14) as res:
             if url.endswith('.pdf'):
                 import subprocess
                 data=res.read(10000001)
