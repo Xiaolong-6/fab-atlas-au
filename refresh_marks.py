@@ -6,6 +6,7 @@ from urllib.parse import urljoin,urlsplit
 from html.parser import HTMLParser
 from PIL import Image
 Image.MAX_IMAGE_PIXELS=8000000
+NO_MARK = {'QSi'}  # The site currently exposes a hosting-provider default icon.
 
 class Links(HTMLParser):
     def __init__(self):
@@ -23,6 +24,9 @@ def read(url):
 
 def fetch(item):
     key,host=item
+    if key in NO_MARK:
+        print(key,'initials',flush=True)
+        return key,None
     home='https://'+host+'/'
     links=Links()
     try:

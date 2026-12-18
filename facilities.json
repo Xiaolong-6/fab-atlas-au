@@ -172,7 +172,8 @@
       "https://www.anff-sa.com/instrument-list-contacts",
       "https://www.anff-sa.com/make-a-booking",
       "https://anff.org.au/services/",
-      "https://anff.org.au/locations/sa-node/"
+      "https://anff.org.au/locations/sa-node/",
+      "https://www.flinders.edu.au/campus/tonsley/location-maps-customer-service"
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
@@ -185,9 +186,9 @@
     "category": "Microfluidics & materials",
     "brand": "FU",
     "address": {
-      "level": "Campus",
-      "address": "Flinders at Tonsley, Tonsley Innovation District, 1284 South Road, Tonsley SA 5042 (cleanroom site)",
-      "url": "https://www.flinders.edu.au/about/contact-us"
+      "level": "Facility",
+      "address": "Main Assembly Building (MAB), 4 MAB Eastern Promenade, Tonsley Innovation District, SA 5042",
+      "url": "https://www.flinders.edu.au/campus/tonsley/location-maps-customer-service"
     }
   },
   {
@@ -411,15 +412,17 @@
     "access": "Enquire about consultancy, training or collaborative research.",
     "overview": "Sub-100 nm focused ion beam fabrication.",
     "sources": [
-      "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/"
+      "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/",
+      "https://jdlc.curtin.edu.au/contact/",
+      "https://jdlc.curtin.edu.au/"
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
     "category": "Characterisation & device testing",
     "brand": "CU",
     "address": {
-      "address": "John de Laeter Centre, Curtin University, Bentley WA",
-      "level": "Campus",
+      "address": "Building 301, John de Laeter Centre, Curtin University, Kent Street campus, Bentley WA 6102",
+      "level": "Building",
       "url": "https://jdlc.curtin.edu.au/contact/"
     }
   },
@@ -2359,7 +2362,8 @@
     "access": "Measurement services and facility access for clients, collaborators and students. Contact NMI to scope the work.",
     "sources": [
       "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services",
-      "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services/nanometrology-equipment"
+      "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services/nanometrology-equipment",
+      "https://www.industry.gov.au/national-measurement-institute/about-us/locations"
     ],
     "fabrication": [],
     "equipment": [
@@ -2374,8 +2378,8 @@
     "category": "Characterisation & device testing",
     "brand": "NMI",
     "address": {
-      "address": "NMI laboratories, 36 Bradfield Road, West Lindfield NSW 2070",
-      "level": "Campus",
+      "address": "NMI Lindfield laboratory, 36 Bradfield Road, West Lindfield NSW 2070 (room not published)",
+      "level": "Facility",
       "url": "https://www.industry.gov.au/national-measurement-institute/about-us/locations"
     }
   },
