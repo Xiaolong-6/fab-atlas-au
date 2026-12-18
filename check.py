@@ -144,7 +144,7 @@ def render_group(urls):
                                 stable=result['digest']
                         result['http']=status
                 except Exception as exc:
-                    reason=re.search(r'net::(ERR_[A-Z_]+)',str(exc))
+                    reason=re.search(r'net::(ERR_[A-Z0-9_]+)',str(exc))
                     result={'result':reason[1] if reason else 'browser '+type(exc).__name__}
                 finally:
                     page.close()
@@ -317,19 +317,21 @@ RELATED = {
     ]
   ],
   "https://www.utas.edu.au/across/about": [
-    "https://www.utas.edu.au/about/news-and-stories/articles/2021/1093-a-tiny-world-printed-on-a-chip",
-    "UTAS · ACROSS chip fabrication",
+    "https://electromaterials.edu.au/wp-content/uploads/2020/09/ACES-Symposium-Booklet-2021_REDUCED.pdf#page=44",
+    "ACES · ACROSS microfluidics research (2021)",
     [
-      "microfluidic",
-      "across"
+      "separation science",
+      "university of tasmania",
+      "microfluidic"
     ]
   ],
   "https://www.utas.edu.au/across/resources": [
-    "https://www.utas.edu.au/about/news-and-stories/articles/2021/1093-a-tiny-world-printed-on-a-chip",
-    "UTAS · ACROSS chip fabrication",
+    "https://electromaterials.edu.au/wp-content/uploads/2020/09/ACES-Symposium-Booklet-2021_REDUCED.pdf#page=44",
+    "ACES · ACROSS microfluidics research (2021)",
     [
-      "microfluidic",
-      "across"
+      "separation science",
+      "university of tasmania",
+      "microfluidic"
     ]
   ],
   "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility": [
@@ -341,27 +343,28 @@ RELATED = {
     ]
   ],
   "https://researchportalplus.anu.edu.au/en/projects/3d-nanofabrication-facility/": [
-    "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE260100016",
-    "ARC · UTS-led multi-institution project LE260100016",
+    "https://www.unsw.edu.au/content/dam/pdfs/science/materials-science-engineering/research-reports/2026-06-MSE-AnnualReport-2025.pdf#page=20",
+    "UNSW · UTS-led 3D nanofabrication award (LE260100016)",
     [
-      "3d nanofabrication",
-      "australian national university"
+      "le260100016",
+      "nanofabrication"
     ]
   ],
   "https://dbis.vic.gov.au/news-and-articles/quantum-sensing-company-nomad-atomics-expands-in-victoria": [
-    "https://www.premier.vic.gov.au/quantum-leap-local-manufacturing",
-    "Victoria · Nomad Atomics expansion",
+    "https://www.nomadatomics.com/contact-us",
+    "Nomad Atomics · Richmond contact, not a factory address",
     [
-      "nomad atomics",
-      "richmond"
+      "richmond",
+      "nomad atomics"
     ]
   ],
   "https://buy.nsw.gov.au/supplier/profile/12462134": [
     "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3",
-    "Coherent · quality certificate, Rosebery site",
+    "Coherent · Finisar photonics manufacturing certificate",
     [
       "rosebery",
-      "wavelength"
+      "finisar australia",
+      "photonic modules"
     ]
   ],
   "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients": [
@@ -445,6 +448,15 @@ RELATED = {
     "https://dtb.solutions/news/announcement/trailblazer-boosts-defence-industry-manufacturing-capability-through-csiro-partnership/",
     "Defence Trailblazer · CSIRO partnership",
     []
+  ],
+  "https://physics.unimelb.edu.au/research/facilities-and-services": [
+    "https://go8.edu.au/wp-content/uploads/2019/10/Go8-Space-Capability-Statement.pdf#page=25",
+    "Group of Eight · Melbourne clean room and materials fabrication (2019)",
+    [
+      "university of melbourne",
+      "clean room complex",
+      "materials fabrication"
+    ]
   ]
 }
 
@@ -459,7 +471,7 @@ def support_attempt(item):
             if not data.startswith(b'%PDF') or len(data)>64000000:
                 raise ValueError('Not a PDF')
             proc=subprocess.run(['pdftotext','-','-'],input=data,
-                                capture_output=True,timeout=16,check=True)
+                                capture_output=True,timeout=40,check=True)
             plain=' '.join(proc.stdout.decode('utf8','replace').lower().split())
             valid=all(t in plain for t in signal) if isinstance(signal,list) else signal in plain
             digest=hashlib.sha256(plain.encode()).hexdigest()

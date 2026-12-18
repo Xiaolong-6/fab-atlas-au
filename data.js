@@ -226,8 +226,9 @@ function reportView(){
   const intro='<p>Weekly checks compare official webpage text. Dated review notes and supporting documents are separate from the automatic totals. Indexed sources may reflect older versions. Changes in wording or equipment terms need human review. Access errors do not establish that a facility or instrument is unavailable.</p>'
   const panels=runs.map((run,i)=>{
     const entries=Object.entries(run.events)
+    const supported=entries.filter(([url,state])=>['missing','unconfirmed'].includes(state)&&run.support?.[url]?.digest).length
     const changes=entries.filter(([,state])=>state==='changed').length
-    return '<details '+(i===0?'open':'')+'><summary>'+dateLabel(run.at)+' · '+run.at.slice(11,16)+' UTC · '+run.read+'/'+run.total+' readable · '+changes+' changed</summary>'+
+    return '<details '+(i===0?'open':'')+'><summary>'+dateLabel(run.at)+' · '+run.at.slice(11,16)+' UTC · '+run.read+'/'+run.total+' readable · '+changes+' changed</summary>'+(supported?'<p class=small>'+supported+' incomplete checks have readable supporting material. These are excluded from the primary success count.</p>':'')+
       entries.sort((a,b)=>['missing','unconfirmed','changed','restored','baseline','unchanged'].indexOf(a[1])-['missing','unconfirmed','changed','restored','baseline','unchanged'].indexOf(b[1])).map(([url,state])=>{
         const rec=audit.sources[url]||{}
         const names=facilities.filter(f=>f.sources.includes(url)).map(f=>f.name)
