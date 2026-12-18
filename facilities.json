@@ -173,6 +173,7 @@
       "https://www.anff-sa.com/make-a-booking",
       "https://anff.org.au/services/",
       "https://anff.org.au/locations/sa-node/",
+      "https://www.flinders.edu.au/medical-device-research-institute/facilities",
       "https://www.flinders.edu.au/campus/tonsley/location-maps-customer-service"
     ],
     "reviewed": "2026-12-18",
@@ -187,8 +188,8 @@
     "brand": "FU",
     "address": {
       "level": "Facility",
-      "address": "Main Assembly Building (MAB), 4 MAB Eastern Promenade, Tonsley Innovation District, SA 5042",
-      "url": "https://www.flinders.edu.au/campus/tonsley/location-maps-customer-service"
+      "address": "Nanostructures Clean Room, Level 5, Room 5.41, Flinders at Tonsley campus, 4 MAB Eastern Promenade, Tonsley SA 5042",
+      "url": "https://www.flinders.edu.au/medical-device-research-institute/facilities"
     }
   },
   {
