@@ -37,9 +37,11 @@ function reportView(){
         const rec=audit.sources[url]||{}
         const names=facilities.filter(f=>f.sources.includes(url)).map(f=>f.name)
         const diff=run.diffs?.[url]
+        const doc=run.support?.[url]
         return '<div class="source"><b>'+states[state]+'</b> · '+(run.results?.[url]||'')+
         '<a href="'+url+'" rel="noopener" target="_blank">'+url+'</a>'+
         '<small>'+(names.length>4?names.length+' facilities':names.join(' · '))+'</small>'+
+        (doc?'<p class=small>Supplementary source · '+doc.status+'</p><a href="'+doc.url+'" target="_blank" rel="noopener">'+doc.label+'</a><small>Background only. This does not confirm the current equipment list.</small>':'')+
         (diff?'<p>'+['added','removed'].map(k=>diff[k].length?k+' terms: '+diff[k].join(', '):'').filter(Boolean).join(' · ')+'</p>':'')+
         (!i&&rec.result!=='ok'?'<p class=small>Last readable: '+(rec.read?dateLabel(rec.read):'No successful reading')+'</p>':'')+'</div>'
       }).join('')+'</details>'

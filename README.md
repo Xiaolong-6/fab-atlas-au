@@ -9,3 +9,9 @@ Run locally with `python3 -m http.server 8000` and open http://localhost:8000. T
 - audit.json stores the last successful text fingerprints, selected keywords and up to 52 reports. Initial readings establish a baseline. No third-party page text is republished. Text changes and term differences require review, including changes to unrelated content. The checker cannot read JavaScript-only pages reliably, PDFs or protected pages.
 - A failed request preserves the previous fingerprint. If no pages are readable the check fails without publishing. See Actions for failures. A 404 or 410 flags a missing link, not a closed facility.
 - index.html, data.js and app.js render the directory and reports. The workflow publishes these files and the two JSON files using GitHub Pages. Pushes to main publish without fetching sites. Scheduled and manual runs also commit the report. No API key required.
+
+### Dynamic sources
+
+The hosted audit uses Playwright with the runner's installed Chrome and a fresh context per host. Targeted records must contain matching page-specific phrases. Access errors stay unconfirmed. Separate supporting documents for CSIRO, QUT and BluGlass have their own results and never count as a successful primary check. PDF comparisons cover the first ten pages using pdftotext. They are historical context only.
+
+To rerun on a checker change include `[audit]` in the commit message, or use Run workflow. To reproduce locally use Chrome, Playwright 1.56.0 and poppler-utils.

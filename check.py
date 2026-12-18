@@ -168,6 +168,57 @@ def compare(old,new,stamp):
                       removed=sorted(set(old['terms'])-set(new['terms'])),changed=stamp)
     return {**record,**new,'read':stamp},status
 
+# These are separate supporting documents, never facsimiles of a primary page.
+SUPPORT = {
+    "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world": [
+        "https://arena.gov.au/projects/printed-perovskite-pv-modules/",
+        "ARENA · CSIRO printed perovskite project",
+        "printed perovskite"
+    ],
+    "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility": [
+        "https://cms.qut.edu.au/__data/assets/pdf_file/0011/707960/2020_FRM_CARF_ProjectScopeForm_2020.02.05.pdf",
+        "QUT · CARF microscopy and FIB form (2020)",
+        "plasma fib"
+    ],
+    "https://bluglass.com/foundry-services-by-epiblu/": [
+        "https://announcements.asx.com.au/asxpdf/20240827/pdf/067398t7dm4xmf.pdf",
+        "BluGlass · ASX foundry disclosure (2024)",
+        "foundry services"
+    ]
+}
+
+def support_check(item):
+    url,(link,label,signal)=item
+    try:
+        if link.endswith('.pdf'):
+            import subprocess
+            req=Request(link,headers={'User-Agent':'FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'})
+            with urlopen(req,timeout=22) as response:
+                data=response.read(16000001)
+            if not data.startswith(b'%PDF') or len(data)>16000000:
+                raise ValueError('Not a PDF')
+            proc=subprocess.run(['pdftotext','-f','1','-l','10','-','-'],input=data,
+                                capture_output=True,timeout=16,check=True)
+            plain=' '.join(proc.stdout.decode('utf8','replace').lower().split())
+            valid=signal in plain
+            digest=hashlib.sha256(plain.encode()).hexdigest()
+        else:
+            req=Request(link,headers={'User-Agent':'FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'})
+            with urlopen(req,timeout=22) as response:
+                html=response.read(5000000).decode('utf8','replace')
+            parser=Text()
+            parser.feed(html)
+            plain=' '.join(' '.join(parser.parts).lower().split())
+            valid=parse(html)['result']=='ok' and signal in plain and 'csiro' in plain
+            digest=hashlib.sha256(plain.encode()).hexdigest()
+        status='readable' if valid else 'content unconfirmed'
+    except HTTPError as exc:
+        status=f'HTTP {exc.code}'
+    except Exception as exc:
+        status=type(exc).__name__
+    print('Supporting document',link,status,flush=True)
+    return url,dict(url=link,label=label,status=status,digest=digest if status=='readable' else None)
+
 def main():
     facilities=json.loads(Path('facilities.json').read_text())
     groups={}
@@ -193,6 +244,12 @@ def main():
     if not read:
         raise RuntimeError('No readable sources. Keeping previous audit.')
     report={'at':stamp,'read':read,'total':total,'events':events}
+    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+        report['support']=dict(pool.map(support_check,[item for item in SUPPORT.items() if item[0] in results]))
+    for url,doc in report['support'].items():
+        last=next((r['support'][url] for r in prev['runs'] if r.get('support',{}).get(url,{}).get('digest')),None)
+        if last and doc['digest'] and last['digest']!=doc['digest']:
+            doc['status']='supporting document changed'
     report['results']={k:v['result'] for k,v in results.items()}
     report['diffs']={k:{field:records[k][field] for field in ('added','removed')} for k in events if events[k]=='changed'}
     path.write_text(json.dumps({'sources':records,'runs':[report]+prev['runs'][:51]},indent=2)+'\n')
