@@ -154,7 +154,11 @@
     "host": "Flinders University · Tonsley",
     "type": "ANFF · University",
     "fabrication": [
-      "Nanoparticle deposition"
+      "Nanoparticle deposition",
+      "Spin coating",
+      "Lithography",
+      "Etching",
+      "Thermal evaporation"
     ],
     "optical": [
       "Raman microscope: Nanonics-Horiba AFM-Raman with TERS"
@@ -166,7 +170,7 @@
       "AFM"
     ],
     "access": "Contact jason.gascooke@flinders.edu.au to arrange a booking.",
-    "overview": "Class 1,000 cleanroom. Flinders tools may be in separate buildings.",
+    "overview": "Class 1,000 cleanroom. The Tonsley cleanroom has a spin coater, lithography and etching equipment, and a thermal evaporator. Other Flinders tools may be in separate buildings.",
     "sources": [
       "https://www.anff-sa.com/facilities",
       "https://www.anff-sa.com/instrument-list-contacts",
@@ -188,7 +192,7 @@
     "brand": "FU",
     "address": {
       "level": "Facility",
-      "address": "Nanostructures Clean Room, Level 5, Room 5.41, Flinders at Tonsley campus, 4 MAB Eastern Promenade, Tonsley SA 5042",
+      "address": "Nanostructures Clean Room, Level 5, Room 5.26, Flinders at Tonsley campus, 4 MAB Eastern Promenade, Tonsley SA 5042",
       "url": "https://www.flinders.edu.au/medical-device-research-institute/facilities"
     }
   },
@@ -422,8 +426,8 @@
     "category": "Characterisation & device testing",
     "brand": "CU",
     "address": {
-      "address": "Building 301, John de Laeter Centre, Curtin University, Kent Street campus, Bentley WA 6102",
-      "level": "Building",
+      "address": "Building 301, John de Laeter Centre, Curtin University, Kent Street campus, Bentley WA 6102 (centre contact, FIB instrument room unconfirmed)",
+      "level": "Contact only",
       "url": "https://jdlc.curtin.edu.au/contact/"
     }
   },
