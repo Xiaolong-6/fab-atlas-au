@@ -103,9 +103,13 @@ def build(data,facilities,old,now,crawler=None):
     # Dedicated public news listing, restricted to configured feed origins.
     feed_map={x['id']:x for x in old.get('feedCandidates',[]) if canonical(x['url']) not in known}
     feed_runs=[]
+    feed_history=dict(old.get('feedHistory',{}))
+    for r in old.get('feedChecks',[]):feed_history.setdefault(r['feed'],old.get('at'))
     if crawler:
         for feed in POLICY['feeds']:
             if crawler.exhausted:break
+            if recent(feed_history.get(feed),now,POLICY['retryDays']):continue
+            feed_history[feed]=now
             r=crawler.get(feed);found=0
             if r.status=='ok':
                 for u,label in discover_links(feed,r.body,{origin(feed)}):
@@ -178,5 +182,5 @@ def build(data,facilities,old,now,crawler=None):
     holds={h:v for h,v in old.get('discoveryHolds',{}).items() if utc(v['until'])>utc(now)}
     if crawler:holds.update(crawler.holds)
     return dict(version='2.5.3',monitorAt=data['monitor']['at'],at=now,mode='live' if crawler else 'offline triage',
-                summary=summary,tasks=tasks,sourceQueue=sources,candidates=items,proposedContracts=patches,feedCandidates=feeds,discoveryAttempts=attempts,feedChecks=feed_runs,
+                summary=summary,tasks=tasks,sourceQueue=sources,candidates=items,proposedContracts=patches,feedCandidates=feeds,discoveryAttempts=attempts,feedChecks=feed_runs,feedHistory=feed_history,
                 requests=crawler.log if crawler else [],discoveryHolds=holds,heldHosts=dict(sorted(crawler.blocked.items())) if crawler else blocked_hosts(data,now,old))

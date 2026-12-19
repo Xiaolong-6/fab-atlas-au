@@ -1,13 +1,13 @@
 {
   "version": "2.5.3",
-  "monitorAt": "2026-12-19T14:41:15+00:00",
-  "at": "2026-12-19T14:56:38+00:00",
-  "mode": "offline triage",
+  "monitorAt": "2026-12-19T14:58:06+00:00",
+  "at": "2026-12-19T14:58:09+00:00",
+  "mode": "live",
   "summary": {
-    "facilityTasks": 50,
-    "countedTasks": 23,
-    "coverageTasks": 26,
-    "countedCoverageTasks": 11,
+    "facilityTasks": 49,
+    "countedTasks": 22,
+    "coverageTasks": 23,
+    "countedCoverageTasks": 8,
     "sourceTasks": 58,
     "sourceResultCounts": {
       "HTTP 403": 42,
@@ -16,30 +16,16 @@
       "other host": 2,
       "TimeoutError": 8
     },
-    "proposals": 0,
-    "candidates": 1,
+    "proposals": 1,
+    "candidates": 10,
     "newFabLeads": 0,
-    "pendingReview": 43,
-    "requests": 0,
-    "discoveryTasks": 0,
-    "feedChecks": 0,
+    "pendingReview": 49,
+    "requests": 47,
+    "discoveryTasks": 18,
+    "feedChecks": 3,
     "omittedCandidateHistory": 0
   },
   "tasks": [
-    {
-      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
-      "name": "Applied Microfluidics and Bioengineering · Microfabrication Lab",
-      "status": "unverified",
-      "effectiveStatus": "unverified",
-      "counted": true,
-      "priority": 0,
-      "reason": "coverage gap",
-      "incompletePrimary": 3,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
     {
       "facilityId": "across-microfluidic-chip-fabrication",
       "name": "ACROSS · Microfluidic Chip Fabrication",
@@ -50,9 +36,9 @@
       "reason": "documentary only",
       "incompletePrimary": 2,
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no eligible readable seed; manual alternate source",
+      "attempts": 1
     },
     {
       "facilityId": "central-analytical-research-facility",
@@ -64,9 +50,9 @@
       "reason": "documentary only",
       "incompletePrimary": 3,
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
     },
     {
       "facilityId": "epiblu-foundry",
@@ -78,9 +64,9 @@
       "reason": "documentary only",
       "incompletePrimary": 1,
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "robots unavailable or disallowed",
+      "attempts": 1
     },
     {
       "facilityId": "halocell-perovskite-manufacturing",
@@ -92,9 +78,9 @@
       "reason": "documentary only",
       "incompletePrimary": 0,
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
     },
     {
       "facilityId": "la-trobe-atom-scale-laboratory",
@@ -106,9 +92,23 @@
       "reason": "documentary only",
       "incompletePrimary": 2,
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
+    },
+    {
+      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+      "name": "Applied Microfluidics and Bioengineering · Microfabrication Lab",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": true,
+      "priority": 1,
+      "reason": "documentary only",
+      "incompletePrimary": 3,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
     },
     {
       "facilityId": "printed-photovoltaics-facility",
@@ -120,23 +120,9 @@
       "reason": "documentary only",
       "incompletePrimary": 1,
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "quantum-diamond-foundry",
-      "name": "Quantum Diamond Foundry",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": true,
-      "priority": 1,
-      "reason": "documentary only",
-      "incompletePrimary": 2,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
     },
     {
       "facilityId": "renewable-energy-laboratory",
@@ -148,37 +134,9 @@
       "reason": "documentary only",
       "incompletePrimary": 1,
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "sqc-silicon-quantum-chip-manufacturing",
-      "name": "SQC · Silicon quantum chip manufacturing",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": true,
-      "priority": 1,
-      "reason": "documentary only",
-      "incompletePrimary": 1,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "sundrive-solar-pilot-production-facility",
-      "name": "SunDrive Solar · Pilot production facility",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": true,
-      "priority": 1,
-      "reason": "documentary only",
-      "incompletePrimary": 0,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no eligible readable seed; manual alternate source",
+      "attempts": 1
     },
     {
       "facilityId": "norseld-photonics-thin-film-cleanroom",
@@ -190,149 +148,9 @@
       "reason": "coverage gap",
       "incompletePrimary": 2,
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "silanna-picofab",
-      "name": "Silanna picoFAB",
-      "status": "unverified",
-      "effectiveStatus": "unverified",
-      "counted": false,
-      "priority": 3,
-      "reason": "coverage gap",
-      "incompletePrimary": 0,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "biomedical-materials-translational-facility",
-      "name": "Biomedical Materials Translational Facility",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": false,
-      "priority": 4,
-      "reason": "documentary only",
-      "incompletePrimary": 1,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
-      "name": "Centre for Atomaterials and Nanomanufacturing",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": false,
-      "priority": 4,
-      "reason": "documentary only",
-      "incompletePrimary": 0,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "diraq-commercial-quantum-laboratory",
-      "name": "Diraq · Commercial Quantum Laboratory",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": false,
-      "priority": 4,
-      "reason": "documentary only",
-      "incompletePrimary": 0,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "electronic-materials-engineering",
-      "name": "Electronic Materials Engineering",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": false,
-      "priority": 4,
-      "reason": "documentary only",
-      "incompletePrimary": 1,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "finisar-australia-wavelength-management",
-      "name": "Finisar Australia · Wavelength management",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": false,
-      "priority": 4,
-      "reason": "documentary only",
-      "incompletePrimary": 1,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "modular-photonics-glass-chip-manufacturing",
-      "name": "Modular Photonics · Glass chip manufacturing",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": false,
-      "priority": 4,
-      "reason": "documentary only",
-      "incompletePrimary": 3,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "nanometrology-laboratory",
-      "name": "Nanometrology Laboratory",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": false,
-      "priority": 4,
-      "reason": "documentary only",
-      "incompletePrimary": 3,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "psiquantum-asia-pacific-test-validation-lab",
-      "name": "PsiQuantum · Asia-Pacific Test & Validation Lab",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": false,
-      "priority": 4,
-      "reason": "documentary only",
-      "incompletePrimary": 0,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "quantum-cryo-lab",
-      "name": "Quantum Cryo Lab",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": false,
-      "priority": 4,
-      "reason": "documentary only",
-      "incompletePrimary": 1,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no eligible readable seed; manual alternate source",
+      "attempts": 1
     },
     {
       "facilityId": "quantum-device-packaging-laboratory",
@@ -377,6 +195,20 @@
       "attempts": 0
     },
     {
+      "facilityId": "silanna-picofab",
+      "name": "Silanna picoFAB",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
+      "incompletePrimary": 0,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": null,
+      "lastAction": null,
+      "attempts": 0
+    },
+    {
       "facilityId": "thin-film-coating-technologies",
       "name": "Thin Film Coating Technologies",
       "status": "documentary",
@@ -389,6 +221,132 @@
       "lastDiscovery": null,
       "lastAction": null,
       "attempts": 0
+    },
+    {
+      "facilityId": "biomedical-materials-translational-facility",
+      "name": "Biomedical Materials Translational Facility",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
+    },
+    {
+      "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
+      "name": "Centre for Atomaterials and Nanomanufacturing",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
+      "incompletePrimary": 0,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "matched proposal",
+      "attempts": 1
+    },
+    {
+      "facilityId": "diraq-commercial-quantum-laboratory",
+      "name": "Diraq · Commercial Quantum Laboratory",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
+      "incompletePrimary": 0,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
+    },
+    {
+      "facilityId": "electronic-materials-engineering",
+      "name": "Electronic Materials Engineering",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no eligible readable seed; manual alternate source",
+      "attempts": 1
+    },
+    {
+      "facilityId": "finisar-australia-wavelength-management",
+      "name": "Finisar Australia · Wavelength management",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no eligible readable seed; manual alternate source",
+      "attempts": 1
+    },
+    {
+      "facilityId": "modular-photonics-glass-chip-manufacturing",
+      "name": "Modular Photonics · Glass chip manufacturing",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
+      "incompletePrimary": 3,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no eligible readable seed; manual alternate source",
+      "attempts": 1
+    },
+    {
+      "facilityId": "nanometrology-laboratory",
+      "name": "Nanometrology Laboratory",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
+      "incompletePrimary": 3,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
+    },
+    {
+      "facilityId": "psiquantum-asia-pacific-test-validation-lab",
+      "name": "PsiQuantum · Asia-Pacific Test & Validation Lab",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
+      "incompletePrimary": 0,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
+    },
+    {
+      "facilityId": "quantum-cryo-lab",
+      "name": "Quantum Cryo Lab",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
     },
     {
       "facilityId": "anff-act",
@@ -517,6 +475,20 @@
       "attempts": 0
     },
     {
+      "facilityId": "quantum-diamond-foundry",
+      "name": "Quantum Diamond Foundry",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 2,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": null,
+      "lastAction": null,
+      "attempts": 0
+    },
+    {
       "facilityId": "queensland-microtechnology-facility",
       "name": "Queensland Microtechnology Facility",
       "status": "facility",
@@ -533,6 +505,20 @@
     {
       "facilityId": "school-of-physics-cleanrooms",
       "name": "School of Physics Cleanrooms",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": null,
+      "lastAction": null,
+      "attempts": 0
+    },
+    {
+      "facilityId": "sqc-silicon-quantum-chip-manufacturing",
+      "name": "SQC · Silicon quantum chip manufacturing",
       "status": "facility",
       "effectiveStatus": "facility",
       "counted": true,
@@ -986,9 +972,9 @@
       "result": "TimeoutError",
       "observedResult": "TimeoutError",
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastAttempt": "2026-12-19T14:35:22.8762892Z",
-      "nextAttempt": "2027-01-02T14:35:22+00:00",
-      "failuresConsecutive": 2
+      "lastAttempt": "2026-12-19T14:57:41+00:00",
+      "nextAttempt": "2027-01-16T14:57:41+00:00",
+      "failuresConsecutive": 3
     },
     {
       "id": "9e3c1ec9df49bf024ab1",
@@ -1553,23 +1539,514 @@
   ],
   "candidates": [
     {
+      "id": "6f499b08650ac6b7ebb7",
+      "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
+      "url": "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech",
+      "discoveredFrom": "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing",
+      "method": "sitemap",
+      "firstSeen": "2026-12-19T14:58:09+00:00",
+      "lastChecked": "2026-12-19T14:58:09+00:00",
+      "result": "anchor-matched proposal",
+      "matchedContracts": [
+        "centre-for-atomaterials-and-nanomanufacturing:1"
+      ],
+      "digest": "0e54f6012e527831c44a944e79c14bcc19fb387ebce9f8ef9c545ca33876c2fc"
+    },
+    {
+      "id": "ea7c3495a3fce3335fe9",
+      "facilityId": "printed-photovoltaics-facility",
+      "url": "https://arena.gov.au/knowledge-bank/manufacturing-of-printed-perovskite-pv-modules-final-report/",
+      "discoveredFrom": "https://arena.gov.au/projects/printed-perovskite-pv-modules/",
+      "method": "linked page",
+      "firstSeen": "2026-12-19T14:58:09+00:00",
+      "lastChecked": "2026-12-19T14:58:09+00:00",
+      "result": "unmatched candidate",
+      "matchedContracts": [],
+      "digest": "af3b08b8890e04dbb72178b30923678fd2632412e5fe803b9db136ac858c0fb7"
+    },
+    {
       "id": "d70414f07b3e6f2c4a95",
       "facilityId": "finisar-australia-wavelength-management",
       "url": "https://www.coherent.com/resources/file/view/key/qm15-10014370-qm15-en",
       "discoveredFrom": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3",
       "method": "page/query-scoped redirect review",
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastChecked": "2026-12-19T14:56:38+00:00",
+      "lastChecked": "2026-12-19T14:58:09+00:00",
       "result": "manual migration review",
       "matchedContracts": [],
       "requiredOriginalUrl": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3"
+    },
+    {
+      "id": "b8b323bed6bb402f53f1",
+      "facilityId": "quantum-cryo-lab",
+      "url": "https://www.unisq.edu.au/news/2024/09/quantum-leap",
+      "discoveredFrom": "https://www.unisq.edu.au/news/2026/04/cryo-lab",
+      "method": "sitemap",
+      "firstSeen": "2026-12-19T14:58:09+00:00",
+      "lastChecked": "2026-12-19T14:58:09+00:00",
+      "result": "unmatched candidate",
+      "matchedContracts": [],
+      "digest": "e4d8cf0643579a145d31c6fffd4b21b97859ad2847e656778b92126331d23b9f"
+    },
+    {
+      "id": "89be4c673b941538bc3c",
+      "facilityId": "quantum-cryo-lab",
+      "url": "https://www.unisq.edu.au/news/2024/07/psi-quantum",
+      "discoveredFrom": "https://www.unisq.edu.au/news/2026/04/cryo-lab",
+      "method": "sitemap",
+      "firstSeen": "2026-12-19T14:58:09+00:00",
+      "lastChecked": "2026-12-19T14:58:09+00:00",
+      "result": "unmatched candidate",
+      "matchedContracts": [],
+      "digest": "b9d18d8706079cfc91f3ca20dcf7fd2a791bce46ece155fef5be11a8162fad1a"
+    },
+    {
+      "id": "3b6c46b549f4e98a4219",
+      "facilityId": "quantum-cryo-lab",
+      "url": "https://www.unisq.edu.au/scholarships/quantum-ai-for-food-security-and-student-wellbeing",
+      "discoveredFrom": "https://www.unisq.edu.au/news/2026/04/cryo-lab",
+      "method": "sitemap",
+      "firstSeen": "2026-12-19T14:58:09+00:00",
+      "lastChecked": "2026-12-19T14:58:09+00:00",
+      "result": "unmatched candidate",
+      "matchedContracts": [],
+      "digest": "1d0cc214326fc1e905b7ca5a6fee7e7d35eea245f1b5daea8e4b1df4ed387a75"
+    },
+    {
+      "id": "2c5ff12111140f2e9330",
+      "facilityId": "biomedical-materials-translational-facility",
+      "url": "https://nanomelbourne.com/case-studies/soft-materials/",
+      "discoveredFrom": "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+      "method": "linked page",
+      "firstSeen": "2026-12-19T14:58:09+00:00",
+      "lastChecked": "2026-12-19T14:58:09+00:00",
+      "result": "unmatched candidate",
+      "matchedContracts": [],
+      "digest": "55971cf0de62c600aa352293c5fd9ade062fc4ede6a89238032e775278e5e66e"
+    },
+    {
+      "id": "2c4679880d26d2bd8e9a",
+      "facilityId": "diraq-commercial-quantum-laboratory",
+      "url": "https://www.diraq.com/newsdesk/diraq-deploys-worlds-first-silicon-spin-quantum-computer-inside-a-commercial-data-center",
+      "discoveredFrom": "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing",
+      "method": "sitemap",
+      "firstSeen": "2026-12-19T14:58:09+00:00",
+      "lastChecked": "2026-12-19T14:58:09+00:00",
+      "result": "unmatched candidate",
+      "matchedContracts": [],
+      "digest": "ea9dddd3671ed9242df6383b3d4e17bb010db90e75179b1a71d194dcac1d9466"
+    },
+    {
+      "id": "2a940534e504d8a4c4b0",
+      "facilityId": "diraq-commercial-quantum-laboratory",
+      "url": "https://www.diraq.com/newsdesk/diraq-expands-us-presence-with-palo-alto-office-to-accelerate-commercial-quantum-computingnbsp",
+      "discoveredFrom": "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing",
+      "method": "sitemap",
+      "firstSeen": "2026-12-19T14:58:09+00:00",
+      "lastChecked": "2026-12-19T14:58:09+00:00",
+      "result": "unmatched candidate",
+      "matchedContracts": [],
+      "digest": "c80543cc55efa777517577b5b0bb2681bcaeccb5f37d0d1bcff00fabbfd0c208"
+    },
+    {
+      "id": "0901448a83fd275a73bc",
+      "facilityId": "diraq-commercial-quantum-laboratory",
+      "url": "https://www.diraq.com/newsdesk/4-years-of-diraq-scaling-quantum-for-the-global-marketnbsp",
+      "discoveredFrom": "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing",
+      "method": "sitemap",
+      "firstSeen": "2026-12-19T14:58:09+00:00",
+      "lastChecked": "2026-12-19T14:58:09+00:00",
+      "result": "unmatched candidate",
+      "matchedContracts": [],
+      "digest": "34568fa12c542402282214b752159ca16f84a7ecd36ef88865e35d098448b4bc"
     }
   ],
-  "proposedContracts": [],
+  "proposedContracts": [
+    {
+      "candidateId": "6f499b08650ac6b7ebb7",
+      "derivedFrom": "centre-for-atomaterials-and-nanomanufacturing:1",
+      "contract": {
+        "id": "centre-for-atomaterials-and-nanomanufacturing:proposal-323bb8e1eeec",
+        "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
+        "url": "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech",
+        "scope": "documentary",
+        "anchors": [
+          [
+            "centre for atomaterials and nanomanufacturing"
+          ],
+          [
+            "research"
+          ]
+        ]
+      },
+      "approval": "required"
+    }
+  ],
   "feedCandidates": [],
-  "discoveryAttempts": [],
-  "feedChecks": [],
-  "requests": [],
+  "discoveryAttempts": [
+    {
+      "facilityId": "across-microfluidic-chip-fabrication",
+      "result": "no eligible readable seed; manual alternate source"
+    },
+    {
+      "facilityId": "central-analytical-research-facility",
+      "seed": "https://cmm.centre.uq.edu.au/article/2019/03/qut-and-uq-join-forces-optimise-research-efforts",
+      "result": "no matched proposal",
+      "inspected": 0,
+      "matched": 0
+    },
+    {
+      "facilityId": "epiblu-foundry",
+      "seed": "https://www.semiconductor-today.com/news_items/2018/apr/bluglass_060418.shtml",
+      "result": "robots unavailable or disallowed",
+      "inspected": 0,
+      "matched": 0
+    },
+    {
+      "facilityId": "halocell-perovskite-manufacturing",
+      "seed": "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
+      "result": "no matched proposal",
+      "inspected": 0,
+      "matched": 0
+    },
+    {
+      "facilityId": "la-trobe-atom-scale-laboratory",
+      "seed": "https://scholars.latrobe.edu.au/cpakes/grants",
+      "result": "no matched proposal",
+      "inspected": 0,
+      "matched": 0
+    },
+    {
+      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+      "seed": "https://www.arch-india.org/researchers/reza-nosrati",
+      "result": "no matched proposal",
+      "inspected": 0,
+      "matched": 0
+    },
+    {
+      "facilityId": "printed-photovoltaics-facility",
+      "seed": "https://arena.gov.au/projects/printed-perovskite-pv-modules/",
+      "result": "no matched proposal",
+      "inspected": 1,
+      "matched": 0
+    },
+    {
+      "facilityId": "renewable-energy-laboratory",
+      "result": "no eligible readable seed; manual alternate source"
+    },
+    {
+      "facilityId": "norseld-photonics-thin-film-cleanroom",
+      "result": "no eligible readable seed; manual alternate source"
+    },
+    {
+      "facilityId": "biomedical-materials-translational-facility",
+      "seed": "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+      "result": "no matched proposal",
+      "inspected": 1,
+      "matched": 0
+    },
+    {
+      "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
+      "seed": "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing",
+      "result": "matched proposal",
+      "inspected": 1,
+      "matched": 1
+    },
+    {
+      "facilityId": "diraq-commercial-quantum-laboratory",
+      "seed": "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing",
+      "result": "no matched proposal",
+      "inspected": 3,
+      "matched": 0
+    },
+    {
+      "facilityId": "electronic-materials-engineering",
+      "result": "no eligible readable seed; manual alternate source"
+    },
+    {
+      "facilityId": "finisar-australia-wavelength-management",
+      "result": "no eligible readable seed; manual alternate source"
+    },
+    {
+      "facilityId": "modular-photonics-glass-chip-manufacturing",
+      "result": "no eligible readable seed; manual alternate source"
+    },
+    {
+      "facilityId": "nanometrology-laboratory",
+      "seed": "https://nata.com.au/accredited-organisation/length-and-dimensional-standards-project-1-14319/",
+      "result": "no matched proposal",
+      "inspected": 0,
+      "matched": 0
+    },
+    {
+      "facilityId": "psiquantum-asia-pacific-test-validation-lab",
+      "seed": "https://news.griffith.edu.au/2026/05/27/cutting-edge-quantum-lab-launches-at-griffith/",
+      "result": "no matched proposal",
+      "inspected": 0,
+      "matched": 0
+    },
+    {
+      "facilityId": "quantum-cryo-lab",
+      "seed": "https://www.unisq.edu.au/news/2026/04/cryo-lab",
+      "result": "no matched proposal",
+      "inspected": 3,
+      "matched": 0
+    }
+  ],
+  "feedChecks": [
+    {
+      "feed": "https://anff.org.au/news-events/",
+      "result": "robots unavailable or disallowed",
+      "leads": 0
+    },
+    {
+      "feed": "https://anff.org.au/news-category/announcements/",
+      "result": "robots unavailable or disallowed",
+      "leads": 0
+    },
+    {
+      "feed": "https://arena.gov.au/news/",
+      "result": "ok",
+      "leads": 0
+    }
+  ],
+  "requests": [
+    {
+      "url": "https://arena.gov.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://arena.gov.au/news/",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://cmm.centre.uq.edu.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://cmm.centre.uq.edu.au/article/2019/03/qut-and-uq-join-forces-optimise-research-efforts",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://cmm.centre.uq.edu.au/sitemap.xml",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.semiconductor-today.com/robots.txt",
+      "result": "URLError",
+      "http": 0
+    },
+    {
+      "url": "https://business.gov.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://business.gov.au/sitemap.xml",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://scholars.latrobe.edu.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://scholars.latrobe.edu.au/cpakes/grants",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://scholars.latrobe.edu.au/sitemap.xml",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.arch-india.org/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.arch-india.org/researchers/reza-nosrati",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.arch-india.org/sitemap.xml",
+      "result": "HTTP 404",
+      "http": 404
+    },
+    {
+      "url": "https://arena.gov.au/projects/printed-perovskite-pv-modules/",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://arena.gov.au/sitemap_index.xml",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://arena.gov.au/post-sitemap.xml",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://arena.gov.au/knowledge-bank/manufacturing-of-printed-perovskite-pv-modules-final-report/",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://nanomelbourne.com/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://nanomelbourne.com/sitemap_index.xml",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://nanomelbourne.com/page-sitemap.xml",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://nanomelbourne.com/case-studies/soft-materials/",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.rmit.edu.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.rmit.edu.au/sitemap.xml",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.diraq.com/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.diraq.com/sitemap.xml",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.diraq.com/newsdesk/diraq-deploys-worlds-first-silicon-spin-quantum-computer-inside-a-commercial-data-center",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.diraq.com/newsdesk/diraq-expands-us-presence-with-palo-alto-office-to-accelerate-commercial-quantum-computingnbsp",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.diraq.com/newsdesk/4-years-of-diraq-scaling-quantum-for-the-global-marketnbsp",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://nata.com.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://nata.com.au/accredited-organisation/length-and-dimensional-standards-project-1-14319/",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://nata.com.au/sitemap_index.xml",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://nata.com.au/post-sitemap.xml",
+      "result": "TimeoutError",
+      "http": 0
+    },
+    {
+      "url": "https://news.griffith.edu.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://news.griffith.edu.au/2026/05/27/cutting-edge-quantum-lab-launches-at-griffith/",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://news.griffith.edu.au/sitemap.xml",
+      "result": "HTTP 301",
+      "http": 301
+    },
+    {
+      "url": "https://www.unisq.edu.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.unisq.edu.au/news/2026/04/cryo-lab",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.unisq.edu.au/sitemap.xml",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.unisq.edu.au/news/2024/07/psi-quantum",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.unisq.edu.au/news/2024/09/quantum-leap",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.unisq.edu.au/scholarships/quantum-ai-for-food-security-and-student-wellbeing",
+      "result": "ok",
+      "http": 200
+    }
+  ],
   "discoveryHolds": {},
   "heldHosts": {
     "advanced.onlinelibrary.wiley.com": "HTTP 403",
@@ -1585,22 +2062,22 @@
     "pubmed.ncbi.nlm.nih.gov": "access check",
     "research-repository.uwa.edu.au": "HTTP 403",
     "research.csiro.au": "HTTP 403",
+    "researchers.mq.edu.au": "HTTP 403",
     "researchportalplus.anu.edu.au": "HTTP 403",
     "sasic.sa.gov.au": "HTTP 403",
     "science.qld.gov.au": "HTTP 403",
     "www.chiefscientist.nsw.gov.au": "HTTP 403",
     "www.csiro.au": "HTTP 403",
     "www.deakin.edu.au": "HTTP 403",
+    "www.innovationaus.com": "HTTP 403",
     "www.jcu.edu.au": "HTTP 403",
     "www.latrobe.edu.au": "HTTP 403",
+    "www.manmonthly.com.au": "HTTP 403",
     "www.modularphotonics.com": "HTTP 403",
     "www.monash.edu": "HTTP 403",
     "www.mq.edu.au": "HTTP 403",
     "www.qut.edu.au": "HTTP 403",
     "www.statedevelopment.qld.gov.au": "HTTP 403",
-    "www.utas.edu.au": "HTTP 403",
-    "researchers.mq.edu.au": "HTTP 403",
-    "www.innovationaus.com": "HTTP 403",
-    "www.manmonthly.com.au": "HTTP 403"
+    "www.utas.edu.au": "HTTP 403"
   }
 }

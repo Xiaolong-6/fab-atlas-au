@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[audit]') || contains(github.event.head_commit.message, '[maintenance]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[audit]') || contains(github.event.head_commit.message, '[maintenance]') || contains(github.event.head_commit.message, '[maintenance-refine]')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -21,12 +21,15 @@ jobs:
       - name: Read official sources without publishing
         env:
           FAB_MAINTENANCE_RELEASE: ${{ contains(github.event.head_commit.message, '[maintenance]') }}
+          FAB_MAINTENANCE_REFINE: ${{ contains(github.event.head_commit.message, '[maintenance-refine]') }}
           FAB_CANDIDATE_REFINE: ${{ contains(github.event.head_commit.message, '[refine]') }}
         run: |
           (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
           python3 -m venv "$RUNNER_TEMP/monitor"
           "$RUNNER_TEMP/monitor/bin/pip" install --quiet playwright==1.56.0
-          if [ "$FAB_MAINTENANCE_RELEASE" = true ]; then
+          if [ "$FAB_MAINTENANCE_REFINE" = true ]; then
+            "$RUNNER_TEMP/monitor/bin/python" -m maintenance.release_probe --continue
+          elif [ "$FAB_MAINTENANCE_RELEASE" = true ]; then
             "$RUNNER_TEMP/monitor/bin/python" -m maintenance.release_probe
           elif [ "$FAB_CANDIDATE_REFINE" = true ]; then
             "$RUNNER_TEMP/monitor/bin/python" -m monitoring.refine research/v2.5.2/verification/initial-contracts.json
@@ -49,7 +52,7 @@ jobs:
           path: release-readings.json
           if-no-files-found: ignore
       - name: Preserve generated release audit
-        if: contains(github.event.head_commit.message, '[maintenance]')
+        if: contains(github.event.head_commit.message, '[maintenance]') || contains(github.event.head_commit.message, '[maintenance-refine]')
         uses: actions/upload-artifact@v4
         with:
           name: release-audit-checkpoint
@@ -57,7 +60,7 @@ jobs:
       - name: Discover alternatives without publishing
         run: if [ -f maintenance/state.json ]; then python3 -B -m maintenance; fi
       - name: Preserve maintenance snapshot
-        if: contains(github.event.head_commit.message, '[maintenance]')
+        if: contains(github.event.head_commit.message, '[maintenance]') || contains(github.event.head_commit.message, '[maintenance-refine]')
         uses: actions/upload-artifact@v4
         with:
           name: candidate-maintenance

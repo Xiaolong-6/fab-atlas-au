@@ -3210,6 +3210,77 @@
           "facility"
         ]
       ]
+    },
+    {
+      "id": "norseld-photonics-thin-film-cleanroom:253-19",
+      "facilityId": "norseld-photonics-thin-film-cleanroom",
+      "url": "https://www.defence.gov.au/sites/default/files/2025-04/Australian-Defence-Export-Catalogue-2025-web.pdf#page=94",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "norseld photonics"
+        ],
+        [
+          "optical thin films"
+        ],
+        [
+          "coating chambers"
+        ]
+      ]
+    },
+    {
+      "id": "norseld-photonics-thin-film-cleanroom:253-20",
+      "facilityId": "norseld-photonics-thin-film-cleanroom",
+      "url": "https://amda.com.au/PDF/DSEIUK2023/norseld.pdf#page=1",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "norseld photonics"
+        ],
+        [
+          "optical thin films"
+        ],
+        [
+          "coating chambers"
+        ],
+        [
+          "225 gouger street"
+        ]
+      ]
+    },
+    {
+      "id": "halocell-perovskite-manufacturing:253-21",
+      "facilityId": "halocell-perovskite-manufacturing",
+      "url": "https://www.halocell.energy/about",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "halocell energy"
+        ],
+        [
+          "perovskite pv modules"
+        ],
+        [
+          "roll to roll manufacturing"
+        ]
+      ]
+    },
+    {
+      "id": "centre-for-atomaterials-and-nanomanufacturing:253-22",
+      "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
+      "url": "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "centre for atomaterials and nanomanufacturing"
+        ],
+        [
+          "advanced nanofabrication equipment"
+        ],
+        [
+          "upconversion laser nanofabrication"
+        ]
+      ]
     }
   ]
 }

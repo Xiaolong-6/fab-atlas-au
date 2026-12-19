@@ -142,5 +142,38 @@
     "scope": "documentary",
     "reason": "Australian Computer Society dated coverage of opening, not operational assurance.",
     "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "norseld-photonics-thin-film-cleanroom:253-19",
+    "facilityId": "norseld-photonics-thin-film-cleanroom",
+    "url": "https://www.defence.gov.au/sites/default/files/2025-04/Australian-Defence-Export-Catalogue-2025-web.pdf#page=94",
+    "scope": "documentary",
+    "reason": "2025 Commonwealth Defence Export Catalogue page-specific optical thin-film capability. Historical, not current cleanroom confirmation.",
+    "sourceDiscovery": "Manually inspected indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "norseld-photonics-thin-film-cleanroom:253-20",
+    "facilityId": "norseld-photonics-thin-film-cleanroom",
+    "url": "https://amda.com.au/PDF/DSEIUK2023/norseld.pdf#page=1",
+    "scope": "documentary",
+    "reason": "Company capability sheet published by AMDA for the 2023 Australia Pavilion; exact location and coating equipment, no current cleanroom status.",
+    "sourceDiscovery": "Manually inspected indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "halocell-perovskite-manufacturing:253-21",
+    "facilityId": "halocell-perovskite-manufacturing",
+    "url": "https://www.halocell.energy/about",
+    "scope": "documentary",
+    "reason": "Current operator company description of roll-to-roll PV capability; exact Wagga production site not stated. Independent current canonical page, not a bypass of a denial.",
+    "sourceDiscovery": "Manually inspected indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "centre-for-atomaterials-and-nanomanufacturing:253-22",
+    "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
+    "url": "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech",
+    "scope": "documentary",
+    "reason": "Actual automatic discovery proposal 6f499b08650ac6b7ebb7 from the first hosted candidate. Independently reviewed RMIT article documents the named centre, research and equipment; does not establish a separate facility or exact room. Narrower rule than the generated proposal. Requires hosted validation.",
+    "sourceDiscovery": "GitHub Bot discovery followed by manual source review",
+    "discoveredByRun": 50501799714
   }
 ]
