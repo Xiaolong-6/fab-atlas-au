@@ -26,6 +26,13 @@ const records=require('./facilities.json')
  const ready=async()=>{await p.waitForSelector('#updates:enabled');await p.waitForSelector('article',{state:'attached'})}
  await p.goto('http://127.0.0.1:8760/')
  await ready()
+ const heading=await p.locator('h1').evaluate(el=>({
+   title:el.textContent,lines:Math.round(el.clientHeight/parseFloat(getComputedStyle(el).lineHeight)),
+   fits:el.scrollWidth<=el.clientWidth && document.documentElement.scrollWidth<=innerWidth
+ }))
+ console.log(width,'heading',heading.lines,'lines',heading.fits)
+ assert.match(heading.title,/Australian Semiconductor Cleanrooms & Micro\/Nanofabrication Facilities/)
+ assert(heading.fits && heading.lines<=(width<801?3:2))
  console.log(width,'initialised')
  await count(records.length)
  assert.equal(await p.locator('.locate').count(),Object.keys(places).length)
