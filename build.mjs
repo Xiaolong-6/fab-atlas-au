@@ -117,19 +117,19 @@ const rawAudit=JSON.parse(readFileSync('audit.json'))
 const latestAudit=rawAudit.runs[0]
 const sourceById=new Map(records.map(d=>[d.id,d]))
 write('source-review.json',JSON.stringify({summary:repairSummary,records:sourceReview},null,2))
-write('source-review.csv',csv(sourceReview.map(r=>({...r,affectedFacilityIds:r.affectedFacilityIds.join(' | '),alternatives:r.alternatives.map(a=>a.url+' ['+a.mode+'] '+a.scope).join(' | '),activeReplacementUrls:r.activeReplacementUrls.join(' | ')}))))
+write('source-review.csv',csv(sourceReview.map(r=>({...r,affectedFacilityIds:r.affectedFacilityIds.join(' | '),relatedFacilityIds:(r.relatedFacilityIds||[]).join(' | '),alternatives:r.alternatives.map(a=>a.url+' ['+a.mode+'] '+a.scope).join(' | '),activeReplacementUrls:r.activeReplacementUrls.join(' | ')}))))
 page('sources/','Source verification · V2.5.1','Source-by-source review of the 55 incomplete V2.5 checks; replacement evidence, remaining limitations and independent automated results.',
   '<h1>Source verification</h1><p>V2.5.1 · 19 December 2026. A dated documentary review of all 55 incomplete V2.5 source checks. Public web retrieval may use cached snapshots, and indexed documents are not live readings.</p>'+
   '<div class="totals"><div><b>'+repairSummary.reviewedSources+'</b>Original failures reviewed</div><div><b>'+repairSummary.replacementOriginalUrls+'</b>Original URLs replaced</div><div><b>'+repairSummary.affectedFacilityRecords+'</b>Facility records reviewed</div><div><b>'+repairSummary.documentedFabGroups+'</b>Fab groups (unchanged)</div></div>'+
   '<p><strong>Automated source check:</strong> '+latestAudit.read+'/'+latestAudit.total+' readable · '+esc(latestAudit.at.slice(0,10))+' '+esc(latestAudit.at.slice(11,16))+' UTC. These totals count successful automated reads only; the review below does not change them.</p>'+
-  '<p>V2.5 baseline: 164/219 readable, 55 incomplete. Replacement does not certify commissioning, independent fab identity, tool availability or live access.</p>'+
+  '<p>V2.5 baseline: 164/219 readable, 55 incomplete. The review retained 39 original sources with relevant body evidence, seven with indexed, alternate or context-only evidence, and replaced nine active URLs. Replacement does not certify commissioning, independent fab identity, tool availability or live access.</p>'+
   '<div class="actions">'+link('../census/','Census →')+link('../source-review.csv','CSV ↓')+link('../source-review.json','JSON ↓')+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/research/v2.5.1','Review dossier ↗')+'</div>'+
   '<h2>Review results</h2>'+
   sourceReview.map(r=>'<details class="box directoryItem"><summary><b>'+r.id+'. '+esc(r.title)+'</b> · '+esc(r.decision)+'</summary><p><strong>V2.5 result:</strong> '+esc(r.baselineResult)+' · <strong>Evidence:</strong> '+esc(r.evidenceMode)+(r.snapshotAge?' · snapshot '+esc(r.snapshotAge):'')+'</p>'+
     '<p>'+esc(r.evidence)+'</p><p>'+link(r.originalUrl,'Original: '+new URL(r.originalUrl).hostname+' ↗')+'</p>'+
     (r.alternatives.length?'<h3>Supporting or replacement evidence</h3>'+r.alternatives.map(a=>'<p>'+link(a.url,new URL(a.url).hostname+' ↗')+' · '+esc(a.mode)+' — '+esc(a.scope)+'</p>').join(''):'')+
     (r.activeReplacementUrls.length?'<div class="actions">'+r.activeReplacementUrls.map((u,i)=>link(u,'Active replacement '+(i+1)+' ↗')).join('')+'</div>':'')+
-    '<div class="actions">'+r.affectedFacilityIds.map(id=>link('../facilities/'+id+'/',sourceById.get(id)?.name||id)).join('')+'</div><small>'+esc(r.countEffect)+'</small></details>').join('')
+    '<div class="actions">'+[...new Set([...r.affectedFacilityIds,...(r.relatedFacilityIds||[])])].map(id=>link('../facilities/'+id+'/',sourceById.get(id)?.name||id)).join('')+'</div><small>'+esc(r.countEffect)+'</small></details>').join('')
 )
 page('guide/','User guide','Find fabrication tools, check specifications and access, compare facilities and download evidence.',readFileSync('docs/guide.html','utf8'))
 const title='Australian Semiconductor Cleanrooms & Micro/Nanofabrication Facilities'

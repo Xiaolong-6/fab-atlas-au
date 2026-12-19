@@ -153,13 +153,16 @@
   },
   {
     "facilityId": "halocell-perovskite-line-upgrade",
-    "sourceReviewIds": [],
+    "sourceReviewIds": [
+      18
+    ],
     "classificationBefore": "Project",
     "classificationAfter": "Project",
     "countGroup": null,
     "counted": false,
     "rationale": "Federal grant recipient register confirms an upgrade of Halocell’s existing Wagga Wagga facility. Commissioning and actual annual output not established. Excluded as project.",
-    "dataChanged": true
+    "dataChanged": true,
+    "relationship": "Linked upgrade project, not an original failed-primary citation"
   },
   {
     "facilityId": "halocell-perovskite-manufacturing",

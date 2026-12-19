@@ -38,5 +38,18 @@
     "CSIRO Lindfield current operator and tool inventory",
     "QCIP direct accessibility, indexed paper and repository records",
     "Other unresolved classifications and physical overlaps retained from V2.5"
-  ]
+  ],
+  "activeSourceUrls": 223,
+  "newSourceUrls": 13,
+  "retainedOriginalSourceUrls": 210,
+  "releaseAudit": {
+    "at": "2026-12-19T13:32:08+00:00",
+    "read": 170,
+    "total": 223,
+    "retiredOriginalFailures": 9,
+    "retainedOriginalFailuresStillIncomplete": 46,
+    "newIncomplete": 7,
+    "newReadable": 6,
+    "previouslyReadableNowIncomplete": 0
+  }
 }

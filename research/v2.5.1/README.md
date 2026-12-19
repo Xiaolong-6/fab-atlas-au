@@ -26,7 +26,7 @@ Review date: **19 December 2026**. Baseline: V2.5 release commit `efeca6a8fe80f1
 
 ## Outcomes
 
-Original URL retrieval: 42 returned document text (including older snapshots; two subsequently failed when reopened), two returned branded not-found pages, two returned redirects, eight were inaccessible, and one returned an access challenge. Of 55, 39 are retained with relevant original body evidence; seven are retained with alternate, indexed or context-only evidence; nine are replaced. All 55 decisions are documented; this does not assert 55 original links are live or that every underlying detail is resolved.
+Original URL retrieval: 42 returned document text (including older snapshots; two subsequently failed when reopened), two returned branded not-found pages, two returned redirects, eight were inaccessible, and one returned an access challenge. Of 55, 39 are retained with relevant original body evidence; seven are retained with alternate, indexed or context-only evidence; nine are replaced. All 55 decisions are documented; this does not assert 55 original links are live or that every underlying detail is resolved. Active primary citations increase from 219 to 223 unique URLs: nine retired and thirteen added or promoted from previously separate address sources. This is citation maintenance, not a count increase in fabs.
 
 Key corrections:
 
@@ -49,3 +49,7 @@ The public [source verification page](https://xiaolong-6.github.io/fab-atlas-au/
 ## Organisation marks
 
 [Brand review](verification/brand-review.json): reused the existing HC and MU keys for the new Halocell and Monash records and added seven missing operator/parent-domain marks (WearOptimo, Modular Photonics, Hendon, Neo-Bionica, Innofocus, Finisar/Coherent and the National Measurement Institute's host department). Four were retrieved from official site origins; three are visually inspected public domain-favicon cache results. The QSi hosting icon remains intentionally excluded. These marks identify organisations, not necessarily facility-specific logos.
+
+## Hosted re-check
+
+[Fresh automated audit](verification/hosted-audit.json) · [Browser checks](verification/browser-checks.json). The GitHub workflow checked 223 active unique URLs on 19 December at 13:32 UTC: **170 readable, 53 incomplete**. All 164 formerly readable URLs remain readable. Nine original failures were retired with documented replacement evidence; the other 46 still have automated access/parser failures, and seven new primary sources are not automatically readable (including the visually inspected current campus map with no extractable text). Six of thirteen newly monitored sources are readable. The manual review is not an increase to the automated pass total. The exact full run is in the root `audit.json`, with previous runs retained. A revised source URL and independently corroborated evidence do not guarantee automated access.

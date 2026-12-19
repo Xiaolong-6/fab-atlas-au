@@ -1,0 +1,21 @@
+{
+  "commit": "4f74d9f09a9fdf36c6417e436ee539f9dbe8b5ba",
+  "workflowRun": "https://github.com/Xiaolong-6/fab-atlas-au/actions/runs/50493666085",
+  "checked": "2026-12-19",
+  "pythonTests": 24,
+  "nodeTests": 10,
+  "browserWidths": [1440, 1366, 1120, 768, 390, 360],
+  "conclusion": "success",
+  "jobs": [
+    {"id": 155801636210, "widths": [1440, 1366], "result": "success"},
+    {"id": 155801636330, "widths": [1120, 768], "result": "success"},
+    {"id": 155801636400, "widths": [390, 360], "result": "success"}
+  ],
+  "coverage": [
+    "Permanent IDs, search and data consistency",
+    "Existing desktop and mobile map / explorer regression",
+    "Census count and source verification cross-link",
+    "55 source review details, CSV export and first open panel with no overflow",
+    "Decoded image for all nine repaired facility marks"
+  ]
+}

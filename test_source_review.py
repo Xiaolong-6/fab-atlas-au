@@ -59,6 +59,11 @@ class SourceRepairTest(unittest.TestCase):
         self.assertEqual(s['decisions'],dict(Counter(x['decision'] for x in r)))
         self.assertEqual(s['replacementOriginalUrls'],sum(bool(x['activeReplacementUrls']) for x in r))
         self.assertEqual(s['baselineAffectedFacilityRecords'],len({i for x in r for i in x['affectedFacilityIds']}))
+        active={u for d in read('facilities.json') for u in d['sources']}
+        base=set(read(R/'baseline.json')['results'])
+        self.assertEqual(s['activeSourceUrls'],len(active))
+        self.assertEqual(s['newSourceUrls'],len(active-base))
+        self.assertEqual(s['retainedOriginalSourceUrls'],len(active&base))
     def test_brand_registry_covers_all_records(self):
         brands=read('brands.json')
         for r in read('facilities.json'):

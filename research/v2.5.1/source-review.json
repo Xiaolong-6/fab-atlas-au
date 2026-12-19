@@ -340,7 +340,10 @@
       "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients"
     ],
     "countEffect": "No change to V2.5 count or grouping",
-    "title": "Halocell grant announcement"
+    "title": "Halocell grant announcement",
+    "relatedFacilityIds": [
+      "halocell-perovskite-line-upgrade"
+    ]
   },
   {
     "id": 19,
@@ -1149,9 +1152,9 @@
     "retrieved": "2026-12-19",
     "originalRetrieval": "unavailable",
     "snapshotAge": null,
-    "evidenceMode": "partial; historical plan not retrieved",
+    "evidenceMode": "historical index description; current room unresolved",
     "decision": "Replace · partial historical recovery",
-    "evidence": "Legacy UniSA masterplan (page 131) returned HTTP 404. Current campus map and current laser-lab description provide campus and process context, but no current room/floorplan association. Remove active Building Q assertion and downgrade the location to campus; keep unresolved historical room claim in ledger.",
+    "evidence": "Legacy UniSA masterplan (page 131) returned HTTP 404. Targeted public index describes a historical Building Q level-1 floorplan containing laser labs, but the original visual document could not be opened and the index does not associate those rooms with the current specific LPPDL operation. Current campus map and current laser-lab description provide campus and process context, not a current room/floorplan association. Remove active Building Q assertion; maintain campus-level location and count. The historic plan remains separately traceable here.",
     "alternatives": [
       {
         "url": "https://adelaide.edu.au/content/dam/adelaideuniversity/documents/life-at-adelaide/pdfs/mawson-lakes-campus-map.pdf",

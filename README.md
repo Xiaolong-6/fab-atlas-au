@@ -6,7 +6,7 @@ Find Australian semiconductor cleanrooms, micro/nanofabrication facilities, char
 
 ## V2.5.1
 
-[Source repair dossier](research/v2.5.1/README.md) · [Source verification page](https://xiaolong-6.github.io/fab-atlas-au/sources/). All 55 incomplete V2.5 checks were individually reviewed; nine original links were replaced or migrated. The automated reader's results remain separate from indexed or manually retrieved evidence. The physical fab group tally is unchanged. Current source evidence is overlaid on the archived V2.5 census.
+[Source repair dossier](research/v2.5.1/README.md) · [Source verification page](https://xiaolong-6.github.io/fab-atlas-au/sources/). All 55 incomplete V2.5 checks were individually reviewed; nine original links were replaced or migrated. The release re-check read 170/223 primary URLs (53 incomplete), compared with 164/219 in V2.5. Automated results remain separate from indexed or manually retrieved evidence. The physical fab group tally is unchanged. Current source evidence is overlaid on the archived V2.5 census.
 
 ## V2.5
 

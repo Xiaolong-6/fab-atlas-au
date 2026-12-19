@@ -8,7 +8,8 @@ Developed on `v2.5.1-source-repair`. [Source repair dossier](../research/v2.5.1/
 
 - Replaced Halocell obsolete news links, redundant QUT repository citation, weak La Trobe contact, conflicting Victorian press URL, canonical Deakin redirect and legacy Adelaide document/maps.
 - Cross-checked Lindfield property transfer, UWA Helios instrument, Finisar manufacturing, QCIP scope and ARC 3D nanofabrication grant. Qualified unconfirmed historical tools, exact rooms and project location.
-- Addressed brand-key mismatches and reviewed missing organisation marks.
+- Addressed two brand-key mismatches and added seven reviewed operator/parent marks.
+- Release re-check: 170/223 primary sources readable (53 incomplete), compared with 164/219 (55 incomplete). No previously readable URL regressed; retained original access limitations remain transparent.
 - All permanent facility IDs, stages and census count group classifications preserved (89 records; 44 provisional fab groups).
 
 ## V2.5 — 19 December 2026
