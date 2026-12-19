@@ -17,8 +17,9 @@ function initAtlas(){
     $('atlas').textContent='Interactive map unavailable. Open Google Maps from a facility’s details.'
     return
   }
-  atlas=L.map('atlas',{minZoom:3,maxZoom:19,zoomSnap:0.25,scrollWheelZoom:false,zoomControl:false,worldCopyJump:true})
-  L.control.zoom({position:'topright'}).addTo(atlas)
+  atlas=L.map('atlas',{minZoom:2.5,maxZoom:19,zoomSnap:0.25,scrollWheelZoom:false,zoomControl:false,worldCopyJump:true})
+  $('zoomIn').onclick=()=>atlas.zoomIn()
+  $('zoomOut').onclick=()=>atlas.zoomOut()
   const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
   })
@@ -101,7 +102,7 @@ function openGroup(ids){
     if(id!==undefined)showFacility(+id)
     if(e.target.matches('.filterCity')){$('city').value=city;atlas.closePopup();render()}
   }
-  L.popup({maxWidth:270,minWidth:190,maxHeight:Math.max(145,atlas.getSize().y-125),autoPanPadding:[22,30]})
+  L.popup({maxWidth:Math.min(270,atlas.getSize().x-84),minWidth:170,maxHeight:Math.max(145,atlas.getSize().y-125),autoPanPadding:[22,30]})
     .setLatLng(placeOf(facilities[ids[0]]).coords).setContent(box).openOn(atlas)
 }
 function locate(i){
