@@ -50,7 +50,7 @@ details{margin-top:16px;border:1px solid #dfe8eb;border-radius:10px;padding:12px
 #mapPanel.expanded #overview,#mapPanel.expanded #streetWrap{height:100%;max-height:none}
 #mapPanel.expanded #overview{position:absolute;inset:0}
 #mapPanel.expanded .map{min-height:0}
-#overview .city{pointer-events:bounding-box}
+#overview .city text{pointer-events:all}
 #overview .city[aria-pressed=true] circle{fill:#133b55;stroke:#21cfb7;stroke-width:4}
 #overview .city text{font-size:14px}
 @media(max-width:800px){#overview{max-height:390px}.viewTabs{margin:0 10px 9px}}
@@ -73,4 +73,4 @@ details{margin-top:16px;border:1px solid #dfe8eb;border-radius:10px;padding:12px
 <span id=emptyMap hidden></span><span id=tileNote hidden>Street tiles unavailable · Google Maps links still work</span></div></div>
 <div class="flex legend"><span id=cityLegend>Choose a city to filter</span><span><i></i>Site</span><span><i class=campus></i>Campus</span><span><i class=contact></i>Contact only</span><span><i class=area></i>Area</span><button class=push id=about>About the data</button></div>
 </aside></section></main>
-<dialog id=modal></dialog><script src="data.js?v=10"></script><script src="assets/leaflet/leaflet.js"></script><script src="locations.js?v=12"></script><script src="map.js?v=12"></script><script src="app.js?v=12"></script></html>
+<dialog id=modal></dialog><script src="data.js?v=10"></script><script src="assets/leaflet/leaflet.js"></script><script src="locations.js?v=13"></script><script src="map.js?v=13"></script><script src="app.js?v=13"></script></html>
