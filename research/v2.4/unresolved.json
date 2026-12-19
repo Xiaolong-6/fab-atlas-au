@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T07:00:26+00:00",
+  "status": "Baseline only; V2.4 research not yet started",
+  "items": [
+    {
+      "type": "Existing facility review",
+      "count": 67,
+      "status": "Pending",
+      "facilityIds": [
+        "anff-south-australia-mawson-lakes",
+        "queensland-microtechnology-facility",
+        "microelectronics-research-group",
+        "flinders-university-cleanroom",
+        "optofab-adelaide",
+        "anff-queensland-st-lucia",
+        "anff-queensland-long-pocket",
+        "central-analytical-research-facility",
+        "silanna-uv-led-facility",
+        "focused-ion-beam-facility",
+        "spectroscopy-and-surface-science-research-facility",
+        "anff-act",
+        "sydney-nano-foundry",
+        "anff-nsw-unsw",
+        "epiblu-foundry",
+        "centre-for-accelerator-science-sirius-and-antares",
+        "melbourne-centre-for-nanofabrication",
+        "micronano-research-facility",
+        "printed-photovoltaics-facility",
+        "quantum-diamond-foundry",
+        "queensland-photon-detector-characterisation-facility",
+        "queensland-advanced-photonics-packaging-centre",
+        "national-advanced-photonics-facility",
+        "quantum-cryo-lab",
+        "anff-nsw-uts",
+        "optofab-macquarie",
+        "optofab-anu",
+        "anff-materials-newcastle",
+        "anff-materials-wollongong",
+        "materials-characterisation-and-fabrication-platform",
+        "institute-for-frontier-materials",
+        "centre-for-materials-and-surface-science",
+        "biointerface-engineering-hub-and-nano-lab",
+        "biomedical-materials-translational-facility",
+        "monash-centre-for-electron-microscopy",
+        "norseld-photonics-thin-film-cleanroom",
+        "silanna-picofab",
+        "psiquantum-asia-pacific-test-validation-lab",
+        "sqc-silicon-quantum-chip-manufacturing",
+        "diraq-commercial-quantum-laboratory",
+        "sundrive-solar-pilot-production-facility",
+        "finisar-australia-wavelength-management",
+        "schott-minifab-microfluidics",
+        "quoba-systems-laser-micromachining",
+        "centre-for-quantum-materials-and-quantum-technologies",
+        "adelaide-microscopy",
+        "cmca-fib-nanofabrication",
+        "cope-device-fabrication-cleanroom",
+        "cmm-electron-beam-lithography-cleanroom",
+        "electronic-materials-engineering",
+        "energy-and-resources-institute-thin-films",
+        "across-microfluidic-chip-fabrication",
+        "opal-silicon-irradiation-service",
+        "quantum-device-packaging-laboratory",
+        "thin-film-coating-technologies",
+        "nanometrology-laboratory",
+        "hiaf-space-irradiation-beamline",
+        "discovery-to-device-d2d",
+        "solar-industrial-research-facility-sirf-and-spree-labs",
+        "micro-nanomechatronic-systems-lab",
+        "microstructural-analysis-unit",
+        "solar-cell-and-mini-module-laboratories",
+        "ion-implantation-lab-iilab",
+        "renewable-energy-laboratory",
+        "3d-laser-fabrication-laboratories",
+        "school-of-physics-cleanrooms",
+        "centre-for-atomaterials-and-nanomanufacturing"
+      ]
+    },
+    {
+      "type": "Existing facilities without technical specifications",
+      "count": 44,
+      "status": "Pending",
+      "facilityIds": [
+        "flinders-university-cleanroom",
+        "silanna-uv-led-facility",
+        "spectroscopy-and-surface-science-research-facility",
+        "anff-act",
+        "epiblu-foundry",
+        "centre-for-accelerator-science-sirius-and-antares",
+        "micronano-research-facility",
+        "printed-photovoltaics-facility",
+        "quantum-diamond-foundry",
+        "queensland-photon-detector-characterisation-facility",
+        "queensland-advanced-photonics-packaging-centre",
+        "quantum-cryo-lab",
+        "anff-nsw-uts",
+        "optofab-macquarie",
+        "optofab-anu",
+        "anff-materials-newcastle",
+        "anff-materials-wollongong",
+        "materials-characterisation-and-fabrication-platform",
+        "institute-for-frontier-materials",
+        "centre-for-materials-and-surface-science",
+        "monash-centre-for-electron-microscopy",
+        "norseld-photonics-thin-film-cleanroom",
+        "silanna-picofab",
+        "psiquantum-asia-pacific-test-validation-lab",
+        "sqc-silicon-quantum-chip-manufacturing",
+        "diraq-commercial-quantum-laboratory",
+        "sundrive-solar-pilot-production-facility",
+        "finisar-australia-wavelength-management",
+        "schott-minifab-microfluidics",
+        "quoba-systems-laser-micromachining",
+        "adelaide-microscopy",
+        "electronic-materials-engineering",
+        "energy-and-resources-institute-thin-films",
+        "across-microfluidic-chip-fabrication",
+        "quantum-device-packaging-laboratory",
+        "thin-film-coating-technologies",
+        "nanometrology-laboratory",
+        "hiaf-space-irradiation-beamline",
+        "discovery-to-device-d2d",
+        "microstructural-analysis-unit",
+        "solar-cell-and-mini-module-laboratories",
+        "renewable-energy-laboratory",
+        "school-of-physics-cleanrooms",
+        "centre-for-atomaterials-and-nanomanufacturing"
+      ]
+    },
+    {
+      "type": "Existing facilities with specifications requiring re-audit",
+      "count": 23,
+      "status": "Pending",
+      "facilityIds": [
+        "anff-south-australia-mawson-lakes",
+        "queensland-microtechnology-facility",
+        "microelectronics-research-group",
+        "optofab-adelaide",
+        "anff-queensland-st-lucia",
+        "anff-queensland-long-pocket",
+        "central-analytical-research-facility",
+        "focused-ion-beam-facility",
+        "sydney-nano-foundry",
+        "anff-nsw-unsw",
+        "melbourne-centre-for-nanofabrication",
+        "national-advanced-photonics-facility",
+        "biointerface-engineering-hub-and-nano-lab",
+        "biomedical-materials-translational-facility",
+        "centre-for-quantum-materials-and-quantum-technologies",
+        "cmca-fib-nanofabrication",
+        "cope-device-fabrication-cleanroom",
+        "cmm-electron-beam-lithography-cleanroom",
+        "opal-silicon-irradiation-service",
+        "solar-industrial-research-facility-sirf-and-spree-labs",
+        "micro-nanomechatronic-systems-lab",
+        "ion-implantation-lab-iilab",
+        "3d-laser-fabrication-laboratories"
+      ]
+    },
+    {
+      "type": "Project status review",
+      "count": 11,
+      "status": "Pending",
+      "facilityIds": [
+        "amrf-semiconductor-advanced-packaging-facility",
+        "qsi-fab-1-sovereign-semiconductor-manufacturing-facility",
+        "halocell-perovskite-line-upgrade",
+        "3d-nanofabrication-facility",
+        "silex-quantum-silicon-production-plant",
+        "nomad-atomics-sovereign-manufacturing-facility",
+        "psiquantum-moreton-bay-central",
+        "syenta-semiconductor-cleanroom",
+        "bright-nanoprobe-beamline-nano",
+        "kardinia-energy-printed-solar-pilot",
+        "advanced-prototype-packaging-facility-appf"
+      ]
+    },
+    {
+      "type": "ANFF institutional hub review",
+      "count": 22,
+      "status": "Pending",
+      "hubIds": [
+        "ACT:Australian National University",
+        "Materials:University of Newcastle",
+        "Materials:University of Wollongong",
+        "NSW:UNSW Sydney",
+        "NSW:University of Sydney",
+        "NSW:University of Technology Sydney",
+        "OptoFab:Adelaide University",
+        "OptoFab:Australian National University",
+        "OptoFab:Macquarie University",
+        "OptoFab:University of Sydney",
+        "QLD:Griffith University",
+        "QLD:University of Queensland",
+        "SA:Adelaide University",
+        "SA:Flinders University",
+        "VIC:CSIRO",
+        "VIC:Deakin University",
+        "VIC:La Trobe University",
+        "VIC:MCN · Monash University",
+        "VIC:RMIT University",
+        "VIC:Swinburne University of Technology",
+        "VIC:University of Melbourne",
+        "WA:University of Western Australia"
+      ]
+    },
+    {
+      "type": "Official source audit failures",
+      "count": 32,
+      "status": "Needs review",
+      "sources": [
+        {
+          "url": "https://buy.nsw.gov.au/supplier/profile/12462134",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "finisar-australia-wavelength-management"
+          ]
+        },
+        {
+          "url": "https://dbis.vic.gov.au/news-and-articles/quantum-sensing-company-nomad-atomics-expands-in-victoria",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "nomad-atomics-sovereign-manufacturing-facility"
+          ]
+        },
+        {
+          "url": "https://eng.unimelb.edu.au/nanomaterials/access",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "materials-characterisation-and-fabrication-platform"
+          ]
+        },
+        {
+          "url": "https://physics.unimelb.edu.au/research/facilities-and-services",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "school-of-physics-cleanrooms"
+          ]
+        },
+        {
+          "url": "https://research-repository.uwa.edu.au/en/equipments/electron-microscopy-fei-helios-fib-sem/",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "cmca-fib-nanofabrication"
+          ]
+        },
+        {
+          "url": "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "quantum-device-packaging-laboratory"
+          ]
+        },
+        {
+          "url": "https://researchportalplus.anu.edu.au/en/projects/3d-nanofabrication-facility/",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "3d-nanofabrication-facility"
+          ]
+        },
+        {
+          "url": "https://sasic.sa.gov.au/space-ecosystem/industry-directory/norseld-photonics/",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "norseld-photonics-thin-film-cleanroom"
+          ]
+        },
+        {
+          "url": "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "national-advanced-photonics-facility",
+            "quantum-cryo-lab",
+            "queensland-advanced-photonics-packaging-centre",
+            "queensland-microtechnology-facility",
+            "queensland-photon-detector-characterisation-facility"
+          ]
+        },
+        {
+          "url": "https://www.adelaide.edu.au/ipas/system/files/media/documents/2020-06/IPAS%20Annual%20Report%202019.pdf#page=31",
+          "result": "non-PDF response",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "silanna-picofab"
+          ]
+        },
+        {
+          "url": "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "advanced-prototype-packaging-facility-appf"
+          ]
+        },
+        {
+          "url": "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "printed-photovoltaics-facility"
+          ]
+        },
+        {
+          "url": "https://www.csiro.au/en/news/all/news/2026/september/qapp-facility-launch",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "queensland-advanced-photonics-packaging-centre"
+          ]
+        },
+        {
+          "url": "https://www.csiro.au/en/research/health-medical/biomedical/BMTF",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "biomedical-materials-translational-facility"
+          ]
+        },
+        {
+          "url": "https://www.csiro.au/en/research/production/materials/thin-film-coating-technologies",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "thin-film-coating-technologies"
+          ]
+        },
+        {
+          "url": "https://www.deakin.edu.au/ifm",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "institute-for-frontier-materials"
+          ]
+        },
+        {
+          "url": "https://www.industry.gov.au/national-measurement-institute/about-us/locations",
+          "result": "ERR_HTTP2_PROTOCOL_ERROR",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "nanometrology-laboratory"
+          ]
+        },
+        {
+          "url": "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services",
+          "result": "ERR_HTTP2_PROTOCOL_ERROR",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "nanometrology-laboratory"
+          ]
+        },
+        {
+          "url": "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services/nanometrology-equipment",
+          "result": "ERR_HTTP2_PROTOCOL_ERROR",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "nanometrology-laboratory"
+          ]
+        },
+        {
+          "url": "https://www.industry.gov.au/news/69-million-manufacturing-printed-solar-and-semiconductor-packaging-tool",
+          "result": "ERR_HTTP2_PROTOCOL_ERROR",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "kardinia-energy-printed-solar-pilot"
+          ]
+        },
+        {
+          "url": "https://www.industry.gov.au/sites/default/files/aip/2026-03/sovereign-semiconductor-manufacturing-facility-aipp-summary.pdf",
+          "result": "TimeoutError",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "qsi-fab-1-sovereign-semiconductor-manufacturing-facility"
+          ]
+        },
+        {
+          "url": "https://www.jcu.edu.au/college-of-science-and-engineering/CSE-Research/engineering-research/electrical-and-electronic",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "electronic-materials-engineering"
+          ]
+        },
+        {
+          "url": "https://www.latrobe.edu.au/research/centres/surface/analytical-services",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "centre-for-materials-and-surface-science"
+          ]
+        },
+        {
+          "url": "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "renewable-energy-laboratory"
+          ]
+        },
+        {
+          "url": "https://www.monash.edu/researchinfrastructure/mcem/access",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "monash-centre-for-electron-microscopy"
+          ]
+        },
+        {
+          "url": "https://www.monash.edu/researchinfrastructure/mcem/facilities",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "monash-centre-for-electron-microscopy"
+          ]
+        },
+        {
+          "url": "https://www.newcastle.edu.au/__data/assets/pdf_file/0009/712278/Equipment-List-with-photos-1.pdf",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "anff-materials-newcastle"
+          ]
+        },
+        {
+          "url": "https://www.newcastle.edu.au/research/centre/anff",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "anff-materials-newcastle"
+          ]
+        },
+        {
+          "url": "https://www.nzea.gov.au/new-manufacturing-facility-coming-hunter",
+          "result": "ERR_HTTP2_PROTOCOL_ERROR",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "kardinia-energy-printed-solar-pilot"
+          ]
+        },
+        {
+          "url": "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "central-analytical-research-facility"
+          ]
+        },
+        {
+          "url": "https://www.utas.edu.au/across/about",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "across-microfluidic-chip-fabrication"
+          ]
+        },
+        {
+          "url": "https://www.utas.edu.au/across/resources",
+          "result": "HTTP 403",
+          "checked": "2026-12-18T16:29:03+00:00",
+          "facilityIds": [
+            "across-microfluidic-chip-fabrication"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Official sources not included in automated audit",
+      "count": 6,
+      "status": "Needs review",
+      "sources": [
+        {
+          "url": "https://anff-qld.org.au/facilities/device-testing/",
+          "facilityIds": [
+            "anff-queensland-st-lucia",
+            "cope-device-fabrication-cleanroom"
+          ]
+        },
+        {
+          "url": "https://anff-qld.org.au/facilities/etching/",
+          "facilityIds": [
+            "anff-queensland-st-lucia",
+            "queensland-microtechnology-facility"
+          ]
+        },
+        {
+          "url": "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl",
+          "facilityIds": [
+            "cmm-electron-beam-lithography-cleanroom"
+          ]
+        },
+        {
+          "url": "https://www.anff-sa.com/Instruments/deep-reactive-ion-etcher-%28drie%29",
+          "facilityIds": [
+            "anff-south-australia-mawson-lakes"
+          ]
+        },
+        {
+          "url": "https://www.anff-sa.com/Instruments/mask-aligner",
+          "facilityIds": [
+            "anff-south-australia-mawson-lakes"
+          ]
+        },
+        {
+          "url": "https://www.swinburne.edu.au/research/facilities-equipment/anff-vic-biointerface-engineering-hub/",
+          "facilityIds": [
+            "biointerface-engineering-hub-and-nano-lab"
+          ]
+        }
+      ]
+    }
+  ]
+}

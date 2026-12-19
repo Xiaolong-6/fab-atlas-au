@@ -81,6 +81,25 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(log['a']['used'],'macos')
 
 class DirectoryTest(unittest.TestCase):
+    def test_v24_baseline_register(self):
+        from pathlib import Path
+        import json
+        root=Path('research/v2.4')
+        baseline=json.loads((root/'baseline.json').read_text())
+        facilities=json.loads((root/'facility-review.json').read_text())
+        hubs=json.loads((root/'hub-review.json').read_text())
+        unresolved=json.loads((root/'unresolved.json').read_text())
+        self.assertEqual(baseline['baselineCommit'],'40cdcf6095fe16161a5443bf99471860ce0072ef')
+        self.assertEqual(baseline['counts']['records'],78)
+        self.assertEqual(baseline['counts']['existingFacilities'],67)
+        self.assertEqual(baseline['counts']['projects'],11)
+        self.assertEqual(baseline['counts']['anffInstitutionalHubs'],22)
+        self.assertEqual(len(facilities),78)
+        self.assertEqual(len(hubs),22)
+        self.assertTrue(all(r['reviewStatus']=='Pending' for r in facilities))
+        self.assertTrue(all(h['status']=='Pending' for h in hubs))
+        self.assertEqual(unresolved['status'],'Baseline only; V2.4 research not yet started')
+
     def test_ui_icon_and_node_filter(self):
         from pathlib import Path
         app=Path('app.js').read_text()
