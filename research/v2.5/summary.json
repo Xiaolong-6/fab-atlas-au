@@ -1,0 +1,32 @@
+{
+  "baselineCommit": "c5950840d6e3ad7e5d1a6b63d76538b1dae0820d",
+  "baselineDirectoryRecords": 78,
+  "newExistingFacilityRecords": 5,
+  "candidateDirectoryRecords": 83,
+  "classes": {
+    "Materials/related": 2,
+    "Packaging/assembly": 3,
+    "Process service": 12,
+    "Project": 11,
+    "Semiconductor/general fab": 17,
+    "Shared/possible duplicate": 4,
+    "Specialised device fab": 20,
+    "Test/characterisation": 7,
+    "Unresolved": 7
+  },
+  "documentedFabGroups": 37,
+  "byCity": {
+    "Adelaide": 4,
+    "Brisbane": 7,
+    "Canberra": 2,
+    "Darwin": 1,
+    "Hobart": 1,
+    "Melbourne": 10,
+    "Newcastle": 1,
+    "Perth": 1,
+    "Sydney": 8,
+    "Wagga Wagga": 1,
+    "Wollongong": 1
+  },
+  "state": "Preliminary documentary review; no claim of exhaustive coverage or physical cleanroom count"
+}

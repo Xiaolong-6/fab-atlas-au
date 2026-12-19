@@ -83,6 +83,26 @@ page('equipment/','Equipment and specifications','Browse equipment records and l
   '<div class="actions"><input id="lookup" type="search" placeholder="Search equipment, facility or city" aria-label="Search equipment"><small id="inventoryCount">'+items.length+' entries</small>'+link('../equipment.csv','CSV ↓')+link('../equipment.json','JSON ↓')+'</div>'+
   items.sort((a,b)=>a.instrument.localeCompare(b.instrument)).map(t=>'<div class="box directoryItem"><small>'+esc(t.category)+' · '+esc(t.city)+' · '+esc(t.reviewed)+'</small><h2>'+esc(t.instrument)+'</h2><p>'+esc(t.description)+'</p>'+link('../facilities/'+t.facilityId+'/',t.facility)+(t.evidence==='Direct source'?t.sources.map((url,i)=>link(url,'Source '+(i+1)+' ↗')).join(' '):'')+'</div>').join('')+
   '<script type="module" src="../inventory.js"></script>')
+const censusRows=JSON.parse(readFileSync('research/v2.5/census-review.json'))
+const censusSummary=JSON.parse(readFileSync('research/v2.5/summary.json'))
+const censusGroups=new Map()
+for(const r of censusRows){
+  const k=r.classification
+  if(!censusGroups.has(k))censusGroups.set(k,[])
+  censusGroups.get(k).push(r)
+}
+const countedGroups=censusRows.filter(r=>r.countsTowardDocumentedFab)
+if(countedGroups.length!==censusSummary.documentedFabGroups||censusRows.length!==records.length)throw Error('Census summary out of sync')
+write('census.json',JSON.stringify({summary:censusSummary,records:censusRows},null,2))
+write('census.csv',csv(censusRows.map(r=>({...r,evidenceUrls:r.evidenceUrls.join(' | ')}))))
+page('census/','Australian fab census','Documentary census of Australian fabrication facility groups, including the counting method, evidence and unresolved identities.',
+  '<h1>Australian fab census</h1><p class="hint">Preliminary documentary review · 19 December 2026. Counts represent documented facility groups. The census is incomplete and is not a count of physical cleanrooms or all Australian fabs.</p>'+
+  '<div class="totals"><div><b>'+censusSummary.documentedFabGroups+'</b>Documented fab groups</div><div><b>'+censusSummary.classes['Semiconductor/general fab']+'</b>Semiconductor / general</div><div><b>'+censusSummary.classes['Specialised device fab']+'</b>Specialised device</div><div><b>'+censusSummary.classes.Project+'</b>Projects</div></div>'+
+  '<p>Shared or potentially overlapping records count once pending room or equipment evidence. Process services, packaging, testing, materials and unresolved records are listed separately. One facility group may contain multiple cleanrooms.</p>'+
+  '<div class="actions">'+link('../census.csv','Census CSV ↓')+link('../census.json','Census JSON ↓')+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/v2.5-national-fab-census/research/v2.5','Review and method ↗')+'</div>'+
+  '<h2>Documented groups by city</h2><div class="tags">'+Object.entries(censusSummary.byCity).map(([city,n])=>'<span>'+esc(city)+' · '+n+'</span>').join('')+'</div>'+
+  [...censusGroups].sort(([a],[b])=>a.localeCompare(b)).map(([label,rows])=>'<details class="box directoryItem" '+(rows[0].countsTowardDocumentedFab?'open':'')+'><summary><b>'+esc(label)+'</b> · '+rows.length+'</summary>'+rows.map(r=>'<div class="directoryItem"><a href="../facilities/'+esc(r.facilityId)+'/">'+esc(r.name)+'</a><small>'+esc(r.city)+'</small><p>'+esc(r.rationale)+'</p><div class="actions">'+(r.countGroup&&r.countGroup!==r.facilityId?link('../facilities/'+r.countGroup+'/','Related facility group'):'')+r.evidenceUrls.map((u,i)=>link(u,'Source '+(i+1)+' ↗')).join('')+'</div></div>').join('')+'</details>').join('')
+)
 page('guide/','User guide','Find fabrication tools, check specifications and access, compare facilities and download evidence.',readFileSync('docs/guide.html','utf8'))
 const title='Australian Semiconductor Cleanrooms & Micro/Nanofabrication Facilities'
 const description='Explore Australian fabrication, optical and electrical characterisation, external access and planned projects.'

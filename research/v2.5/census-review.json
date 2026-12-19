@@ -1,0 +1,1331 @@
+[
+  {
+    "facilityId": "anff-south-australia-mawson-lakes",
+    "name": "ANFF South Australia · Mawson Lakes",
+    "city": "Adelaide",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "anff-south-australia-mawson-lakes",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Mawson Lakes ANFF cleanroom cluster; node also covers separate Flinders site.",
+    "evidenceUrls": [
+      "https://www.anff-sa.com/location",
+      "https://www.anff-sa.com/facilities",
+      "https://www.anff-sa.com/instrument-list-contacts"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "queensland-microtechnology-facility",
+    "name": "Queensland Microtechnology Facility",
+    "city": "Brisbane",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "queensland-microtechnology-facility",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Documented Queensland semiconductor processing facility.",
+    "evidenceUrls": [
+      "https://anff-qld.org.au/instrument/",
+      "https://anff-qld.org.au/facilities/lithography/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "microelectronics-research-group",
+    "name": "Microelectronics Research Group",
+    "city": "Perth",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "microelectronics-research-group",
+    "countsTowardDocumentedFab": true,
+    "rationale": "ANFF WA and UWA MRG refer to the same microelectronic cleanroom.",
+    "evidenceUrls": [
+      "https://www.uwa.edu.au/facilities/microelectronic-clean-room",
+      "https://anff.org.au/locations/wa-node/",
+      "https://www.uwa.edu.au/schools/engineering/microelectronics-research-group"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "flinders-university-cleanroom",
+    "name": "Flinders University Cleanroom",
+    "city": "Adelaide",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "flinders-university-cleanroom",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Tonsley cleanroom has a distinct location, separate from Mawson Lakes.",
+    "evidenceUrls": [
+      "https://www.anff-sa.com/location",
+      "https://www.anff-sa.com/facilities",
+      "https://www.anff-sa.com/instrument-list-contacts"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "optofab-adelaide",
+    "name": "OptoFab Adelaide",
+    "city": "Adelaide",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "optofab-adelaide",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Microstructured fibre and optical glass fabrication.",
+    "evidenceUrls": [
+      "https://adelaide.edu.au/research/optofab-adelaide/",
+      "https://adelaide.edu.au/research/optofab-adelaide/our-services/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "anff-queensland-st-lucia",
+    "name": "ANFF Queensland – St Lucia",
+    "city": "Brisbane",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "anff-queensland-st-lucia",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Count AIBN as the principal St Lucia group; cross-listed COPE tools assigned separately by room.",
+    "evidenceUrls": [
+      "https://anff-qld.org.au/facilities/",
+      "https://anff-qld.org.au/instrument/",
+      "https://anff-qld.org.au/facilities/lithography/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "anff-queensland-long-pocket",
+    "name": "ANFF Queensland – Long Pocket",
+    "city": "Brisbane",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "anff-queensland-long-pocket",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Distinct Long Pocket soft-lithography cleanroom.",
+    "evidenceUrls": [
+      "https://anff-qld.org.au/facilities/",
+      "https://anff-qld.org.au/instrument/",
+      "https://anff-qld.org.au/facilities/lithography/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "central-analytical-research-facility",
+    "name": "Central Analytical Research Facility",
+    "city": "Brisbane",
+    "stage": "Existing",
+    "classification": "Process service",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "EBL/FIB patterning provided within analytical infrastructure; dedicated device fab scope unconfirmed.",
+    "evidenceUrls": [
+      "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "silanna-uv-led-facility",
+    "name": "Silanna UV LED Facility",
+    "city": "Brisbane",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "silanna-uv-led-facility",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Local epitaxial wafer and UV LED processing.",
+    "evidenceUrls": [
+      "https://www.ansto.gov.au/media/9687/download?inline=#page=14",
+      "https://silanna.com/silanna-uv/",
+      "https://silanna.com/about-us/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "focused-ion-beam-facility",
+    "name": "Focused Ion Beam Facility",
+    "city": "Perth",
+    "stage": "Existing",
+    "classification": "Process service",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Focused ion beam services include nanoscale fabrication; distinct device fab not established.",
+    "evidenceUrls": [
+      "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/",
+      "https://jdlc.curtin.edu.au/contact/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "spectroscopy-and-surface-science-research-facility",
+    "name": "Spectroscopy and Surface Science Research Facility",
+    "city": "Perth",
+    "stage": "Existing",
+    "classification": "Process service",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Thin-film deposition within spectroscopy/surface science facility.",
+    "evidenceUrls": [
+      "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "anff-act",
+    "name": "ANFF ACT",
+    "city": "Canberra",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "anff-act",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Integrated fabrication at ANU Building 160; count ANFF ACT and OptoFab as one conservative group.",
+    "evidenceUrls": [
+      "https://anff-act.anu.edu.au/HTML/Contact_us.html",
+      "https://anff.org.au/locations/act-node/",
+      "https://anff.org.au/services/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "sydney-nano-foundry",
+    "name": "Sydney Nano Foundry",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "sydney-nano-foundry",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Sydney Nano Foundry, formerly Research and Prototype Foundry; same university facility.",
+    "evidenceUrls": [
+      "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry.html",
+      "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry/our-capabilities.html",
+      "https://anff.org.au/locations/nsw-node/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "anff-nsw-unsw",
+    "name": "ANFF NSW – UNSW",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "anff-nsw-unsw",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Kensington ANFF lithography and deposition complex.",
+    "evidenceUrls": [
+      "https://www.unsw.edu.au/research/fqt/about-us/nanofabrication-facilities",
+      "https://anff.org.au/locations/nsw-node/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "epiblu-foundry",
+    "name": "EpiBlu Foundry",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "epiblu-foundry",
+    "countsTowardDocumentedFab": true,
+    "rationale": "EpiBlu local epitaxy service; US BluGlass fab is not included.",
+    "evidenceUrls": [
+      "https://bluglass.com/foundry-services-by-epiblu/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "centre-for-accelerator-science-sirius-and-antares",
+    "name": "Centre for Accelerator Science · SIRIUS and ANTARES",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Process service",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Accelerator implantation/irradiation service.",
+    "evidenceUrls": [
+      "https://www.ansto.gov.au/facilities/centre-for-accelerator-science/expertise-and-infrastructure/accelerators-and-1",
+      "https://www.ansto.gov.au/facilities/user-access"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "melbourne-centre-for-nanofabrication",
+    "name": "Melbourne Centre for Nanofabrication",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "melbourne-centre-for-nanofabrication",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Clayton MCN shared multi-university fab.",
+    "evidenceUrls": [
+      "https://anff.org.au/locations/vic-node/",
+      "https://anff.org.au/equipment/electron-beam-lithography-ebl/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "micronano-research-facility",
+    "name": "MicroNano Research Facility",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "micronano-research-facility",
+    "countsTowardDocumentedFab": true,
+    "rationale": "RMIT MNRF cleanroom cluster.",
+    "evidenceUrls": [
+      "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities/micronano-research-facility/complete-equipment-list",
+      "https://anff.org.au/locations/vic-node/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "printed-photovoltaics-facility",
+    "name": "Printed Photovoltaics Facility",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "printed-photovoltaics-facility",
+    "countsTowardDocumentedFab": true,
+    "rationale": "CSIRO printed PV pilot facility, distinct from biomedical processing.",
+    "evidenceUrls": [
+      "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "quantum-diamond-foundry",
+    "name": "Quantum Diamond Foundry",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "quantum-diamond-foundry",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Commercial quantum diamond foundry opened at Notting Hill.",
+    "evidenceUrls": [
+      "https://www.premier.vic.gov.au/world-first-lab-grown-diamonds-transform-tech",
+      "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "amrf-semiconductor-advanced-packaging-facility",
+    "name": "AMRF Semiconductor Advanced Packaging Facility",
+    "city": "Sydney",
+    "stage": "Under construction",
+    "classification": "Project",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Advanced packaging project.",
+    "evidenceUrls": [
+      "https://www.amrf.sydney/semiconductor-advanced-packaging-facility-rfi",
+      "https://www.amrf.sydney/explore-our-capabilities/semiconductor-technology"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "qsi-fab-1-sovereign-semiconductor-manufacturing-facility",
+    "name": "QSi Fab 1 · Sovereign Semiconductor Manufacturing Facility",
+    "city": "Toowoomba",
+    "stage": "Planning",
+    "classification": "Project",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Proposed compound semiconductor fab.",
+    "evidenceUrls": [
+      "https://www.industry.gov.au/sites/default/files/aip/2026-03/sovereign-semiconductor-manufacturing-facility-aipp-summary.pdf",
+      "https://www.qld-semi.com/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "halocell-perovskite-line-upgrade",
+    "name": "Halocell · Perovskite line upgrade",
+    "city": "Wagga Wagga",
+    "stage": "Funded upgrade",
+    "classification": "Project",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Expansion of the existing Wagga Wagga operation; not a second operating fab.",
+    "evidenceUrls": [
+      "https://www.halocell.energy/news"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "3d-nanofabrication-facility",
+    "name": "3D Nanofabrication Facility",
+    "city": "Canberra",
+    "stage": "Active project",
+    "classification": "Project",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Research infrastructure project; operating and independent identity need evidence.",
+    "evidenceUrls": [
+      "https://researchportalplus.anu.edu.au/en/projects/3d-nanofabrication-facility/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "silex-quantum-silicon-production-plant",
+    "name": "Silex · Quantum Silicon Production Plant",
+    "city": "Sydney",
+    "stage": "Commissioning",
+    "classification": "Project",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Commissioning silicon enrichment plant; materials supply rather than device fab.",
+    "evidenceUrls": [
+      "https://www.silex.com.au/silex-technology/silex-zs-si-production-for-quantum-computing/",
+      "https://sqc.com/news/silex-and-sqc-accelerate-production-of-quantum-silicon"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "nomad-atomics-sovereign-manufacturing-facility",
+    "name": "Nomad Atomics · Sovereign Manufacturing Facility",
+    "city": "Melbourne",
+    "stage": "Planning",
+    "classification": "Project",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Manufacturing project; device processing scope to verify.",
+    "evidenceUrls": [
+      "https://dbis.vic.gov.au/news-and-articles/quantum-sensing-company-nomad-atomics-expands-in-victoria"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "queensland-photon-detector-characterisation-facility",
+    "name": "Queensland Photon Detector Characterisation Facility",
+    "city": "Brisbane",
+    "stage": "Existing",
+    "classification": "Test/characterisation",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Photodetector characterisation facility.",
+    "evidenceUrls": [
+      "https://amio.net.au/news/queensland-photon-detector-characterisation-facility/",
+      "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "queensland-advanced-photonics-packaging-centre",
+    "name": "Queensland Advanced Photonics Packaging Centre",
+    "city": "Brisbane",
+    "stage": "Existing",
+    "classification": "Packaging/assembly",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Dedicated photonic assembly and packaging facility.",
+    "evidenceUrls": [
+      "https://www.csiro.au/en/news/all/news/2026/september/qapp-facility-launch",
+      "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "national-advanced-photonics-facility",
+    "name": "National Advanced Photonics Facility",
+    "city": "Brisbane",
+    "stage": "Existing",
+    "classification": "Shared/possible duplicate",
+    "countGroup": "cmm-electron-beam-lithography-cleanroom",
+    "countsTowardDocumentedFab": false,
+    "rationale": "NAPF shares CMM and ANFF-Q infrastructure. No extra physical site demonstrated.",
+    "evidenceUrls": [
+      "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability",
+      "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "quantum-cryo-lab",
+    "name": "Quantum Cryo Lab",
+    "city": "Brisbane",
+    "stage": "Existing",
+    "classification": "Test/characterisation",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Cryogenic measurement laboratory.",
+    "evidenceUrls": [
+      "https://www.unisq.edu.au/news/2026/04/cryo-lab",
+      "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "anff-nsw-uts",
+    "name": "ANFF NSW – UTS",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "anff-nsw-uts",
+    "countsTowardDocumentedFab": true,
+    "rationale": "UTS ANFF micro/nanofabrication site; UTS analytical tools treated separately.",
+    "evidenceUrls": [
+      "https://anff.org.au/locations/nsw-node/",
+      "https://www.anff-nsw.org/about-us/contact-us/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "optofab-macquarie",
+    "name": "OptoFab Macquarie",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "optofab-macquarie",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Macquarie OptoFab fabrication suite. Independence from commercial co-located tools to verify.",
+    "evidenceUrls": [
+      "https://anff.org.au/locations/optofab-node/",
+      "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-mathematical-and-physical-sciences/our-research/facilities"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "optofab-anu",
+    "name": "OptoFab ANU",
+    "city": "Canberra",
+    "stage": "Existing",
+    "classification": "Shared/possible duplicate",
+    "countGroup": "anff-act",
+    "countsTowardDocumentedFab": false,
+    "rationale": "Same ANU building and level as ANFF ACT. Separate service retained; separate cleanroom identity unproven.",
+    "evidenceUrls": [
+      "https://anff-act.anu.edu.au/HTML/Contact_us.html",
+      "https://anff.org.au/locations/optofab-node/",
+      "https://anff.org.au/equipment/optical-profilometry/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "anff-materials-newcastle",
+    "name": "ANFF Materials – Newcastle",
+    "city": "Newcastle",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "anff-materials-newcastle",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Printed electronics manufacturing and research suite at Newcastle.",
+    "evidenceUrls": [
+      "https://anff.org.au/locations/materials-node/",
+      "https://www.newcastle.edu.au/research/centre/anff"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "anff-materials-wollongong",
+    "name": "ANFF Materials – Wollongong",
+    "city": "Wollongong",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "anff-materials-wollongong",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Wollongong AIIM materials/microfabrication facility; older report lists cleanroom EBL/etch/deposition. Current tool inventory needs reconfirmation.",
+    "evidenceUrls": [
+      "https://documents.uow.edu.au/content/groups/public/%40web/%40aiim/documents/doc/uow247550.pdf#page=28",
+      "https://anff.org.au/locations/materials-node/",
+      "https://anff.org.au/equipment/hot-embossing/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "materials-characterisation-and-fabrication-platform",
+    "name": "Materials Characterisation and Fabrication Platform",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Unresolved",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "MCFP supports access to MCN. Some Parkville tools are documented but independent site accounting needs room-level mapping.",
+    "evidenceUrls": [
+      "https://eng.unimelb.edu.au/nanomaterials/capabilities/nanofabrication",
+      "https://nanomelbourne.com/about-us/governance-and-network/university-of-melbourne/",
+      "https://eng.unimelb.edu.au/nanomaterials/access"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "institute-for-frontier-materials",
+    "name": "Institute for Frontier Materials",
+    "city": "Geelong",
+    "stage": "Existing",
+    "classification": "Materials/related",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Nanofibre/material production; no device microfabrication site demonstrated.",
+    "evidenceUrls": [
+      "https://nanomelbourne.com/about-us/governance-and-network/deakin-university/",
+      "https://www.deakin.edu.au/ifm"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "centre-for-materials-and-surface-science",
+    "name": "Centre for Materials and Surface Science",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Test/characterisation",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Surface/material characterisation; separate lithography site unconfirmed.",
+    "evidenceUrls": [
+      "https://nanomelbourne.com/about-us/governance-and-network/la-trobe-university/",
+      "https://www.latrobe.edu.au/research/centres/surface/analytical-services"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "biointerface-engineering-hub-and-nano-lab",
+    "name": "Biointerface Engineering Hub and Nano Lab",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "biointerface-engineering-hub-and-nano-lab",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Nano Lab cleanroom at Hawthorn; Biointerface service spans other labs. Count conservative cluster.",
+    "evidenceUrls": [
+      "https://www.swinburne.edu.au/research/facilities-equipment/nano-lab/",
+      "https://nanomelbourne.com/about-us/governance-and-network/swinburne-university/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "biomedical-materials-translational-facility",
+    "name": "Biomedical Materials Translational Facility",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Unresolved",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "CSIRO biomedical prototype manufacturing/coating facility; microdevice scope and relation to Micro and Nano Devices Lab need confirmation.",
+    "evidenceUrls": [
+      "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+      "https://www.csiro.au/en/research/health-medical/biomedical/BMTF"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "monash-centre-for-electron-microscopy",
+    "name": "Monash Centre for Electron Microscopy",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Process service",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Microscopy facility providing FIB work.",
+    "evidenceUrls": [
+      "https://nanomelbourne.com/about-us/governance-and-network/monash-university/",
+      "https://www.monash.edu/researchinfrastructure/mcem/facilities"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "norseld-photonics-thin-film-cleanroom",
+    "name": "Norseld Photonics · Thin-film cleanroom",
+    "city": "Adelaide",
+    "stage": "Existing",
+    "classification": "Process service",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Dedicated optical coating cleanroom; individual thin-film processing site, separate from device fab count.",
+    "evidenceUrls": [
+      "https://norseld.com/norseld-photonics/capabilities/",
+      "https://sasic.sa.gov.au/space-ecosystem/industry-directory/norseld-photonics/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "silanna-picofab",
+    "name": "Silanna picoFAB",
+    "city": "Adelaide",
+    "stage": "Existing",
+    "classification": "Shared/possible duplicate",
+    "countGroup": "centre-for-quantum-materials-and-quantum-technologies",
+    "countsTowardDocumentedFab": false,
+    "rationale": "Silanna PicoFAB growth capability overlaps potentially with University quantum materials MBE lab; no second site counted before room/tool identity verified.",
+    "evidenceUrls": [
+      "https://www.ansto.gov.au/media/9687/download?inline=#page=14",
+      "https://www.ansto.gov.au/media/9687/download",
+      "https://www.adelaide.edu.au/ipas/system/files/media/documents/2020-06/IPAS%20Annual%20Report%202019.pdf#page=31"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "psiquantum-asia-pacific-test-validation-lab",
+    "name": "PsiQuantum · Asia-Pacific Test & Validation Lab",
+    "city": "Brisbane",
+    "stage": "Existing",
+    "classification": "Test/characterisation",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Test and validation lab.",
+    "evidenceUrls": [
+      "https://news.griffith.edu.au/2026/05/27/cutting-edge-quantum-lab-launches-at-griffith/",
+      "https://www.psiquantum.com/about"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "psiquantum-moreton-bay-central",
+    "name": "PsiQuantum · Moreton Bay Central",
+    "city": "Brisbane",
+    "stage": "Under construction",
+    "classification": "Project",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Quantum system facility under construction; local wafer fab not shown.",
+    "evidenceUrls": [
+      "https://www.psiquantum.com/about",
+      "https://www.psiquantum.com/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "sqc-silicon-quantum-chip-manufacturing",
+    "name": "SQC · Silicon quantum chip manufacturing",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "sqc-silicon-quantum-chip-manufacturing",
+    "countsTowardDocumentedFab": true,
+    "rationale": "In-house atomic-precision chip fabrication by SQC; exact tools and room footprint unconfirmed.",
+    "evidenceUrls": [
+      "https://sqc.com/news/silicon-quantum-computing-awarded-darpa-qbi-contract",
+      "https://sqc.com/news/sqc-maybell-partner-to-scale-cryogenic-infrastructure"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "diraq-commercial-quantum-laboratory",
+    "name": "Diraq · Commercial Quantum Laboratory",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Test/characterisation",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Commercial measurement lab using partner CMOS foundries.",
+    "evidenceUrls": [
+      "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing",
+      "https://www.diraq.com/about"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "sundrive-solar-pilot-production-facility",
+    "name": "SunDrive Solar · Pilot production facility",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "sundrive-solar-pilot-production-facility",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Pilot silicon solar cell metallisation and prototype fabrication.",
+    "evidenceUrls": [
+      "https://arena.gov.au/projects/sundrive-technology-development/",
+      "https://www.sundrivesolar.com/news-page-posts/today-the-prime-minister-the-hon-anthony-albanese-mp-and-minister-for-climate-change-and-energy-the-hon-chris-bowen-mp-officially-opened-sundrives-solar-manufacturing-pilot-production-and-commercialisation-facility-in-kurnell-nsw-today"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "finisar-australia-wavelength-management",
+    "name": "Finisar Australia · Wavelength management",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Unresolved",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Wavelength management product manufacturing; in-house microfabrication not established.",
+    "evidenceUrls": [
+      "https://buy.nsw.gov.au/supplier/profile/12462134"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "syenta-semiconductor-cleanroom",
+    "name": "Syenta · Semiconductor cleanroom",
+    "city": "Sydney",
+    "stage": "Active project",
+    "classification": "Project",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Advanced packaging project; present operating site needs confirmation.",
+    "evidenceUrls": [
+      "https://www.syenta.com/careers",
+      "https://jobs.ashbyhq.com/syenta/da3ddd8d-41fd-4665-a169-488ab403cfef"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "schott-minifab-microfluidics",
+    "name": "SCHOTT MINIFAB · Microfluidics",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "schott-minifab-microfluidics",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Dedicated local microfluidic device manufacturing.",
+    "evidenceUrls": [
+      "https://www.schott.com/en-ie/about-us/company/regions-and-locations/melbourne",
+      "https://www.schott.com/en-au/minifab"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "quoba-systems-laser-micromachining",
+    "name": "Quoba Systems · Laser micromachining",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Process service",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Contract laser micromachining facility; device fab line not established.",
+    "evidenceUrls": [
+      "https://quobasystems.com.au/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "centre-for-quantum-materials-and-quantum-technologies",
+    "name": "Centre for Quantum Materials and Quantum Technologies",
+    "city": "Adelaide",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "centre-for-quantum-materials-and-quantum-technologies",
+    "countsTowardDocumentedFab": true,
+    "rationale": "University quantum materials MBE and cleanroom capability; PicoFAB overlap conservatively counted once.",
+    "evidenceUrls": [
+      "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/",
+      "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/quantum-nanophotonics/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "adelaide-microscopy",
+    "name": "Adelaide Microscopy",
+    "city": "Adelaide",
+    "stage": "Existing",
+    "classification": "Process service",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Microscopy/FIB process service; no dedicated device fab established.",
+    "evidenceUrls": [
+      "https://adelaide.edu.au/research/adelaide-microscopy/facilities-and-services/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "cmca-fib-nanofabrication",
+    "name": "CMCA · FIB Nanofabrication",
+    "city": "Perth",
+    "stage": "Existing",
+    "classification": "Process service",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "FIB patterning within microscopy infrastructure.",
+    "evidenceUrls": [
+      "https://www.uwa.edu.au/cmca/microscopy-and-analysis/sem",
+      "https://research-repository.uwa.edu.au/en/equipments/electron-microscopy-fei-helios-fib-sem/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "cope-device-fabrication-cleanroom",
+    "name": "COPE · Device Fabrication Cleanroom",
+    "city": "Brisbane",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "cope-device-fabrication-cleanroom",
+    "countsTowardDocumentedFab": true,
+    "rationale": "COPE dedicated Chemistry Building device cleanroom; ANFF st Lucia overlaps services.",
+    "evidenceUrls": [
+      "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication",
+      "https://anff-qld.org.au/access/inductions-and-training/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "cmm-electron-beam-lithography-cleanroom",
+    "name": "CMM · Electron Beam Lithography Cleanroom",
+    "city": "Brisbane",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "cmm-electron-beam-lithography-cleanroom",
+    "countsTowardDocumentedFab": true,
+    "rationale": "CMM Hawken Building nanolithography cleanroom; shared with NAPF.",
+    "evidenceUrls": [
+      "https://research.uq.edu.au/facilities/nanofabrication",
+      "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "electronic-materials-engineering",
+    "name": "Electronic Materials Engineering",
+    "city": "Townsville",
+    "stage": "Existing",
+    "classification": "Unresolved",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "JCU thin-film research documented; independently identifiable device processing site unconfirmed.",
+    "evidenceUrls": [
+      "https://www.jcu.edu.au/college-of-science-and-engineering/CSE-Research/engineering-research/electrical-and-electronic",
+      "https://researchonline.jcu.edu.au/82317/1/82317.pdf"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "energy-and-resources-institute-thin-films",
+    "name": "Energy and Resources Institute · Thin Films",
+    "city": "Darwin",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "energy-and-resources-institute-thin-films",
+    "countsTowardDocumentedFab": true,
+    "rationale": "CDU organic PV fabrication equipment at ERI; process room to verify.",
+    "evidenceUrls": [
+      "https://www.cdu.edu.au/eri/consultancy-services/equipment-list",
+      "https://www.cdu.edu.au/eri/consultancy-services"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "across-microfluidic-chip-fabrication",
+    "name": "ACROSS · Microfluidic Chip Fabrication",
+    "city": "Hobart",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "across-microfluidic-chip-fabrication",
+    "countsTowardDocumentedFab": true,
+    "rationale": "UTAS documented polymer microchip fabrication; precise lab location unconfirmed.",
+    "evidenceUrls": [
+      "https://www.utas.edu.au/across/resources",
+      "https://www.utas.edu.au/across/about"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "opal-silicon-irradiation-service",
+    "name": "OPAL · Silicon Irradiation Service",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Materials/related",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Silicon feedstock neutron doping service, upstream material.",
+    "evidenceUrls": [
+      "https://www.ansto.gov.au/services/irradiation/silicon-irradiation",
+      "https://www.ansto.gov.au/facilities/opal-multi-purpose-reactor"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "quantum-device-packaging-laboratory",
+    "name": "Quantum Device Packaging Laboratory",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Packaging/assembly",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Quantum device assembly/packaging service; relation to Lindfield cleanroom to verify.",
+    "evidenceUrls": [
+      "https://dtb.solutions/news/announcement/trailblazer-boosts-defence-industry-manufacturing-capability-through-csiro-partnership/",
+      "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "thin-film-coating-technologies",
+    "name": "Thin Film Coating Technologies",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Process service",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Thin-film coatings/process service; Lindfield microfabrication cleanroom separately recorded, possible shared tools.",
+    "evidenceUrls": [
+      "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+      "https://www.csiro.au/en/research/production/materials/thin-film-coating-technologies",
+      "https://people.csiro.au/b/a/avi-bendavid"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "nanometrology-laboratory",
+    "name": "Nanometrology Laboratory",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Test/characterisation",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Nanometrology.",
+    "evidenceUrls": [
+      "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services",
+      "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services/nanometrology-equipment"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "bright-nanoprobe-beamline-nano",
+    "name": "BRIGHT · Nanoprobe beamline (NANO)",
+    "city": "Melbourne",
+    "stage": "Under construction",
+    "classification": "Project",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Characterisation beamline under construction.",
+    "evidenceUrls": [
+      "https://www.ansto.gov.au/x-ray-fluorescence-nanoprobe-beamline"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "kardinia-energy-printed-solar-pilot",
+    "name": "Kardinia Energy · Printed solar pilot",
+    "city": "Newcastle",
+    "stage": "Planning",
+    "classification": "Project",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Proposed printed solar pilot site.",
+    "evidenceUrls": [
+      "https://www.nzea.gov.au/new-manufacturing-facility-coming-hunter",
+      "https://www.industry.gov.au/news/69-million-manufacturing-printed-solar-and-semiconductor-packaging-tool"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "advanced-prototype-packaging-facility-appf",
+    "name": "Advanced Prototype Packaging Facility (APPF)",
+    "city": "Sydney",
+    "stage": "Active project",
+    "classification": "Project",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Packaging project; existing partner facilities not counted anew.",
+    "evidenceUrls": [
+      "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients",
+      "https://www.uts.edu.au/for-industry/tech-central"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "hiaf-space-irradiation-beamline",
+    "name": "HIAF · Space Irradiation Beamline",
+    "city": "Canberra",
+    "stage": "Existing",
+    "classification": "Test/characterisation",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Radiation qualification accelerator beamline.",
+    "evidenceUrls": [
+      "https://physics.anu.edu.au/news_events/?NewsID=436",
+      "https://physics.anu.edu.au/news_events/?NewsID=447"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "discovery-to-device-d2d",
+    "name": "Discovery to Device · D2D",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Unresolved",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Medical device engineering and prototyping; local microfabrication tools not established.",
+    "evidenceUrls": [
+      "https://www.rmit.edu.au/news/all-news/2026/apr/d2d-facility",
+      "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/medtech-hub/facilities"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "solar-industrial-research-facility-sirf-and-spree-labs",
+    "name": "Solar Industrial Research Facility (SIRF) and SPREE labs",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "solar-industrial-research-facility-sirf-and-spree-labs",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Dedicated PV cell laboratories and SIRF; distinct from ANFF Kensington.",
+    "evidenceUrls": [
+      "https://www.unsw.edu.au/engineering/our-schools/photovoltaic-and-renewable-energy-engineering/our-research/facilities-spaces",
+      "https://www.unsw.edu.au/research/energy/capabilities/renewable-generation-at-unsw"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "micro-nanomechatronic-systems-lab",
+    "name": "Micro & Nanomechatronic Systems Lab",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Unresolved",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "MEMS research/design and packaging; on-site device processing unresolved.",
+    "evidenceUrls": [
+      "https://techlab.uts.edu.au/lab/micro-nanomechatronic-systems/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "microstructural-analysis-unit",
+    "name": "Microstructural Analysis Unit",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Process service",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "EBL/FIB within analytical facility; independent device cleanroom not established.",
+    "evidenceUrls": [
+      "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "solar-cell-and-mini-module-laboratories",
+    "name": "Solar Cell and Mini-Module Laboratories",
+    "city": "Canberra",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "solar-cell-and-mini-module-laboratories",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Dedicated PV device fabrication laboratories at ANU.",
+    "evidenceUrls": [
+      "https://solar.anu.edu.au/facilities",
+      "https://solar.anu.edu.au/kp-technology-f4-uhv-kelvin-probe"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "ion-implantation-lab-iilab",
+    "name": "Ion Implantation Lab (iiLab)",
+    "city": "Canberra",
+    "stage": "Existing",
+    "classification": "Process service",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Ion implantation accelerator process facility.",
+    "evidenceUrls": [
+      "https://iilab.edu.au/",
+      "https://physics.anu.edu.au/research/facilities/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "renewable-energy-laboratory",
+    "name": "Renewable Energy Laboratory",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "renewable-energy-laboratory",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Thin-film PV fabrication lab in New Horizons.",
+    "evidenceUrls": [
+      "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "3d-laser-fabrication-laboratories",
+    "name": "3D Laser Fabrication Laboratories",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "3d-laser-fabrication-laboratories",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Separate titled 3D laser fabrication laboratories in AMDC and AS buildings; group conservatively as one specialized facility.",
+    "evidenceUrls": [
+      "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "school-of-physics-cleanrooms",
+    "name": "School of Physics Cleanrooms",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "school-of-physics-cleanrooms",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Parkville Physics materials fabrication cleanroom plus detector assembly. Count one cluster; MCFP overlap unresolved.",
+    "evidenceUrls": [
+      "https://physics.unimelb.edu.au/research/facilities-and-services"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
+    "name": "Centre for Atomaterials and Nanomanufacturing",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Unresolved",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Centre research programme; commissioned fabrication suite/infrastructure independence unconfirmed.",
+    "evidenceUrls": [
+      "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.4 evidence and scope review"
+  },
+  {
+    "facilityId": "wearoptimo-advanced-manufacturing-facility",
+    "name": "WearOptimo · Advanced Manufacturing Facility",
+    "city": "Brisbane",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "wearoptimo-advanced-manufacturing-facility",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Local dedicated sensor-chip nanoimprint pilot line.",
+    "evidenceUrls": [
+      "https://wearoptimo.com/our-platform/",
+      "https://wearoptimo.com/australian-manufacturing-technology-spotlights-wearoptimo-amf/",
+      "https://www.statedevelopment.qld.gov.au/news-and-events/queensland-leading-the-charge-in-biomedical-innovation"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "New V2.5 source review"
+  },
+  {
+    "facilityId": "modular-photonics-glass-chip-manufacturing",
+    "name": "Modular Photonics · Glass chip manufacturing",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Shared/possible duplicate",
+    "countGroup": "optofab-macquarie",
+    "countsTowardDocumentedFab": false,
+    "rationale": "Existing Sydney glass PIC manufacturing, co-located with OptoFab. Retain the distinct operator; independent facility/tool identity unresolved.",
+    "evidenceUrls": [
+      "https://www.modularphotonics.com/about-us/",
+      "https://www.modularphotonics.com/custompics/",
+      "https://www.modularphotonics.com/contact-us/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "New V2.5 source review"
+  },
+  {
+    "facilityId": "halocell-perovskite-manufacturing",
+    "name": "Halocell · Perovskite manufacturing",
+    "city": "Wagga Wagga",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "halocell-perovskite-manufacturing",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Existing perovskite device production; upgrade project separately retained.",
+    "evidenceUrls": [
+      "https://www.halocell.energy/news-posts/infinity-pv-explains-how-halocell-is-using-r2r-technology",
+      "https://www.pv-magazine.com/2026/06/08/halocell-energy-secures-grant-for-perovskite-pv-scale-up/",
+      "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "New V2.5 source review"
+  },
+  {
+    "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+    "name": "Applied Microfluidics and Bioengineering · Microfabrication Lab",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "monash-applied-microfluidics-bioengineering-lab",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Dedicated named microfabrication room, PDMS and paper devices.",
+    "evidenceUrls": [
+      "https://www.monash.edu/engineering/amblab/facilities",
+      "https://www.monash.edu/engineering/amblab",
+      "https://www.monash.edu/engineering/amblab/contact"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "New V2.5 source review"
+  },
+  {
+    "facilityId": "hendon-semiconductors-hybrid-packaging",
+    "name": "Hendon Semiconductors · Hybrid manufacturing",
+    "city": "Adelaide",
+    "stage": "Existing",
+    "classification": "Packaging/assembly",
+    "countGroup": null,
+    "countsTowardDocumentedFab": false,
+    "rationale": "Local thick-film hybrid manufacturing and packaging; independent current front-end wafer line not substantiated.",
+    "evidenceUrls": [
+      "https://www.hendonsemiconductors.com.au/about-us",
+      "https://www.hendonsemiconductors.com.au/solutions/electronic-manufacturing-services",
+      "https://defencesa.com/industry/industry-directory/hendon-semi-conductors/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "New V2.5 source review"
+  }
+]

@@ -1,0 +1,207 @@
+[
+  {
+    "id": "wearoptimo-advanced-manufacturing-facility",
+    "city": "Brisbane",
+    "name": "WearOptimo · Advanced Manufacturing Facility",
+    "host": "WearOptimo",
+    "type": "Commercial",
+    "fabrication": [
+      "Nanoimprint lithography",
+      "Polymer microelectrode fabrication"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "Internal production; external fabrication access unconfirmed.",
+    "overview": "Commissioned pilot manufacturing infrastructure for polymer microsensor chips. ANFF provides silicon master fabrication support; recorded capacity is design capacity, not actual output.",
+    "sources": [
+      "https://wearoptimo.com/our-platform/",
+      "https://wearoptimo.com/australian-manufacturing-technology-spotlights-wearoptimo-amf/",
+      "https://www.statedevelopment.qld.gov.au/news-and-events/queensland-leading-the-charge-in-biomedical-innovation"
+    ],
+    "reviewed": "2026-12-19",
+    "stage": "Existing",
+    "category": "Microfluidics & materials",
+    "brand": "WearOptimo",
+    "address": {
+      "address": "South Brisbane QLD (suburb-level)",
+      "level": "Area only",
+      "url": "https://www.statedevelopment.qld.gov.au/news-and-events/queensland-leading-the-charge-in-biomedical-innovation"
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ],
+    "specs": [
+      {
+        "id": "wearoptimo-advanced-manufacturing-facility-spec-01",
+        "label": "Nanoimprint lithography",
+        "detail": "Operator identifies a dedicated NIL pilot line for microwearable sensor chips.",
+        "url": "https://wearoptimo.com/our-platform/",
+        "reviewed": "2026-12-19",
+        "evidenceLevel": "A"
+      }
+    ]
+  },
+  {
+    "id": "modular-photonics-glass-chip-manufacturing",
+    "city": "Sydney",
+    "name": "Modular Photonics · Glass chip manufacturing",
+    "host": "Modular Photonics",
+    "type": "Commercial",
+    "fabrication": [
+      "Laser inscription of photonic waveguides",
+      "Glass microchip fabrication"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "Custom photonic circuit design and fabrication enquiries.",
+    "overview": "Sydney manufacturing of three-dimensional glass photonic circuits by laser inscription; shares the address of Macquarie OptoFab. Independence of its tool suite remains unresolved.",
+    "sources": [
+      "https://www.modularphotonics.com/about-us/",
+      "https://www.modularphotonics.com/custompics/",
+      "https://www.modularphotonics.com/contact-us/"
+    ],
+    "reviewed": "2026-12-19",
+    "stage": "Existing",
+    "category": "Photonics & optical coatings",
+    "brand": "MP",
+    "address": {
+      "address": "16 University Avenue, North Ryde NSW 2109",
+      "level": "Building",
+      "url": "https://www.modularphotonics.com/contact-us/"
+    },
+    "accessModes": [
+      "Contract work"
+    ],
+    "specs": [
+      {
+        "id": "modular-photonics-glass-chip-manufacturing-spec-01",
+        "label": "Glass photonic circuits",
+        "detail": "Maskless laser inscription of three-dimensional circuits; operator describes prototype and wafer-scale fabrication, without numerical dimensions.",
+        "url": "https://www.modularphotonics.com/about-us/",
+        "reviewed": "2026-12-19",
+        "evidenceLevel": "A"
+      }
+    ]
+  },
+  {
+    "id": "halocell-perovskite-manufacturing",
+    "city": "Wagga Wagga",
+    "name": "Halocell · Perovskite manufacturing",
+    "host": "Halocell Energy",
+    "type": "Commercial",
+    "fabrication": [
+      "Roll-to-roll printing",
+      "Perovskite thin-film fabrication"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "Internal production; no public facility access confirmed.",
+    "overview": "Existing flexible perovskite film/module manufacturing at Wagga Wagga. The funded expansion is a separate project record at the same operation.",
+    "sources": [
+      "https://www.halocell.energy/news-posts/infinity-pv-explains-how-halocell-is-using-r2r-technology",
+      "https://www.pv-magazine.com/2026/06/08/halocell-energy-secures-grant-for-perovskite-pv-scale-up/",
+      "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant"
+    ],
+    "reviewed": "2026-12-19",
+    "stage": "Existing",
+    "category": "Solar & printed electronics",
+    "brand": "Halocell",
+    "address": {
+      "address": "Wagga Wagga NSW (specific process room unconfirmed)",
+      "level": "Area only",
+      "url": "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant"
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ],
+    "specs": [
+      {
+        "id": "halocell-perovskite-manufacturing-spec-01",
+        "label": "Roll-to-roll perovskite film printing",
+        "detail": "Operator interview describes laboratory coating, functional modules and production transfer.",
+        "url": "https://www.halocell.energy/news-posts/infinity-pv-explains-how-halocell-is-using-r2r-technology",
+        "reviewed": "2026-12-19",
+        "evidenceLevel": "A"
+      }
+    ]
+  },
+  {
+    "id": "monash-applied-microfluidics-bioengineering-lab",
+    "city": "Melbourne",
+    "name": "Applied Microfluidics and Bioengineering · Microfabrication Lab",
+    "host": "Monash University",
+    "type": "University",
+    "fabrication": [
+      "Microfluidic chip fabrication",
+      "3D printing"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "Research group lab; external access unconfirmed.",
+    "overview": "Dedicated PC2 microfabrication laboratory in New Horizons, separate room from the renewable energy facility; PDMS and paper devices. Cleanroom class unconfirmed.",
+    "sources": [
+      "https://www.monash.edu/engineering/amblab/facilities",
+      "https://www.monash.edu/engineering/amblab",
+      "https://www.monash.edu/engineering/amblab/contact"
+    ],
+    "reviewed": "2026-12-19",
+    "stage": "Existing",
+    "category": "Microfluidics & materials",
+    "brand": "Monash",
+    "address": {
+      "address": "Room 3101b, New Horizons Building 82, 20 Research Way, Monash University, Clayton VIC 3800",
+      "level": "Building",
+      "url": "https://www.monash.edu/engineering/amblab/contact"
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ],
+    "specs": [
+      {
+        "id": "monash-applied-microfluidics-bioengineering-lab-spec-01",
+        "label": "Microfluidic fabrication",
+        "detail": "Operator lists PDMS-based chips and paper devices.",
+        "url": "https://www.monash.edu/engineering/amblab/facilities",
+        "reviewed": "2026-12-19",
+        "evidenceLevel": "A"
+      }
+    ]
+  },
+  {
+    "id": "hendon-semiconductors-hybrid-packaging",
+    "city": "Adelaide",
+    "name": "Hendon Semiconductors · Hybrid manufacturing",
+    "host": "Hendon Semiconductors",
+    "type": "Commercial",
+    "fabrication": [
+      "Thick-film hybrid fabrication",
+      "Die packaging"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "Commercial engineering and manufacturing services.",
+    "overview": "Integrated Adelaide microelectronics and thick-film hybrid manufacturing. Historical wafer fab heritage and wafer fabrication services do not establish an operating local front-end line.",
+    "sources": [
+      "https://www.hendonsemiconductors.com.au/about-us",
+      "https://www.hendonsemiconductors.com.au/solutions/electronic-manufacturing-services",
+      "https://defencesa.com/industry/industry-directory/hendon-semi-conductors/"
+    ],
+    "reviewed": "2026-12-19",
+    "stage": "Existing",
+    "category": "Packaging & integration",
+    "brand": "Hendon",
+    "address": {
+      "address": "1 Butler Drive, Hendon SA 5014",
+      "level": "Building",
+      "url": "https://defencesa.com/industry/industry-directory/hendon-semi-conductors/"
+    },
+    "accessModes": [
+      "Contract work"
+    ]
+  }
+]

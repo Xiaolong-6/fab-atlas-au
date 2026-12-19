@@ -156,6 +156,10 @@ class DirectoryTest(unittest.TestCase):
         self.assertEqual(baseline['counts']['projectStages']['Build complete'],1)
         self.assertNotIn('Commissioning',baseline['counts']['projectStages'])
         rows=json.loads(Path('facilities.json').read_text())
+        # V2.4 is a historical release snapshot. New records belong to subsequent reviews.
+        v24_ids={r['facilityId'] for r in read('facility-review')}
+        rows=[r for r in rows if r['id'] in v24_ids]
+        self.assertEqual(len(rows),len(v24_ids))
         ids={r['id'] for r in rows if r['stage']=='Existing'}
         evidence=read('facility-evidence')
         self.assertEqual({e['facilityId'] for e in evidence},ids)
