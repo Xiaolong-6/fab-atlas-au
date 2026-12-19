@@ -10,9 +10,9 @@ export function renderMap(matches,mode){
 let street=false,currentRows=[]
 const cityPoints={Perth:[74,355,21,5,'WA'],Adelaide:[364,394,-19,20,'SA'],Toowoomba:[539,292,-21,10,'QLD'],Brisbane:[575,279,-19,-14,'QLD'],Townsville:[498,157,20,-7,'QLD'],Darwin:[262,59,-19,-1,'NT'],Sydney:[538,381,18,4,'NSW'],Newcastle:[552,348,18,3,'NSW'],Wollongong:[541,413,17,5,'NSW'],'Wagga Wagga':[465,381,-13,-22,'NSW'],Canberra:[508,406,10,37,'ACT'],Melbourne:[453,437,17,26,'VIC'],Geelong:[418,450,-19,8,'VIC'],Hobart:[470,490,20,6,'TAS']}
 function drawOverview(matches){
-  $('pins').innerHTML=Object.entries(cityPoints).map(([name,[x,y,dx,dy]])=>{let group=matches.filter(r=>r.city===name),n=group.length;return n?`<g class="city ${group.every(r=>isProject(r))?'future':''}" tabindex="0" role="button" aria-pressed="${name===$('city').value}" aria-label="${name}, ${n} records" data-city="${name}" transform="translate(${x} ${y})"><circle r="14"/><text class=num y="5" text-anchor="middle">${n}</text><text x="${dx}" y="${dy}" text-anchor="${dx<0?'end':'start'}">${name}</text></g>`:''}).join('')
+  $('pins').innerHTML=Object.entries(cityPoints).map(([name,[x,y,dx,dy]])=>{let group=matches.filter(r=>r.city===name),n=group.length;return n?`<g class="city ${group.every(r=>isProject(r))?'future':''}" tabindex="0" role="button" aria-pressed="${name===$('city').value}" aria-label="${name}, ${n} record${n===1?"":"s"}" data-city="${name}" transform="translate(${x} ${y})"><circle r="14"/><text class=num y="5" text-anchor="middle">${n}</text><text x="${dx}" y="${dy}" text-anchor="${dx<0?'end':'start'}">${name}</text></g>`:''}).join('')
   const count=new Set(matches.map(r=>r.city)).size
-  $('mapCount').textContent=count+(count===1?' city':' cities')+' · '+matches.length+' records'
+  $('mapCount').textContent=count+(count===1?' city':' cities')+' · '+matches.length+(matches.length===1?' record':' records')
   $('cityLegend').textContent=$('city').value?'Select again to clear city':matches.length?'Choose a city to filter':'No matching facilities'
 }
 function selectView(next){

@@ -25,7 +25,7 @@ export function searchable(d) {
   const values = [d.city,d.name,d.host,d.type,d.access,d.overview,d.category,d.stage,d.highlight,
     ...d.fabrication,...d.optical,...d.electrical,...d.equipment,...(d.planned||[]),...(d.milestones||[]),
     ...(d.hubs||[]).flatMap(h=>[h.node,h.host])]
-  return values.filter(Boolean).map(v=>normalise(v)+' '+clean(v)).join(' ')
+  return values.filter(Boolean).map(v=>normalise(v)+' '+clean(v).replace(/\bicp rie\b/g,'icprie')).join(' ')
 }
 export function contains(s,w) {
   return exact.has(w) ? (' '+s+' ').includes(' '+w+' ') : s.includes(w)

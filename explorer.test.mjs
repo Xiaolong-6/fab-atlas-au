@@ -21,7 +21,8 @@ test('process synonyms do not mix evaporation and lithography',()=>{
   for(const q of ['EBL','electron beam lithography','E-beam lithography','电子束曝光'])assert.deepEqual(run(q),ebl)
   assert.deepEqual(run('ALD'),run('atomic layer deposition'))
   assert.deepEqual(run('ICP–RIE'),run('ICP RIE'))
-  assert(!run('RIE').includes('anff-south-australia-mawson-lakes'))
+  const single=buildIndex([{...facilities[0],fabrication:['ICP-RIE','DRIE']}])
+  assert.equal(results(single.indexed,{q:'RIE',caps:[]}).length,0)
 })
 test('union, intersection and evidence ranking',()=>{
   const caps=['fabrication.ald','fabrication.photolithography']

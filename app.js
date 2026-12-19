@@ -98,6 +98,7 @@ function render(){
   for(const b of $('stages').children){
     const v=b.dataset.stage
     b.setAttribute('aria-pressed',String(v===s.stage))
+    b.title=v==='Existing'?'Documented facilities and services. Confirm availability with the operator.':v==='Projects'?'Planned or developing capacity, including upgrades.':'All records in the national directory'
     const count=facilities.filter(d=>!v||(v==='Projects'?isProject(d):!isProject(d))).length
     b.innerHTML=(v||'All')+' <b>'+count+'</b>'
   }
