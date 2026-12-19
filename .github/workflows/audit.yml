@@ -60,7 +60,7 @@ jobs:
         with:
           ref: main
       - name: Test change detection
-        run: python3 -B -m unittest && node --check app.js && node --check data.js
+        run: python3 -B -m unittest && node --check app.js && node --check data.js && node --check locations.js && node --check map.js
       - uses: actions/download-artifact@v4
         if: needs.second-runner.result != 'skipped'
         with:
@@ -81,16 +81,6 @@ jobs:
           "$RUNNER_TEMP/marks/bin/pip" install --quiet Pillow
           "$RUNNER_TEMP/marks/bin/python" refresh_marks.py
           git add marks.json
-      - name: Collect building data and Leaflet distribution
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[osm-review]')
-        run: |
-          python3 review_osm.py
-          npm pack leaflet@1.9.4 --ignore-scripts
-          tar -xzf leaflet-1.9.4.tgz
-          mkdir -p assets/leaflet
-          cp package/dist/leaflet.{js,css} package/LICENSE assets/leaflet/
-          cp -r package/dist/images assets/leaflet/
-          git add osm-review.json assets/leaflet
       - name: Save audit history
         run: |
           git config user.name 'github-actions[bot]'
@@ -103,8 +93,15 @@ jobs:
       - name: Prepare public site
         run: |
           mkdir public
-          cp index.html app.js data.js facilities.json audit.json marks.json independent.json public/
+          cp index.html map.js locations.js app.js data.js facilities.json audit.json marks.json independent.json public/
           cp -r assets public/
+      - name: Test map at desktop and mobile widths
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[map-test]')
+        run: |
+          npm install --prefix "$RUNNER_TEMP/map" --no-save --ignore-scripts playwright@1.56.0
+          python3 -m http.server 8760 --bind 127.0.0.1 --directory public &
+          trap 'kill $!' EXIT
+          NODE_PATH="$RUNNER_TEMP/map/node_modules" node map_smoke.cjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
