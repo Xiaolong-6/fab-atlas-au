@@ -5,8 +5,9 @@ Versioned documentary evidence and investigation history for Fab Atlas Australia
 | Path | Purpose |
 |---|---|
 | [v2.4/](v2.4/README.md) | Historical baseline, facility/hub/source review, release status and unresolved issues. Preserve as a snapshot. |
+| [v2.5.1/](v2.5.1/README.md) | Source repair patch, 55 individual decisions, URL migrations, evidence overlay, and verification. |
 | [v2.5/](v2.5/README.md) | National physical fab census release dossier. |
-| [v2.5/census-review.json](v2.5/census-review.json) | Current decision per directory ID. |
+| [v2.5/census-review.json](v2.5/census-review.json) | V2.5 decision snapshot per directory ID; active evidence adjusted by V2.5.1 overlay. |
 | [v2.5/summary.json](v2.5/summary.json) | Machine-generated count snapshot. |
 | [v2.5/new-records.json](v2.5/new-records.json) | New ID manifest against V2.4. |
 | [v2.5/follow-up.json](v2.5/follow-up.json) | Leads and decisions outside the count; preserve uncertainty. |

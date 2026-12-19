@@ -13,7 +13,7 @@ The explorer and the generated pages consume the same curated records. The weekl
 | Task | Source of truth or entry point |
 | --- | --- |
 | Change a facility, project, access note, technical parameter or citation | `facilities.json` |
-| Change a census classification or duplicate grouping | `research/v2.5/census-review.json`; follow [the census rules](CENSUS.md), then regenerate `summary.json`. New records require an ID in the additions manifest. |
+| Change a census classification or duplicate grouping | `research/v2.5/census-review.json`; follow [the census rules](CENSUS.md), then regenerate `summary.json`. New records require an ID in the additions manifest. V2.5.1 amends evidence only through the [source review overlay](../research/v2.5.1/README.md); historical decisions remain immutable. |
 | Change a pin or city overview | `locations.js` for coordinate evidence, `map.js` for the schematic and Leaflet, `data.js` for state codes |
 | Change a process alias or matching rule | `search.js` for keywords and capabilities, `catalog.js` for specification filters and inventory |
 | Change the UI or a shared URL | `index.html`, `atlas.css`, `app.js`, `state.js`, `ui.js` and `records.js` |
@@ -21,7 +21,8 @@ The explorer and the generated pages consume the same curated records. The weekl
 | Change crawlable pages or documentation | `build.mjs`, `docs/guide.html` and `atlas.css` |
 | Change source monitoring | `check.py` and `test_check.py`. The explorer reads `audit.json` and optional dated evidence from `independent.json` in `data.js`. |
 | Inspect published data edits | `history.mjs` compares successive Git snapshots of `facilities.json` with permanent IDs. |
-| Update institution icons | `brands.json`, `refresh_marks.py`, `marks.json` and the exceptions in `records.js` |
+| Update institution icons | `brands.json`, `refresh_marks.py`, `marks.json` and the exceptions in `records.js`; reuse existing brand keys across records. |
+| Repair incomplete citations | Versioned [source-review ledger](../research/v2.5.1/README.md), migrations and census overlay. Preserve original audit outcomes separately. |
 
 ## Build and preview
 
@@ -151,3 +152,7 @@ Push a commit containing `[audit]` to the research branch or dispatch the candid
 4. Run unit tests, build, browser matrix and inspect the source diff. The weekly workflow continues to refresh only the live audit. Research tables are dated release snapshots.
 
 ANFF Queensland instrument archives and subject pages require dedicated validation signals in `check.py`. Add a negative menu-only test and a positive instrument-content test before enabling a new path. Keep the Chromium sandbox enabled for external content.
+
+### Brand review
+
+Use stable `brand` keys, matching `brands.json`. When adding a record for an existing operator, reuse its mark. For a new host, register its official homepage and collect only the new keys with `python3 refresh_marks.py --only KEY1 KEY2`. This preserves previously verified marks; failed downloads leave the existing mark untouched. Review images visually against the operator's official website; reject generic or unrelated favicons. A mark may reflect a documented parent institution (e.g. Coherent), not a dedicated facility logo. If no reliable mark is available, retain the text fallback. Do not invent artwork for an institution.

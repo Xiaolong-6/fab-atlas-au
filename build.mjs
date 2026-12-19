@@ -125,8 +125,8 @@ page('sources/','Source verification · V2.5.1','Source-by-source review of the 
   '<p>V2.5 baseline: 164/219 readable, 55 incomplete. Replacement does not certify commissioning, independent fab identity, tool availability or live access.</p>'+
   '<div class="actions">'+link('../census/','Census →')+link('../source-review.csv','CSV ↓')+link('../source-review.json','JSON ↓')+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/research/v2.5.1','Review dossier ↗')+'</div>'+
   '<h2>Review results</h2>'+
-  sourceReview.map(r=>'<details class="box directoryItem"><summary><b>'+r.id+'. '+esc(new URL(r.originalUrl).hostname)+'</b> · '+esc(r.decision)+'</summary><p><strong>V2.5 result:</strong> '+esc(r.baselineResult)+' · <strong>Evidence:</strong> '+esc(r.evidenceMode)+(r.snapshotAge?' · snapshot '+esc(r.snapshotAge):'')+'</p>'+
-    '<p>'+esc(r.evidence)+'</p><p>'+link(r.originalUrl,'Original URL (historical or access-limited) ↗')+'</p>'+
+  sourceReview.map(r=>'<details class="box directoryItem"><summary><b>'+r.id+'. '+esc(r.title)+'</b> · '+esc(r.decision)+'</summary><p><strong>V2.5 result:</strong> '+esc(r.baselineResult)+' · <strong>Evidence:</strong> '+esc(r.evidenceMode)+(r.snapshotAge?' · snapshot '+esc(r.snapshotAge):'')+'</p>'+
+    '<p>'+esc(r.evidence)+'</p><p>'+link(r.originalUrl,'Original: '+new URL(r.originalUrl).hostname+' ↗')+'</p>'+
     (r.alternatives.length?'<h3>Supporting or replacement evidence</h3>'+r.alternatives.map(a=>'<p>'+link(a.url,new URL(a.url).hostname+' ↗')+' · '+esc(a.mode)+' — '+esc(a.scope)+'</p>').join(''):'')+
     (r.activeReplacementUrls.length?'<div class="actions">'+r.activeReplacementUrls.map((u,i)=>link(u,'Active replacement '+(i+1)+' ↗')).join('')+'</div>':'')+
     '<div class="actions">'+r.affectedFacilityIds.map(id=>link('../facilities/'+id+'/',sourceById.get(id)?.name||id)).join('')+'</div><small>'+esc(r.countEffect)+'</small></details>').join('')

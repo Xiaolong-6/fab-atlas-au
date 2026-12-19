@@ -35,7 +35,7 @@ Use dated, traceable public URLs and concise paraphrases. No operator was contac
 ## Data flow
 
 - [facilities.json](../facilities.json) is the authoritative directory record content and permanent IDs.
-- The active version's `census-review.json` holds one classification and rationale per directory ID; `countGroup` references the canonical counted ID, or is null.
+- V2.5's `census-review.json` holds one classification and rationale per directory ID; `countGroup` references the canonical counted ID, or is null.
 - `new-records.json` is an additions manifest (ID and batch), not a copy of the complete facility records.
 - `follow-up.json` holds candidates, exclusions and uncertainties; a lead is not a directory record.
 - `discovery-log.json` logs targeted queries and material result URLs, not a complete search-engine archive. Negative searches do not establish absence.
@@ -48,3 +48,7 @@ The generated `census.csv`, `census.json` and census page are derived views, not
 ## Release gate
 
 Confirm the latest group count from the generated summary; check all IDs, classifications, source links, ambiguities and remaining coverage. Run unit tests, static build and hosted responsive browser checks. Record actual automated source-check results and unresolved source failures separately. A release must have a versioned changelog, evidence review and reproducible totals; no release should claim saturation until the coverage ledger supports it.
+
+## V2.5.1 evidence maintenance
+
+The [V2.5.1 dossier](../research/v2.5.1/README.md) preserves the 55 incomplete V2.5 source outcomes. The active census applies the exact `source-migrations.json` and `census-overlay.json` to the archived V2.5 row inputs. No classification or count changes were made. Public source verification separates original automated read status, retrieved body, indexed evidence, corroboration and remaining gaps. Historical sources can remain in the research archive without a stale link in the active directory. For the next substantive census release, start from the generated V2.5.1 evidence and explicitly version new group decisions.

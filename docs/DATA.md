@@ -95,3 +95,7 @@ The city overview is schematic. In `places[id]`, `coords` is [latitude, longitud
 Keep the pin qualifier with any reused coordinates. Map data includes [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL, Mapcarta and cited campus plans. Source material and institutional marks retain their respective rights. Public downloads do not grant blanket permission to reuse third-party material.
 
 For a reproducible citation, include the facility name, permanent URL, access date, official specification link and the dataset commit SHA. A permanent page can change as new evidence appears. For an exact snapshot, use the GitHub file permalink at the relevant commit.
+
+### V2.5.1 source repair data
+
+[Source review](../research/v2.5.1/README.md) is not an HTTP reachability table. `source-review.json` keeps original baseline results, source evidence mode/snapshot age, scope, alternatives, active replacement links and affected IDs. `source-migrations.json` maps exact old URLs to one or more active URLs; `census-overlay.json` amends rationale and appends corroboration without changing counts. `facility-review.json` provides the ID-level impact and `baseline.json` freezes the V2.5 run. The generated public `source-review.csv` and `source-review.json` explain this independent review. An indexed or cached document is not a current HTTP success; current machine status still requires facility confirmation.

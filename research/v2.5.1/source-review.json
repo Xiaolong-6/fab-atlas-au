@@ -25,7 +25,8 @@
       }
     ],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "CSIRO FY2025–26 annual report"
   },
   {
     "id": 2,
@@ -42,7 +43,8 @@
     "evidence": "CSIRO lists its NSW Lindfield location at 36 Bradfield Road; corroborates the campus only, not a current tool list.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "CSIRO NSW locations"
   },
   {
     "id": 3,
@@ -59,7 +61,8 @@
     "evidence": "The 30 October 2024 announcement describes the opened Clayton printed-PV facility, perovskite deposition on flexible rolls and continuous printing/lamination. Supports the existing specialised fabrication entry, not actual output.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "CSIRO printed flexible photovoltaics opening"
   },
   {
     "id": 4,
@@ -76,7 +79,8 @@
     "evidence": "September 2026 CSIRO announcement confirms Q-APP at the Pullenvale QCAT site for photonic integrated-circuit packaging and testing; not wafer front-end fabrication.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "CSIRO Q-APP opening"
   },
   {
     "id": 5,
@@ -93,7 +97,8 @@
     "evidence": "The BMTF operator describes an ISO 7 device prototyping facility for biomedical manufacturing/coating. Microstructured device processing and separation from the other CSIRO micro/nano device lab remain unverified.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "CSIRO biomedical materials facility"
   },
   {
     "id": 6,
@@ -110,7 +115,8 @@
     "evidence": "CSIRO describes thin-film and nanostructured coating technologies; a process service rather than proof of a separate complete device production suite.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "CSIRO thin-film coating"
   },
   {
     "id": 7,
@@ -127,7 +133,8 @@
     "evidence": "Monash describes thin-film solar cell fabrication and development in its Renewable Energy Laboratory; supports specialised PV prototyping.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Monash Renewable Energy Laboratory"
   },
   {
     "id": 8,
@@ -144,7 +151,8 @@
     "evidence": "AMB research-group overview identifies its microfluidics/bioengineering research. Alone this is not physical-room or equipment evidence; see entries 9 and 10.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Monash AMB lab overview"
   },
   {
     "id": 9,
@@ -161,7 +169,8 @@
     "evidence": "Monash identifies three New Horizons PC2 labs; room 3101b is explicitly the microfabrication lab (the other two are microscopy and micromanipulation/IVF). This distinguishes a named room from the renewable-energy lab.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Monash AMB room and contact"
   },
   {
     "id": 10,
@@ -178,7 +187,8 @@
     "evidence": "Official equipment page explicitly lists PDMS microfluidic chips and paper devices, plus an SLA printer and microscopes. No semiconductor lithographic tool inferred.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Monash AMB equipment"
   },
   {
     "id": 11,
@@ -195,7 +205,8 @@
     "evidence": "MCEM access page explains training and instrument booking, including external use. Access policy is not proof of device fabrication.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Monash electron microscopy access"
   },
   {
     "id": 12,
@@ -212,7 +223,8 @@
     "evidence": "MCEM facility directory lists electron microscopy and FIB. Retain as microscopy / local patterning process service, not an additional complete fab.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Monash electron microscopy facilities"
   },
   {
     "id": 13,
@@ -229,7 +241,8 @@
     "evidence": "Five-page Australian Industry Participation plan identifies the Toowoomba sovereign semiconductor manufacturing project and approval on 9 March 2026. A plan is not evidence of commissioning.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "QSi Australian Industry Participation plan"
   },
   {
     "id": 14,
@@ -246,7 +259,8 @@
     "evidence": "NMI location directory lists West Lindfield. This supports the site only; distinguish national measurement laboratory and CSIRO operations.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "NMI locations"
   },
   {
     "id": 15,
@@ -263,7 +277,8 @@
     "evidence": "NMI nanometrology services identify Lindfield-based nanoscale measurement capabilities. Characterisation, not device fabrication.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "NMI nanometrology services"
   },
   {
     "id": 16,
@@ -280,7 +295,8 @@
     "evidence": "NMI equipment page lists AFM and other nano-measurement instruments; no separate fabrication line demonstrated.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "NMI nanometrology instruments"
   },
   {
     "id": 17,
@@ -297,7 +313,8 @@
     "evidence": "Federal announcement identifies funding for Kardinia printed-solar pilot manufacturing ($2.1m); installation/commissioning unresolved.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Kardinia federal grant announcement"
   },
   {
     "id": 18,
@@ -322,7 +339,8 @@
     "activeReplacementUrls": [
       "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients"
     ],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Halocell grant announcement"
   },
   {
     "id": 19,
@@ -347,7 +365,8 @@
     "activeReplacementUrls": [
       "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy"
     ],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Halocell roll-to-roll news post"
   },
   {
     "id": 20,
@@ -364,7 +383,8 @@
     "evidence": "The latest retrieved department facilities page specifically documents the Atom-Scale Laboratory, diamond device fabrication, metal/oxide UHV MBE and microwave hydrogen plasma. Its separate CMSS listing is surface analysis.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "La Trobe Atom-Scale Laboratory"
   },
   {
     "id": 21,
@@ -381,7 +401,8 @@
     "evidence": "The CMSS analytical services page documents surface/material measurement; ANFF participation is not independent fabrication evidence.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "La Trobe CMSS analytical services"
   },
   {
     "id": 22,
@@ -411,7 +432,8 @@
     "activeReplacementUrls": [
       "https://www.latrobe.edu.au/melbourne/contact"
     ],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "La Trobe researcher support contact"
   },
   {
     "id": 23,
@@ -428,7 +450,8 @@
     "evidence": "Modular Photonics describes laser-written three-dimensional glass photonic chips. This identifies the operator and processes but not independent premises or a tool suite.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Modular Photonics company overview"
   },
   {
     "id": 24,
@@ -445,7 +468,8 @@
     "evidence": "Operator contact page lists 16 University Avenue, Macquarie Park NSW 2113; older snapshot. ANFF OptoFab lists the same street location under North Ryde. A shared contact address neither proves nor disproves shared physical tools.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Modular Photonics contact"
   },
   {
     "id": 25,
@@ -462,7 +486,8 @@
     "evidence": "Custom PIC page describes laser inscription for glass integrated photonics, from prototype to wafer-scale options, without confirmed numeric wafer size or independently located tools.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Modular Photonics custom PICs"
   },
   {
     "id": 26,
@@ -479,7 +504,8 @@
     "evidence": "QUT academic profile describes organic/printed electronics research and fabrication capability. It does not establish a separate physical lab; see CARF source and paper.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "QUT Prashant Sonar profile"
   },
   {
     "id": 27,
@@ -496,7 +522,8 @@
     "evidence": "QUT CARF lists multi-site instrumentation including helium/neon-ion lithography. Local room linkage is not fully established; do not infer a second fab.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "QUT CARF facilities"
   },
   {
     "id": 28,
@@ -513,7 +540,8 @@
     "evidence": "The Newcastle ANFF equipment PDF describes a 300 mm web R2R coater, sputter, encapsulation, prototype wet lab, and ISO 7 clean space. Supports the existing ANFF operation, not a new group.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Newcastle ANFF equipment PDF"
   },
   {
     "id": 29,
@@ -530,7 +558,8 @@
     "evidence": "Newcastle ANFF explicitly identifies functional printing and nanostructured electronic device fabrication. Supports the existing specialised group.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Newcastle ANFF hub"
   },
   {
     "id": 30,
@@ -547,7 +576,8 @@
     "evidence": "ACROSS describes the separation-science research consortium. This page supports organisational context, not a second physical lab.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "UTAS ACROSS about"
   },
   {
     "id": 31,
@@ -564,7 +594,8 @@
     "evidence": "UTAS ACROSS resources explicitly identify in-house microchip manufacture with resist templates, coating, UV, lamination/embossing, PDMS and PMMA devices. Actual laboratory room remains unconfirmed.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "UTAS ACROSS microchip resources"
   },
   {
     "id": 32,
@@ -611,7 +642,8 @@
       }
     ],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Queensland QCIP facility list"
   },
   {
     "id": 33,
@@ -628,7 +660,8 @@
     "evidence": "The 2024 Wiley paper identifies QUT CARF as the site of organic transistor chip fabrication and testing. Published research supports historical local device processing; not a current room-by-room tool list.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "QUT organic transistor paper (Wiley)"
   },
   {
     "id": 34,
@@ -653,7 +686,8 @@
     "activeReplacementUrls": [
       "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admt.202301786"
     ],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "QUT paper repository copy"
   },
   {
     "id": 35,
@@ -670,7 +704,8 @@
     "evidence": "BluGlass EpiBlu describes GaN epitaxial foundry services in Sydney; supports the Australian epitaxy entry, not the US device factory.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "BluGlass EpiBlu foundry"
   },
   {
     "id": 36,
@@ -701,7 +736,8 @@
       "https://djsir.vic.gov.au/news-and-articles/victorias-quantum-computing-shining-bright-like-a-diamond",
       "https://breakthroughvictoria.com/stories/investment-update-quantum-brilliance-opens-worlds-first-quantum-diamond-foundry/"
     ],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Victorian Quantum Diamond Foundry announcement"
   },
   {
     "id": 37,
@@ -729,7 +765,8 @@
       }
     ],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "ANU 3D Nanofabrication partner project"
   },
   {
     "id": 38,
@@ -746,7 +783,8 @@
     "evidence": "Victorian government announcement describes planned Richmond quantum-sensing manufacturing over the following three years. Existing headquarters/labs do not establish commissioning of the new facility.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Nomad Atomics sovereign manufacturing project"
   },
   {
     "id": 39,
@@ -763,7 +801,8 @@
     "evidence": "MCFP lists instrument booking, training and service submission via iLab for external researchers and partners. Does not resolve overlapping MCN/Physics physical rooms.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Melbourne MCFP access"
   },
   {
     "id": 40,
@@ -788,7 +827,8 @@
     "activeReplacementUrls": [
       "https://www.deakin.edu.au/frontier-materials"
     ],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Deakin IFM former URL"
   },
   {
     "id": 41,
@@ -805,7 +845,8 @@
     "evidence": "South Australian Space Industry Centre profile describes Norseld optical thin-film coatings extending from UV to far IR. This is a process/coating service; front-end semiconductor facility unsupported.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Norseld industry profile"
   },
   {
     "id": 42,
@@ -841,7 +882,8 @@
       "https://www.ansto.gov.au/media/9687/download",
       "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/"
     ],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Adelaide IPAS 2019 annual report"
   },
   {
     "id": 43,
@@ -858,7 +900,8 @@
     "evidence": "The government directory index identifies SQC as an entity; this reference is corporate context only. A subsequent retrieval failed; operator and UNSW cleanroom documentation, not the register, establish the operation.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "SQC government directory"
   },
   {
     "id": 44,
@@ -881,7 +924,8 @@
       }
     ],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Finisar NSW supplier profile"
   },
   {
     "id": 45,
@@ -904,7 +948,8 @@
       }
     ],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "UWA Helios FIB-SEM repository"
   },
   {
     "id": 46,
@@ -921,7 +966,8 @@
     "evidence": "JCU electrical/electronics page identifies organic semiconductor thin film research and PECVD/device testing context. Separate on-site device processing infrastructure remains unconfirmed.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "JCU electrical and electronic engineering"
   },
   {
     "id": 47,
@@ -939,7 +985,8 @@
     "evidence": "CSIRO industry PhD opportunity published December 2026 identifies Lindfield as an active research location. This is campus and research context; specific project steps or a separate packaging line cannot be attributed from it.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "CSIRO Lindfield PhD research project"
   },
   {
     "id": 48,
@@ -956,7 +1003,8 @@
     "evidence": "Net Zero Economy Authority announcement identifies the Hunter printed solar manufacturing pilot and funding. This verifies project context, not operational start.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Kardinia Hunter announcement"
   },
   {
     "id": 49,
@@ -973,7 +1021,8 @@
     "evidence": "NSW Chief Scientist funding recipients identify the planned APPF across two university partners. Count as one project; do not count as two fabs or treat partners as new operations.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "NSW APPF funding recipients"
   },
   {
     "id": 50,
@@ -990,7 +1039,8 @@
     "evidence": "University of Melbourne Physics facilities page identifies research cleanrooms for materials fabrication; independent boundary with MCFP and other campus tools remains unresolved.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Melbourne Physics cleanrooms"
   },
   {
     "id": 51,
@@ -1007,7 +1057,8 @@
     "evidence": "Queensland state article identifies WearOptimo South Brisbane advanced manufacturing facility and designed sensor capacity. Operator NIL pilot evidence supports one specialised fab; capacity is a design figure, not achieved throughput.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Queensland WearOptimo AMF announcement"
   },
   {
     "id": 52,
@@ -1024,7 +1075,8 @@
     "evidence": "Defence SA directory identifies Hendon hybrid assembly and cleanroom packaging capability. Current independent front-end wafer line is not established.",
     "alternatives": [],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Hendon Defence SA directory"
   },
   {
     "id": 53,
@@ -1052,7 +1104,8 @@
       }
     ],
     "activeReplacementUrls": [],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "CSIRO nanobridge paper (PubMed)"
   },
   {
     "id": 54,
@@ -1083,7 +1136,8 @@
       "https://adelaide.edu.au/life-at-adelaide/campuses/mawson-lakes-campus/",
       "https://adelaide.edu.au/content/dam/adelaideuniversity/documents/life-at-adelaide/pdfs/mawson-lakes-campus-map.pdf"
     ],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Former UniSA Mawson Lakes map"
   },
   {
     "id": 55,
@@ -1115,6 +1169,7 @@
       "https://adelaide.edu.au/content/dam/adelaideuniversity/documents/life-at-adelaide/pdfs/mawson-lakes-campus-map.pdf",
       "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/"
     ],
-    "countEffect": "No change to V2.5 count or grouping"
+    "countEffect": "No change to V2.5 count or grouping",
+    "title": "Former UniSA Mawson Lakes masterplan"
   }
 ]

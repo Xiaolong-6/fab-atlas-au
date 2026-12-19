@@ -45,6 +45,14 @@ const records=require('./facilities.json')
  const census=require('./research/v2.5/summary.json')
  assert.equal(Number(await inventory.locator('.totals b').first().textContent()),census.documentedFabGroups)
  assert(await inventory.locator('a[href="../census.csv"]').isVisible())
+ await inventory.click('a[href="../sources/"]')
+ assert.match(await inventory.textContent('h1'),/Source verification/)
+ assert.equal(await inventory.locator('details.directoryItem').count(),55)
+ assert(await inventory.locator('a[href="../source-review.csv"]').isVisible())
+ assert.equal(Number(await inventory.locator('.totals b').first().textContent()),55)
+ assert(await inventory.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ await inventory.locator('details.directoryItem').first().locator('summary').click()
+ assert.match(await inventory.locator('details.directoryItem').first().textContent(),/Lindfield/)
  assert(await inventory.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  await inventory.close()
  console.log(width,'static directory, profiles, technique pages passed')
@@ -63,6 +71,12 @@ const records=require('./facilities.json')
  const ready=async()=>{await p.waitForSelector('#updates:enabled');await p.waitForSelector('article',{state:'attached'})}
  await p.goto('http://127.0.0.1:8760/')
  await ready()
+ for(const id of ['wearoptimo-advanced-manufacturing-facility','modular-photonics-glass-chip-manufacturing','halocell-perovskite-manufacturing','monash-applied-microfluidics-bioengineering-lab','hendon-semiconductors-hybrid-packaging','neo-bionica-microfabrication','innofocus-nano-manufacturing-plant','finisar-australia-wavelength-management','nanometrology-laboratory']){
+   const logo=p.locator('article[data-id="'+id+'"] .tile img')
+   await logo.waitFor({state:'attached',timeout:10000})
+   assert(await logo.evaluate(async img=>{await img.decode(); return img.naturalWidth>0}),id)
+ }
+
  const heading=await p.locator('h1').evaluate(el=>({
    title:el.textContent,lines:Math.round(el.clientHeight/parseFloat(getComputedStyle(el).lineHeight)),
    fits:el.scrollWidth<=el.clientWidth && document.documentElement.scrollWidth<=innerWidth

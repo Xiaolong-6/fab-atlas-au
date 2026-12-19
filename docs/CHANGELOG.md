@@ -2,6 +2,15 @@
 
 Released versions and candidate checkpoints. Counts describe directory rows unless explicitly qualified as fab groups.
 
+## V2.5.1 — 19 December 2026
+
+Developed on `v2.5.1-source-repair`. [Source repair dossier](../research/v2.5.1/README.md) preserves the 55 original failures and all dispositions; nine links are migrated/replaced. Adds a public source verification page and downloadable evidence, while keeping independent review separate from the automated monitoring results.
+
+- Replaced Halocell obsolete news links, redundant QUT repository citation, weak La Trobe contact, conflicting Victorian press URL, canonical Deakin redirect and legacy Adelaide document/maps.
+- Cross-checked Lindfield property transfer, UWA Helios instrument, Finisar manufacturing, QCIP scope and ARC 3D nanofabrication grant. Qualified unconfirmed historical tools, exact rooms and project location.
+- Addressed brand-key mismatches and reviewed missing organisation marks.
+- All permanent facility IDs, stages and census count group classifications preserved (89 records; 44 provisional fab groups).
+
 ## V2.5 — 19 December 2026
 
 Release developed on `v2.5-national-fab-census`; the [verification directory](../research/v2.5/verification/) pins candidate checks and audit evidence.
