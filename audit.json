@@ -4457,6 +4457,25 @@
       "failuresConsecutive": 0,
       "lastFailure": null
     },
+    "https://amda.com.au/PDF/DSEIUK2023/norseld.pdf#page=1": {
+      "result": "ok",
+      "http": 200,
+      "digest": "f26f24d9bdbe5f6b686d42666bfcca8d997293edff155669874b44049a8a06b3",
+      "terms": [],
+      "method": "pdf-page",
+      "contractMatches": [
+        "norseld-photonics-thin-film-cleanroom:253-20"
+      ],
+      "supportMatches": [],
+      "finalUrl": "https://amda.com.au/PDF/DSEIUK2023/norseld.pdf#page=1",
+      "observedAt": "2026-12-19T15:02:15+00:00",
+      "checked": "2026-12-19T15:02:15+00:00",
+      "read": "2026-12-19T15:02:15+00:00",
+      "lastAttempt": "2026-12-19T15:02:15+00:00",
+      "nextAttempt": "2026-12-25T15:02:15+00:00",
+      "failuresConsecutive": 0,
+      "lastFailure": null
+    },
     "https://anff-qld.org.au/about-us/locations/": {
       "result": "ok",
       "digest": "b2b06bbdc2121db588a0f9dbe3e8495c7c00f91d2d76049e25d7189171c0dca1",
@@ -5248,6 +5267,16 @@
       "failuresConsecutive": 0,
       "lastFailure": null
     },
+    "https://www.defence.gov.au/sites/default/files/2025-04/Australian-Defence-Export-Catalogue-2025-web.pdf#page=94": {
+      "result": "TimeoutError",
+      "observedAt": "2026-12-19T15:02:15+00:00",
+      "checked": "2026-12-19T15:02:15+00:00",
+      "http": null,
+      "lastAttempt": "2026-12-19T15:02:15+00:00",
+      "nextAttempt": "2026-12-26T15:02:15+00:00",
+      "failuresConsecutive": 1,
+      "lastFailure": "TimeoutError"
+    },
     "https://www.defenceconnect.com.au/industry/19031-nomad-atomics-to-expand-domestic-manufacturing-in-victoria": {
       "result": "ok",
       "digest": "79626df4204ff24e61f04b52acb3f532b1905d7bb3ce4b91a03e59918ff99625",
@@ -5277,6 +5306,27 @@
       "nextAttempt": "2026-12-26T14:20:08+00:00",
       "failuresConsecutive": 1,
       "lastFailure": "HTTP 404"
+    },
+    "https://www.halocell.energy/about": {
+      "result": "ok",
+      "digest": "b87102679cc5d61a90f50ca371b5f670ad0fd7a1cbdd61b224b5ec3964891254",
+      "terms": [
+        "funding"
+      ],
+      "contractMatches": [
+        "halocell-perovskite-manufacturing:253-21"
+      ],
+      "supportMatches": [],
+      "method": "html",
+      "http": 200,
+      "finalUrl": "https://www.halocell.energy/about",
+      "observedAt": "2026-12-19T15:02:15+00:00",
+      "checked": "2026-12-19T15:02:15+00:00",
+      "read": "2026-12-19T15:02:15+00:00",
+      "lastAttempt": "2026-12-19T15:02:15+00:00",
+      "nextAttempt": "2026-12-25T15:02:15+00:00",
+      "failuresConsecutive": 0,
+      "lastFailure": null
     },
     "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant": {
       "result": "possible 404",
@@ -5413,6 +5463,28 @@
       "failuresConsecutive": 0,
       "lastFailure": null
     },
+    "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech": {
+      "result": "ok",
+      "digest": "0e54f6012e527831c44a944e79c14bcc19fb387ebce9f8ef9c545ca33876c2fc",
+      "terms": [
+        "industry",
+        "training"
+      ],
+      "contractMatches": [
+        "centre-for-atomaterials-and-nanomanufacturing:253-22"
+      ],
+      "supportMatches": [],
+      "method": "html",
+      "http": 200,
+      "finalUrl": "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech",
+      "observedAt": "2026-12-19T15:02:15+00:00",
+      "checked": "2026-12-19T15:02:15+00:00",
+      "read": "2026-12-19T15:02:15+00:00",
+      "lastAttempt": "2026-12-19T15:02:15+00:00",
+      "nextAttempt": "2026-12-25T15:02:15+00:00",
+      "failuresConsecutive": 0,
+      "lastFailure": null
+    },
     "https://www.rsc.org/suppdata/d3/nr/d3nr00149k/d3nr00149k1.pdf#page=1": {
       "result": "HTTP 404",
       "http": 404,
@@ -5471,14 +5543,13 @@
   },
   "monitor": {
     "version": "2.5.3",
-    "at": "2026-12-19T14:58:06+00:00",
+    "at": "2026-12-19T15:03:06+00:00",
     "summary": {
       "records": 89,
       "coverage": {
         "facility": 55,
-        "documentary": 22,
-        "project": 11,
-        "unverified": 1
+        "documentary": 23,
+        "project": 11
       },
       "documentedFabGroups": 44,
       "fabGroupCoverage": {
@@ -5488,20 +5559,19 @@
       "primaryTotal": 223,
       "primaryRead": 165,
       "recordsWithReadablePrimary": 77,
-      "recordsWithNoReadablePrimaryAndMatchedAlternative": 11,
-      "supplementaryTotal": 59,
-      "supplementaryRead": 40,
+      "recordsWithNoReadablePrimaryAndMatchedAlternative": 12,
+      "supplementaryTotal": 63,
+      "supplementaryRead": 43,
       "deferred": 2,
       "hostRateLimited": 0,
       "hostBudgetSkipped": 0,
       "recentCoverage": {
         "facility": 55,
-        "documentary": 22,
-        "project": 11,
-        "unverified": 1
+        "documentary": 23,
+        "project": 11
       },
-      "alerts": 59,
-      "pendingReview": 49
+      "alerts": 54,
+      "pendingReview": 50
     },
     "facilities": [
       {
@@ -7986,11 +8056,11 @@
         "name": "Norseld Photonics \u00b7 Thin-film cleanroom",
         "city": "Adelaide",
         "stage": "Existing",
-        "status": "unverified",
-        "recentStatus": "unverified",
+        "status": "documentary",
+        "recentStatus": "documentary",
         "primaryRead": 0,
         "primaryTotal": 2,
-        "alternativeMatches": 0,
+        "alternativeMatches": 1,
         "evidence": [
           {
             "contractId": "norseld-photonics-thin-film-cleanroom:1",
@@ -8083,6 +8153,53 @@
             "lastRead": null,
             "nextAttempt": "2027-01-02T14:57:39+00:00",
             "method": null,
+            "failuresConsecutive": 0
+          },
+          {
+            "contractId": "norseld-photonics-thin-film-cleanroom:253-19",
+            "url": "https://www.defence.gov.au/sites/default/files/2025-04/Australian-Defence-Export-Catalogue-2025-web.pdf#page=94",
+            "scope": "documentary",
+            "recentMatch": false,
+            "result": "TimeoutError",
+            "anchorGroups": [
+              [
+                "norseld photonics"
+              ],
+              [
+                "optical thin films"
+              ],
+              [
+                "coating chambers"
+              ]
+            ],
+            "lastRead": null,
+            "nextAttempt": "2026-12-26T15:02:15+00:00",
+            "method": null,
+            "failuresConsecutive": 1
+          },
+          {
+            "contractId": "norseld-photonics-thin-film-cleanroom:253-20",
+            "url": "https://amda.com.au/PDF/DSEIUK2023/norseld.pdf#page=1",
+            "scope": "documentary",
+            "recentMatch": true,
+            "result": "matched",
+            "anchorGroups": [
+              [
+                "norseld photonics"
+              ],
+              [
+                "optical thin films"
+              ],
+              [
+                "coating chambers"
+              ],
+              [
+                "225 gouger street"
+              ]
+            ],
+            "lastRead": "2026-12-19T15:02:15+00:00",
+            "nextAttempt": "2026-12-25T15:02:15+00:00",
+            "method": "pdf-page",
             "failuresConsecutive": 0
           }
         ]
@@ -10108,7 +10225,7 @@
         "recentStatus": "documentary",
         "primaryRead": 1,
         "primaryTotal": 1,
-        "alternativeMatches": 0,
+        "alternativeMatches": 1,
         "evidence": [
           {
             "contractId": "centre-for-atomaterials-and-nanomanufacturing:1",
@@ -10126,6 +10243,28 @@
             ],
             "lastRead": "2026-12-19T14:41:15+00:00",
             "nextAttempt": "2026-12-25T14:41:15+00:00",
+            "method": "html",
+            "failuresConsecutive": 0
+          },
+          {
+            "contractId": "centre-for-atomaterials-and-nanomanufacturing:253-22",
+            "url": "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech",
+            "scope": "documentary",
+            "recentMatch": true,
+            "result": "matched",
+            "anchorGroups": [
+              [
+                "centre for atomaterials and nanomanufacturing"
+              ],
+              [
+                "advanced nanofabrication equipment"
+              ],
+              [
+                "upconversion laser nanofabrication"
+              ]
+            ],
+            "lastRead": "2026-12-19T15:02:15+00:00",
+            "nextAttempt": "2026-12-25T15:02:15+00:00",
             "method": "html",
             "failuresConsecutive": 0
           }
@@ -10295,7 +10434,7 @@
         "recentStatus": "documentary",
         "primaryRead": 3,
         "primaryTotal": 3,
-        "alternativeMatches": 0,
+        "alternativeMatches": 1,
         "evidence": [
           {
             "contractId": "halocell-perovskite-manufacturing:1",
@@ -10409,6 +10548,28 @@
             "nextAttempt": "2026-12-26T14:57:41+00:00",
             "method": null,
             "failuresConsecutive": 1
+          },
+          {
+            "contractId": "halocell-perovskite-manufacturing:253-21",
+            "url": "https://www.halocell.energy/about",
+            "scope": "documentary",
+            "recentMatch": true,
+            "result": "matched",
+            "anchorGroups": [
+              [
+                "halocell energy"
+              ],
+              [
+                "perovskite pv modules"
+              ],
+              [
+                "roll to roll manufacturing"
+              ]
+            ],
+            "lastRead": "2026-12-19T15:02:15+00:00",
+            "nextAttempt": "2026-12-25T15:02:15+00:00",
+            "method": "html",
+            "failuresConsecutive": 0
           }
         ]
       },
@@ -10874,57 +11035,12 @@
     ],
     "alerts": [
       {
-        "type": "coverage gap",
+        "type": "coverage changed",
         "facilityId": "norseld-photonics-thin-film-cleanroom",
-        "severity": "high",
-        "status": "unverified",
-        "urls": [
-          "https://norseld.com/norseld-photonics/capabilities/",
-          "https://sasic.sa.gov.au/wp-content/uploads/2021/03/Norseld-Quadchart-2025.pdf#page=1",
-          "https://defencesa.com/industry/industry-directory/norseld-photonics/",
-          "https://defencesa.com/wp-content/uploads/2024/07/Quadchart-Norseld-Photonics-2023.pdf#page=1"
-        ],
-        "id": "c202cc20ab5abef3515a"
-      },
-      {
-        "type": "coverage changed",
-        "facilityId": "monash-applied-microfluidics-bioengineering-lab",
         "severity": "review",
         "previous": "unverified",
         "status": "documentary",
-        "id": "b8cbbf30a365083ac119"
-      },
-      {
-        "type": "coverage changed",
-        "facilityId": "quantum-diamond-foundry",
-        "severity": "review",
-        "previous": "documentary",
-        "status": "facility",
-        "id": "3c1ecef9152eb80c3da8"
-      },
-      {
-        "type": "coverage changed",
-        "facilityId": "silanna-picofab",
-        "severity": "review",
-        "previous": "unverified",
-        "status": "documentary",
-        "id": "5da23a1d112e4833bc5a"
-      },
-      {
-        "type": "coverage changed",
-        "facilityId": "sqc-silicon-quantum-chip-manufacturing",
-        "severity": "review",
-        "previous": "documentary",
-        "status": "facility",
-        "id": "706324db1884dbf8b8f0"
-      },
-      {
-        "type": "coverage changed",
-        "facilityId": "sundrive-solar-pilot-production-facility",
-        "severity": "review",
-        "previous": "documentary",
-        "status": "facility",
-        "id": "97dfe295963077b08b3e"
+        "id": "0ff438bce9c93d56a35c"
       },
       {
         "type": "documentary only",
@@ -10962,7 +11078,8 @@
         "severity": "review",
         "status": "documentary",
         "urls": [
-          "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing"
+          "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing",
+          "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech"
         ],
         "id": "558d94da9cac59e02d08"
       },
@@ -11016,7 +11133,8 @@
         "urls": [
           "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy",
           "https://www.pv-magazine.com/2026/06/08/halocell-energy-secures-grant-for-perovskite-pv-scale-up/",
-          "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients"
+          "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
+          "https://www.halocell.energy/about"
         ],
         "id": "5fd12362cb2126a6eeab"
       },
@@ -11059,6 +11177,16 @@
           "https://nata.com.au/accredited-organisation/length-and-dimensional-standards-project-1-14319/"
         ],
         "id": "a5878fb8a1747fcef2b6"
+      },
+      {
+        "type": "documentary only",
+        "facilityId": "norseld-photonics-thin-film-cleanroom",
+        "severity": "review",
+        "status": "documentary",
+        "urls": [
+          "https://amda.com.au/PDF/DSEIUK2023/norseld.pdf#page=1"
+        ],
+        "id": "a859a4bc5f6212d8ac83"
       },
       {
         "type": "documentary only",
@@ -11434,16 +11562,6 @@
         ],
         "result": "TimeoutError",
         "id": "100e1bf8a53b7ba6cc8d"
-      },
-      {
-        "type": "source missing",
-        "severity": "review",
-        "url": "https://www.rsc.org/suppdata/d3/nr/d3nr00149k/d3nr00149k1.pdf#page=1",
-        "facilityIds": [
-          "silanna-picofab"
-        ],
-        "result": "HTTP 404",
-        "id": "c7433ed7e5a1285cbdd8"
       }
     ],
     "reviewQueue": [
@@ -11457,7 +11575,7 @@
         ],
         "id": "059249e468e06112c068",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "source changed",
@@ -11484,7 +11602,7 @@
         "result": "TimeoutError",
         "id": "100e1bf8a53b7ba6cc8d",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "repeated source failure",
@@ -11498,7 +11616,7 @@
         "result": "instrument rows absent",
         "id": "13a14bc5ad881ae9d7ed",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "source changed",
@@ -11521,7 +11639,7 @@
         "contractId": "hendon-semiconductors-hybrid-packaging:2",
         "id": "1b34a7c943e06946c873",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "source changed",
@@ -11548,7 +11666,7 @@
         "result": "TimeoutError",
         "id": "2771db7ecacc05470f85",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -11558,7 +11676,7 @@
         "contractId": "anff-south-australia-mawson-lakes:2",
         "id": "29e89b977ec70d2d9009",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "source changed",
@@ -11584,7 +11702,7 @@
         "contractId": "psiquantum-asia-pacific-test-validation-lab:2",
         "id": "349c1c682552b0473474",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -11594,7 +11712,7 @@
         "contractId": "sundrive-solar-pilot-production-facility:1",
         "id": "354e234fac930e65d997",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -11604,7 +11722,7 @@
         "contractId": "anff-south-australia-mawson-lakes:1",
         "id": "40c0fb32c8a79bc2225e",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "repeated source failure",
@@ -11616,7 +11734,7 @@
         "result": "TimeoutError",
         "id": "4a9f44570e6cd12c4e6d",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "redirect",
@@ -11629,7 +11747,7 @@
         ],
         "id": "55c63b9535bc94429fef",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -11639,7 +11757,7 @@
         "contractId": "school-of-physics-cleanrooms:3",
         "id": "5a43b3f66c30333335d0",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "source changed",
@@ -11677,7 +11795,7 @@
         ],
         "id": "6687bad047d019882208",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "repeated source failure",
@@ -11689,7 +11807,7 @@
         "result": "TimeoutError",
         "id": "67f8adc0b874bf8fd9a7",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "redirect",
@@ -11701,7 +11819,7 @@
         ],
         "id": "6ad859ce68065b4bbcac",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "redirect",
@@ -11713,7 +11831,7 @@
         ],
         "id": "771831947b34166c41f3",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "redirect",
@@ -11727,7 +11845,7 @@
         ],
         "id": "82c0df252e94aa31f832",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "source missing",
@@ -11776,7 +11894,7 @@
         "contractId": "quantum-device-packaging-laboratory:3",
         "id": "8d8334d89767a017ae96",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -11786,7 +11904,7 @@
         "contractId": "flinders-university-cleanroom:1",
         "id": "90b5918b773940764f6b",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "repeated source failure",
@@ -11798,7 +11916,7 @@
         "result": "TimeoutError",
         "id": "91fd9e819b9ebfc7d897",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "repeated source failure",
@@ -11810,7 +11928,7 @@
         "result": "TimeoutError",
         "id": "94b1f9994276e6431714",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -11820,7 +11938,7 @@
         "contractId": "silanna-picofab:2",
         "id": "a3858f40f49411e65ea9",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -11830,7 +11948,7 @@
         "contractId": "biomedical-materials-translational-facility:1",
         "id": "ac4923df5ab2f8e7fffd",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "repeated source failure",
@@ -11842,7 +11960,7 @@
         "result": "TimeoutError",
         "id": "b19f504fff80055565da",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -11852,7 +11970,7 @@
         "contractId": "microelectronics-research-group:1",
         "id": "b5451b7452c1087be9f1",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "redirect",
@@ -11864,7 +11982,7 @@
         ],
         "id": "c029361fe5cbc3cfc412",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -11874,7 +11992,7 @@
         "contractId": "silanna-picofab:1",
         "id": "c059ac50ee48544594fd",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "source changed",
@@ -11899,7 +12017,7 @@
         ],
         "id": "cd04c0f49b20f658a480",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "source changed",
@@ -11939,7 +12057,7 @@
         "result": "TimeoutError",
         "id": "dd0e968efbd180ca2f7c",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "source missing",
@@ -11963,7 +12081,7 @@
         ],
         "id": "f914342d203f312ae2ff",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-19T14:58:06+00:00"
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       },
       {
         "type": "coverage changed",
@@ -12026,12 +12144,23 @@
         "id": "c7433ed7e5a1285cbdd8",
         "firstSeen": "2026-12-19T14:58:06+00:00",
         "lastSeen": "2026-12-19T14:58:06+00:00"
+      },
+      {
+        "type": "coverage changed",
+        "facilityId": "norseld-photonics-thin-film-cleanroom",
+        "severity": "review",
+        "previous": "unverified",
+        "status": "documentary",
+        "id": "0ff438bce9c93d56a35c",
+        "firstSeen": "2026-12-19T15:03:06+00:00",
+        "lastSeen": "2026-12-19T15:03:06+00:00"
       }
     ],
     "releaseProbe": {
       "retainedAt": "2026-12-19T14:41:15+00:00",
       "newEndpoints": [
         "https://ad-aspi.s3.ap-southeast-2.amazonaws.com/2022-09/Australia%27s%20semiconductor%20national%20moonshot.pdf?VersionId=3tHi7nMmC7W8wGrznkrzONMkdT4JTjxn#page=16",
+        "https://amda.com.au/PDF/DSEIUK2023/norseld.pdf#page=1",
         "https://arena.gov.au/assets/2025/06/SunDrive-20MW-Pilot-Facility-Knowledge-Sharing-Report.pdf#page=12",
         "https://arena.gov.au/knowledge-bank/sundrive-solar-20mw-pilot-facility-knowledge-sharing-report/",
         "https://defencesa.com/industry/industry-directory/norseld-photonics/",
@@ -12044,20 +12173,58 @@
         "https://sqc.com/news/sqc-appoints-chief-manufacturing-officer",
         "https://www.arch-india.org/researchers/reza-nosrati",
         "https://www.cefc.com.au/media/media-release/sundrive-solar-kickstarts-solar-efficiency-opens-sydney-pilot-plant/",
+        "https://www.defence.gov.au/sites/default/files/2025-04/Australian-Defence-Export-Catalogue-2025-web.pdf#page=94",
         "https://www.directory.gov.au/portfolios/industry-science-and-resources/department-industry-science-and-resources/silicon-quantum-computing-pty-ltd",
+        "https://www.halocell.energy/about",
         "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant",
         "https://www.halocell.energy/news-posts/infinity-pv-explains-how-halocell-is-using-r2r-technology",
+        "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech",
         "https://www.rsc.org/suppdata/d3/nr/d3nr00149k/d3nr00149k1.pdf#page=1",
         "https://www.semiconductor-today.com/news_items/2018/apr/bluglass_060418.shtml"
       ],
       "retainedObservations": 264,
-      "attempted": 16,
-      "holdCorrection": "Restored exact nextAttempt values and access-hold reason from the first candidate release-readings artifact; no new observation."
+      "attempted": 20,
+      "batches": [
+        {
+          "at": "2026-12-19T14:58:06+00:00",
+          "newEndpoints": [
+            "https://ad-aspi.s3.ap-southeast-2.amazonaws.com/2022-09/Australia%27s%20semiconductor%20national%20moonshot.pdf?VersionId=3tHi7nMmC7W8wGrznkrzONMkdT4JTjxn#page=16",
+            "https://arena.gov.au/assets/2025/06/SunDrive-20MW-Pilot-Facility-Knowledge-Sharing-Report.pdf#page=12",
+            "https://arena.gov.au/knowledge-bank/sundrive-solar-20mw-pilot-facility-knowledge-sharing-report/",
+            "https://defencesa.com/industry/industry-directory/norseld-photonics/",
+            "https://defencesa.com/wp-content/uploads/2024/07/Quadchart-Norseld-Photonics-2023.pdf#page=1",
+            "https://ia.acs.org.au/article/2024/csiro-opens-new--cutting-edge--flexible-solar-plant.html",
+            "https://jobs.lever.co/sundrivesolar/c2e7a85e-9f0d-4048-8772-40624711f609",
+            "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
+            "https://quantumbrilliance.com/blog/diamond-is-to-quantum-what-silicon-was-to-microelectronics/",
+            "https://sqc.com/news/silicon-quantum-computing-and-australian-defence-partner-up-to-deliver-quantum-enhanced-machine-learning",
+            "https://sqc.com/news/sqc-appoints-chief-manufacturing-officer",
+            "https://www.arch-india.org/researchers/reza-nosrati",
+            "https://www.cefc.com.au/media/media-release/sundrive-solar-kickstarts-solar-efficiency-opens-sydney-pilot-plant/",
+            "https://www.directory.gov.au/portfolios/industry-science-and-resources/department-industry-science-and-resources/silicon-quantum-computing-pty-ltd",
+            "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant",
+            "https://www.halocell.energy/news-posts/infinity-pv-explains-how-halocell-is-using-r2r-technology",
+            "https://www.rsc.org/suppdata/d3/nr/d3nr00149k/d3nr00149k1.pdf#page=1",
+            "https://www.semiconductor-today.com/news_items/2018/apr/bluglass_060418.shtml"
+          ],
+          "attempted": 16
+        },
+        {
+          "at": "2026-12-19T15:03:06+00:00",
+          "newEndpoints": [
+            "https://amda.com.au/PDF/DSEIUK2023/norseld.pdf#page=1",
+            "https://www.defence.gov.au/sites/default/files/2025-04/Australian-Defence-Export-Catalogue-2025-web.pdf#page=94",
+            "https://www.halocell.energy/about",
+            "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech"
+          ],
+          "attempted": 4
+        }
+      ]
     }
   },
   "runs": [
     {
-      "at": "2026-12-19T14:58:06+00:00",
+      "at": "2026-12-19T15:03:06+00:00",
       "read": 165,
       "total": 223,
       "events": {
@@ -12691,9 +12858,8 @@
         "records": 89,
         "coverage": {
           "facility": 55,
-          "documentary": 22,
-          "project": 11,
-          "unverified": 1
+          "documentary": 23,
+          "project": 11
         },
         "documentedFabGroups": 44,
         "fabGroupCoverage": {
@@ -12703,25 +12869,25 @@
         "primaryTotal": 223,
         "primaryRead": 165,
         "recordsWithReadablePrimary": 77,
-        "recordsWithNoReadablePrimaryAndMatchedAlternative": 11,
-        "supplementaryTotal": 59,
-        "supplementaryRead": 40,
+        "recordsWithNoReadablePrimaryAndMatchedAlternative": 12,
+        "supplementaryTotal": 63,
+        "supplementaryRead": 43,
         "deferred": 2,
         "hostRateLimited": 0,
         "hostBudgetSkipped": 0,
         "recentCoverage": {
           "facility": 55,
-          "documentary": 22,
-          "project": 11,
-          "unverified": 1
+          "documentary": 23,
+          "project": 11
         },
-        "alerts": 59,
-        "pendingReview": 49
+        "alerts": 54,
+        "pendingReview": 50
       },
       "releaseProbe": {
         "retainedAt": "2026-12-19T14:41:15+00:00",
         "newEndpoints": [
           "https://ad-aspi.s3.ap-southeast-2.amazonaws.com/2022-09/Australia%27s%20semiconductor%20national%20moonshot.pdf?VersionId=3tHi7nMmC7W8wGrznkrzONMkdT4JTjxn#page=16",
+          "https://amda.com.au/PDF/DSEIUK2023/norseld.pdf#page=1",
           "https://arena.gov.au/assets/2025/06/SunDrive-20MW-Pilot-Facility-Knowledge-Sharing-Report.pdf#page=12",
           "https://arena.gov.au/knowledge-bank/sundrive-solar-20mw-pilot-facility-knowledge-sharing-report/",
           "https://defencesa.com/industry/industry-directory/norseld-photonics/",
@@ -12734,15 +12900,53 @@
           "https://sqc.com/news/sqc-appoints-chief-manufacturing-officer",
           "https://www.arch-india.org/researchers/reza-nosrati",
           "https://www.cefc.com.au/media/media-release/sundrive-solar-kickstarts-solar-efficiency-opens-sydney-pilot-plant/",
+          "https://www.defence.gov.au/sites/default/files/2025-04/Australian-Defence-Export-Catalogue-2025-web.pdf#page=94",
           "https://www.directory.gov.au/portfolios/industry-science-and-resources/department-industry-science-and-resources/silicon-quantum-computing-pty-ltd",
+          "https://www.halocell.energy/about",
           "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant",
           "https://www.halocell.energy/news-posts/infinity-pv-explains-how-halocell-is-using-r2r-technology",
+          "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech",
           "https://www.rsc.org/suppdata/d3/nr/d3nr00149k/d3nr00149k1.pdf#page=1",
           "https://www.semiconductor-today.com/news_items/2018/apr/bluglass_060418.shtml"
         ],
         "retainedObservations": 264,
-        "attempted": 16,
-        "holdCorrection": "Restored exact nextAttempt values and access-hold reason from the first candidate release-readings artifact; no new observation."
+        "attempted": 20,
+        "batches": [
+          {
+            "at": "2026-12-19T14:58:06+00:00",
+            "newEndpoints": [
+              "https://ad-aspi.s3.ap-southeast-2.amazonaws.com/2022-09/Australia%27s%20semiconductor%20national%20moonshot.pdf?VersionId=3tHi7nMmC7W8wGrznkrzONMkdT4JTjxn#page=16",
+              "https://arena.gov.au/assets/2025/06/SunDrive-20MW-Pilot-Facility-Knowledge-Sharing-Report.pdf#page=12",
+              "https://arena.gov.au/knowledge-bank/sundrive-solar-20mw-pilot-facility-knowledge-sharing-report/",
+              "https://defencesa.com/industry/industry-directory/norseld-photonics/",
+              "https://defencesa.com/wp-content/uploads/2024/07/Quadchart-Norseld-Photonics-2023.pdf#page=1",
+              "https://ia.acs.org.au/article/2024/csiro-opens-new--cutting-edge--flexible-solar-plant.html",
+              "https://jobs.lever.co/sundrivesolar/c2e7a85e-9f0d-4048-8772-40624711f609",
+              "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
+              "https://quantumbrilliance.com/blog/diamond-is-to-quantum-what-silicon-was-to-microelectronics/",
+              "https://sqc.com/news/silicon-quantum-computing-and-australian-defence-partner-up-to-deliver-quantum-enhanced-machine-learning",
+              "https://sqc.com/news/sqc-appoints-chief-manufacturing-officer",
+              "https://www.arch-india.org/researchers/reza-nosrati",
+              "https://www.cefc.com.au/media/media-release/sundrive-solar-kickstarts-solar-efficiency-opens-sydney-pilot-plant/",
+              "https://www.directory.gov.au/portfolios/industry-science-and-resources/department-industry-science-and-resources/silicon-quantum-computing-pty-ltd",
+              "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant",
+              "https://www.halocell.energy/news-posts/infinity-pv-explains-how-halocell-is-using-r2r-technology",
+              "https://www.rsc.org/suppdata/d3/nr/d3nr00149k/d3nr00149k1.pdf#page=1",
+              "https://www.semiconductor-today.com/news_items/2018/apr/bluglass_060418.shtml"
+            ],
+            "attempted": 16
+          },
+          {
+            "at": "2026-12-19T15:03:06+00:00",
+            "newEndpoints": [
+              "https://amda.com.au/PDF/DSEIUK2023/norseld.pdf#page=1",
+              "https://www.defence.gov.au/sites/default/files/2025-04/Australian-Defence-Export-Catalogue-2025-web.pdf#page=94",
+              "https://www.halocell.energy/about",
+              "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech"
+            ],
+            "attempted": 4
+          }
+        ]
       }
     },
     {

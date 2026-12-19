@@ -7,6 +7,7 @@ Released versions and candidate checkpoints. Counts describe directory rows unle
 - Prioritised facility and per-primary-URL maintenance ledger, rotating discovery, bounded public HTML/sitemap checks and official news leads.
 - Same-origin candidate evidence checks, source migration proposals, persistent host holds and one idempotent bot-owned review issue.
 - Additional independently reviewed named-facility and documentary source rules; no curated record, group count, equipment or logo edits.
+- Verified release: 204 contracts, 55 facility-specific, 11 project-specific, 23 documentary-only, 0 unverified; 36/44 counted representatives with facility-specific evidence.
 - [Release dossier](../research/v2.5.3/README.md) and [maintenance method](../maintenance/README.md).
 
 ## V2.5.2 — 19 December 2026

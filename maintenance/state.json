@@ -1,7 +1,7 @@
 {
   "version": "2.5.3",
-  "monitorAt": "2026-12-19T14:58:06+00:00",
-  "at": "2026-12-19T14:58:09+00:00",
+  "monitorAt": "2026-12-19T15:03:06+00:00",
+  "at": "2026-12-19T15:03:09+00:00",
   "mode": "live",
   "summary": {
     "facilityTasks": 49,
@@ -16,13 +16,13 @@
       "other host": 2,
       "TimeoutError": 8
     },
-    "proposals": 1,
-    "candidates": 10,
+    "proposals": 5,
+    "candidates": 18,
     "newFabLeads": 0,
-    "pendingReview": 49,
-    "requests": 47,
+    "pendingReview": 50,
+    "requests": 38,
     "discoveryTasks": 18,
-    "feedChecks": 3,
+    "feedChecks": 0,
     "omittedCandidateHistory": 0
   },
   "tasks": [
@@ -139,90 +139,6 @@
       "attempts": 1
     },
     {
-      "facilityId": "norseld-photonics-thin-film-cleanroom",
-      "name": "Norseld Photonics · Thin-film cleanroom",
-      "status": "unverified",
-      "effectiveStatus": "unverified",
-      "counted": false,
-      "priority": 3,
-      "reason": "coverage gap",
-      "incompletePrimary": 2,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": "2026-12-19T14:58:09+00:00",
-      "lastAction": "no eligible readable seed; manual alternate source",
-      "attempts": 1
-    },
-    {
-      "facilityId": "quantum-device-packaging-laboratory",
-      "name": "Quantum Device Packaging Laboratory",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": false,
-      "priority": 4,
-      "reason": "documentary only",
-      "incompletePrimary": 1,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "queensland-advanced-photonics-packaging-centre",
-      "name": "Queensland Advanced Photonics Packaging Centre",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": false,
-      "priority": 4,
-      "reason": "documentary only",
-      "incompletePrimary": 2,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "queensland-photon-detector-characterisation-facility",
-      "name": "Queensland Photon Detector Characterisation Facility",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": false,
-      "priority": 4,
-      "reason": "documentary only",
-      "incompletePrimary": 1,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "silanna-picofab",
-      "name": "Silanna picoFAB",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": false,
-      "priority": 4,
-      "reason": "documentary only",
-      "incompletePrimary": 0,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "thin-film-coating-technologies",
-      "name": "Thin Film Coating Technologies",
-      "status": "documentary",
-      "effectiveStatus": "documentary",
-      "counted": false,
-      "priority": 4,
-      "reason": "documentary only",
-      "incompletePrimary": 1,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
       "facilityId": "biomedical-materials-translational-facility",
       "name": "Biomedical Materials Translational Facility",
       "status": "documentary",
@@ -321,6 +237,20 @@
       "attempts": 1
     },
     {
+      "facilityId": "norseld-photonics-thin-film-cleanroom",
+      "name": "Norseld Photonics · Thin-film cleanroom",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
+      "incompletePrimary": 2,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T14:58:09+00:00",
+      "lastAction": "no eligible readable seed; manual alternate source",
+      "attempts": 1
+    },
+    {
       "facilityId": "psiquantum-asia-pacific-test-validation-lab",
       "name": "PsiQuantum · Asia-Pacific Test & Validation Lab",
       "status": "documentary",
@@ -349,186 +279,74 @@
       "attempts": 1
     },
     {
-      "facilityId": "anff-act",
-      "name": "ANFF ACT",
-      "status": "facility",
-      "effectiveStatus": "facility",
-      "counted": true,
-      "priority": 6,
-      "reason": "incomplete primary sources",
-      "incompletePrimary": 1,
-      "firstSeen": "2026-12-19T14:55:05+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "anff-materials-wollongong",
-      "name": "ANFF Materials – Wollongong",
-      "status": "facility",
-      "effectiveStatus": "facility",
-      "counted": true,
-      "priority": 6,
-      "reason": "incomplete primary sources",
-      "incompletePrimary": 1,
-      "firstSeen": "2026-12-19T14:55:05+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "anff-queensland-long-pocket",
-      "name": "ANFF Queensland – Long Pocket",
-      "status": "facility",
-      "effectiveStatus": "facility",
-      "counted": true,
-      "priority": 6,
-      "reason": "incomplete primary sources",
-      "incompletePrimary": 1,
-      "firstSeen": "2026-12-19T14:55:05+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "anff-queensland-st-lucia",
-      "name": "ANFF Queensland – St Lucia",
-      "status": "facility",
-      "effectiveStatus": "facility",
-      "counted": true,
-      "priority": 6,
-      "reason": "incomplete primary sources",
-      "incompletePrimary": 1,
-      "firstSeen": "2026-12-19T14:55:05+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "csiro-lindfield-superconducting-microfabrication",
-      "name": "CSIRO Lindfield · Superconducting microfabrication",
-      "status": "facility",
-      "effectiveStatus": "facility",
-      "counted": true,
-      "priority": 6,
-      "reason": "incomplete primary sources",
-      "incompletePrimary": 6,
-      "firstSeen": "2026-12-19T14:55:05+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "melbourne-centre-for-nanofabrication",
-      "name": "Melbourne Centre for Nanofabrication",
-      "status": "facility",
-      "effectiveStatus": "facility",
-      "counted": true,
-      "priority": 6,
-      "reason": "incomplete primary sources",
-      "incompletePrimary": 2,
-      "firstSeen": "2026-12-19T14:55:05+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "neo-bionica-microfabrication",
-      "name": "Neo-Bionica · Implantable device microfabrication",
-      "status": "facility",
-      "effectiveStatus": "facility",
-      "counted": true,
-      "priority": 6,
-      "reason": "incomplete primary sources",
-      "incompletePrimary": 1,
-      "firstSeen": "2026-12-19T14:55:05+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "optofab-adelaide",
-      "name": "OptoFab Adelaide",
-      "status": "facility",
-      "effectiveStatus": "facility",
-      "counted": true,
-      "priority": 6,
-      "reason": "incomplete primary sources",
-      "incompletePrimary": 1,
-      "firstSeen": "2026-12-19T14:55:05+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "optofab-macquarie",
-      "name": "OptoFab Macquarie",
-      "status": "facility",
-      "effectiveStatus": "facility",
-      "counted": true,
-      "priority": 6,
-      "reason": "incomplete primary sources",
-      "incompletePrimary": 2,
-      "firstSeen": "2026-12-19T14:55:05+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "quantum-diamond-foundry",
-      "name": "Quantum Diamond Foundry",
-      "status": "facility",
-      "effectiveStatus": "facility",
-      "counted": true,
-      "priority": 6,
-      "reason": "incomplete primary sources",
-      "incompletePrimary": 2,
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "queensland-microtechnology-facility",
-      "name": "Queensland Microtechnology Facility",
-      "status": "facility",
-      "effectiveStatus": "facility",
-      "counted": true,
-      "priority": 6,
-      "reason": "incomplete primary sources",
-      "incompletePrimary": 2,
-      "firstSeen": "2026-12-19T14:55:05+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
-    },
-    {
-      "facilityId": "school-of-physics-cleanrooms",
-      "name": "School of Physics Cleanrooms",
-      "status": "facility",
-      "effectiveStatus": "facility",
-      "counted": true,
-      "priority": 6,
-      "reason": "incomplete primary sources",
+      "facilityId": "quantum-device-packaging-laboratory",
+      "name": "Quantum Device Packaging Laboratory",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
       "incompletePrimary": 1,
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "robots unavailable or disallowed",
+      "attempts": 1
     },
     {
-      "facilityId": "sqc-silicon-quantum-chip-manufacturing",
-      "name": "SQC · Silicon quantum chip manufacturing",
-      "status": "facility",
-      "effectiveStatus": "facility",
-      "counted": true,
-      "priority": 6,
-      "reason": "incomplete primary sources",
+      "facilityId": "queensland-advanced-photonics-packaging-centre",
+      "name": "Queensland Advanced Photonics Packaging Centre",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
+      "incompletePrimary": 2,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
+    },
+    {
+      "facilityId": "queensland-photon-detector-characterisation-facility",
+      "name": "Queensland Photon Detector Characterisation Facility",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
       "incompletePrimary": 1,
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastDiscovery": null,
-      "lastAction": null,
-      "attempts": 0
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "robots unavailable or disallowed",
+      "attempts": 1
+    },
+    {
+      "facilityId": "silanna-picofab",
+      "name": "Silanna picoFAB",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
+      "incompletePrimary": 0,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "no eligible readable seed; manual alternate source",
+      "attempts": 1
+    },
+    {
+      "facilityId": "thin-film-coating-technologies",
+      "name": "Thin Film Coating Technologies",
+      "status": "documentary",
+      "effectiveStatus": "documentary",
+      "counted": false,
+      "priority": 4,
+      "reason": "documentary only",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "robots unavailable or disallowed",
+      "attempts": 1
     },
     {
       "facilityId": "wearoptimo-advanced-manufacturing-facility",
@@ -543,6 +361,188 @@
       "lastDiscovery": null,
       "lastAction": null,
       "attempts": 0
+    },
+    {
+      "facilityId": "anff-act",
+      "name": "ANFF ACT",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-19T14:55:05+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "no eligible readable seed; manual alternate source",
+      "attempts": 1
+    },
+    {
+      "facilityId": "anff-materials-wollongong",
+      "name": "ANFF Materials – Wollongong",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-19T14:55:05+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "no eligible readable seed; manual alternate source",
+      "attempts": 1
+    },
+    {
+      "facilityId": "anff-queensland-long-pocket",
+      "name": "ANFF Queensland – Long Pocket",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-19T14:55:05+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "robots unavailable or disallowed",
+      "attempts": 1
+    },
+    {
+      "facilityId": "anff-queensland-st-lucia",
+      "name": "ANFF Queensland – St Lucia",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-19T14:55:05+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
+    },
+    {
+      "facilityId": "csiro-lindfield-superconducting-microfabrication",
+      "name": "CSIRO Lindfield · Superconducting microfabrication",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 6,
+      "firstSeen": "2026-12-19T14:55:05+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
+    },
+    {
+      "facilityId": "melbourne-centre-for-nanofabrication",
+      "name": "Melbourne Centre for Nanofabrication",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 2,
+      "firstSeen": "2026-12-19T14:55:05+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
+    },
+    {
+      "facilityId": "neo-bionica-microfabrication",
+      "name": "Neo-Bionica · Implantable device microfabrication",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-19T14:55:05+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
+    },
+    {
+      "facilityId": "optofab-adelaide",
+      "name": "OptoFab Adelaide",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-19T14:55:05+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "matched proposal",
+      "attempts": 1
+    },
+    {
+      "facilityId": "optofab-macquarie",
+      "name": "OptoFab Macquarie",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 2,
+      "firstSeen": "2026-12-19T14:55:05+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "no eligible readable seed; manual alternate source",
+      "attempts": 1
+    },
+    {
+      "facilityId": "quantum-diamond-foundry",
+      "name": "Quantum Diamond Foundry",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 2,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "no matched proposal",
+      "attempts": 1
+    },
+    {
+      "facilityId": "queensland-microtechnology-facility",
+      "name": "Queensland Microtechnology Facility",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 2,
+      "firstSeen": "2026-12-19T14:55:05+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "robots unavailable or disallowed",
+      "attempts": 1
+    },
+    {
+      "facilityId": "school-of-physics-cleanrooms",
+      "name": "School of Physics Cleanrooms",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "robots unavailable or disallowed",
+      "attempts": 1
+    },
+    {
+      "facilityId": "sqc-silicon-quantum-chip-manufacturing",
+      "name": "SQC · Silicon quantum chip manufacturing",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastDiscovery": "2026-12-19T15:03:09+00:00",
+      "lastAction": "matched proposal",
+      "attempts": 1
     },
     {
       "facilityId": "3d-nanofabrication-facility",
@@ -1539,18 +1539,136 @@
   ],
   "candidates": [
     {
-      "id": "6f499b08650ac6b7ebb7",
-      "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
-      "url": "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech",
-      "discoveredFrom": "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing",
-      "method": "sitemap",
-      "firstSeen": "2026-12-19T14:58:09+00:00",
-      "lastChecked": "2026-12-19T14:58:09+00:00",
+      "id": "7e587b9af2e02550de59",
+      "facilityId": "optofab-adelaide",
+      "url": "https://adelaide.edu.au/research/optofab-adelaide/our-capabilities/",
+      "discoveredFrom": "https://adelaide.edu.au/research/optofab-adelaide/",
+      "method": "linked page",
+      "firstSeen": "2026-12-19T15:03:09+00:00",
+      "lastChecked": "2026-12-19T15:03:09+00:00",
       "result": "anchor-matched proposal",
       "matchedContracts": [
-        "centre-for-atomaterials-and-nanomanufacturing:1"
+        "optofab-adelaide:1",
+        "optofab-adelaide:2"
       ],
-      "digest": "0e54f6012e527831c44a944e79c14bcc19fb387ebce9f8ef9c545ca33876c2fc"
+      "digest": "adfa6ae9819a4df02d5de5480807ef4b18ea43e329a1ef98b1c02644b0a6d54e"
+    },
+    {
+      "id": "65946db8e0eeb5d70847",
+      "facilityId": "optofab-adelaide",
+      "url": "https://adelaide.edu.au/research/optofab-adelaide/contact-us/",
+      "discoveredFrom": "https://adelaide.edu.au/research/optofab-adelaide/",
+      "method": "linked page",
+      "firstSeen": "2026-12-19T15:03:09+00:00",
+      "lastChecked": "2026-12-19T15:03:09+00:00",
+      "result": "anchor-matched proposal",
+      "matchedContracts": [
+        "optofab-adelaide:1"
+      ],
+      "digest": "dd30f8aad7f48619e9f813e07dde2427402e9d7b69d484ce031792adc05414e5"
+    },
+    {
+      "id": "5da4ab9271468a4e0480",
+      "facilityId": "optofab-adelaide",
+      "url": "https://adelaide.edu.au/research/optofab-adelaide/about-optofab-adelaide/",
+      "discoveredFrom": "https://adelaide.edu.au/research/optofab-adelaide/",
+      "method": "linked page",
+      "firstSeen": "2026-12-19T15:03:09+00:00",
+      "lastChecked": "2026-12-19T15:03:09+00:00",
+      "result": "anchor-matched proposal",
+      "matchedContracts": [
+        "optofab-adelaide:1",
+        "optofab-adelaide:2"
+      ],
+      "digest": "0dde84c97afbae79a681247bfeaff8799a1150e92e8b51f45d7d1f3780652da9"
+    },
+    {
+      "id": "4412c54317c9b4eeb30b",
+      "facilityId": "sqc-silicon-quantum-chip-manufacturing",
+      "url": "https://sqc.com/news/harnessing-the-power-of-spin-orbit-coupling-in-silicon-scaling-up-quantum-computation",
+      "discoveredFrom": "https://sqc.com/news/silicon-quantum-computing-and-australian-defence-partner-up-to-deliver-quantum-enhanced-machine-learning",
+      "method": "sitemap",
+      "firstSeen": "2026-12-19T15:03:09+00:00",
+      "lastChecked": "2026-12-19T15:03:09+00:00",
+      "result": "anchor-matched proposal",
+      "matchedContracts": [
+        "sqc-silicon-quantum-chip-manufacturing:1"
+      ],
+      "digest": "f0f84f7170868eee2c8ab3b2863897ee74ed7452df33f13561b74bbeefa8657f"
+    },
+    {
+      "id": "1aca67f58256a73110dd",
+      "facilityId": "sqc-silicon-quantum-chip-manufacturing",
+      "url": "https://sqc.com/news/silicon-quantum-computing-announces-the-worlds-first-integrated-circuit-manufactured-at-the-atomic-scale",
+      "discoveredFrom": "https://sqc.com/news/silicon-quantum-computing-and-australian-defence-partner-up-to-deliver-quantum-enhanced-machine-learning",
+      "method": "sitemap",
+      "firstSeen": "2026-12-19T15:03:09+00:00",
+      "lastChecked": "2026-12-19T15:03:09+00:00",
+      "result": "anchor-matched proposal",
+      "matchedContracts": [
+        "sqc-silicon-quantum-chip-manufacturing:1"
+      ],
+      "digest": "236f1bf982dac474dd86222c827ad912d5e6198eee6de576f9fd24e28e8c3abd"
+    },
+    {
+      "id": "d70414f07b3e6f2c4a95",
+      "facilityId": "finisar-australia-wavelength-management",
+      "url": "https://www.coherent.com/resources/file/view/key/qm15-10014370-qm15-en",
+      "discoveredFrom": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3",
+      "method": "page/query-scoped redirect review",
+      "firstSeen": "2026-12-19T14:54:00+00:00",
+      "lastChecked": "2026-12-19T15:03:09+00:00",
+      "result": "manual migration review",
+      "matchedContracts": [],
+      "requiredOriginalUrl": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3"
+    },
+    {
+      "id": "ca2116a190b608b67763",
+      "facilityId": "anff-queensland-st-lucia",
+      "url": "https://cope.centre.uq.edu.au/lab-facilities/cope-and-anff-q-analytical-facilities",
+      "discoveredFrom": "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication",
+      "method": "linked page",
+      "firstSeen": "2026-12-19T15:03:09+00:00",
+      "lastChecked": "2026-12-19T15:03:09+00:00",
+      "result": "unmatched candidate",
+      "matchedContracts": [],
+      "digest": "eac14f227677b7ce3c511583fd84099b3f24193a69f9e45fcfe2ab2849d2bc84"
+    },
+    {
+      "id": "b4bfc6bdaa72f6d1b439",
+      "facilityId": "quantum-diamond-foundry",
+      "url": "https://quantumbrilliance.com/quantum-computing/",
+      "discoveredFrom": "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
+      "method": "linked page",
+      "firstSeen": "2026-12-19T15:03:09+00:00",
+      "lastChecked": "2026-12-19T15:03:09+00:00",
+      "result": "unmatched candidate",
+      "matchedContracts": [],
+      "digest": "3f6accb9f674d38014808fc1e00a58980a626ca6f1151978ccaa3cb619bfcbf2"
+    },
+    {
+      "id": "867ef54038be5edc7820",
+      "facilityId": "sqc-silicon-quantum-chip-manufacturing",
+      "url": "https://sqc.com/news/silicon-quantum-computing-announces-simon-segars-former-arm-ceo-as-its-new-chair-and-welcomes-fiona-pak-poy-as-a-new-director",
+      "discoveredFrom": "https://sqc.com/news/silicon-quantum-computing-and-australian-defence-partner-up-to-deliver-quantum-enhanced-machine-learning",
+      "method": "sitemap",
+      "firstSeen": "2026-12-19T15:03:09+00:00",
+      "lastChecked": "2026-12-19T15:03:09+00:00",
+      "result": "unmatched candidate",
+      "matchedContracts": [],
+      "digest": "5cc510f619d522a2d05d80946441f3a52faecee0369bb51b4aacccc5cd0dd5ba"
+    },
+    {
+      "id": "6cfd989e1f138617ac48",
+      "facilityId": "quantum-diamond-foundry",
+      "url": "https://quantumbrilliance.com/quantum-sensing/",
+      "discoveredFrom": "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
+      "method": "linked page",
+      "firstSeen": "2026-12-19T15:03:09+00:00",
+      "lastChecked": "2026-12-19T15:03:09+00:00",
+      "result": "unmatched candidate",
+      "matchedContracts": [],
+      "digest": "46e22edd14938d2f40a515196617a754f48cd754c0fd2077779c2a47bb860d50"
     },
     {
       "id": "ea7c3495a3fce3335fe9",
@@ -1563,18 +1681,6 @@
       "result": "unmatched candidate",
       "matchedContracts": [],
       "digest": "af3b08b8890e04dbb72178b30923678fd2632412e5fe803b9db136ac858c0fb7"
-    },
-    {
-      "id": "d70414f07b3e6f2c4a95",
-      "facilityId": "finisar-australia-wavelength-management",
-      "url": "https://www.coherent.com/resources/file/view/key/qm15-10014370-qm15-en",
-      "discoveredFrom": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3",
-      "method": "page/query-scoped redirect review",
-      "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastChecked": "2026-12-19T14:58:09+00:00",
-      "result": "manual migration review",
-      "matchedContracts": [],
-      "requiredOriginalUrl": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3"
     },
     {
       "id": "b8b323bed6bb402f53f1",
@@ -1663,19 +1769,143 @@
   ],
   "proposedContracts": [
     {
-      "candidateId": "6f499b08650ac6b7ebb7",
-      "derivedFrom": "centre-for-atomaterials-and-nanomanufacturing:1",
+      "candidateId": "7e587b9af2e02550de59",
+      "derivedFrom": "optofab-adelaide:1",
       "contract": {
-        "id": "centre-for-atomaterials-and-nanomanufacturing:proposal-323bb8e1eeec",
-        "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
-        "url": "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech",
+        "id": "optofab-adelaide:proposal-065a355d2e00",
+        "facilityId": "optofab-adelaide",
+        "url": "https://adelaide.edu.au/research/optofab-adelaide/our-capabilities/",
+        "scope": "facility",
+        "anchors": [
+          [
+            "optofab"
+          ],
+          [
+            "adelaide"
+          ]
+        ]
+      },
+      "approval": "required"
+    },
+    {
+      "candidateId": "7e587b9af2e02550de59",
+      "derivedFrom": "optofab-adelaide:2",
+      "contract": {
+        "id": "optofab-adelaide:proposal-e684b9c0c4de",
+        "facilityId": "optofab-adelaide",
+        "url": "https://adelaide.edu.au/research/optofab-adelaide/our-capabilities/",
+        "scope": "facility",
+        "anchors": [
+          [
+            "optofab"
+          ],
+          [
+            "fabrication",
+            "manufacturing"
+          ]
+        ]
+      },
+      "approval": "required"
+    },
+    {
+      "candidateId": "65946db8e0eeb5d70847",
+      "derivedFrom": "optofab-adelaide:1",
+      "contract": {
+        "id": "optofab-adelaide:proposal-05df422a6a46",
+        "facilityId": "optofab-adelaide",
+        "url": "https://adelaide.edu.au/research/optofab-adelaide/contact-us/",
+        "scope": "facility",
+        "anchors": [
+          [
+            "optofab"
+          ],
+          [
+            "adelaide"
+          ]
+        ]
+      },
+      "approval": "required"
+    },
+    {
+      "candidateId": "5da4ab9271468a4e0480",
+      "derivedFrom": "optofab-adelaide:1",
+      "contract": {
+        "id": "optofab-adelaide:proposal-c0a2559152cf",
+        "facilityId": "optofab-adelaide",
+        "url": "https://adelaide.edu.au/research/optofab-adelaide/about-optofab-adelaide/",
+        "scope": "facility",
+        "anchors": [
+          [
+            "optofab"
+          ],
+          [
+            "adelaide"
+          ]
+        ]
+      },
+      "approval": "required"
+    },
+    {
+      "candidateId": "5da4ab9271468a4e0480",
+      "derivedFrom": "optofab-adelaide:2",
+      "contract": {
+        "id": "optofab-adelaide:proposal-cb4377bd0723",
+        "facilityId": "optofab-adelaide",
+        "url": "https://adelaide.edu.au/research/optofab-adelaide/about-optofab-adelaide/",
+        "scope": "facility",
+        "anchors": [
+          [
+            "optofab"
+          ],
+          [
+            "fabrication",
+            "manufacturing"
+          ]
+        ]
+      },
+      "approval": "required"
+    },
+    {
+      "candidateId": "4412c54317c9b4eeb30b",
+      "derivedFrom": "sqc-silicon-quantum-chip-manufacturing:1",
+      "contract": {
+        "id": "sqc-silicon-quantum-chip-manufacturing:proposal-ab44cb769948",
+        "facilityId": "sqc-silicon-quantum-chip-manufacturing",
+        "url": "https://sqc.com/news/harnessing-the-power-of-spin-orbit-coupling-in-silicon-scaling-up-quantum-computation",
         "scope": "documentary",
         "anchors": [
           [
-            "centre for atomaterials and nanomanufacturing"
+            "silicon quantum computing"
           ],
           [
-            "research"
+            "silicon"
+          ],
+          [
+            "manufacturing",
+            "fabrication"
+          ]
+        ]
+      },
+      "approval": "required"
+    },
+    {
+      "candidateId": "1aca67f58256a73110dd",
+      "derivedFrom": "sqc-silicon-quantum-chip-manufacturing:1",
+      "contract": {
+        "id": "sqc-silicon-quantum-chip-manufacturing:proposal-3f59f091f720",
+        "facilityId": "sqc-silicon-quantum-chip-manufacturing",
+        "url": "https://sqc.com/news/silicon-quantum-computing-announces-the-worlds-first-integrated-circuit-manufactured-at-the-atomic-scale",
+        "scope": "documentary",
+        "anchors": [
+          [
+            "silicon quantum computing"
+          ],
+          [
+            "silicon"
+          ],
+          [
+            "manufacturing",
+            "fabrication"
           ]
         ]
       },
@@ -1685,224 +1915,179 @@
   "feedCandidates": [],
   "discoveryAttempts": [
     {
-      "facilityId": "across-microfluidic-chip-fabrication",
-      "result": "no eligible readable seed; manual alternate source"
-    },
-    {
-      "facilityId": "central-analytical-research-facility",
-      "seed": "https://cmm.centre.uq.edu.au/article/2019/03/qut-and-uq-join-forces-optimise-research-efforts",
-      "result": "no matched proposal",
-      "inspected": 0,
-      "matched": 0
-    },
-    {
-      "facilityId": "epiblu-foundry",
-      "seed": "https://www.semiconductor-today.com/news_items/2018/apr/bluglass_060418.shtml",
+      "facilityId": "quantum-device-packaging-laboratory",
+      "seed": "https://dtb.solutions/news/announcement/trailblazer-boosts-defence-industry-manufacturing-capability-through-csiro-partnership/",
       "result": "robots unavailable or disallowed",
       "inspected": 0,
       "matched": 0
     },
     {
-      "facilityId": "halocell-perovskite-manufacturing",
-      "seed": "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
+      "facilityId": "queensland-advanced-photonics-packaging-centre",
+      "seed": "https://statements.qld.gov.au/statements/101515",
       "result": "no matched proposal",
       "inspected": 0,
       "matched": 0
     },
     {
-      "facilityId": "la-trobe-atom-scale-laboratory",
-      "seed": "https://scholars.latrobe.edu.au/cpakes/grants",
-      "result": "no matched proposal",
+      "facilityId": "queensland-photon-detector-characterisation-facility",
+      "seed": "https://amio.net.au/news/queensland-photon-detector-characterisation-facility/",
+      "result": "robots unavailable or disallowed",
       "inspected": 0,
       "matched": 0
     },
     {
-      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
-      "seed": "https://www.arch-india.org/researchers/reza-nosrati",
-      "result": "no matched proposal",
+      "facilityId": "silanna-picofab",
+      "result": "no eligible readable seed; manual alternate source"
+    },
+    {
+      "facilityId": "thin-film-coating-technologies",
+      "seed": "https://people.csiro.au/b/a/avi-bendavid",
+      "result": "robots unavailable or disallowed",
       "inspected": 0,
       "matched": 0
     },
     {
-      "facilityId": "printed-photovoltaics-facility",
-      "seed": "https://arena.gov.au/projects/printed-perovskite-pv-modules/",
+      "facilityId": "anff-act",
+      "result": "no eligible readable seed; manual alternate source"
+    },
+    {
+      "facilityId": "anff-materials-wollongong",
+      "result": "no eligible readable seed; manual alternate source"
+    },
+    {
+      "facilityId": "anff-queensland-long-pocket",
+      "seed": "https://anff-qld.org.au/about-us/locations/",
+      "result": "robots unavailable or disallowed",
+      "inspected": 0,
+      "matched": 0
+    },
+    {
+      "facilityId": "anff-queensland-st-lucia",
+      "seed": "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication",
       "result": "no matched proposal",
       "inspected": 1,
       "matched": 0
     },
     {
-      "facilityId": "renewable-energy-laboratory",
-      "result": "no eligible readable seed; manual alternate source"
-    },
-    {
-      "facilityId": "norseld-photonics-thin-film-cleanroom",
-      "result": "no eligible readable seed; manual alternate source"
-    },
-    {
-      "facilityId": "biomedical-materials-translational-facility",
+      "facilityId": "csiro-lindfield-superconducting-microfabrication",
       "seed": "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
       "result": "no matched proposal",
-      "inspected": 1,
+      "inspected": 0,
       "matched": 0
     },
     {
-      "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
-      "seed": "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing",
+      "facilityId": "melbourne-centre-for-nanofabrication",
+      "seed": "https://nanomelbourne.com/services/lithography/",
+      "result": "no matched proposal",
+      "inspected": 0,
+      "matched": 0
+    },
+    {
+      "facilityId": "neo-bionica-microfabrication",
+      "seed": "https://neo-bionica.com/about-us",
+      "result": "no matched proposal",
+      "inspected": 0,
+      "matched": 0
+    },
+    {
+      "facilityId": "optofab-adelaide",
+      "seed": "https://adelaide.edu.au/research/optofab-adelaide/",
       "result": "matched proposal",
-      "inspected": 1,
-      "matched": 1
+      "inspected": 3,
+      "matched": 3
     },
     {
-      "facilityId": "diraq-commercial-quantum-laboratory",
-      "seed": "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing",
+      "facilityId": "optofab-macquarie",
+      "result": "no eligible readable seed; manual alternate source"
+    },
+    {
+      "facilityId": "quantum-diamond-foundry",
+      "seed": "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
       "result": "no matched proposal",
-      "inspected": 3,
+      "inspected": 2,
       "matched": 0
     },
     {
-      "facilityId": "electronic-materials-engineering",
-      "result": "no eligible readable seed; manual alternate source"
-    },
-    {
-      "facilityId": "finisar-australia-wavelength-management",
-      "result": "no eligible readable seed; manual alternate source"
-    },
-    {
-      "facilityId": "modular-photonics-glass-chip-manufacturing",
-      "result": "no eligible readable seed; manual alternate source"
-    },
-    {
-      "facilityId": "nanometrology-laboratory",
-      "seed": "https://nata.com.au/accredited-organisation/length-and-dimensional-standards-project-1-14319/",
-      "result": "no matched proposal",
+      "facilityId": "queensland-microtechnology-facility",
+      "seed": "https://anff-qld.org.au/access/inductions-and-training/",
+      "result": "robots unavailable or disallowed",
       "inspected": 0,
       "matched": 0
     },
     {
-      "facilityId": "psiquantum-asia-pacific-test-validation-lab",
-      "seed": "https://news.griffith.edu.au/2026/05/27/cutting-edge-quantum-lab-launches-at-griffith/",
-      "result": "no matched proposal",
+      "facilityId": "school-of-physics-cleanrooms",
+      "seed": "https://www.cqc2t.org/university-of-melbourne/",
+      "result": "robots unavailable or disallowed",
       "inspected": 0,
       "matched": 0
     },
     {
-      "facilityId": "quantum-cryo-lab",
-      "seed": "https://www.unisq.edu.au/news/2026/04/cryo-lab",
-      "result": "no matched proposal",
+      "facilityId": "sqc-silicon-quantum-chip-manufacturing",
+      "seed": "https://sqc.com/news/silicon-quantum-computing-and-australian-defence-partner-up-to-deliver-quantum-enhanced-machine-learning",
+      "result": "matched proposal",
       "inspected": 3,
-      "matched": 0
+      "matched": 2
     }
   ],
-  "feedChecks": [
-    {
-      "feed": "https://anff.org.au/news-events/",
-      "result": "robots unavailable or disallowed",
-      "leads": 0
-    },
-    {
-      "feed": "https://anff.org.au/news-category/announcements/",
-      "result": "robots unavailable or disallowed",
-      "leads": 0
-    },
-    {
-      "feed": "https://arena.gov.au/news/",
-      "result": "ok",
-      "leads": 0
-    }
-  ],
+  "feedChecks": [],
+  "feedHistory": {
+    "https://anff.org.au/news-events/": "2026-12-19T14:58:09+00:00",
+    "https://anff.org.au/news-category/announcements/": "2026-12-19T14:58:09+00:00",
+    "https://arena.gov.au/news/": "2026-12-19T14:58:09+00:00"
+  },
   "requests": [
     {
-      "url": "https://arena.gov.au/robots.txt",
+      "url": "https://dtb.solutions/robots.txt",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://arena.gov.au/news/",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://cmm.centre.uq.edu.au/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://cmm.centre.uq.edu.au/article/2019/03/qut-and-uq-join-forces-optimise-research-efforts",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://cmm.centre.uq.edu.au/sitemap.xml",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://www.semiconductor-today.com/robots.txt",
-      "result": "URLError",
-      "http": 0
-    },
-    {
-      "url": "https://business.gov.au/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://business.gov.au/sitemap.xml",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://scholars.latrobe.edu.au/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://scholars.latrobe.edu.au/cpakes/grants",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://scholars.latrobe.edu.au/sitemap.xml",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://www.arch-india.org/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://www.arch-india.org/researchers/reza-nosrati",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://www.arch-india.org/sitemap.xml",
+      "url": "https://statements.qld.gov.au/robots.txt",
       "result": "HTTP 404",
       "http": 404
     },
     {
-      "url": "https://arena.gov.au/projects/printed-perovskite-pv-modules/",
+      "url": "https://statements.qld.gov.au/statements/101515",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://arena.gov.au/sitemap_index.xml",
+      "url": "https://statements.qld.gov.au/sitemap.xml",
+      "result": "HTTP 404",
+      "http": 404
+    },
+    {
+      "url": "https://amio.net.au/robots.txt",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://arena.gov.au/post-sitemap.xml",
+      "url": "https://people.csiro.au/robots.txt",
+      "result": "HTTP 302",
+      "http": 302
+    },
+    {
+      "url": "https://anff-qld.org.au/robots.txt",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://arena.gov.au/knowledge-bank/manufacturing-of-printed-perovskite-pv-modules-final-report/",
+      "url": "https://cope.centre.uq.edu.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://cope.centre.uq.edu.au/sitemap.xml",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://cope.centre.uq.edu.au/lab-facilities/cope-and-anff-q-analytical-facilities",
       "result": "ok",
       "http": 200
     },
@@ -1927,122 +2112,117 @@
       "http": 200
     },
     {
-      "url": "https://nanomelbourne.com/case-studies/soft-materials/",
+      "url": "https://nanomelbourne.com/services/lithography/",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.rmit.edu.au/robots.txt",
+      "url": "https://neo-bionica.com/robots.txt",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing",
+      "url": "https://neo-bionica.com/about-us",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.rmit.edu.au/sitemap.xml",
+      "url": "https://neo-bionica.com/sitemap.xml",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.rmit.edu.au/news/all-news/2026/dec/nanomanufacturing-medtech",
+      "url": "https://adelaide.edu.au/robots.txt",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.diraq.com/robots.txt",
+      "url": "https://adelaide.edu.au/research/optofab-adelaide/",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing",
+      "url": "https://adelaide.edu.au/sitemap.xml",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.diraq.com/sitemap.xml",
+      "url": "https://adelaide.edu.au/research/optofab-adelaide/about-optofab-adelaide/",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.diraq.com/newsdesk/diraq-deploys-worlds-first-silicon-spin-quantum-computer-inside-a-commercial-data-center",
+      "url": "https://adelaide.edu.au/research/optofab-adelaide/contact-us/",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.diraq.com/newsdesk/diraq-expands-us-presence-with-palo-alto-office-to-accelerate-commercial-quantum-computingnbsp",
+      "url": "https://adelaide.edu.au/research/optofab-adelaide/our-capabilities/",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.diraq.com/newsdesk/4-years-of-diraq-scaling-quantum-for-the-global-marketnbsp",
+      "url": "https://quantumbrilliance.com/robots.txt",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://nata.com.au/robots.txt",
+      "url": "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://nata.com.au/accredited-organisation/length-and-dimensional-standards-project-1-14319/",
+      "url": "https://quantumbrilliance.com/sitemap_index.xml",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://nata.com.au/sitemap_index.xml",
+      "url": "https://quantumbrilliance.com/page-sitemap.xml",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://nata.com.au/post-sitemap.xml",
-      "result": "TimeoutError",
-      "http": 0
-    },
-    {
-      "url": "https://news.griffith.edu.au/robots.txt",
+      "url": "https://quantumbrilliance.com/quantum-computing/",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://news.griffith.edu.au/2026/05/27/cutting-edge-quantum-lab-launches-at-griffith/",
+      "url": "https://quantumbrilliance.com/quantum-sensing/",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://news.griffith.edu.au/sitemap.xml",
-      "result": "HTTP 301",
-      "http": 301
+      "url": "https://www.cqc2t.org/robots.txt",
+      "result": "ok",
+      "http": 202
     },
     {
-      "url": "https://www.unisq.edu.au/robots.txt",
+      "url": "https://sqc.com/robots.txt",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.unisq.edu.au/news/2026/04/cryo-lab",
+      "url": "https://sqc.com/news/silicon-quantum-computing-and-australian-defence-partner-up-to-deliver-quantum-enhanced-machine-learning",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.unisq.edu.au/sitemap.xml",
+      "url": "https://sqc.com/sitemap.xml",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.unisq.edu.au/news/2024/07/psi-quantum",
+      "url": "https://sqc.com/news/harnessing-the-power-of-spin-orbit-coupling-in-silicon-scaling-up-quantum-computation",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.unisq.edu.au/news/2024/09/quantum-leap",
+      "url": "https://sqc.com/news/silicon-quantum-computing-announces-simon-segars-former-arm-ceo-as-its-new-chair-and-welcomes-fiona-pak-poy-as-a-new-director",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.unisq.edu.au/scholarships/quantum-ai-for-food-security-and-student-wellbeing",
+      "url": "https://sqc.com/news/silicon-quantum-computing-announces-the-worlds-first-integrated-circuit-manufactured-at-the-atomic-scale",
       "result": "ok",
       "http": 200
     }
