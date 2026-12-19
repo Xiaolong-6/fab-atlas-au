@@ -81,9 +81,16 @@ jobs:
           "$RUNNER_TEMP/marks/bin/pip" install --quiet Pillow
           "$RUNNER_TEMP/marks/bin/python" refresh_marks.py
           git add marks.json
-      - name: Collect OpenStreetMap coordinates for one-time review
+      - name: Collect building data and Leaflet distribution
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[osm-review]')
-        run: python3 review_osm.py && git add osm-review.json
+        run: |
+          python3 review_osm.py
+          npm pack leaflet@1.9.4 --ignore-scripts
+          tar -xzf leaflet-1.9.4.tgz
+          mkdir -p assets/leaflet
+          cp package/dist/leaflet.{js,css} package/LICENSE assets/leaflet/
+          cp -r package/dist/images assets/leaflet/
+          git add osm-review.json assets/leaflet
       - name: Save audit history
         run: |
           git config user.name 'github-actions[bot]'
