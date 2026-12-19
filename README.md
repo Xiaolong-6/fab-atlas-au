@@ -6,7 +6,7 @@ Find Australian semiconductor cleanrooms, micro/nanofabrication facilities, char
 
 ## V2.5.2
 
-[Automated facility monitoring](https://xiaolong-6.github.io/fab-atlas-au/monitor/) · [Monitoring methodology](monitoring/README.md) · [Release dossier](research/v2.5.2/README.md). Every directory record has explicit source evidence rules. Current facility evidence, project evidence, documentary-only and unverified records are reported separately. Weekly checks track source failures, changes and review tasks without automatically modifying the census.
+[Automated facility monitoring](https://xiaolong-6.github.io/fab-atlas-au/monitor/) · [Monitoring methodology](monitoring/README.md) · [Release dossier](research/v2.5.2/README.md). All 89 records have 182 explicit source evidence rules; the verified release matched public evidence for 86/89 (52 facility, 11 project, 23 documentary-only; 3 unverified). Primary URL readings: 165/223; supplementary: 28/42. Current facility evidence, project evidence, documentary-only and unverified records are reported separately. Weekly checks track source failures, changes and review tasks without automatically modifying the census.
 
 ## V2.5.1
 

@@ -1,0 +1,1737 @@
+{
+  "at": "2026-12-19T14:41:15+00:00",
+  "definition": "Unverified means no matching source in this release run. Documentary only is evidence of a documented named facility/scope or historic activity, not present operation. Neither is evidence of closure.",
+  "records": [
+    {
+      "facilityId": "central-analytical-research-facility",
+      "name": "Central Analytical Research Facility",
+      "city": "Brisbane",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 0,
+      "primaryTotal": 3,
+      "alternativeMatches": 1,
+      "evidence": [
+        {
+          "contractId": "central-analytical-research-facility:1",
+          "url": "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "central analytical research facility"
+            ],
+            [
+              "fabrication",
+              "microscopy"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "central-analytical-research-facility:2",
+          "url": "https://science.qld.gov.au/research/capability-directory/central-analytical-research-facility",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "central analytical research facility"
+            ],
+            [
+              "microscopy",
+              "fabrication"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "central-analytical-research-facility:3",
+          "url": "https://cmm.centre.uq.edu.au/article/2019/03/qut-and-uq-join-forces-optimise-research-efforts",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "central analytical research facility"
+            ],
+            [
+              "qut"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "epiblu-foundry",
+      "name": "EpiBlu Foundry",
+      "city": "Sydney",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 0,
+      "primaryTotal": 1,
+      "alternativeMatches": 1,
+      "evidence": [
+        {
+          "contractId": "epiblu-foundry:1",
+          "url": "https://bluglass.com/foundry-services-by-epiblu/",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "epiblu"
+            ],
+            [
+              "epitaxy"
+            ],
+            [
+              "sydney"
+            ]
+          ],
+          "lastRead": "2026-12-19T08:18:08+00:00",
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "epiblu-foundry:2",
+          "url": "https://announcements.asx.com.au/asxpdf/20240827/pdf/067398t7dm4xmf.pdf",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "foundry services"
+            ],
+            [
+              "bluglass"
+            ],
+            [
+              "epiblu",
+              "australia"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "pdf-text",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "printed-photovoltaics-facility",
+      "name": "Printed Photovoltaics Facility",
+      "city": "Melbourne",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 0,
+      "primaryTotal": 1,
+      "alternativeMatches": 1,
+      "evidence": [
+        {
+          "contractId": "printed-photovoltaics-facility:1",
+          "url": "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world",
+          "scope": "documentary",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "csiro"
+            ],
+            [
+              "printed"
+            ],
+            [
+              "solar"
+            ],
+            [
+              "facility"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "printed-photovoltaics-facility:2",
+          "url": "https://arena.gov.au/projects/printed-perovskite-pv-modules/",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "csiro"
+            ],
+            [
+              "printed perovskite"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "printed-photovoltaics-facility:3",
+          "url": "https://www.minister.industry.gov.au/ministers/husic/media-releases/world-leading-solar-cell-printing-facility-unveiled",
+          "scope": "documentary",
+          "recentMatch": false,
+          "result": "TimeoutError",
+          "anchorGroups": [
+            [
+              "csiro printed photovoltaics facility"
+            ],
+            [
+              "clayton"
+            ],
+            [
+              "roll to roll printing"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2026-12-26T14:39:01+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        }
+      ]
+    },
+    {
+      "facilityId": "quantum-diamond-foundry",
+      "name": "Quantum Diamond Foundry",
+      "city": "Melbourne",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 1,
+      "primaryTotal": 3,
+      "alternativeMatches": 1,
+      "evidence": [
+        {
+          "contractId": "quantum-diamond-foundry:1",
+          "url": "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "quantum diamond foundry"
+            ],
+            [
+              "commercial"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "quantum-diamond-foundry:2",
+          "url": "https://breakthroughvictoria.com/stories/investment-update-quantum-brilliance-opens-worlds-first-quantum-diamond-foundry/",
+          "scope": "documentary",
+          "recentMatch": false,
+          "result": "other host",
+          "anchorGroups": [
+            [
+              "quantum diamond foundry"
+            ],
+            [
+              "quantum brilliance"
+            ]
+          ],
+          "lastRead": "2026-12-19T13:32:08+00:00",
+          "nextAttempt": "2026-12-26T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "quantum-diamond-foundry:3",
+          "url": "https://quantumbrilliance.com/blog/is-diamond-quantum-technology-practical/",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "quantum diamond foundry"
+            ],
+            [
+              "quantum grade diamond substrates"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:41:15+00:00",
+          "nextAttempt": "2026-12-25T14:41:15+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "queensland-photon-detector-characterisation-facility",
+      "name": "Queensland Photon Detector Characterisation Facility",
+      "city": "Brisbane",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 1,
+      "primaryTotal": 2,
+      "alternativeMatches": 2,
+      "evidence": [
+        {
+          "contractId": "queensland-photon-detector-characterisation-facility:1",
+          "url": "https://amio.net.au/news/queensland-photon-detector-characterisation-facility/",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "photon detector characterisation facility"
+            ],
+            [
+              "queensland"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:41:15+00:00",
+          "nextAttempt": "2026-12-25T14:41:15+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "queensland-photon-detector-characterisation-facility:2",
+          "url": "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "queensland photon detector characterisation facility"
+            ],
+            [
+              "photon detection",
+              "photon detector"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "queensland-photon-detector-characterisation-facility:3",
+          "url": "https://scmb.uq.edu.au/node/1260",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "queensland photon detector characterisation facility"
+            ],
+            [
+              "quantum and advanced technologies commercialisation infrastructure program"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:41:15+00:00",
+          "nextAttempt": "2026-12-25T14:41:15+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "queensland-photon-detector-characterisation-facility:4",
+          "url": "https://news.uq.edu.au/2024-10-04-uq-lead-quantum-evolution-29m-10-new-projects",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "queensland photon detector characterisation facility"
+            ],
+            [
+              "ebinazar namdas"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:41:15+00:00",
+          "nextAttempt": "2026-12-25T14:41:15+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "queensland-advanced-photonics-packaging-centre",
+      "name": "Queensland Advanced Photonics Packaging Centre",
+      "city": "Brisbane",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 0,
+      "primaryTotal": 2,
+      "alternativeMatches": 1,
+      "evidence": [
+        {
+          "contractId": "queensland-advanced-photonics-packaging-centre:1",
+          "url": "https://www.csiro.au/en/news/all/news/2026/september/qapp-facility-launch",
+          "scope": "documentary",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "advanced photonics packaging"
+            ],
+            [
+              "csiro"
+            ],
+            [
+              "pullenvale",
+              "qcat"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "queensland-advanced-photonics-packaging-centre:2",
+          "url": "https://research.csiro.au/onalumni/csipic/",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "queensland advanced photonics packaging"
+            ],
+            [
+              "facility"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "queensland-advanced-photonics-packaging-centre:3",
+          "url": "https://statements.qld.gov.au/statements/101515",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "csiro"
+            ],
+            [
+              "photonic"
+            ],
+            [
+              "packaging"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "queensland-advanced-photonics-packaging-centre:4",
+          "url": "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "queensland advanced photonics packaging facility",
+              "queensland advanced photonics packaging centre"
+            ],
+            [
+              "pullenvale"
+            ],
+            [
+              "photonic integrated circuits packaging",
+              "photonic integrated circuit packaging"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        }
+      ]
+    },
+    {
+      "facilityId": "quantum-cryo-lab",
+      "name": "Quantum Cryo Lab",
+      "city": "Brisbane",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 2,
+      "primaryTotal": 3,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "quantum-cryo-lab:1",
+          "url": "https://www.unisq.edu.au/news/2026/04/cryo-lab",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "cryo lab",
+              "cryolab"
+            ],
+            [
+              "quantum"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "quantum-cryo-lab:2",
+          "url": "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "quantum cryo lab"
+            ],
+            [
+              "unisq springfield",
+              "springfield"
+            ],
+            [
+              "cryogenic electronics measurement"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        }
+      ]
+    },
+    {
+      "facilityId": "biomedical-materials-translational-facility",
+      "name": "Biomedical Materials Translational Facility",
+      "city": "Melbourne",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 4,
+      "primaryTotal": 5,
+      "alternativeMatches": 1,
+      "evidence": [
+        {
+          "contractId": "biomedical-materials-translational-facility:1",
+          "url": "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "anchor mismatch",
+          "anchorGroups": [
+            [
+              "biomedical materials translational facility"
+            ],
+            [
+              "csiro"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "biomedical-materials-translational-facility:2",
+          "url": "https://www.csiro.au/en/research/health-medical/biomedical/BMTF",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "biomedical materials translational facility"
+            ],
+            [
+              "iso 7 cleanroom",
+              "iso 7 clean room"
+            ],
+            [
+              "device fabrication"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "biomedical-materials-translational-facility:3",
+          "url": "https://announcements.asx.com.au/asxpdf/20260831/pdf/073hn1fvbtk7wz.pdf#page=11",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "biomedical materials translational facility"
+            ],
+            [
+              "csiro"
+            ],
+            [
+              "synertec"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:41:15+00:00",
+          "nextAttempt": "2026-12-25T14:41:15+00:00",
+          "method": "pdf-page",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "norseld-photonics-thin-film-cleanroom",
+      "name": "Norseld Photonics \u00b7 Thin-film cleanroom",
+      "city": "Adelaide",
+      "stage": "Existing",
+      "status": "unverified",
+      "recentStatus": "unverified",
+      "primaryRead": 0,
+      "primaryTotal": 2,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "norseld-photonics-thin-film-cleanroom:1",
+          "url": "https://norseld.com/norseld-photonics/capabilities/",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "access check",
+          "anchorGroups": [
+            [
+              "electron beam evaporation"
+            ],
+            [
+              "ion beam sputtering"
+            ],
+            [
+              "clean room environment",
+              "cleanroom environment"
+            ]
+          ],
+          "lastRead": "2026-12-19T13:32:08+00:00",
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "norseld-photonics-thin-film-cleanroom:2",
+          "url": "https://sasic.sa.gov.au/wp-content/uploads/2021/03/Norseld-Quadchart-2025.pdf#page=1",
+          "scope": "documentary",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "norseld photonics"
+            ],
+            [
+              "optical thin films"
+            ],
+            [
+              "coating capabilities",
+              "coatings"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:37:55+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        }
+      ]
+    },
+    {
+      "facilityId": "silanna-picofab",
+      "name": "Silanna picoFAB",
+      "city": "Adelaide",
+      "stage": "Existing",
+      "status": "unverified",
+      "recentStatus": "unverified",
+      "primaryRead": 3,
+      "primaryTotal": 3,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "silanna-picofab:1",
+          "url": "https://www.ansto.gov.au/media/9687/download",
+          "scope": "documentary",
+          "recentMatch": false,
+          "result": "anchor mismatch",
+          "anchorGroups": [
+            [
+              "picofab"
+            ],
+            [
+              "silanna"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "pdf-text",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "silanna-picofab:2",
+          "url": "https://www.ansto.gov.au/media/9686/download?inline=#page=14",
+          "scope": "documentary",
+          "recentMatch": false,
+          "result": "anchor mismatch",
+          "anchorGroups": [
+            [
+              "silanna picofab",
+              "silanna pico fab"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:41:15+00:00",
+          "nextAttempt": "2026-12-25T14:41:15+00:00",
+          "method": "pdf-page",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "silanna-picofab:3",
+          "url": "https://www.adelaide.edu.au/ipas/ua/media/816/IPAS%20Annual%20Report%202020_resized.pdf#page=30",
+          "scope": "documentary",
+          "recentMatch": false,
+          "result": "non-PDF response",
+          "anchorGroups": [
+            [
+              "picofab",
+              "pico fab"
+            ],
+            [
+              "silanna"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2026-12-26T14:37:58+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        }
+      ]
+    },
+    {
+      "facilityId": "psiquantum-asia-pacific-test-validation-lab",
+      "name": "PsiQuantum \u00b7 Asia-Pacific Test & Validation Lab",
+      "city": "Brisbane",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 2,
+      "primaryTotal": 2,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "psiquantum-asia-pacific-test-validation-lab:1",
+          "url": "https://news.griffith.edu.au/2026/05/27/cutting-edge-quantum-lab-launches-at-griffith/",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "psiquantum"
+            ],
+            [
+              "test and validation",
+              "test validation"
+            ],
+            [
+              "griffith"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "psiquantum-asia-pacific-test-validation-lab:2",
+          "url": "https://www.psiquantum.com/about",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "anchor mismatch",
+          "anchorGroups": [
+            [
+              "test and validation lab in brisbane",
+              "test validation lab in brisbane"
+            ],
+            [
+              "global facilities"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:41:15+00:00",
+          "nextAttempt": "2026-12-25T14:41:15+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "sqc-silicon-quantum-chip-manufacturing",
+      "name": "SQC \u00b7 Silicon quantum chip manufacturing",
+      "city": "Sydney",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 4,
+      "primaryTotal": 5,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "sqc-silicon-quantum-chip-manufacturing:1",
+          "url": "https://sqc.com/news/silicon-quantum-computing-awarded-darpa-qbi-contract",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "silicon quantum computing"
+            ],
+            [
+              "silicon"
+            ],
+            [
+              "manufacturing",
+              "fabrication"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "sqc-silicon-quantum-chip-manufacturing:2",
+          "url": "https://www.unsw.edu.au/content/dam/images/research-and-enterprise/2024-09-dri/2024-10%20Future%20Defence%20Booklet.pdf#page=44",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "silicon quantum computing"
+            ],
+            [
+              "fabrication",
+              "manufacturing"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "pdf-page",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "diraq-commercial-quantum-laboratory",
+      "name": "Diraq \u00b7 Commercial Quantum Laboratory",
+      "city": "Sydney",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 2,
+      "primaryTotal": 2,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "diraq-commercial-quantum-laboratory:1",
+          "url": "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "diraq"
+            ],
+            [
+              "commercial laboratory"
+            ],
+            [
+              "sydney"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "sundrive-solar-pilot-production-facility",
+      "name": "SunDrive Solar \u00b7 Pilot production facility",
+      "city": "Sydney",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 3,
+      "primaryTotal": 3,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "sundrive-solar-pilot-production-facility:1",
+          "url": "https://www.sundrivesolar.com/news-page-posts/today-the-prime-minister-the-hon-anthony-albanese-mp-and-minister-for-climate-change-and-energy-the-hon-chris-bowen-mp-officially-opened-sundrives-solar-manufacturing-pilot-production-and-commercialisation-facility-in-kurnell-nsw-today",
+          "scope": "documentary",
+          "recentMatch": false,
+          "result": "anchor mismatch",
+          "anchorGroups": [
+            [
+              "sundrive"
+            ],
+            [
+              "pilot production"
+            ],
+            [
+              "kurnell"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "sundrive-solar-pilot-production-facility:2",
+          "url": "https://arena.gov.au/projects/sundrive-technology-development/",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "sundrive"
+            ],
+            [
+              "pilot"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "finisar-australia-wavelength-management",
+      "name": "Finisar Australia \u00b7 Wavelength management",
+      "city": "Sydney",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 2,
+      "primaryTotal": 3,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "finisar-australia-wavelength-management:1",
+          "url": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "finisar australia"
+            ],
+            [
+              "rosebery"
+            ],
+            [
+              "manufacture of photonic modules"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:41:15+00:00",
+          "nextAttempt": "2026-12-25T14:41:15+00:00",
+          "method": "pdf-page",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "finisar-australia-wavelength-management:2",
+          "url": "https://modernslaveryregister.gov.au/statements/zVftZQ6d9qMhoKp/pdf/#page=3",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "finisar"
+            ],
+            [
+              "australia"
+            ],
+            [
+              "manufacturing"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "pdf-page",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "finisar-australia-wavelength-management:3",
+          "url": "https://buy.nsw.gov.au/supplier/profile/12462134",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "finisar australia"
+            ],
+            [
+              "wavelength selective switching"
+            ],
+            [
+              "rosebery",
+              "sydney"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        }
+      ]
+    },
+    {
+      "facilityId": "electronic-materials-engineering",
+      "name": "Electronic Materials Engineering",
+      "city": "Townsville",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 1,
+      "primaryTotal": 2,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "electronic-materials-engineering:1",
+          "url": "https://researchonline.jcu.edu.au/82317/1/82317.pdf",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "james cook university"
+            ],
+            [
+              "thin film",
+              "fabrication"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "pdf-text",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "electronic-materials-engineering:2",
+          "url": "https://www.jcu.edu.au/college-of-science-and-engineering/CSE-Research/engineering-research/electrical-and-electronic",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "electronic materials"
+            ],
+            [
+              "fabrication",
+              "thin film"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        }
+      ]
+    },
+    {
+      "facilityId": "across-microfluidic-chip-fabrication",
+      "name": "ACROSS \u00b7 Microfluidic Chip Fabrication",
+      "city": "Hobart",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 0,
+      "primaryTotal": 2,
+      "alternativeMatches": 1,
+      "evidence": [
+        {
+          "contractId": "across-microfluidic-chip-fabrication:1",
+          "url": "https://www.utas.edu.au/across/resources",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "across"
+            ],
+            [
+              "microfluidic"
+            ],
+            [
+              "fabrication"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "across-microfluidic-chip-fabrication:2",
+          "url": "https://electromaterials.edu.au/wp-content/uploads/2020/09/ACES-Symposium-Booklet-2021_REDUCED.pdf#page=44",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "separation science"
+            ],
+            [
+              "university of tasmania"
+            ],
+            [
+              "microfluidic"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "pdf-page",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "quantum-device-packaging-laboratory",
+      "name": "Quantum Device Packaging Laboratory",
+      "city": "Sydney",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 2,
+      "primaryTotal": 3,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "quantum-device-packaging-laboratory:1",
+          "url": "https://dtb.solutions/news/announcement/trailblazer-boosts-defence-industry-manufacturing-capability-through-csiro-partnership/",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "csiro"
+            ],
+            [
+              "quantum"
+            ],
+            [
+              "packaging"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:41:15+00:00",
+          "nextAttempt": "2026-12-25T14:41:15+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "quantum-device-packaging-laboratory:2",
+          "url": "https://www.ansto.gov.au/media/9687/download",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "quantum device packaging"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "pdf-text",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "quantum-device-packaging-laboratory:3",
+          "url": "https://dtb.solutions/proto-lab-network/quantum/",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "anchor mismatch",
+          "anchorGroups": [
+            [
+              "csiro lindfield"
+            ],
+            [
+              "wire bonder"
+            ],
+            [
+              "flip chip bonder"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:41:15+00:00",
+          "nextAttempt": "2026-12-25T14:41:15+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "thin-film-coating-technologies",
+      "name": "Thin Film Coating Technologies",
+      "city": "Sydney",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 1,
+      "primaryTotal": 2,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "thin-film-coating-technologies:1",
+          "url": "https://www.csiro.au/en/research/production/materials/thin-film-coating-technologies",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "thin film coating technologies"
+            ],
+            [
+              "deposition",
+              "coating"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "thin-film-coating-technologies:2",
+          "url": "https://people.csiro.au/b/a/avi-bendavid",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "avi bendavid"
+            ],
+            [
+              "thin film",
+              "coating"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "nanometrology-laboratory",
+      "name": "Nanometrology Laboratory",
+      "city": "Sydney",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 0,
+      "primaryTotal": 3,
+      "alternativeMatches": 1,
+      "evidence": [
+        {
+          "contractId": "nanometrology-laboratory:1",
+          "url": "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "TimeoutError",
+          "anchorGroups": [
+            [
+              "lindfield"
+            ],
+            [
+              "nanometrology laboratory"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:35:22+00:00",
+          "method": null,
+          "failuresConsecutive": 2
+        },
+        {
+          "contractId": "nanometrology-laboratory:2",
+          "url": "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services/nanometrology-equipment",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "TimeoutError",
+          "anchorGroups": [
+            [
+              "nanometrology"
+            ],
+            [
+              "equipment"
+            ],
+            [
+              "microscope"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:35:48+00:00",
+          "method": null,
+          "failuresConsecutive": 2
+        },
+        {
+          "contractId": "nanometrology-laboratory:3",
+          "url": "https://nata.com.au/accredited-organisation/length-and-dimensional-standards-project-1-14319/",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "lindfield"
+            ],
+            [
+              "dimensional"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "renewable-energy-laboratory",
+      "name": "Renewable Energy Laboratory",
+      "city": "Melbourne",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 0,
+      "primaryTotal": 1,
+      "alternativeMatches": 1,
+      "evidence": [
+        {
+          "contractId": "renewable-energy-laboratory:1",
+          "url": "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "renewable energy laboratory"
+            ],
+            [
+              "solar cell"
+            ],
+            [
+              "fabrication"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "renewable-energy-laboratory:2",
+          "url": "https://www.monash.edu/energy-institute/research/facilities",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "renewable energy laboratory"
+            ],
+            [
+              "thin film solar cells"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "renewable-energy-laboratory:3",
+          "url": "https://arena.gov.au/assets/2024/07/ACAP-Australian-Centre-for-Advanced-Photovoltaics-Appendix-to-Annual-Report-2023.pdf#page=73",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "renewable energy laboratory"
+            ],
+            [
+              "monash"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "pdf-page",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
+      "name": "Centre for Atomaterials and Nanomanufacturing",
+      "city": "Melbourne",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 1,
+      "primaryTotal": 1,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "centre-for-atomaterials-and-nanomanufacturing:1",
+          "url": "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "centre for atomaterials and nanomanufacturing"
+            ],
+            [
+              "research"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:41:15+00:00",
+          "nextAttempt": "2026-12-25T14:41:15+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "modular-photonics-glass-chip-manufacturing",
+      "name": "Modular Photonics \u00b7 Glass chip manufacturing",
+      "city": "Sydney",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 1,
+      "primaryTotal": 4,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "modular-photonics-glass-chip-manufacturing:1",
+          "url": "https://www.modularphotonics.com/about-us/",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "modular photonics"
+            ],
+            [
+              "chip"
+            ],
+            [
+              "fabrication",
+              "manufacturing"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "modular-photonics-glass-chip-manufacturing:2",
+          "url": "https://www.modularphotonics.com/custompics/",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "modular photonics"
+            ],
+            [
+              "chip"
+            ],
+            [
+              "fabrication",
+              "manufacturing"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "modular-photonics-glass-chip-manufacturing:3",
+          "url": "https://anff.org.au/locations/optofab-node/",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "modular photonics"
+            ],
+            [
+              "commercialises 3d photonic waveguide devices",
+              "commercializes 3d photonic waveguide devices"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:41:15+00:00",
+          "nextAttempt": "2026-12-25T14:41:15+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "modular-photonics-glass-chip-manufacturing:4",
+          "url": "https://researchers.mq.edu.au/en/persons/michael-withford/",
+          "scope": "documentary",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "modular photonics"
+            ],
+            [
+              "manufactures award winning glass microchip devices",
+              "manufactures award winning glass micro chip devices"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:38:00+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        }
+      ]
+    },
+    {
+      "facilityId": "halocell-perovskite-manufacturing",
+      "name": "Halocell \u00b7 Perovskite manufacturing",
+      "city": "Wagga Wagga",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 3,
+      "primaryTotal": 3,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "halocell-perovskite-manufacturing:1",
+          "url": "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "halocell"
+            ],
+            [
+              "roll to roll"
+            ],
+            [
+              "perovskite"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "halocell-perovskite-manufacturing:2",
+          "url": "https://www.pv-magazine.com/2026/06/08/halocell-energy-secures-grant-for-perovskite-pv-scale-up/",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "halocell"
+            ],
+            [
+              "perovskite"
+            ],
+            [
+              "manufacturing"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:20:08+00:00",
+          "nextAttempt": "2026-12-25T14:20:08+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        },
+        {
+          "contractId": "halocell-perovskite-manufacturing:3",
+          "url": "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "halocell energy"
+            ],
+            [
+              "wagga wagga facility"
+            ],
+            [
+              "scaling next generation indoor perovskite photovoltaics"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:41:15+00:00",
+          "nextAttempt": "2026-12-25T14:41:15+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        }
+      ]
+    },
+    {
+      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+      "name": "Applied Microfluidics and Bioengineering \u00b7 Microfabrication Lab",
+      "city": "Melbourne",
+      "stage": "Existing",
+      "status": "unverified",
+      "recentStatus": "unverified",
+      "primaryRead": 0,
+      "primaryTotal": 3,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "monash-applied-microfluidics-bioengineering-lab:1",
+          "url": "https://www.monash.edu/engineering/amblab/facilities",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "microfabrication lab"
+            ],
+            [
+              "microfluidic"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "monash-applied-microfluidics-bioengineering-lab:2",
+          "url": "https://www.monash.edu/engineering/amblab/contact",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "microfabrication lab"
+            ],
+            [
+              "monash"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "monash-applied-microfluidics-bioengineering-lab:4",
+          "url": "https://www.amblab.com/contact",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "redirect unverified",
+          "anchorGroups": [
+            [
+              "microfabrication lab"
+            ],
+            [
+              "monash university"
+            ],
+            [
+              "new horizons"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2026-12-26T14:37:59+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        }
+      ]
+    },
+    {
+      "facilityId": "la-trobe-atom-scale-laboratory",
+      "name": "La Trobe \u00b7 Atom-Scale Laboratory",
+      "city": "Melbourne",
+      "stage": "Existing",
+      "status": "documentary",
+      "recentStatus": "documentary",
+      "primaryRead": 1,
+      "primaryTotal": 3,
+      "alternativeMatches": 0,
+      "evidence": [
+        {
+          "contractId": "la-trobe-atom-scale-laboratory:1",
+          "url": "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities",
+          "scope": "facility",
+          "recentMatch": false,
+          "result": "HTTP 403",
+          "anchorGroups": [
+            [
+              "atom scale laboratory",
+              "atom scale lab"
+            ],
+            [
+              "microscopy",
+              "atom"
+            ]
+          ],
+          "lastRead": null,
+          "nextAttempt": "2027-01-02T14:20:08+00:00",
+          "method": null,
+          "failuresConsecutive": 1
+        },
+        {
+          "contractId": "la-trobe-atom-scale-laboratory:2",
+          "url": "https://scholars.latrobe.edu.au/cpakes/grants",
+          "scope": "documentary",
+          "recentMatch": true,
+          "result": "matched",
+          "anchorGroups": [
+            [
+              "an atom scale fabrication technique for diamond quantum microprocessors"
+            ],
+            [
+              "chris pakes",
+              "la trobe university"
+            ]
+          ],
+          "lastRead": "2026-12-19T14:41:15+00:00",
+          "nextAttempt": "2026-12-25T14:41:15+00:00",
+          "method": "html",
+          "failuresConsecutive": 0
+        }
+      ]
+    }
+  ]
+}

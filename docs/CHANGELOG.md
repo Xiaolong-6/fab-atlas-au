@@ -4,7 +4,7 @@ Released versions and candidate checkpoints. Counts describe directory rows unle
 
 ## V2.5.2 — 19 December 2026
 
-- Independent, facility-specific evidence contracts for all 89 records; separate project, documentary and unverified coverage.
+- 182 evidence contracts for all 89 records: 52 facility-specific, 11 project-specific, 23 documentary-only, 3 unverified. 165/223 primary and 28/42 supplementary URLs readable.
 - Respectful bounded retry policy, PDF OCR, supplementary checks and generated review queue.
 - New monitoring page/CSV/JSON and consistency gate; candidate and production checks before publishing.
 - No changes to the 44 provisional fab groups, existing facility IDs, curated specifications or logos.
