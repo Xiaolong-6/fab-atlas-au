@@ -1,5 +1,6 @@
 // The same source records feed the interactive explorer and the crawlable pages.
 import {mkdirSync,readFileSync,writeFileSync,existsSync} from 'node:fs'
+import {correction,csv,facilityRows} from './exports.js'
 import {inventory,specHTML} from './catalog.js'
 import {places} from './locations.js'
 import {buildIndex} from './search.js'
@@ -49,7 +50,7 @@ for(const {d,keys} of indexed){
   page('facilities/'+d.id+'/',d.name+' · '+d.city,desc,`
     <div class="actions">${link('../../cities/'+slug(d.city)+'/',d.city)}<span class="pill">${esc(d.stage)}</span><small>${esc(d.type)}</small></div>
     <h1>${esc(d.name)}</h1><p>${esc(d.host)} · ${esc(d.category)}</p>
-    <div class="actions">${link('../../?facility='+d.id,'Open in explorer')}${link('../../?selected='+d.id,'Add to a new comparison')}</div>
+    <div class="actions">${link('../../?facility='+d.id,'Open in explorer')}${link('../../?selected='+d.id,'Add to a new comparison')}${link(correction(d),'Report error ↗')}</div>
     <div class="facts">${block('Overview',esc(d.overview||d.highlight))}${block('Location',address+pin)}
     ${d.planned?block('Planned scope',tags(d.planned))+block('Milestones',d.milestones.map(esc).join('<br>')):block('Fabrication',fab)+['Optical characterisation','Electrical characterisation','Other equipment'].map((t,i)=>{const a=[d.optical,d.electrical,d.equipment][i];return block(t,a.length?tags(a):'')}).join('')}
     ${block('External access',tags(d.accessModes)+'<p>'+esc(d.access||'Unknown')+'</p>')}
@@ -66,10 +67,12 @@ for(const [k,o] of options){
   if(o.field==='fabrication')collection('techniques/'+slug(k.slice(12))+'/',o.label+' in Australia',indexed.filter(r=>r.keys.has(k)).map(r=>r.d),'cap='+encodeURIComponent(k))
 }
 const items=inventory(records)
+write('facilities.csv',csv(facilityRows(records)))
+write('equipment.csv',csv(items))
 write('equipment.json',JSON.stringify(items,null,2))
 page('equipment/','Equipment and specifications','Browse equipment records and linked specifications in Australia.',
   '<h1>Equipment and specifications</h1><p>Inventory entries link to facility records. Specifications have direct sources. Shared equipment and related entries can appear more than once.</p>'+
-  '<div class="actions"><input id="lookup" type="search" placeholder="Search equipment, facility or city" aria-label="Search equipment"><small id="inventoryCount">'+items.length+' entries</small>'+link('../equipment.json','JSON ↓')+'</div>'+
+  '<div class="actions"><input id="lookup" type="search" placeholder="Search equipment, facility or city" aria-label="Search equipment"><small id="inventoryCount">'+items.length+' entries</small>'+link('../equipment.csv','CSV ↓')+link('../equipment.json','JSON ↓')+'</div>'+
   items.sort((a,b)=>a.instrument.localeCompare(b.instrument)).map(t=>'<div class="box directoryItem"><small>'+esc(t.category)+' · '+esc(t.city)+' · '+esc(t.reviewed)+'</small><h2>'+esc(t.instrument)+'</h2><p>'+esc(t.description)+'</p>'+link('../facilities/'+t.facilityId+'/',t.facility)+(t.evidence==='Direct source'?link(t.sources[0],'Specification source ↗'):'')+'</div>').join('')+
   '<script type="module" src="../inventory.js"></script>')
 const title='Australian Semiconductor Cleanrooms & Micro/Nanofabrication Facilities'

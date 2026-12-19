@@ -3,6 +3,7 @@ import {facilities,loadRecords,isProject,hubKeys,loc} from './data.js'
 import {groups,buildIndex,results,tokens,contains,normalise} from './search.js'
 import {filterKeys,readURL,syncURL} from './state.js'
 import {facets,filterTitles,technical} from './catalog.js'
+import {dataPanel} from './insights.js'
 import {card,initReference,details,comparison} from './records.js'
 import {initAtlas,renderMap,locate,highlightMap,resizeMap} from './map.js'
 
@@ -142,6 +143,7 @@ function renderSelection(){
 }
 function panel(){
   if(s.facility)details(byId.get(s.facility),s)
+  else if(s.panel==='data')dataPanel(s.tab,matches.map(m=>m.d))
   else if(s.panel==='compare')comparison(selected(),s)
   else if(modal.open)modal.close()
 }
@@ -173,7 +175,7 @@ function showOnMap(id){
 }
 modal.onclose=()=>{
   if(modal.open)return
-  Object.assign(s,{panel:'',facility:'',diff:''})
+  Object.assign(s,{panel:'',tab:'',facility:'',diff:''})
   syncURL(s,true)
 }
 $('query').oninput=e=>{
@@ -184,6 +186,11 @@ $('query').onblur=()=>typing=false
 $('sort').onchange=e=>change({sort:e.target.value})
 $('findCap').oninput=drawOptions
 $('reset').onclick=reset
+$('dataCenter').onclick=()=>{
+  Object.assign(s,{panel:'data',tab:''})
+  syncURL(s)
+  panel()
+}
 $('share').onclick=e=>share(e.currentTarget)
 $('drawer').onclick=()=>{
   $('drawerContent').append($('filters'))
@@ -214,6 +221,13 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
   const p=b.dataset
+  if(p.tab){s.tab=p.tab;syncURL(s,true);panel()}
+  if(p.breakdown){
+    modal.close()
+    Object.assign(s,{panel:'',tab:''})
+    if(p.breakdown==='stage'&&p.value!=='Existing')filter('phase',p.value)
+    else filter(p.breakdown,p.value)
+  }
   if(p.stage!==undefined)filter('stage',p.stage)
   if(p.view)change({view:p.view})
   if(p.match)change({match:p.match})

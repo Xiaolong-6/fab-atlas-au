@@ -59,6 +59,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
+          fetch-depth: 0
       - name: Test change detection
         run: python3 -B -m unittest && node --check app.js && node --check data.js && node --check locations.js && node --check map.js
       - uses: actions/download-artifact@v4
@@ -95,9 +96,10 @@ jobs:
       - name: Prepare public site
         run: |
           mkdir public
-          cp index.html catalog.js inventory.js atlas.css search.js ui.js state.js records.js map.js locations.js app.js data.js facilities.json audit.json marks.json independent.json public/
+          cp index.html exports.js insights.js catalog.js inventory.js atlas.css search.js ui.js state.js records.js map.js locations.js app.js data.js facilities.json audit.json marks.json independent.json public/
           cp -r assets public/
           node build.mjs
+          node history.mjs
           google-chrome --headless --disable-gpu --no-sandbox --hide-scrollbars --window-size=1200,630 --screenshot="$PWD/public/share.png" "file://$PWD/public/social.html"
           test -s public/share.png
           rm public/social.html

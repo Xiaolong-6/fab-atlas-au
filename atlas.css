@@ -443,3 +443,28 @@ td{line-height:1.7}
 .archive .directoryItem h2{margin:6px 0}
 #technical a{font-weight:600;text-decoration:none}
 #technical[open] summary{color:var(--teal)}
+/* Data views share the explorer selection */
+.tabs{margin-bottom:20px;flex-wrap:wrap}
+.charts,.totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:12px}
+.totals{grid-template-columns:repeat(4,1fr);gap:10px}
+.totals div{display:grid;align-content:start;padding:14px;background:#e6f4f1;color:#365950;font-size:13px;border-radius:10px}
+.totals b{font-size:26px;line-height:1.25;color:#075b50}
+.chart{padding:14px;margin-bottom:12px}
+.chart h3{margin:0 0 10px}
+.chart button{display:grid;width:100%;grid-template-columns:45% 1fr 30px;padding:7px 3px;text-align:left;font-weight:500;line-height:1.35}
+.chart b{text-align:right}
+.chart button:hover{background:#edf6f6}
+.chart i{border-radius:3px;height:9px;background:linear-gradient(to right,#087f70 var(--pct),#e8eff0 var(--pct))}
+.downloadRow{justify-content:end;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.downloadRow b{margin-right:auto}
+#fixRecord{margin:18px 0;width:100%}
+#dataCenter{white-space:nowrap}
+@media(max-width:800px){
+ #hubs,#updates,#dataCenter{order:3;flex:1 0 27%;width:auto;justify-content:center;min-height:32px;font-size:12px}
+ nav{column-gap:5px}
+ .tabs button{flex:1 1 43%;padding:8px 10px}
+ .totals{grid-template-columns:1fr 1fr}
+ .charts{display:block}
+ .chart button{min-height:40px}
+ .downloadRow b{width:100%}
+}

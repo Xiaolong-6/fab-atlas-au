@@ -1,6 +1,7 @@
 import {$,esc,show,modal,share} from './ui.js'
 import {facilities,marks,hubKeys,summary,isProject} from './data.js'
 import {locationActions,placeOf} from './map.js'
+import {correction} from './exports.js'
 import {specHTML,metrics} from './catalog.js'
 import {tokens,contains,normalise} from './search.js'
 const icon=(d,n=18)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>',pin=icon('M12 22S4 14 4 9a8 8 0 1116 0c0 5-8 13-8 13M15 9a3 3 0 11-6 0 3 3 0 016 0',16),building=icon('M2 21H22M5 21V4H16V21M16 10H20V21M8 8H9M12 8H13M8 12H9M12 12H13M9 21V16H12V21',25)
@@ -72,7 +73,7 @@ export function fields(d,detail=false){
     'Official sources':d.sources.map(url=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(new URL(url).hostname.replace(/^www\./,'')+' · '+url.split('/').filter(Boolean).pop().replace(/\.html$/,'').replaceAll('-',' '))+'</a>').join('')}
 }
 export function details(d,s){
-  show(d.name,'<div class="actions">'+check(d,s)+'<a href="facilities/'+d.id+'/">Full page ↗</a><button class="link" id="recordLink">Copy link</button><button class="link" id="allHubs">ANFF hubs</button></div>'+
+  show(d.name,'<div class="actions">'+check(d,s)+'<a href="facilities/'+d.id+'/">Full page ↗</a><button class="link" id="recordLink">Copy link</button><a target="_blank" rel="noopener" href="'+esc(correction(d))+'">Report error ↗</a><button class="link" id="allHubs">ANFF hubs</button></div>'+
     Object.entries(fields(d,true)).map(([k,v])=>'<h3>'+k+'</h3>'+(v||unknown)).join('')+note)
   $('recordLink').onclick=e=>share(e.currentTarget,new URL("facilities/"+d.id+"/",location.href).href)
   $('allHubs').onclick=()=>$('hubs').click()

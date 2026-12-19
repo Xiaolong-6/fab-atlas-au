@@ -1,12 +1,12 @@
 // Share only validated URL values. IDs are assigned once in facilities.json.
 import {filterTitles} from './catalog.js'
 export const filterKeys=[...Object.keys(filterTitles),'region','city','category','type','node','phase']
-const defaults={q:'',stage:'',sort:'',match:'all',map:'cities',view:'',facility:'',panel:'',diff:''}
+const defaults={q:'',stage:'',sort:'',match:'all',map:'cities',view:'',facility:'',panel:'',tab:'',diff:''}
 export function readURL(search,allowed,byId,options){
   const p=new URLSearchParams(search)
   const s={...defaults,q:p.get('q')||''}
   for(const key of filterKeys) s[key]=allowed[key]?.includes(p.get(key))?p.get(key):''
-  for(const [key,values] of Object.entries({stage:['Existing','Projects'],sort:['name','city'],match:['any'],map:['street'],view:['map','list','split'],panel:['compare'],diff:['1']})){
+  for(const [key,values] of Object.entries({stage:['Existing','Projects'],sort:['name','city'],match:['any'],map:['street'],view:['map','list','split'],panel:['compare','data'],tab:['Overview','Downloads','History','Contribute'],diff:['1']})){
     if(values.includes(p.get(key))) s[key]=p.get(key)
   }
   if(s.phase)s.stage='Projects'

@@ -62,3 +62,11 @@ test('bind material, capacity and spectral filters to a single specification',()
  assert(!run('',{wafer:'≥ 150 mm'}).includes('opal-silicon-irradiation-service'))
  assert(run('',{access:'Trained use'}).includes('anff-queensland-st-lucia'))
 })
+import {csv,facilityRows,correction} from './exports.js'
+test('CSV escapes formula-like text, commas and quotes while preserving southern latitudes',()=>{
+ assert.equal(csv([{a:'=X',b:'Alpha, "Beta"',c:-34.5}]),'\ufeff"a","b","c"\r\n"\'=X","Alpha, ""Beta""","-34.5"\r\n')
+ assert.equal(facilityRows(facilities).length,facilities.length)
+ const issue=new URL(correction(facilities[0]))
+ assert.equal(issue.pathname,'/Xiaolong-6/fab-atlas-au/issues/new')
+ assert(issue.searchParams.get('body').includes(facilities[0].id))
+})
