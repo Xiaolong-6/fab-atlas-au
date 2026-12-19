@@ -1,338 +1,151 @@
 #!/usr/bin/env python3
-"""Generate the V2.4 audit register from the current curated datasets."""
-
+"""Regenerate release registers offline, keeping the V2.3 Git contents immutable."""
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
-import json
 from pathlib import Path
+import json
 import subprocess
+import sys
 
-
-ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
+ROOT = OUT.parents[1]
+BASE = '40cdcf6095fe16161a5443bf99471860ce0072ef'
+BLOBS = {'facilities.json':'ff60c03309f5590ba8cf187d8df047d694f0b4f2',
+         'locations.js':'e53f3589cdd288b86a6e1ca7a816bd233e05b4a3',
+         'audit.json':'7f67078de1788b485f9aa756947eac5ebfe96b9d'}
 
 
-def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+def read(name):
+    return json.loads((OUT/name).read_text(encoding='utf-8'))
 
 
-def git_value(*args):
-    return subprocess.check_output(
-        ["git", *args], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
-    ).strip()
+def write(name, obj):
+    (OUT/name).write_text(json.dumps(obj, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
 
 
-def write_json(name, data):
-    (OUT / name).write_text(
-        json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+def git(*args):
+    return subprocess.check_output(['git', *args], cwd=ROOT)
+
+
+def stats(rows, places, audit):
+    existing = [r for r in rows if r['stage']=='Existing']
+    projects = [r for r in rows if r['stage']!='Existing']
+    covered = sum(bool(r.get('specs')) for r in existing)
+    links = {u for r in rows for u in r['sources']}
+    return dict(records=len(rows), existingFacilities=len(existing), projects=len(projects),
+        projectStages=dict(sorted(Counter(r['stage'] for r in projects).items())),
+        cities=len({r['city'] for r in rows}),
+        anffInstitutionalHubs=len({(h['node'],h['host']) for r in rows for h in r.get('hubs',[])}),
+        equipmentInventoryEntries=sum(len(r[k]) for r in existing for k in ('equipment','optical','electrical')),
+        technicalSpecificationEntries=sum(len(r.get('specs',[])) for r in existing),
+        existingFacilitiesWithSpecifications=covered, existingFacilitiesWithoutSpecifications=len(existing)-covered,
+        existingFacilitySpecificationCoveragePercent=round(100*covered/len(existing),1),
+        mappedRecords=len(places),unmappedRecords=len(rows)-len(places),
+        mapPrecision=dict(sorted(Counter(p['kind'] for p in places.values()).items())),
+        uniqueOfficialSourceUrls=len(links),sourceUrlsInAudit=len(links & audit['sources'].keys()),
+        sourceUrlsNotInAudit=len(links - audit['sources'].keys()))
+
+
+def locations(text):
+    return json.loads(text.split('export const places=',1)[1].strip().rstrip(';'))
+
+
+def baseline():
+    data = {n:git('cat-file','blob',blob).decode() for n,blob in BLOBS.items()}
+    rows = json.loads(data['facilities.json'])
+    audit = json.loads(data['audit.json'])
+    return dict(schemaVersion=2, baselineCommit=BASE, blobs=BLOBS,
+                counts=stats(rows,locations(data['locations.js']),audit),
+                lastSourceRun=audit['runs'][0]['at'],
+                originalGaps=sorted(r['id'] for r in rows if r['stage']=='Existing' and not r.get('specs')))
+
+
+def index(evidence):
+    indexed={e['facilityId']:e for e in evidence}
+    if len(indexed)!=len(evidence):
+        raise ValueError('Duplicate evidence IDs')
+    return indexed
 
 
 def main():
-    facilities = read_json(ROOT / "facilities.json")
-    audit = read_json(ROOT / "audit.json")
-    existing_facility_review = {}
-    if (OUT / "facility-review.json").exists():
-        existing_facility_review = {
-            row["facilityId"]: row
-            for row in read_json(OUT / "facility-review.json")
-        }
-    existing_hub_review = {}
-    if (OUT / "hub-review.json").exists():
-        existing_hub_review = {
-            f'{row["node"]}:{row["institutionalHub"]}': row
-            for row in read_json(OUT / "hub-review.json")
-        }
-    project_review = {}
-    if (OUT / "project-review.json").exists():
-        project_review = {
-            row["facilityId"]: row
-            for row in read_json(OUT / "project-review.json").get("projects", [])
-        }
-    places_text = (ROOT / "locations.js").read_text(encoding="utf-8")
-    places_json = places_text.partition("export const places=")[2]
-    places_json = places_json.rstrip().removesuffix(";")
-    places = json.loads(places_json)
-    existing = [row for row in facilities if row.get("stage") == "Existing"]
-    projects = [row for row in facilities if row.get("stage") != "Existing"]
-    direct_specs = [
-        {"facilityId": row["id"], **spec}
-        for row in facilities
-        for spec in row.get("specs", [])
-    ]
-
-    refs_by_url = defaultdict(list)
-    for row in facilities:
-        for url in row.get("sources", []):
-            refs_by_url[url].append(row["id"])
-    for spec in direct_specs:
-        refs_by_url[spec["url"]]
-    source_register = []
-    for url in sorted(refs_by_url):
-        state = audit.get("sources", {}).get(url)
-        source_register.append({
-            "url": url,
-            "facilityIds": sorted(set(refs_by_url[url])),
-            "auditCoverage": "Monitored" if state else "Not monitored",
-            "lastAudit": state,
-            "specifications": [
-                {
-                    "facilityId": spec["facilityId"],
-                    "label": spec["label"],
-                    "reviewed": spec["reviewed"],
-                }
-                for spec in direct_specs if spec["url"] == url
-            ],
-        })
-
-    hubs = defaultdict(set)
-    for row in facilities:
-        for hub in row.get("hubs", []):
-            hubs[(hub["node"], hub["host"])].add(row["id"])
-    hub_review = [
-        {
-            "node": node,
-            "institutionalHub": host,
-            "facilityIds": sorted(ids),
-            "status": existing_hub_review.get(
-                f"{node}:{host}", {}
-            ).get("status", "Pending"),
-        }
-        for (node, host), ids in sorted(hubs.items())
-    ]
-
-    facility_review = [
-        {
-            "facilityId": row["id"],
-            "name": row["name"],
-            "city": row["city"],
-            "recordType": "Existing" if row in existing else "Project",
-            "currentStage": row["stage"],
-            "specificationCount": len(row.get("specs", [])),
-            "inventoryEntryCount": sum(
-                len(row.get(key, []))
-                for key in ("equipment", "optical", "electrical")
-            ),
-            "hubIds": [
-                f'{hub["node"]}:{hub["host"]}' for hub in row.get("hubs", [])
-            ],
-            "sourceCount": len(row.get("sources", [])),
-            "reviewStatus": (
-                project_review[row["id"]]["status"]
-                if row["id"] in project_review
-                else existing_facility_review.get(
-                    row["id"], {}
-                ).get("reviewStatus", "Pending")
-            ),
-        }
-        for row in facilities
-    ]
-
-    source_states = Counter(
-        state.get("result", "Unknown")
-        for state in audit.get("sources", {}).values()
-    )
-    latest_run = audit.get("runs", [])[-1] if audit.get("runs") else None
-    location_counts = Counter(place.get("kind", "Unknown") for place in places.values())
-    reviewed_dates = [
-        row["reviewed"] for row in facilities if row.get("reviewed")
-    ]
-    spec_reviewed_dates = [
-        spec["reviewed"]
-        for row in facilities
-        for spec in row.get("specs", [])
-        if spec.get("reviewed")
-    ]
-    latest_facility_review = max(reviewed_dates) if reviewed_dates else None
-    latest_spec_review = max(spec_reviewed_dates) if spec_reviewed_dates else None
-    baseline_sha = git_value("rev-parse", "v2.3-baseline")
-    baseline_sha = subprocess.check_output(
-        ["git", "rev-parse", "--verify", "v2.3-baseline^{}"],
-        cwd=ROOT,
-        text=True,
-    ).strip()
-    main_sha = baseline_sha
-    remote_sha = subprocess.check_output(
-        ["git", "ls-remote", "origin", "refs/heads/main"],
-        cwd=ROOT,
-        text=True,
-    ).split()[0]
-
-    baseline = {
-        "schemaVersion": 1,
-        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "branch": git_value("branch", "--show-current"),
-        "baselineCommit": main_sha,
-        "baselineCommitDate": git_value("show", "-s", "--format=%cI", baseline_sha),
-        "remoteMainCommit": remote_sha,
-        "remoteMainMatchesBaseline": remote_sha == main_sha,
-        "latestFacilityReviewDate": latest_facility_review,
-        "latestSpecificationReviewDate": latest_spec_review,
-        "counts": {
-            "records": len(facilities),
-            "existingFacilities": len(existing),
-            "projects": len(projects),
-            "projectStages": dict(sorted(Counter(
-                row["stage"] for row in projects
-            ).items())),
-            "cities": len({row["city"] for row in facilities}),
-            "anffInstitutionalHubs": len(hubs),
-            "equipmentInventoryEntries": sum(
-                sum(len(row.get(key, [])) for key in (
-                    "equipment", "optical", "electrical"
-                ))
-                for row in existing
-            ),
-            "technicalSpecificationEntries": len(direct_specs),
-            "existingFacilitiesWithSpecifications": sum(
-                bool(row.get("specs")) for row in existing
-            ),
-            "existingFacilitiesWithoutSpecifications": sum(
-                not row.get("specs") for row in existing
-            ),
-            "existingFacilitySpecificationCoveragePercent": round(
-                100 * sum(bool(row.get("specs")) for row in existing) / len(existing),
-                1,
-            ),
-            "mappedRecords": len(places),
-            "unmappedRecords": len(facilities) - len(places),
-            "mapPrecision": dict(sorted(location_counts.items())),
-            "uniqueOfficialSourceUrls": len(refs_by_url),
-            "sourceUrlsInAudit": len(audit.get("sources", {})),
-            "sourceUrlsNotInAudit": sum(
-                1 for url in refs_by_url if url not in audit.get("sources", {})
-            ),
-        },
-        "sourceAudit": {
-            "latestRecordedRun": latest_run,
-            "currentSourceResultCounts": dict(sorted(source_states.items())),
-        },
-        "notes": [
-            "All V2.4 facility, project and hub reviews start as Pending; "
-            "V2.3 evidence is not counted as a V2.4 review.",
-            "Inventory entries count existing-record equipment, optical and "
-            "electrical lists. Technical specifications are counted separately.",
-            "Source audit readings describe automated page retrieval, not "
-            "manual confirmation that a capability remains current.",
-        ],
-    }
-
-    failed_sources = [
-        {
-            "url": item["url"],
-            "result": item["lastAudit"].get("result", "Unknown"),
-            "checked": item["lastAudit"].get("checked"),
-            "facilityIds": item["facilityIds"],
-        }
-        for item in source_register
-        if item["lastAudit"] and item["lastAudit"].get("result") != "ok"
-    ]
-    not_monitored = [
-        {
-            "url": item["url"],
-            "facilityIds": item["facilityIds"],
-        }
-        for item in source_register if item["auditCoverage"] == "Not monitored"
-    ]
-    unresolved = {
-        "schemaVersion": 1,
-        "generatedAt": baseline["generatedAt"],
-        "status": "Baseline only; V2.4 research not yet started",
-        "items": [
-            {
-                "type": "Existing facility review",
-                "count": len(existing),
-                "status": "Pending",
-                "facilityIds": [row["id"] for row in existing],
-            },
-            {
-                "type": "Existing facilities without technical specifications",
-                "count": baseline["counts"]["existingFacilitiesWithoutSpecifications"],
-                "status": "Pending",
-                "facilityIds": [
-                    row["id"] for row in existing if not row.get("specs")
-                ],
-            },
-            {
-                "type": "Existing facilities with specifications requiring re-audit",
-                "count": baseline["counts"]["existingFacilitiesWithSpecifications"],
-                "status": "Pending",
-                "facilityIds": [
-                    row["id"] for row in existing if row.get("specs")
-                ],
-            },
-            {
-                "type": "Project status review",
-                "count": len(projects),
-                "status": "Pending",
-                "facilityIds": [row["id"] for row in projects],
-            },
-            {
-                "type": "ANFF institutional hub review",
-                "count": len(hubs),
-                "status": "Pending",
-                "hubIds": [f"{node}:{host}" for node, host in sorted(hubs)],
-            },
-            {
-                "type": "Official source audit failures",
-                "count": len(failed_sources),
-                "status": "Needs review",
-                "sources": failed_sources,
-            },
-            {
-                "type": "Official sources not included in automated audit",
-                "count": len(not_monitored),
-                "status": "Needs review",
-                "sources": not_monitored,
-            },
-        ],
-    }
-    if (OUT / "unresolved.json").exists():
-        unresolved = read_json(OUT / "unresolved.json")
-        unresolved["generatedAt"] = baseline["generatedAt"]
-        unresolved["items"][0]["count"] = len(existing)
-        unresolved["items"][0]["facilityIds"] = [row["id"] for row in existing]
-        unresolved["items"][1]["count"] = baseline["counts"]["existingFacilitiesWithoutSpecifications"]
-        unresolved["items"][1]["facilityIds"] = [
-            row["id"] for row in existing if not row.get("specs")
-        ]
-        unresolved["items"][2]["count"] = baseline["counts"]["existingFacilitiesWithSpecifications"]
-        unresolved["items"][2]["facilityIds"] = [
-            row["id"] for row in existing if row.get("specs")
-        ]
-        unresolved["items"][3]["count"] = len(projects)
-        unresolved["items"][3]["facilityIds"] = [row["id"] for row in projects]
-        unresolved["items"][4]["count"] = len(hubs)
-        unresolved["items"][4]["hubIds"] = [
-            f"{node}:{host}" for node, host in sorted(hubs)
-        ]
-
-    change_summary = {
-        "schemaVersion": 1,
-        "generatedAt": baseline["generatedAt"],
-        "baselineCommit": main_sha,
-        "implementationStatus": "Baseline and investigation registers only",
-        "dataClaimsAdded": 0,
-        "recordsResearched": 0,
-        "changes": [
-            "Captured the current facilities, specifications, inventory, hub, "
-            "location and source-audit counts.",
-            "Created Pending review registers for all facilities, projects "
-            "and ANFF institutional hubs.",
-        ],
-    }
-    if (OUT / "change-summary.json").exists():
-        change_summary = read_json(OUT / "change-summary.json")
-        change_summary["generatedAt"] = baseline["generatedAt"]
-        change_summary["baselineCommit"] = main_sha
-
-    write_json("baseline.json", baseline)
-    write_json("facility-review.json", facility_review)
-    write_json("hub-review.json", hub_review)
-    write_json("source-register.json", source_register)
-    write_json("unresolved.json", unresolved)
-    write_json("change-summary.json", change_summary)
+    if not (OUT/'baseline.json').exists():
+        write('baseline.json',baseline())
+    frozen=read('baseline.json')
+    assert frozen['baselineCommit']==BASE and frozen['blobs']==BLOBS
+    if '--verify-baseline' in sys.argv:
+        assert git('rev-parse','v2.3-baseline^{}').decode().strip()==BASE
+        for name,blob in BLOBS.items():
+            assert git('rev-parse',BASE+':'+name).decode().strip()==blob
+        assert baseline()==frozen
+    rows=read('../../facilities.json')
+    audit=read('../../audit.json')
+    places=locations((ROOT/'locations.js').read_text(encoding='utf-8'))
+    counts=stats(rows,places,audit)
+    facts=index(read('facility-evidence.json'))
+    projects=index(read('project-review.json')['projects'])
+    assert set(facts)=={r['id'] for r in rows if r['stage']=='Existing'}
+    assert set(projects)=={r['id'] for r in rows if r['stage']!='Existing'}
+    assert len({r['id'] for r in rows})==len(rows)
+    review=[]
+    hubs=defaultdict(list)
+    refs=defaultdict(set)
+    specs=defaultdict(list)
+    for r in rows:
+        key=r['id']
+        is_project=key in projects
+        e=(projects if is_project else facts)[key]
+        ids=[]
+        for h in r.get('hubs',[]):
+            pair=(h['node'],h['host'])
+            hubs[pair].append(key)
+            ids.append(':'.join(pair))
+        if is_project:
+            assert e['stage']==r['stage']
+        else:
+            assert e['specIds']==[s['id'] for s in r.get('specs',[])]
+        assert {e['sourceUrl'],*e.get('additionalUrls',[])} <= set(r['sources'])
+        for url in r['sources']:
+            refs[url].add(key)
+        for t in r.get('specs',[]):
+            for url in [t['url']]+t.get('additionalUrls',[]):
+                assert url in r['sources']
+                specs[url].append(t['id'])
+        review.append(dict(facilityId=key,name=r['name'],city=r['city'],currentStage=r['stage'],
+            recordType='Project' if is_project else 'Existing',reviewStatus=e['status'],reviewed=e['reviewed'],
+            specificationCount=len(r.get('specs',[])),hubIds=ids,sourceCount=len(r['sources']),
+            inventoryEntryCount=sum(len(r[k]) for k in ('equipment','optical','electrical'))))
+    hub_review=[]
+    for (node,host),ids in sorted(hubs.items()):
+        status='Verified' if all(facts[i]['status']=='Verified' for i in ids) else 'Partial'
+        hub_review.append(dict(node=node,institutionalHub=host,facilityIds=sorted(ids),status=status,
+            reviewed=max(facts[i]['reviewed'] for i in ids),evidenceIds=sorted(ids)))
+    last=audit['runs'][0]
+    manual=read('../../independent.json')
+    readings=manual['results'] if manual['auditAt']==last['at'] else {}
+    sources=[]
+    for u,ids in sorted(refs.items()):
+        item=audit['sources'].get(u)
+        sources.append(dict(url=u,facilityIds=sorted(ids),specIds=specs[u],
+            auditCoverage='Monitored' if item else 'Awaiting snapshot',
+            result=item['result'] if item else None,checked=item.get('checked') if item else None,
+            independentReading=readings.get(u)))
+    gaps=[e['facilityId'] for e in review if e['recordType']=='Existing' and not e['specificationCount']]
+    missing=[s['url'] for s in sources if s['auditCoverage']=='Awaiting snapshot']
+    assert len(missing)==counts['sourceUrlsNotInAudit']
+    write('current-status.json',dict(counts=counts,latestRecordedRun={k:last[k] for k in ('at','read','total')},
+        independentReadings=Counter(readings.values()),facilityStatus=Counter(e['status'] for e in facts.values()),
+        hubStatus=Counter(h['status'] for h in hub_review),projectStatus=Counter(e['status'] for e in projects.values())))
+    write('facility-review.json',review)
+    write('hub-review.json',hub_review)
+    write('source-register.json',sources)
+    write('unresolved.json',dict(noCitedSpecification=gaps,
+        followUp=[e['facilityId'] for e in [*facts.values(),*projects.values()] if e['status']!='Verified'],
+        failedAtLastCheck=[s['url'] for s in sources if s['result'] not in (None,'ok')],
+        awaitingSnapshot=missing))
+    write('change-summary.json',dict(baselineCommit=BASE,recordsResearched=len(review),
+        originalGapsReviewed=len(set(frozen['originalGaps']) & facts.keys()),
+        newlyCovered=sorted(set(frozen['originalGaps'])-set(gaps)),
+        deltas={k:round(v-frozen['counts'][k],1) for k,v in counts.items() if isinstance(v,(int,float))}))
 
 
-if __name__ == "__main__":
+if __name__=='__main__':
     main()

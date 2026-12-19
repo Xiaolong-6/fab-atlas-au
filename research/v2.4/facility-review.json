@@ -3,983 +3,1061 @@
     "facilityId": "anff-south-australia-mawson-lakes",
     "name": "ANFF South Australia · Mawson Lakes",
     "city": "Adelaide",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 3,
-    "inventoryEntryCount": 6,
+    "recordType": "Existing",
+    "reviewStatus": "Partial",
+    "reviewed": "2026-12-19",
+    "specificationCount": 4,
     "hubIds": [
       "SA:Adelaide University"
     ],
     "sourceCount": 7,
-    "reviewStatus": "Partial"
+    "inventoryEntryCount": 7
   },
   {
     "facilityId": "queensland-microtechnology-facility",
     "name": "Queensland Microtechnology Facility",
     "city": "Brisbane",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 4,
-    "inventoryEntryCount": 4,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 7,
     "hubIds": [
       "QLD:Griffith University"
     ],
     "sourceCount": 9,
-    "reviewStatus": "Partial"
+    "inventoryEntryCount": 7
   },
   {
     "facilityId": "microelectronics-research-group",
     "name": "Microelectronics Research Group",
     "city": "Perth",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 1,
-    "inventoryEntryCount": 4,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 3,
     "hubIds": [
       "WA:University of Western Australia"
     ],
-    "sourceCount": 5,
-    "reviewStatus": "Partial"
+    "sourceCount": 6,
+    "inventoryEntryCount": 6
   },
   {
     "facilityId": "flinders-university-cleanroom",
     "name": "Flinders University Cleanroom",
     "city": "Adelaide",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 4,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 3,
     "hubIds": [
       "SA:Flinders University"
     ],
     "sourceCount": 7,
-    "reviewStatus": "Partial"
+    "inventoryEntryCount": 6
   },
   {
     "facilityId": "optofab-adelaide",
     "name": "OptoFab Adelaide",
     "city": "Adelaide",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Partial",
+    "reviewed": "2026-12-19",
     "specificationCount": 1,
-    "inventoryEntryCount": 1,
     "hubIds": [
       "OptoFab:Adelaide University"
     ],
-    "sourceCount": 5,
-    "reviewStatus": "Partial"
+    "sourceCount": 6,
+    "inventoryEntryCount": 1
   },
   {
     "facilityId": "anff-queensland-st-lucia",
     "name": "ANFF Queensland – St Lucia",
     "city": "Brisbane",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 5,
-    "inventoryEntryCount": 10,
+    "recordType": "Existing",
+    "reviewStatus": "Partial",
+    "reviewed": "2026-12-19",
+    "specificationCount": 10,
     "hubIds": [
       "QLD:University of Queensland"
     ],
-    "sourceCount": 10,
-    "reviewStatus": "Partial"
+    "sourceCount": 11,
+    "inventoryEntryCount": 15
   },
   {
     "facilityId": "anff-queensland-long-pocket",
     "name": "ANFF Queensland – Long Pocket",
     "city": "Brisbane",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 1,
-    "inventoryEntryCount": 1,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 5,
     "hubIds": [
       "QLD:University of Queensland"
     ],
-    "sourceCount": 7,
-    "reviewStatus": "In review"
+    "sourceCount": 8,
+    "inventoryEntryCount": 5
   },
   {
     "facilityId": "central-analytical-research-facility",
     "name": "Central Analytical Research Facility",
     "city": "Brisbane",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 1,
-    "inventoryEntryCount": 5,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 5
   },
   {
     "facilityId": "silanna-uv-led-facility",
     "name": "Silanna UV LED Facility",
     "city": "Brisbane",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Unpublished",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
-    "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "sourceCount": 3,
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "focused-ion-beam-facility",
     "name": "Focused Ion Beam Facility",
     "city": "Perth",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 1,
-    "inventoryEntryCount": 4,
     "hubIds": [],
     "sourceCount": 3,
-    "reviewStatus": "Conflicting"
+    "inventoryEntryCount": 4
   },
   {
     "facilityId": "spectroscopy-and-surface-science-research-facility",
     "name": "Spectroscopy and Surface Science Research Facility",
     "city": "Perth",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 1,
-    "inventoryEntryCount": 4,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Partial"
+    "inventoryEntryCount": 5
   },
   {
     "facilityId": "anff-act",
     "name": "ANFF ACT",
     "city": "Canberra",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 2,
+    "recordType": "Existing",
+    "reviewStatus": "Partial",
+    "reviewed": "2026-12-19",
+    "specificationCount": 3,
     "hubIds": [
       "ACT:Australian National University"
     ],
-    "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "sourceCount": 3,
+    "inventoryEntryCount": 5
   },
   {
     "facilityId": "sydney-nano-foundry",
     "name": "Sydney Nano Foundry",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 1,
-    "inventoryEntryCount": 10,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 2,
     "hubIds": [
       "NSW:University of Sydney",
       "OptoFab:University of Sydney"
     ],
     "sourceCount": 4,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 12
   },
   {
     "facilityId": "anff-nsw-unsw",
     "name": "ANFF NSW – UNSW",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 2,
-    "inventoryEntryCount": 2,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 3,
     "hubIds": [
       "NSW:UNSW Sydney"
     ],
-    "sourceCount": 3,
-    "reviewStatus": "Pending"
+    "sourceCount": 4,
+    "inventoryEntryCount": 4
   },
   {
     "facilityId": "epiblu-foundry",
     "name": "EpiBlu Foundry",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 0,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 1,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "centre-for-accelerator-science-sirius-and-antares",
     "name": "Centre for Accelerator Science · SIRIUS and ANTARES",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 5,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 2,
     "hubIds": [],
     "sourceCount": 4,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 6
   },
   {
     "facilityId": "melbourne-centre-for-nanofabrication",
     "name": "Melbourne Centre for Nanofabrication",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 1,
-    "inventoryEntryCount": 2,
+    "recordType": "Existing",
+    "reviewStatus": "Conflicting",
+    "reviewed": "2026-12-19",
+    "specificationCount": 3,
     "hubIds": [
       "VIC:MCN · Monash University"
     ],
-    "sourceCount": 7,
-    "reviewStatus": "Pending"
+    "sourceCount": 8,
+    "inventoryEntryCount": 4
   },
   {
     "facilityId": "micronano-research-facility",
     "name": "MicroNano Research Facility",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 7,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 2,
     "hubIds": [
       "VIC:RMIT University"
     ],
     "sourceCount": 3,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 9
   },
   {
     "facilityId": "printed-photovoltaics-facility",
     "name": "Printed Photovoltaics Facility",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 0,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 1,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 2
   },
   {
     "facilityId": "quantum-diamond-foundry",
     "name": "Quantum Diamond Foundry",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Unpublished",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "amrf-semiconductor-advanced-packaging-facility",
     "name": "AMRF Semiconductor Advanced Packaging Facility",
     "city": "Sydney",
-    "recordType": "Project",
     "currentStage": "Under construction",
+    "recordType": "Project",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
-    "sourceCount": 2,
-    "reviewStatus": "Verified"
+    "sourceCount": 3,
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "qsi-fab-1-sovereign-semiconductor-manufacturing-facility",
     "name": "QSi Fab 1 · Sovereign Semiconductor Manufacturing Facility",
     "city": "Toowoomba",
-    "recordType": "Project",
     "currentStage": "Planning",
+    "recordType": "Project",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Verified"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "halocell-perovskite-line-upgrade",
     "name": "Halocell · Perovskite line upgrade",
     "city": "Wagga Wagga",
-    "recordType": "Project",
     "currentStage": "Funded upgrade",
+    "recordType": "Project",
+    "reviewStatus": "Partial",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "In review"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "3d-nanofabrication-facility",
     "name": "3D Nanofabrication Facility",
     "city": "Canberra",
-    "recordType": "Project",
     "currentStage": "Active project",
+    "recordType": "Project",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Verified"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "silex-quantum-silicon-production-plant",
     "name": "Silex · Quantum Silicon Production Plant",
     "city": "Sydney",
-    "recordType": "Project",
     "currentStage": "Commissioning",
+    "recordType": "Project",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
-    "sourceCount": 3,
-    "reviewStatus": "Verified"
+    "sourceCount": 4,
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "nomad-atomics-sovereign-manufacturing-facility",
     "name": "Nomad Atomics · Sovereign Manufacturing Facility",
     "city": "Melbourne",
-    "recordType": "Project",
     "currentStage": "Planning",
+    "recordType": "Project",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "In review"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "queensland-photon-detector-characterisation-facility",
     "name": "Queensland Photon Detector Characterisation Facility",
     "city": "Brisbane",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 3,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 1,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 3
   },
   {
     "facilityId": "queensland-advanced-photonics-packaging-centre",
     "name": "Queensland Advanced Photonics Packaging Centre",
     "city": "Brisbane",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Unpublished",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "national-advanced-photonics-facility",
     "name": "National Advanced Photonics Facility",
     "city": "Brisbane",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Partial",
+    "reviewed": "2026-12-19",
     "specificationCount": 1,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 3,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "quantum-cryo-lab",
     "name": "Quantum Cryo Lab",
     "city": "Brisbane",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 1,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 1,
     "hubIds": [],
-    "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "sourceCount": 3,
+    "inventoryEntryCount": 1
   },
   {
     "facilityId": "anff-nsw-uts",
     "name": "ANFF NSW – UTS",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 3,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 2,
     "hubIds": [
       "NSW:University of Technology Sydney"
     ],
     "sourceCount": 6,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 3
   },
   {
     "facilityId": "optofab-macquarie",
     "name": "OptoFab Macquarie",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 4,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 2,
     "hubIds": [
       "OptoFab:Macquarie University"
     ],
     "sourceCount": 7,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 4
   },
   {
     "facilityId": "optofab-anu",
     "name": "OptoFab ANU",
     "city": "Canberra",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 5,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 2,
     "hubIds": [
       "OptoFab:Australian National University"
     ],
     "sourceCount": 7,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 5
   },
   {
     "facilityId": "anff-materials-newcastle",
     "name": "ANFF Materials – Newcastle",
     "city": "Newcastle",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 8,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 3,
     "hubIds": [
       "Materials:University of Newcastle"
     ],
     "sourceCount": 5,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 9
   },
   {
     "facilityId": "anff-materials-wollongong",
     "name": "ANFF Materials – Wollongong",
     "city": "Wollongong",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 4,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 2,
     "hubIds": [
       "Materials:University of Wollongong"
     ],
     "sourceCount": 7,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 5
   },
   {
     "facilityId": "materials-characterisation-and-fabrication-platform",
     "name": "Materials Characterisation and Fabrication Platform",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 11,
+    "recordType": "Existing",
+    "reviewStatus": "Partial",
+    "reviewed": "2026-12-19",
+    "specificationCount": 2,
     "hubIds": [
       "VIC:University of Melbourne"
     ],
     "sourceCount": 4,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 13
   },
   {
     "facilityId": "institute-for-frontier-materials",
     "name": "Institute for Frontier Materials",
     "city": "Geelong",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 5,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 2,
     "hubIds": [
       "VIC:Deakin University"
     ],
     "sourceCount": 4,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 5
   },
   {
     "facilityId": "centre-for-materials-and-surface-science",
     "name": "Centre for Materials and Surface Science",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 5,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 2,
     "hubIds": [
       "VIC:La Trobe University"
     ],
     "sourceCount": 4,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 5
   },
   {
     "facilityId": "biointerface-engineering-hub-and-nano-lab",
     "name": "Biointerface Engineering Hub and Nano Lab",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 2,
-    "inventoryEntryCount": 12,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 3,
     "hubIds": [
       "VIC:Swinburne University of Technology"
     ],
     "sourceCount": 6,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 12
   },
   {
     "facilityId": "biomedical-materials-translational-facility",
     "name": "Biomedical Materials Translational Facility",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Partial",
+    "reviewed": "2026-12-19",
     "specificationCount": 1,
-    "inventoryEntryCount": 6,
     "hubIds": [
       "VIC:CSIRO"
     ],
     "sourceCount": 5,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 6
   },
   {
     "facilityId": "monash-centre-for-electron-microscopy",
     "name": "Monash Centre for Electron Microscopy",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 4,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 1,
     "hubIds": [],
     "sourceCount": 3,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 4
   },
   {
     "facilityId": "norseld-photonics-thin-film-cleanroom",
     "name": "Norseld Photonics · Thin-film cleanroom",
     "city": "Adelaide",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 3,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 2,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 5
   },
   {
     "facilityId": "silanna-picofab",
     "name": "Silanna picoFAB",
     "city": "Adelaide",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Historical",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 1,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 1
   },
   {
     "facilityId": "psiquantum-asia-pacific-test-validation-lab",
     "name": "PsiQuantum · Asia-Pacific Test & Validation Lab",
     "city": "Brisbane",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Unpublished",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 1,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 2
   },
   {
     "facilityId": "psiquantum-moreton-bay-central",
     "name": "PsiQuantum · Moreton Bay Central",
     "city": "Brisbane",
-    "recordType": "Project",
     "currentStage": "Under construction",
+    "recordType": "Project",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
-    "sourceCount": 2,
-    "reviewStatus": "Verified"
+    "sourceCount": 3,
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "sqc-silicon-quantum-chip-manufacturing",
     "name": "SQC · Silicon quantum chip manufacturing",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Historical",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
-    "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "sourceCount": 3,
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "diraq-commercial-quantum-laboratory",
     "name": "Diraq · Commercial Quantum Laboratory",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 1,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 1,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 1
   },
   {
     "facilityId": "sundrive-solar-pilot-production-facility",
     "name": "SunDrive Solar · Pilot production facility",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Unpublished",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
-    "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "sourceCount": 3,
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "finisar-australia-wavelength-management",
     "name": "Finisar Australia · Wavelength management",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Unpublished",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "syenta-semiconductor-cleanroom",
     "name": "Syenta · Semiconductor cleanroom",
     "city": "Sydney",
-    "recordType": "Project",
     "currentStage": "Active project",
+    "recordType": "Project",
+    "reviewStatus": "Partial",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
-    "sourceCount": 2,
-    "reviewStatus": "Partial"
+    "sourceCount": 3,
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "schott-minifab-microfluidics",
     "name": "SCHOTT MINIFAB · Microfluidics",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Unpublished",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "quoba-systems-laser-micromachining",
     "name": "Quoba Systems · Laser micromachining",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Unpublished",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "centre-for-quantum-materials-and-quantum-technologies",
     "name": "Centre for Quantum Materials and Quantum Technologies",
     "city": "Adelaide",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 3,
-    "inventoryEntryCount": 5,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 5
   },
   {
     "facilityId": "adelaide-microscopy",
     "name": "Adelaide Microscopy",
     "city": "Adelaide",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Unpublished",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 8,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 9
   },
   {
     "facilityId": "cmca-fib-nanofabrication",
     "name": "CMCA · FIB Nanofabrication",
     "city": "Perth",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Partial",
+    "reviewed": "2026-12-19",
     "specificationCount": 1,
-    "inventoryEntryCount": 3,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 3
   },
   {
     "facilityId": "cope-device-fabrication-cleanroom",
     "name": "COPE · Device Fabrication Cleanroom",
     "city": "Brisbane",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 3,
-    "inventoryEntryCount": 8,
+    "recordType": "Existing",
+    "reviewStatus": "Partial",
+    "reviewed": "2026-12-19",
+    "specificationCount": 6,
     "hubIds": [
       "QLD:University of Queensland"
     ],
     "sourceCount": 4,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 9
   },
   {
     "facilityId": "cmm-electron-beam-lithography-cleanroom",
     "name": "CMM · Electron Beam Lithography Cleanroom",
     "city": "Brisbane",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Conflicting",
+    "reviewed": "2026-12-19",
     "specificationCount": 3,
-    "inventoryEntryCount": 4,
     "hubIds": [],
     "sourceCount": 3,
-    "reviewStatus": "Partial"
+    "inventoryEntryCount": 4
   },
   {
     "facilityId": "electronic-materials-engineering",
     "name": "Electronic Materials Engineering",
     "city": "Townsville",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 1,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 1,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 1
   },
   {
     "facilityId": "energy-and-resources-institute-thin-films",
     "name": "Energy and Resources Institute · Thin Films",
     "city": "Darwin",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 5,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 2,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 6
   },
   {
     "facilityId": "across-microfluidic-chip-fabrication",
     "name": "ACROSS · Microfluidic Chip Fabrication",
     "city": "Hobart",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 7,
+    "recordType": "Existing",
+    "reviewStatus": "Partial",
+    "reviewed": "2026-12-19",
+    "specificationCount": 1,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 7
   },
   {
     "facilityId": "opal-silicon-irradiation-service",
     "name": "OPAL · Silicon Irradiation Service",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 1,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "quantum-device-packaging-laboratory",
     "name": "Quantum Device Packaging Laboratory",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Unpublished",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 1,
     "hubIds": [],
     "sourceCount": 3,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 1
   },
   {
     "facilityId": "thin-film-coating-technologies",
     "name": "Thin Film Coating Technologies",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 1,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 1,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 1
   },
   {
     "facilityId": "nanometrology-laboratory",
     "name": "Nanometrology Laboratory",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 3,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 2,
     "hubIds": [],
     "sourceCount": 3,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 3
   },
   {
     "facilityId": "bright-nanoprobe-beamline-nano",
     "name": "BRIGHT · Nanoprobe beamline (NANO)",
     "city": "Melbourne",
-    "recordType": "Project",
     "currentStage": "Under construction",
+    "recordType": "Project",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Verified"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "kardinia-energy-printed-solar-pilot",
     "name": "Kardinia Energy · Printed solar pilot",
     "city": "Newcastle",
-    "recordType": "Project",
     "currentStage": "Planning",
+    "recordType": "Project",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Verified"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "advanced-prototype-packaging-facility-appf",
     "name": "Advanced Prototype Packaging Facility (APPF)",
     "city": "Sydney",
-    "recordType": "Project",
     "currentStage": "Active project",
+    "recordType": "Project",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Verified"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "hiaf-space-irradiation-beamline",
     "name": "HIAF · Space Irradiation Beamline",
     "city": "Canberra",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 1,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 1,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 1
   },
   {
     "facilityId": "discovery-to-device-d2d",
     "name": "Discovery to Device · D2D",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Unpublished",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "solar-industrial-research-facility-sirf-and-spree-labs",
     "name": "Solar Industrial Research Facility (SIRF) and SPREE labs",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 1,
-    "inventoryEntryCount": 5,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 5
   },
   {
     "facilityId": "micro-nanomechatronic-systems-lab",
     "name": "Micro & Nanomechatronic Systems Lab",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Partial",
+    "reviewed": "2026-12-19",
     "specificationCount": 2,
-    "inventoryEntryCount": 6,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 6
   },
   {
     "facilityId": "microstructural-analysis-unit",
     "name": "Microstructural Analysis Unit",
     "city": "Sydney",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 6,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 2,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 6
   },
   {
     "facilityId": "solar-cell-and-mini-module-laboratories",
     "name": "Solar Cell and Mini-Module Laboratories",
     "city": "Canberra",
-    "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
-    "inventoryEntryCount": 6,
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
+    "specificationCount": 1,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 8
   },
   {
     "facilityId": "ion-implantation-lab-iilab",
     "name": "Ion Implantation Lab (iiLab)",
     "city": "Canberra",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 1,
-    "inventoryEntryCount": 2,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 2
   },
   {
     "facilityId": "renewable-energy-laboratory",
     "name": "Renewable Energy Laboratory",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Unpublished",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 0
   },
   {
     "facilityId": "3d-laser-fabrication-laboratories",
     "name": "3D Laser Fabrication Laboratories",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Verified",
+    "reviewed": "2026-12-19",
     "specificationCount": 1,
-    "inventoryEntryCount": 2,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 2
   },
   {
     "facilityId": "school-of-physics-cleanrooms",
     "name": "School of Physics Cleanrooms",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Unpublished",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 4,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 5
   },
   {
     "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
     "name": "Centre for Atomaterials and Nanomanufacturing",
     "city": "Melbourne",
-    "recordType": "Existing",
     "currentStage": "Existing",
+    "recordType": "Existing",
+    "reviewStatus": "Unpublished",
+    "reviewed": "2026-12-19",
     "specificationCount": 0,
-    "inventoryEntryCount": 8,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "inventoryEntryCount": 8
   }
 ]

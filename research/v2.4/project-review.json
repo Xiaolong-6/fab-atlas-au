@@ -10,8 +10,11 @@
       "evidenceLevel": "A",
       "sourceUrl": "https://www.amrf.sydney/semiconductor-advanced-packaging-facility-rfi",
       "stage": "Under construction",
-      "milestone": "NSW Government RFI for an operator; opening targeted for 2028",
-      "reviewed": "2026-12-19"
+      "milestone": "NSW confirms construction of the host building. RFI for operator selection, with a 2028 opening target.",
+      "reviewed": "2026-12-19",
+      "additionalUrls": [
+        "https://www.nsw.gov.au/ministerial-releases/new-bradfield-city-building-begins"
+      ]
     },
     {
       "facilityId": "qsi-fab-1-sovereign-semiconductor-manufacturing-facility",
@@ -20,25 +23,28 @@
       "sourceUrl": "https://www.industry.gov.au/sites/default/files/aip/2026-03/sovereign-semiconductor-manufacturing-facility-aipp-summary.pdf",
       "stage": "Planning",
       "milestone": "Official AIPP summary proposes a 1000 m² cleanroom; approval does not confirm funding or site work",
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-19",
+      "additionalUrls": []
     },
     {
       "facilityId": "psiquantum-moreton-bay-central",
       "status": "Verified",
       "evidenceLevel": "A",
-      "sourceUrl": "https://www.psiquantum.com/australia",
+      "sourceUrl": "https://www.psiquantum.com/about",
       "stage": "Under construction",
-      "milestone": "Cryoplant order and construction-partner design work reported; Moreton Bay facility is not an operational wafer fab",
-      "reviewed": "2026-12-19"
+      "milestone": "Operator timeline records site groundbreaking in June 2026. A local wafer fab is unconfirmed.",
+      "reviewed": "2026-12-19",
+      "additionalUrls": []
     },
     {
       "facilityId": "halocell-perovskite-line-upgrade",
-      "status": "In review",
-      "evidenceLevel": "C",
-      "sourceUrl": "https://arena.gov.au/projects/low-cost-parallel-connected-perovskite-silicon-tandems/",
+      "status": "Partial",
+      "evidenceLevel": "A",
+      "sourceUrl": "https://www.halocell.energy/news",
       "stage": "Funded upgrade",
-      "milestone": "ARENA-supported tandem research is confirmed, but a specific commercial line and commissioning state require operator evidence",
-      "reviewed": "2026-12-19"
+      "milestone": "Operator news register confirms grant dated 22 May. Indexed account describes a roll-to-roll upgrade. Deep link returned a possible 404. Installation remains unconfirmed.",
+      "reviewed": "2026-12-19",
+      "additionalUrls": []
     },
     {
       "facilityId": "silex-quantum-silicon-production-plant",
@@ -46,26 +52,33 @@
       "evidenceLevel": "A",
       "sourceUrl": "https://announcements.asx.com.au/asxpdf/20260629/pdf/0713j341mdv4h9.pdf",
       "stage": "Commissioning",
-      "milestone": "Construction completed June 2026; hot commissioning and initial enrichment tests underway",
-      "reviewed": "2026-12-19"
+      "milestone": "Construction completed in June. Silex lists its 14 December 2026 Q-Si update for hot commissioning and initial tests. Routine production remains unconfirmed.",
+      "reviewed": "2026-12-19",
+      "additionalUrls": [
+        "https://www.silex.com.au/investors/announcements/"
+      ],
+      "documentTitle": "Q-Si Laser Enrichment Production Project Update, 14 December 2026",
+      "transcript": "https://www.listcorp.com/asx/slx/silex-systems-limited/news/q-si-laser-enrichment-production-project-update-3451366.html"
     },
     {
       "facilityId": "3d-nanofabrication-facility",
       "status": "Verified",
       "evidenceLevel": "A",
-      "sourceUrl": "https://researchportalplus.anu.edu.au/en/organisations/research-school-of-physics/projects/",
+      "sourceUrl": "https://researchportalplus.anu.edu.au/en/projects/3d-nanofabrication-facility/",
       "stage": "Active project",
       "milestone": "ANU project period 27 July–31 December 2026; operational capability remains unconfirmed",
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-19",
+      "additionalUrls": []
     },
     {
       "facilityId": "nomad-atomics-sovereign-manufacturing-facility",
-      "status": "In review",
+      "status": "Verified",
       "evidenceLevel": "C",
       "sourceUrl": "https://dbis.vic.gov.au/news-and-articles/quantum-sensing-company-nomad-atomics-expands-in-victoria",
       "stage": "Planning",
-      "milestone": "Victorian government announcement; semiconductor cleanroom and funding deployment remain unconfirmed",
-      "reviewed": "2026-12-19"
+      "milestone": "Victorian government confirms the Richmond facility plan. No semiconductor cleanroom or construction start established.",
+      "reviewed": "2026-12-19",
+      "additionalUrls": []
     },
     {
       "facilityId": "syenta-semiconductor-cleanroom",
@@ -74,7 +87,8 @@
       "sourceUrl": "https://www.syenta.com/news-and-research/syenta-awarded-grant-to-advance-semiconductor-manufacturing",
       "stage": "Active project",
       "milestone": "Funding supports commercialisation and scale-up; cleanroom tools and commissioning remain unconfirmed",
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-19",
+      "additionalUrls": []
     },
     {
       "facilityId": "bright-nanoprobe-beamline-nano",
@@ -83,7 +97,8 @@
       "sourceUrl": "https://www.ansto.gov.au/x-ray-fluorescence-nanoprobe-beamline",
       "stage": "Under construction",
       "milestone": "ANSTO states PDS FAT complete, installation underway and mirrors/goniometers installed",
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-19",
+      "additionalUrls": []
     },
     {
       "facilityId": "kardinia-energy-printed-solar-pilot",
@@ -92,7 +107,8 @@
       "sourceUrl": "https://www.industry.gov.au/news/69-million-manufacturing-printed-solar-and-semiconductor-packaging-tool",
       "stage": "Planning",
       "milestone": "Australian Government grant supports a commercial pilot setup; commissioning and opening remain unconfirmed",
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-19",
+      "additionalUrls": []
     },
     {
       "facilityId": "advanced-prototype-packaging-facility-appf",
@@ -101,7 +117,8 @@
       "sourceUrl": "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients",
       "stage": "Active project",
       "milestone": "Recipient funding and two-campus packaging concept confirmed; procurement or commissioning remains unconfirmed",
-      "reviewed": "2026-12-19"
+      "reviewed": "2026-12-19",
+      "additionalUrls": []
     }
   ]
 }

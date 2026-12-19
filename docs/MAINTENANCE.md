@@ -128,3 +128,16 @@ The [Actions workflow](https://github.com/Xiaolong-6/fab-atlas-au/actions/workfl
 - **Failed build or browser test** — Inspect the failing step and reproduce it locally. A failed audit job skips deployment. A generated audit commit can precede a later build failure, so compare the deployed SHA with the branch head.
 - **Incorrect published change** — Review the offending diff, then revert the specific commit on a branch with `git revert <commit-sha>`. Review tests and merge the correction into `main`. Keep subsequent unrelated changes and verify the new deployment.
 - **Hosting path changes** — Update the canonical base in `build.mjs`, the correction URLs in `exports.js`, links in the guide, documentation and any hard-coded repository references. GitHub Pages serves this project beneath `/fab-atlas-au/`.
+
+## V2.4 release checks
+
+The [candidate workflow](../.github/workflows/research-audit.yml) runs browser tests at 360, 390, 768, 1120, 1366 and 1440 pixels. Use `FAB_WIDTHS=1366,390` or `FAB_CHROME=/path/to/chrome` for local checks. The production workflow checks desktop and mobile before deployment. Check the live assets separately after a release.
+
+Push a commit containing `[audit]` to the research branch or dispatch the candidate workflow for a full read-only check. It checks out the selected revision, has no write permission and uploads an audit artifact. The production workflow explicitly checks out main and can publish. Keep these operations separate.
+
+1. Review shared instruments, site attribution and conflicting values. Preserve existing specification IDs.
+2. Run `python3 research/v2.4/generate-baseline.py --verify-baseline` with the original Git objects and tag. Run without the flag to refresh the current registers offline.
+3. Check the ZIP against its Actions digest. Confirm the URL set exactly equals the directory sources and inspect errors and unexpected content before importing the audit. Keep manual observations independent and tie them to the matching run timestamp.
+4. Run unit tests, build, browser matrix and inspect the source diff. The weekly workflow continues to refresh only the live audit. Research tables are dated release snapshots.
+
+ANFF Queensland instrument archives and subject pages require dedicated validation signals in `check.py`. Add a negative menu-only test and a positive instrument-content test before enabling a new path. Keep the Chromium sandbox enabled for external content.

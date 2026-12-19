@@ -142,6 +142,37 @@ class DirectoryTest(unittest.TestCase):
             review=next(r for r in facilities if r['facilityId']==project['facilityId'])
             self.assertEqual(review['reviewStatus'],project['status'])
 
+    def test_frozen_and_current_coverage(self):
+        import json
+        from pathlib import Path
+        root=Path('research/v2.4')
+        def read(name):
+            return json.loads((root/(name+'.json')).read_text())
+        baseline=read('baseline')
+        self.assertEqual(len(set(baseline['originalGaps'])),44)
+        self.assertEqual(baseline['counts']['technicalSpecificationEntries'],41)
+        self.assertEqual(baseline['counts']['existingFacilitiesWithSpecifications'],23)
+        self.assertEqual(baseline['counts']['equipmentInventoryEntries'],234)
+        self.assertEqual(baseline['counts']['projectStages']['Build complete'],1)
+        self.assertNotIn('Commissioning',baseline['counts']['projectStages'])
+        rows=json.loads(Path('facilities.json').read_text())
+        ids={r['id'] for r in rows if r['stage']=='Existing'}
+        evidence=read('facility-evidence')
+        self.assertEqual({e['facilityId'] for e in evidence},ids)
+        self.assertEqual(len(evidence),len(ids))
+        self.assertTrue(all(e['scope'] and e['sourceUrl'] for e in evidence))
+        self.assertEqual(set(read('unresolved')['noCitedSpecification']),
+            {r['id'] for r in rows if r['id'] in ids and not r.get('specs')})
+        current=read('current-status')['counts']
+        self.assertEqual(sum(len(d.get('specs',[])) for d in rows),current['technicalSpecificationEntries'])
+        self.assertEqual(len(read('unresolved')['awaitingSnapshot']),current['sourceUrlsNotInAudit'])
+        self.assertEqual(set(read('change-summary')['newlyCovered']),
+            set(baseline['originalGaps'])-set(read('unresolved')['noCitedSpecification']))
+        self.assertTrue(all(h['status']!='Pending' and h['evidenceIds'] for h in read('hub-review')))
+        urls={s['url'] for s in read('source-register')}
+        for row in evidence+read('project-review')['projects']:
+            self.assertTrue({row['sourceUrl'],*row.get('additionalUrls',[])} <= urls)
+
     def test_ui_icon_and_node_filter(self):
         from pathlib import Path
         app=Path('app.js').read_text()

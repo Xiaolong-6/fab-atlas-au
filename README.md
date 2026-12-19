@@ -4,6 +4,10 @@ Find Australian semiconductor cleanrooms, micro/nanofabrication facilities, char
 
 **[Explore the directory](https://xiaolong-6.github.io/fab-atlas-au/)** · [User guide](https://xiaolong-6.github.io/fab-atlas-au/guide/) · [Equipment](https://xiaolong-6.github.io/fab-atlas-au/equipment/) · [Downloads](https://xiaolong-6.github.io/fab-atlas-au/?panel=data&tab=Downloads)
 
+## V2.4
+
+Use **Ctrl + scroll** or **⌘ + scroll** on the overview or street map. Expand the map to zoom with the wheel alone. The wavelength selector matches both continuous bands and discrete laser lines. The [December 2026 review](research/v2.4/README.md) records the source evidence, unresolved questions and V2.3 comparison.
+
 ## Start with a question
 
 | Question | Open a working example |

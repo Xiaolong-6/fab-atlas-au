@@ -5,7 +5,11 @@
     "facilityIds": [
       "anff-act"
     ],
-    "status": "Pending"
+    "status": "Partial",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "anff-act"
+    ]
   },
   {
     "node": "Materials",
@@ -13,7 +17,11 @@
     "facilityIds": [
       "anff-materials-newcastle"
     ],
-    "status": "Pending"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "anff-materials-newcastle"
+    ]
   },
   {
     "node": "Materials",
@@ -21,7 +29,11 @@
     "facilityIds": [
       "anff-materials-wollongong"
     ],
-    "status": "Pending"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "anff-materials-wollongong"
+    ]
   },
   {
     "node": "NSW",
@@ -29,7 +41,11 @@
     "facilityIds": [
       "anff-nsw-unsw"
     ],
-    "status": "Pending"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "anff-nsw-unsw"
+    ]
   },
   {
     "node": "NSW",
@@ -37,7 +53,11 @@
     "facilityIds": [
       "sydney-nano-foundry"
     ],
-    "status": "Pending"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "sydney-nano-foundry"
+    ]
   },
   {
     "node": "NSW",
@@ -45,7 +65,11 @@
     "facilityIds": [
       "anff-nsw-uts"
     ],
-    "status": "Pending"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "anff-nsw-uts"
+    ]
   },
   {
     "node": "OptoFab",
@@ -53,7 +77,11 @@
     "facilityIds": [
       "optofab-adelaide"
     ],
-    "status": "Partial"
+    "status": "Partial",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "optofab-adelaide"
+    ]
   },
   {
     "node": "OptoFab",
@@ -61,7 +89,11 @@
     "facilityIds": [
       "optofab-anu"
     ],
-    "status": "In review"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "optofab-anu"
+    ]
   },
   {
     "node": "OptoFab",
@@ -69,7 +101,11 @@
     "facilityIds": [
       "optofab-macquarie"
     ],
-    "status": "In review"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "optofab-macquarie"
+    ]
   },
   {
     "node": "OptoFab",
@@ -77,7 +113,11 @@
     "facilityIds": [
       "sydney-nano-foundry"
     ],
-    "status": "In review"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "sydney-nano-foundry"
+    ]
   },
   {
     "node": "QLD",
@@ -85,7 +125,11 @@
     "facilityIds": [
       "queensland-microtechnology-facility"
     ],
-    "status": "Partial"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "queensland-microtechnology-facility"
+    ]
   },
   {
     "node": "QLD",
@@ -95,7 +139,13 @@
       "anff-queensland-st-lucia",
       "cope-device-fabrication-cleanroom"
     ],
-    "status": "Partial"
+    "status": "Partial",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "anff-queensland-long-pocket",
+      "anff-queensland-st-lucia",
+      "cope-device-fabrication-cleanroom"
+    ]
   },
   {
     "node": "SA",
@@ -103,7 +153,11 @@
     "facilityIds": [
       "anff-south-australia-mawson-lakes"
     ],
-    "status": "Partial"
+    "status": "Partial",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "anff-south-australia-mawson-lakes"
+    ]
   },
   {
     "node": "SA",
@@ -111,7 +165,11 @@
     "facilityIds": [
       "flinders-university-cleanroom"
     ],
-    "status": "Partial"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "flinders-university-cleanroom"
+    ]
   },
   {
     "node": "VIC",
@@ -119,7 +177,11 @@
     "facilityIds": [
       "biomedical-materials-translational-facility"
     ],
-    "status": "Pending"
+    "status": "Partial",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "biomedical-materials-translational-facility"
+    ]
   },
   {
     "node": "VIC",
@@ -127,7 +189,11 @@
     "facilityIds": [
       "institute-for-frontier-materials"
     ],
-    "status": "Pending"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "institute-for-frontier-materials"
+    ]
   },
   {
     "node": "VIC",
@@ -135,7 +201,11 @@
     "facilityIds": [
       "centre-for-materials-and-surface-science"
     ],
-    "status": "Pending"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "centre-for-materials-and-surface-science"
+    ]
   },
   {
     "node": "VIC",
@@ -143,7 +213,11 @@
     "facilityIds": [
       "melbourne-centre-for-nanofabrication"
     ],
-    "status": "Pending"
+    "status": "Partial",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "melbourne-centre-for-nanofabrication"
+    ]
   },
   {
     "node": "VIC",
@@ -151,7 +225,11 @@
     "facilityIds": [
       "micronano-research-facility"
     ],
-    "status": "Pending"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "micronano-research-facility"
+    ]
   },
   {
     "node": "VIC",
@@ -159,7 +237,11 @@
     "facilityIds": [
       "biointerface-engineering-hub-and-nano-lab"
     ],
-    "status": "Pending"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "biointerface-engineering-hub-and-nano-lab"
+    ]
   },
   {
     "node": "VIC",
@@ -167,7 +249,11 @@
     "facilityIds": [
       "materials-characterisation-and-fabrication-platform"
     ],
-    "status": "Pending"
+    "status": "Partial",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "materials-characterisation-and-fabrication-platform"
+    ]
   },
   {
     "node": "WA",
@@ -175,6 +261,10 @@
     "facilityIds": [
       "microelectronics-research-group"
     ],
-    "status": "Partial"
+    "status": "Verified",
+    "reviewed": "2026-12-19",
+    "evidenceIds": [
+      "microelectronics-research-group"
+    ]
   }
 ]
