@@ -646,7 +646,7 @@
     "optical": [],
     "electrical": [],
     "equipment": [
-      "FIB-SEM: Tescan LYRA3 GM",
+      "FIB-SEM: manufacturer/model unconfirmed",
       "ToF-SIMS",
       "EDS",
       "EBSD"
@@ -669,10 +669,11 @@
     },
     "specs": [
       {
-        "label": "Tescan LYRA3 GM · FIB-SEM",
-        "detail": "Ga⁺ column at 0.5–30 kV. FIB resolution below 2.5 nm at 30 kV. Sub-100 nm fabrication reported separately.",
+        "label": "JdLC Cobra FIB-SEM",
+        "detail": "Ga⁺ Cobra FIB at 0.5–30 kV and 1 pA–50 nA; FIB resolution below 2.5 nm at 30 kV. MIRA field-emission SEM is listed separately; the complete combined system model requires confirmation.",
         "url": "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/",
-        "reviewed": "2026-12-19"
+        "reviewed": "2026-12-19",
+        "evidenceLevel": "A"
       }
     ],
     "accessModes": [
@@ -712,6 +713,19 @@
     "address": {
       "level": "Unconfirmed"
     },
+    "specs": [
+      {
+        "label": "Nd:YAG-pumped dye laser",
+        "detail": "Tunable 205–710 nm, 5 ns pulse width and 0.04 cm⁻¹ linewidth. Fixed 266, 355, 532 and 1064 nm wavelengths are also listed.",
+        "url": "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility",
+        "reviewed": "2026-12-19",
+        "range": [
+          205,
+          710
+        ],
+        "evidenceLevel": "A"
+      }
+    ],
     "accessModes": [
       "Access unconfirmed"
     ]
@@ -2779,10 +2793,11 @@
       },
       {
         "label": "Raith EBPG 5150",
-        "detail": "Full 150 mm writing, 100 kV exposure and 125 MHz pattern generation.",
-        "url": "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl",
+        "detail": "Full 150 mm writing, 100 kV exposure, 0.1–350 nA beam current, 125 MHz pattern generation and up to 1 x 1 mm deflection. The 2026 upgrade supports unattended 24/7 operation and up to ten cassettes.",
+        "url": "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability",
         "reviewed": "2026-12-19",
-        "diameter": 150
+        "diameter": 150,
+        "evidenceLevel": "A"
       },
       {
         "label": "Raith eLINE Plus",

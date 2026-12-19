@@ -1126,6 +1126,11 @@
         "facilityId": "national-advanced-photonics-facility",
         "label": "Raith EBPG 5150 · shared CMM tool",
         "reviewed": "2026-12-19"
+      },
+      {
+        "facilityId": "cmm-electron-beam-lithography-cleanroom",
+        "label": "Raith EBPG 5150",
+        "reviewed": "2026-12-19"
       }
     ]
   },
@@ -1136,13 +1141,7 @@
     ],
     "auditCoverage": "Not monitored",
     "lastAudit": null,
-    "specifications": [
-      {
-        "facilityId": "cmm-electron-beam-lithography-cleanroom",
-        "label": "Raith EBPG 5150",
-        "reviewed": "2026-12-19"
-      }
-    ]
+    "specifications": []
   },
   {
     "url": "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication",
@@ -1302,7 +1301,7 @@
     "specifications": [
       {
         "facilityId": "focused-ion-beam-facility",
-        "label": "Tescan LYRA3 GM · FIB-SEM",
+        "label": "JdLC Cobra FIB-SEM",
         "reviewed": "2026-12-19"
       }
     ]
@@ -2513,7 +2512,13 @@
       ],
       "read": "2026-12-18T16:29:03+00:00"
     },
-    "specifications": []
+    "specifications": [
+      {
+        "facilityId": "spectroscopy-and-surface-science-research-facility",
+        "label": "Nd:YAG-pumped dye laser",
+        "reviewed": "2026-12-19"
+      }
+    ]
   },
   {
     "url": "https://www.flinders.edu.au/campus/tonsley/location-maps-customer-service",

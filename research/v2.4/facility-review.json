@@ -131,7 +131,7 @@
     "inventoryEntryCount": 4,
     "hubIds": [],
     "sourceCount": 3,
-    "reviewStatus": "Verified"
+    "reviewStatus": "Conflicting"
   },
   {
     "facilityId": "spectroscopy-and-surface-science-research-facility",
@@ -139,7 +139,7 @@
     "city": "Perth",
     "recordType": "Existing",
     "currentStage": "Existing",
-    "specificationCount": 0,
+    "specificationCount": 1,
     "inventoryEntryCount": 4,
     "hubIds": [],
     "sourceCount": 1,

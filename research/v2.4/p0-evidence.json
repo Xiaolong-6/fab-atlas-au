@@ -140,11 +140,10 @@
     },
     {
       "facilityId": "focused-ion-beam-facility",
-      "status": "Verified",
+      "status": "Conflicting",
       "sourceUrl": "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/",
       "evidenceLevel": "A",
       "confirmed": [
-        "Thermo Fisher FEI Helios G4 PFIB UXe is listed as the Cobra FIB system",
         "Ga+ Cobra FIB",
         "0.5–30 kV accelerating voltage",
         "1 pA–50 nA probe current",
@@ -154,6 +153,7 @@
         "1 nm SEM resolution at 30 kV in-beam secondary-electron imaging"
       ],
       "notConfirmed": [
+        "Thermo Fisher FEI Helios G4 PFIB UXe was found in a search result but must be checked against the full instrument page before replacing the existing Tescan model",
         "External booking conditions and current instrument uptime"
       ]
     },

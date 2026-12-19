@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T07:18:36+00:00",
+  "generatedAt": "2026-12-19T07:20:11+00:00",
   "status": "P0 evidence batch in progress; 67 facilities still require individual review",
   "items": [
     {
@@ -79,12 +79,11 @@
     },
     {
       "type": "Existing facilities without technical specifications",
-      "count": 44,
+      "count": 43,
       "status": "Pending",
       "facilityIds": [
         "flinders-university-cleanroom",
         "silanna-uv-led-facility",
-        "spectroscopy-and-surface-science-research-facility",
         "anff-act",
         "epiblu-foundry",
         "centre-for-accelerator-science-sirius-and-antares",
@@ -130,7 +129,7 @@
     },
     {
       "type": "Existing facilities with specifications requiring re-audit",
-      "count": 23,
+      "count": 24,
       "status": "Pending",
       "facilityIds": [
         "anff-south-australia-mawson-lakes",
@@ -141,6 +140,7 @@
         "anff-queensland-long-pocket",
         "central-analytical-research-facility",
         "focused-ion-beam-facility",
+        "spectroscopy-and-surface-science-research-facility",
         "sydney-nano-foundry",
         "anff-nsw-unsw",
         "melbourne-centre-for-nanofabrication",

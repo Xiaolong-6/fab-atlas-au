@@ -135,7 +135,13 @@ def main():
     ]
     latest_facility_review = max(reviewed_dates) if reviewed_dates else None
     latest_spec_review = max(spec_reviewed_dates) if spec_reviewed_dates else None
-    main_sha = git_value("rev-parse", "HEAD")
+    baseline_sha = git_value("rev-parse", "v2.3-baseline")
+    baseline_sha = subprocess.check_output(
+        ["git", "rev-parse", "--verify", "v2.3-baseline^{}"],
+        cwd=ROOT,
+        text=True,
+    ).strip()
+    main_sha = baseline_sha
     remote_sha = subprocess.check_output(
         ["git", "ls-remote", "origin", "refs/heads/main"],
         cwd=ROOT,
@@ -147,7 +153,7 @@ def main():
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "branch": git_value("branch", "--show-current"),
         "baselineCommit": main_sha,
-        "baselineCommitDate": git_value("show", "-s", "--format=%cI", "HEAD"),
+        "baselineCommitDate": git_value("show", "-s", "--format=%cI", baseline_sha),
         "remoteMainCommit": remote_sha,
         "remoteMainMatchesBaseline": remote_sha == main_sha,
         "latestFacilityReviewDate": latest_facility_review,

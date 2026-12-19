@@ -104,6 +104,13 @@ class DirectoryTest(unittest.TestCase):
         for facility_id,row in evidence.items():
             review=next(r for r in facilities if r['facilityId']==facility_id)
             self.assertEqual(review['reviewStatus'],row['status'])
+        from json import loads
+        data=loads(Path('facilities.json').read_text())
+        by_id={r['id']:r for r in data}
+        for facility_id in ('focused-ion-beam-facility','spectroscopy-and-surface-science-research-facility','cmm-electron-beam-lithography-cleanroom'):
+            for spec in by_id[facility_id].get('specs',[]):
+                if spec['reviewed']=='2026-12-19':
+                    self.assertIn(spec['url'],by_id[facility_id]['sources'])
 
     def test_ui_icon_and_node_filter(self):
         from pathlib import Path
