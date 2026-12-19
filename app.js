@@ -89,7 +89,9 @@ function render(){
     $(key).classList.toggle('active',!!s[key])
   }
   for(const o of $('city').options)o.hidden=!!(s.region&&o.value&&loc[o.value]!==s.region)
-  $('node').hidden=s.type!=='ANFF'
+  const nodeEl=$('node'),typeEl=$('type')
+  nodeEl.disabled=typeEl.value!=='ANFF'
+  nodeEl.hidden=nodeEl.disabled
   $('phase').hidden=!projects
   $('query').value=s.q
   $('sort').value=s.sort
