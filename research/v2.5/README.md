@@ -18,6 +18,7 @@ The [2026 National Semiconductor Roadmap](https://www.ansto.gov.au/media/9687/do
 | [industry-government-coverage.md](industry-government-coverage.md) | State-by-state and government/corporate discovery coverage, explicit gaps. |
 | [duplicate-review.json](duplicate-review.json) | Pairwise/cluster identity checks, canonical counted groups and source links. |
 | [batches/03-industry-government.md](batches/03-industry-government.md) | Batch 03 decisions and bounded coverage. |
+| [verification/03-hosted-audit.json](verification/03-hosted-audit.json) | Final candidate source audit and browser checks, pinned to exact source set. |
 | [verification/02-hosted-audit.json](verification/02-hosted-audit.json) | Pinned checkpoint 02 source and browser results. |
 | [batches/02-follow-up.md](batches/02-follow-up.md) | Batch 02 decision notes and source limitations. |
 | [verification/01-hosted-audit.json](verification/01-hosted-audit.json) | Pinned checkpoint 01 hosted audit: source-level results for the first six additions and actual browser checks. |
@@ -27,7 +28,7 @@ The [2026 National Semiconductor Roadmap](https://www.ansto.gov.au/media/9687/do
 
 See the [generated summary](summary.json) for the authoritative counts. Release totals: 89 directory records, 78 existing records and 11 project records. 44 provisionally counted fab groups (19 semiconductor/general and 25 specialised), 11 process services, 4 shared/possible duplicate records, and 7 unresolved. By directory operator type: 18 ANFF/university, 14 university, 10 commercial and 2 government groups. Eleven additions relative to V2.4; 57 lead/decision rows and 16 duplicate identity cases. These counts do not estimate all operating fabs in Australia or the number of cleanrooms. No operator was contacted.
 
-The 86-record hosted source audit completed with 149/199 readable URLs. The 50 incomplete readings are not all invalid URLs, and the audit result does not by itself validate a facility claim. Browser checks passed all six viewport widths. See the pinned verification record. Batch 03 completes the bounded commercial and government screening; candidate audit 03 is pending.
+The 86-record hosted source audit completed with 149/199 readable URLs. The 50 incomplete readings are not all invalid URLs, and the audit result does not by itself validate a facility claim. Browser checks passed all six viewport widths. See the pinned verification record. Batch 03 completes the bounded commercial and government screening; the final hosted audit read 164/219 directory source URLs (55 incomplete), with every incomplete reading retained in the pinned result and live audit. Browser checks passed at all six widths; see verification 03. The audit checks directory source URLs, not every discovery/lead link.
 
 ## Remaining work
 

@@ -16,4 +16,4 @@ End-of-pass totals: **89 directory rows; 78 existing, 11 project; 44 provisional
 
 All 11 new rows have map location references in [locations.js](../../../locations.js). Where building coordinates are unavailable, map pins are labelled as campus, suburb, city, historical or contact-only. Existing source points are reused only when the documented site identity matches; shared pins never imply independent fabs.
 
-[Hosted audit 02](../verification/02-hosted-audit.json): 149/199 sources read, 50 incomplete; all six browser widths passed. Additional candidate audit and browser checks at this checkpoint are required before promotion.
+[Hosted audit 02](../verification/02-hosted-audit.json): 149/199 sources read, 50 incomplete; all six browser widths passed. [Hosted audit 03](../verification/03-hosted-audit.json): 164/219 source URLs readable; 55 incomplete readings, all six browser widths passed. Every audited URL corresponds to the final directory source set. No source reachability result is treated as proof of the existence or closure of a facility.
