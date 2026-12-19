@@ -90,13 +90,15 @@ jobs:
             git commit -m "Update generated directory assets"
             git push origin HEAD:main
           fi
+      - name: Verify permanent IDs, professional search and shareable filters
+        run: node --test explorer.test.mjs
       - name: Prepare public site
         run: |
           mkdir public
-          cp index.html map.js locations.js app.js data.js facilities.json audit.json marks.json independent.json public/
+          cp index.html atlas.css search.js ui.js state.js records.js map.js locations.js app.js data.js facilities.json audit.json marks.json independent.json public/
           cp -r assets public/
-      - name: Test map at desktop and mobile widths
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[map-test]')
+      - name: Test V2 explorer at desktop and mobile widths
+        if: github.event_name == 'push'
         run: |
           npm install --prefix "$RUNNER_TEMP/map" --no-save --ignore-scripts playwright@1.56.0
           python3 -m http.server 8760 --bind 127.0.0.1 --directory public &

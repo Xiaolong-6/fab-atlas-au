@@ -1,5 +1,6 @@
 [
   {
+    "id": "anff-south-australia-mawson-lakes",
     "city": "Adelaide",
     "name": "ANFF South Australia · Mawson Lakes",
     "host": "Adelaide University · Mawson Lakes",
@@ -50,6 +51,7 @@
     }
   },
   {
+    "id": "queensland-microtechnology-facility",
     "city": "Brisbane",
     "name": "Queensland Microtechnology Facility",
     "host": "Griffith University · Nathan",
@@ -100,6 +102,7 @@
     }
   },
   {
+    "id": "microelectronics-research-group",
     "city": "Perth",
     "name": "Microelectronics Research Group",
     "host": "University of Western Australia · Crawley",
@@ -150,6 +153,7 @@
     }
   },
   {
+    "id": "flinders-university-cleanroom",
     "city": "Adelaide",
     "name": "Flinders University Cleanroom",
     "host": "Flinders University · Tonsley",
@@ -198,6 +202,7 @@
     }
   },
   {
+    "id": "optofab-adelaide",
     "city": "Adelaide",
     "name": "OptoFab Adelaide",
     "host": "Adelaide University",
@@ -238,6 +243,7 @@
     }
   },
   {
+    "id": "anff-queensland-st-lucia",
     "city": "Brisbane",
     "name": "ANFF Queensland – St Lucia",
     "host": "University of Queensland · St Lucia",
@@ -295,6 +301,7 @@
     }
   },
   {
+    "id": "anff-queensland-long-pocket",
     "city": "Brisbane",
     "name": "ANFF Queensland – Long Pocket",
     "host": "University of Queensland · Long Pocket",
@@ -337,6 +344,7 @@
     }
   },
   {
+    "id": "central-analytical-research-facility",
     "city": "Brisbane",
     "name": "Central Analytical Research Facility",
     "host": "Queensland University of Technology",
@@ -373,6 +381,7 @@
     }
   },
   {
+    "id": "silanna-uv-led-facility",
     "city": "Brisbane",
     "name": "Silanna UV LED Facility",
     "host": "Silanna",
@@ -400,6 +409,7 @@
     }
   },
   {
+    "id": "focused-ion-beam-facility",
     "city": "Perth",
     "name": "Focused Ion Beam Facility",
     "host": "Curtin University · John de Laeter Centre",
@@ -434,6 +444,7 @@
     }
   },
   {
+    "id": "spectroscopy-and-surface-science-research-facility",
     "city": "Perth",
     "name": "Spectroscopy and Surface Science Research Facility",
     "host": "Edith Cowan University",
@@ -466,6 +477,7 @@
     }
   },
   {
+    "id": "anff-act",
     "city": "Canberra",
     "name": "ANFF ACT",
     "host": "Australian National University",
@@ -506,6 +518,7 @@
     }
   },
   {
+    "id": "sydney-nano-foundry",
     "city": "Sydney",
     "name": "Sydney Nano Foundry",
     "host": "University of Sydney",
@@ -565,6 +578,7 @@
     }
   },
   {
+    "id": "anff-nsw-unsw",
     "city": "Sydney",
     "name": "ANFF NSW – UNSW",
     "host": "UNSW Sydney",
@@ -609,6 +623,7 @@
     }
   },
   {
+    "id": "epiblu-foundry",
     "city": "Sydney",
     "name": "EpiBlu Foundry",
     "host": "BluGlass",
@@ -638,6 +653,7 @@
     }
   },
   {
+    "id": "centre-for-accelerator-science-sirius-and-antares",
     "city": "Sydney",
     "name": "Centre for Accelerator Science · SIRIUS and ANTARES",
     "host": "ANSTO · Lucas Heights",
@@ -674,6 +690,7 @@
     }
   },
   {
+    "id": "melbourne-centre-for-nanofabrication",
     "city": "Melbourne",
     "name": "Melbourne Centre for Nanofabrication",
     "host": "Monash University · ANFF Victoria · Clayton",
@@ -716,6 +733,7 @@
     }
   },
   {
+    "id": "micronano-research-facility",
     "city": "Melbourne",
     "name": "MicroNano Research Facility",
     "host": "RMIT University",
@@ -766,6 +784,7 @@
     }
   },
   {
+    "id": "printed-photovoltaics-facility",
     "city": "Melbourne",
     "name": "Printed Photovoltaics Facility",
     "host": "CSIRO · Clayton",
@@ -793,6 +812,7 @@
     }
   },
   {
+    "id": "quantum-diamond-foundry",
     "city": "Melbourne",
     "name": "Quantum Diamond Foundry",
     "host": "Quantum Brilliance",
@@ -820,6 +840,7 @@
     }
   },
   {
+    "id": "amrf-semiconductor-advanced-packaging-facility",
     "reviewed": "2026-12-18",
     "fabrication": [],
     "equipment": [],
@@ -859,6 +880,7 @@
     }
   },
   {
+    "id": "qsi-fab-1-sovereign-semiconductor-manufacturing-facility",
     "reviewed": "2026-12-18",
     "fabrication": [],
     "equipment": [],
@@ -898,6 +920,7 @@
     }
   },
   {
+    "id": "halocell-perovskite-line-upgrade",
     "city": "Wagga Wagga",
     "name": "Halocell · Perovskite line upgrade",
     "host": "Halocell Energy · Existing factory",
@@ -932,6 +955,7 @@
     }
   },
   {
+    "id": "3d-nanofabrication-facility",
     "city": "Canberra",
     "name": "3D Nanofabrication Facility",
     "host": "Australian National University",
@@ -964,6 +988,7 @@
     }
   },
   {
+    "id": "silex-quantum-silicon-production-plant",
     "city": "Sydney",
     "name": "Silex · Quantum Silicon Production Plant",
     "host": "Silex Systems · Semiconductor materials",
@@ -997,6 +1022,7 @@
     }
   },
   {
+    "id": "nomad-atomics-sovereign-manufacturing-facility",
     "city": "Melbourne",
     "name": "Nomad Atomics · Sovereign Manufacturing Facility",
     "host": "Nomad Atomics · Richmond",
@@ -1030,6 +1056,7 @@
     }
   },
   {
+    "id": "queensland-photon-detector-characterisation-facility",
     "city": "Brisbane",
     "name": "Queensland Photon Detector Characterisation Facility",
     "host": "University of Queensland · QUT collaboration",
@@ -1062,6 +1089,7 @@
     }
   },
   {
+    "id": "queensland-advanced-photonics-packaging-centre",
     "city": "Brisbane",
     "name": "Queensland Advanced Photonics Packaging Centre",
     "host": "CSIRO · QCAT, Pullenvale",
@@ -1093,6 +1121,7 @@
     }
   },
   {
+    "id": "national-advanced-photonics-facility",
     "city": "Brisbane",
     "name": "National Advanced Photonics Facility",
     "host": "University of Queensland · CMM and ANFF-Q partners",
@@ -1126,6 +1155,7 @@
     }
   },
   {
+    "id": "quantum-cryo-lab",
     "city": "Brisbane",
     "name": "Quantum Cryo Lab",
     "host": "University of Southern Queensland · Springfield",
@@ -1156,6 +1186,7 @@
     }
   },
   {
+    "id": "anff-nsw-uts",
     "city": "Sydney",
     "name": "ANFF NSW – UTS",
     "host": "University of Technology Sydney · Ultimo",
@@ -1199,6 +1230,7 @@
     }
   },
   {
+    "id": "optofab-macquarie",
     "city": "Sydney",
     "name": "OptoFab Macquarie",
     "host": "Macquarie University · North Ryde",
@@ -1244,6 +1276,7 @@
     }
   },
   {
+    "id": "optofab-anu",
     "city": "Canberra",
     "name": "OptoFab ANU",
     "host": "Australian National University · Research School of Physics",
@@ -1291,6 +1324,7 @@
     }
   },
   {
+    "id": "anff-materials-newcastle",
     "city": "Newcastle",
     "name": "ANFF Materials – Newcastle",
     "host": "University of Newcastle · Shortland",
@@ -1343,6 +1377,7 @@
     }
   },
   {
+    "id": "anff-materials-wollongong",
     "city": "Wollongong",
     "name": "ANFF Materials – Wollongong",
     "host": "University of Wollongong · Innovation Campus",
@@ -1388,6 +1423,7 @@
     }
   },
   {
+    "id": "materials-characterisation-and-fabrication-platform",
     "name": "Materials Characterisation and Fabrication Platform",
     "city": "Melbourne",
     "host": "University of Melbourne · Parkville",
@@ -1440,6 +1476,7 @@
     }
   },
   {
+    "id": "institute-for-frontier-materials",
     "name": "Institute for Frontier Materials",
     "city": "Geelong",
     "host": "Deakin University · Waurn Ponds",
@@ -1483,6 +1520,7 @@
     }
   },
   {
+    "id": "centre-for-materials-and-surface-science",
     "name": "Centre for Materials and Surface Science",
     "city": "Melbourne",
     "host": "La Trobe University · Bundoora",
@@ -1522,6 +1560,7 @@
     }
   },
   {
+    "id": "biointerface-engineering-hub-and-nano-lab",
     "name": "Biointerface Engineering Hub and Nano Lab",
     "city": "Melbourne",
     "host": "Swinburne University of Technology · Hawthorn",
@@ -1581,6 +1620,7 @@
     }
   },
   {
+    "id": "biomedical-materials-translational-facility",
     "name": "Biomedical Materials Translational Facility",
     "city": "Melbourne",
     "host": "CSIRO · Clayton",
@@ -1630,6 +1670,7 @@
     }
   },
   {
+    "id": "monash-centre-for-electron-microscopy",
     "name": "Monash Centre for Electron Microscopy",
     "city": "Melbourne",
     "host": "Monash University · Clayton",
@@ -1664,6 +1705,7 @@
     }
   },
   {
+    "id": "norseld-photonics-thin-film-cleanroom",
     "city": "Adelaide",
     "name": "Norseld Photonics · Thin-film cleanroom",
     "host": "Norseld",
@@ -1698,6 +1740,7 @@
     }
   },
   {
+    "id": "silanna-picofab",
     "city": "Adelaide",
     "name": "Silanna picoFAB",
     "host": "Silanna · University of Adelaide collaboration",
@@ -1727,6 +1770,7 @@
     }
   },
   {
+    "id": "psiquantum-asia-pacific-test-validation-lab",
     "city": "Brisbane",
     "name": "PsiQuantum · Asia-Pacific Test & Validation Lab",
     "host": "PsiQuantum · Griffith University, Nathan",
@@ -1754,6 +1798,7 @@
     }
   },
   {
+    "id": "psiquantum-moreton-bay-central",
     "city": "Brisbane",
     "name": "PsiQuantum · Moreton Bay Central",
     "host": "PsiQuantum · Greater Brisbane",
@@ -1788,6 +1833,7 @@
     }
   },
   {
+    "id": "sqc-silicon-quantum-chip-manufacturing",
     "city": "Sydney",
     "name": "SQC · Silicon quantum chip manufacturing",
     "host": "Silicon Quantum Computing",
@@ -1815,6 +1861,7 @@
     }
   },
   {
+    "id": "diraq-commercial-quantum-laboratory",
     "city": "Sydney",
     "name": "Diraq · Commercial Quantum Laboratory",
     "host": "Diraq · UNSW campus",
@@ -1842,6 +1889,7 @@
     }
   },
   {
+    "id": "sundrive-solar-pilot-production-facility",
     "city": "Sydney",
     "name": "SunDrive Solar · Pilot production facility",
     "host": "SunDrive Solar · Kurnell",
@@ -1871,6 +1919,7 @@
     }
   },
   {
+    "id": "finisar-australia-wavelength-management",
     "city": "Sydney",
     "name": "Finisar Australia · Wavelength management",
     "host": "Finisar Australia · Rosebery",
@@ -1897,6 +1946,7 @@
     }
   },
   {
+    "id": "syenta-semiconductor-cleanroom",
     "city": "Sydney",
     "name": "Syenta · Semiconductor cleanroom",
     "host": "Syenta",
@@ -1932,6 +1982,7 @@
     }
   },
   {
+    "id": "schott-minifab-microfluidics",
     "city": "Melbourne",
     "name": "SCHOTT MINIFAB · Microfluidics",
     "host": "SCHOTT MINIFAB · Scoresby",
@@ -1959,6 +2010,7 @@
     }
   },
   {
+    "id": "quoba-systems-laser-micromachining",
     "city": "Melbourne",
     "name": "Quoba Systems · Laser micromachining",
     "host": "Quoba Systems · Carnegie contact office",
@@ -1983,6 +2035,7 @@
     }
   },
   {
+    "id": "centre-for-quantum-materials-and-quantum-technologies",
     "city": "Adelaide",
     "name": "Centre for Quantum Materials and Quantum Technologies",
     "host": "Adelaide University · Physics",
@@ -2020,6 +2073,7 @@
     }
   },
   {
+    "id": "adelaide-microscopy",
     "city": "Adelaide",
     "name": "Adelaide Microscopy",
     "host": "Adelaide University · Multiple sites",
@@ -2057,6 +2111,7 @@
     }
   },
   {
+    "id": "cmca-fib-nanofabrication",
     "city": "Perth",
     "name": "CMCA · FIB Nanofabrication",
     "host": "University of Western Australia · Crawley",
@@ -2089,6 +2144,7 @@
     }
   },
   {
+    "id": "cope-device-fabrication-cleanroom",
     "city": "Brisbane",
     "name": "COPE · Device Fabrication Cleanroom",
     "host": "University of Queensland · St Lucia",
@@ -2138,6 +2194,7 @@
     }
   },
   {
+    "id": "cmm-electron-beam-lithography-cleanroom",
     "city": "Brisbane",
     "name": "CMM · Electron Beam Lithography Cleanroom",
     "host": "University of Queensland · St Lucia",
@@ -2174,6 +2231,7 @@
     }
   },
   {
+    "id": "electronic-materials-engineering",
     "city": "Townsville",
     "name": "Electronic Materials Engineering",
     "host": "James Cook University · College of Science and Engineering",
@@ -2203,6 +2261,7 @@
     }
   },
   {
+    "id": "energy-and-resources-institute-thin-films",
     "city": "Darwin",
     "name": "Energy and Resources Institute · Thin Films",
     "host": "Charles Darwin University",
@@ -2239,6 +2298,7 @@
     }
   },
   {
+    "id": "across-microfluidic-chip-fabrication",
     "city": "Hobart",
     "name": "ACROSS · Microfluidic Chip Fabrication",
     "host": "University of Tasmania",
@@ -2279,6 +2339,7 @@
     }
   },
   {
+    "id": "opal-silicon-irradiation-service",
     "city": "Sydney",
     "name": "OPAL · Silicon Irradiation Service",
     "host": "ANSTO · Lucas Heights",
@@ -2306,6 +2367,7 @@
     }
   },
   {
+    "id": "quantum-device-packaging-laboratory",
     "city": "Sydney",
     "name": "Quantum Device Packaging Laboratory",
     "host": "CSIRO · Sydney",
@@ -2337,6 +2399,7 @@
     }
   },
   {
+    "id": "thin-film-coating-technologies",
     "city": "Sydney",
     "name": "Thin Film Coating Technologies",
     "host": "CSIRO · Lindfield contact",
@@ -2366,6 +2429,7 @@
     }
   },
   {
+    "id": "nanometrology-laboratory",
     "city": "Sydney",
     "name": "Nanometrology Laboratory",
     "host": "National Measurement Institute · Lindfield",
@@ -2397,6 +2461,7 @@
     }
   },
   {
+    "id": "bright-nanoprobe-beamline-nano",
     "city": "Melbourne",
     "name": "BRIGHT · Nanoprobe beamline (NANO)",
     "host": "ANSTO · Australian Synchrotron, Clayton",
@@ -2433,6 +2498,7 @@
     }
   },
   {
+    "id": "kardinia-energy-printed-solar-pilot",
     "city": "Newcastle",
     "name": "Kardinia Energy · Printed solar pilot",
     "host": "Kardinia Energy · Hunter region, NSW",
@@ -2467,6 +2533,7 @@
     }
   },
   {
+    "id": "advanced-prototype-packaging-facility-appf",
     "city": "Sydney",
     "name": "Advanced Prototype Packaging Facility (APPF)",
     "host": "UTS and University of Sydney · Tech Central",
@@ -2502,6 +2569,7 @@
     }
   },
   {
+    "id": "hiaf-space-irradiation-beamline",
     "stage": "Existing",
     "reviewed": "2026-12-18",
     "type": "University",
@@ -2529,6 +2597,7 @@
     }
   },
   {
+    "id": "discovery-to-device-d2d",
     "stage": "Existing",
     "reviewed": "2026-12-18",
     "type": "University",
@@ -2556,6 +2625,7 @@
     }
   },
   {
+    "id": "solar-industrial-research-facility-sirf-and-spree-labs",
     "city": "Sydney",
     "name": "Solar Industrial Research Facility (SIRF) and SPREE labs",
     "host": "UNSW Sydney · Kensington",
@@ -2598,6 +2668,7 @@
     }
   },
   {
+    "id": "micro-nanomechatronic-systems-lab",
     "city": "Sydney",
     "name": "Micro & Nanomechatronic Systems Lab",
     "host": "UTS Tech Lab · Centre for Audio, Acoustics and Vibration",
@@ -2634,6 +2705,7 @@
     }
   },
   {
+    "id": "microstructural-analysis-unit",
     "city": "Sydney",
     "name": "Microstructural Analysis Unit",
     "host": "University of Technology Sydney",
@@ -2669,6 +2741,7 @@
     }
   },
   {
+    "id": "solar-cell-and-mini-module-laboratories",
     "city": "Canberra",
     "name": "Solar Cell and Mini-Module Laboratories",
     "host": "Australian National University · Photovoltaics",
@@ -2708,6 +2781,7 @@
     }
   },
   {
+    "id": "ion-implantation-lab-iilab",
     "city": "Canberra",
     "name": "Ion Implantation Lab (iiLab)",
     "host": "Australian National University · Electronic Materials Engineering",
@@ -2738,6 +2812,7 @@
     }
   },
   {
+    "id": "renewable-energy-laboratory",
     "city": "Melbourne",
     "name": "Renewable Energy Laboratory",
     "host": "Monash University · New Horizons, Clayton",
@@ -2765,6 +2840,7 @@
     }
   },
   {
+    "id": "3d-laser-fabrication-laboratories",
     "city": "Melbourne",
     "name": "3D Laser Fabrication Laboratories",
     "host": "Swinburne University of Technology",
@@ -2795,6 +2871,7 @@
     }
   },
   {
+    "id": "school-of-physics-cleanrooms",
     "city": "Melbourne",
     "name": "School of Physics Cleanrooms",
     "host": "University of Melbourne · Parkville",
@@ -2830,6 +2907,7 @@
     }
   },
   {
+    "id": "centre-for-atomaterials-and-nanomanufacturing",
     "city": "Melbourne",
     "name": "Centre for Atomaterials and Nanomanufacturing",
     "host": "RMIT University",

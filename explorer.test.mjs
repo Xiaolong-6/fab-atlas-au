@@ -1,0 +1,43 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {buildIndex,results} from './search.js'
+import {places} from './locations.js'
+import {encode,readURL} from './state.js'
+const facilities=JSON.parse(readFileSync('facilities.json'))
+const ids=new Map(facilities.map(d=>[d.id,d]))
+const {indexed,options}=buildIndex(facilities)
+const run=(q,params={})=>results(indexed,{q,caps:[],...params}).map(r=>r.d.id)
+test('permanent IDs and coordinates',()=>{
+  assert.equal(ids.size,facilities.length)
+  for(const key of ids.keys())assert.match(key,/^[a-z0-9]+(-[a-z0-9]+)*$/)
+  for(const [id,p] of Object.entries(places)){
+    assert(ids.has(id))
+    assert(p.coords[0]<-9&&p.coords[0]>-45&&p.coords[1]>110&&p.coords[1]<155)
+  }
+})
+test('process synonyms do not mix evaporation and lithography',()=>{
+  const ebl=facilities.filter(d=>d.fabrication.includes('Electron beam lithography (EBL)')).map(d=>d.id)
+  for(const q of ['EBL','electron beam lithography','E-beam lithography','电子束曝光'])assert.deepEqual(run(q),ebl)
+  assert.deepEqual(run('ALD'),run('atomic layer deposition'))
+  assert.deepEqual(run('ICP–RIE'),run('ICP RIE'))
+  assert(!run('RIE').includes('anff-south-australia-mawson-lakes'))
+})
+test('union, intersection and evidence ranking',()=>{
+  const caps=['fabrication.ald','fabrication.photolithography']
+  const all=run('',{caps}),any=run('',{caps,match:'any'})
+  assert(all.length&&any.length>all.length)
+  assert.deepEqual(any.slice(0,all.length),all)
+  assert.deepEqual(run('',{caps,stage:'Projects'}),[])
+  assert.deepEqual(run('Brisbane ALD'),run('ALD',{city:'Brisbane'}))
+})
+test('URL roundtrip and invalid fields',()=>{
+  const allowed={city:['Brisbane'],region:[],category:[],type:[],node:[],phase:[]}
+  const parse=q=>readURL(q,allowed,ids,options)
+  const s=parse('?city=Brisbane&cap=fabrication.ald&cap=missing&selected=missing&map=street&view=split&q=EBL')
+  assert.equal(s.caps.size,1)
+  assert.equal(s.selected.size,0)
+  s.selected=new Set([...ids.keys()].slice(0,3))
+  assert.deepEqual(parse(encode(s)),s)
+  assert.equal(parse('?city=unknown&facility=no').facility,'')
+})

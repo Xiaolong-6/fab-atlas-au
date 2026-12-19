@@ -1,65 +1,34 @@
 <!doctype html><html lang="en-AU"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Fab Atlas Australia</title>
-<link rel="stylesheet" href="assets/leaflet/leaflet.css"><style>
-*{box-sizing:border-box}body{margin:0;color:#142d3c;background:#f6f8fa;font:16px/1.5 Arial,sans-serif}header{background:white;border-bottom:1px solid #dfe5e9}main,nav{width:min(92%,1450px);margin:auto}nav,.flex,.row,.pill,button,.search,label{display:flex;align-items:center;gap:10px}nav{height:74px}strong{font-size:23px;letter-spacing:-.8px}nav span{color:#607080;border-left:1px solid #ddd;padding-left:14px;margin-left:5px;font-size:14px}button,input,select{font:inherit;color:inherit}button,select,label{cursor:pointer}button{background:none;border:none;padding:0;font-weight:600;font-size:14px}button:hover,a:hover,.name:hover{color:#007968}svg{flex:none;vertical-align:middle}.push{margin-left:auto}#compare{background:#103846;color:white;border-radius:9px;padding:10px 15px}#compare b{background:#ffffff24;min-width:22px;border-radius:5px}h1{font-size:clamp(30px,3vw,44px);line-height:1.16;letter-spacing:-1.6px;margin:36px 0 8px}p{margin:0;color:#586b79}#filters{display:grid;grid-template-columns:1.6fr repeat(4,1fr) auto;gap:10px;margin:25px 0 28px}.search,select,.box{background:white;border:1px solid #d9e1e6;border-radius:10px}.search,select{height:46px;padding:0 13px;min-width:0;font-size:15px}.search input{width:100%;border:none;outline:none;min-width:0}.search:focus-within{outline:2px solid teal}select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23365261' stroke-width='1.6'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;text-overflow:ellipsis}select.active{border-color:teal;color:teal}#reset,a,.link{color:#00796e}#reset{padding:0 6px}section{display:grid;grid-template-columns:1fr 1.08fr;gap:25px;align-items:start}.row{justify-content:space-between}h2{font-size:19px;letter-spacing:-.4px;margin:0}.small,small,label{font-size:14px;color:#536879}.bar{height:34px;margin-bottom:12px}.bar select{border:0;background-color:transparent;height:34px;font-size:14px;padding-left:0}article{padding:19px 20px;margin-bottom:14px;cursor:pointer}article:hover{border-color:#88b7b2;box-shadow:0 3px 12px #164c5810}.top{display:flex;gap:13px}.tile{background:#e2f4f0;color:#007a6b;width:46px;height:46px;display:grid;place-items:center;border-radius:10px;flex:none}.name{font-size:18px;text-align:left;letter-spacing:-.38px;line-height:1.32;margin-bottom:4px}.meta,.tags{display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:14px}.meta{margin:15px 0;color:#445b69}.pill{font-size:12px;font-weight:bold;color:#006e64;background:#def4ee;border-radius:5px;padding:3px 8px}.University{background:#eaf0fd;color:#395b9b}.Commercial{color:#915023;background:#fff0dd}.Government{color:#67529a;background:#f0ecfc}.tags span{font-size:13px;background:#f1f4f7;color:#364f5e;border-radius:6px;padding:5px 9px}.bottom{border-top:1px solid #e8edef;margin-top:16px;padding-top:13px}input[type=checkbox]{accent-color:#00796e;width:17px;height:17px;margin:0}article:has(:checked){border-color:teal}aside{position:sticky;top:15px;overflow:hidden}.maphead{padding:15px 19px}.map{background:#dfedf4;position:relative;overflow:hidden;touch-action:pan-y}.legend{padding:14px 18px;font-size:14px;color:#506572}.dot{background:#007f73;width:15px;height:15px;border:2px solid white;box-shadow:0 0 0 1px #bddad9;border-radius:50%}dialog{border:none;border-radius:16px;width:min(640px,95vw);padding:0;color:inherit;max-height:88vh}dialog::backdrop{background:#0d243566}.head{position:sticky;top:0;background:white;z-index:2;border-bottom:1px solid #ddd;padding:18px 22px}.body{padding:22px;overflow:auto}h3{font-size:15px;margin:18px 0 4px}a{display:block;overflow-wrap:anywhere;margin:6px 0;font-size:14px}table{border-collapse:collapse;width:100%}td,th{padding:12px;min-width:225px;text-align:left;vertical-align:top;border:1px solid #dfe8eb}th{background:#f2f7f8}th:first-child{min-width:120px;position:sticky;left:0}footer{margin:15px 0 30px}.unknown{color:#687682;font-style:italic}.empty{padding:30px}
-@media(max-width:1050px){#filters{grid-template-columns:repeat(4,1fr)}.search{grid-column:span 3}#reset{grid-area:1/4}section{gap:15px;grid-template-columns:1fr 1fr}.maphead small{display:none}}
-@media(max-width:800px){section{display:flex;flex-direction:column}aside{position:static;order:-1;width:100%}#directory{width:100%}#filters{grid-template-columns:repeat(2,1fr);margin:18px 0}.search{grid-column:span 2}#reset{grid-area:auto}nav span{display:none}nav{height:63px}.maphead,.legend{padding:10px 14px}.legend{font-size:13px}h1{margin-top:24px}strong{font-size:20px}#compare{padding:9px}.maphead small{display:block}.body{padding:14px}th:first-child{min-width:85px;font-size:13px}td,th{padding:8px;min-width:180px}}
-details{margin-top:16px;border:1px solid #dfe8eb;border-radius:10px;padding:12px}summary{cursor:pointer;font-size:14px;font-weight:bold}.source{border-top:1px solid #dfe8eb;margin-top:12px;padding-top:12px;font-size:14px}
-@media(max-width:700px){nav{height:auto;flex-wrap:wrap;padding:10px 0}#updates{order:3;width:100%;justify-content:center}#compare{margin-left:auto}}
-#stages{display:flex;gap:7px;flex-wrap:wrap;margin-top:-8px}#stages button{padding:7px 12px;border:1px solid #d5e0e5;border-radius:20px;background:white}#stages [aria-pressed=true]{color:white;background:#103846;border-color:#103846}#stageNote{margin:10px 0 18px}.project{background:#ffefd6;color:#854207}.milestone{margin:10px 0 0;color:#764005;font-size:14px}.city.future circle{fill:#a45210}
+<link rel="stylesheet" href="assets/leaflet/leaflet.css"><meta name="description" content="Find and compare Australian semiconductor cleanrooms, microfabrication labs, equipment and planned facilities.">
+<link rel="stylesheet" href="atlas.css">
+<body>
+<header><nav><svg width="37" height="38" viewBox="0 0 40 40"><path fill="#123d50" d="M1 27L20 17 39 27 20 38Z"/><path fill="#008779" stroke="white" stroke-width="2" d="M0 20L20 9 40 20 20 31Z"/><path fill="#24b8a4" stroke="white" stroke-width="2" d="M0 12L20 1 40 12 20 23Z"/></svg><strong>Fab Atlas</strong><span>Australia</span><button class="push link" id=hubs>ANFF hubs</button><button class=link id=updates disabled>Source updates</button><button id=compare></button></nav></header>
 
-#filters{grid-template-columns:repeat(5,minmax(0,1fr));margin:22px 0 16px}.search{grid-column:span 2}#reset{justify-content:center}#stages{margin:0}.stageRow{justify-content:flex-start;flex-wrap:wrap}#phase{height:36px;font-size:14px}.focusName{font-size:13px;font-weight:bold;color:#496771;margin-top:8px}.meta{margin:10px 0}article{padding:16px 18px}.nodeGroup{margin:18px 0;padding:16px;border:1px solid #dfe8eb;border-radius:10px}.nodeGroup h3{margin:0;font-size:18px}.hubCard{border-top:1px solid #e6eeee;padding:10px 0}.hubCard button{text-align:left;margin:6px 0;color:#00796e}.hubCard small{display:block}.hubgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.hubgrid a{margin:0}.city text{font-size:14px}.city .num{font-size:13px}#hubs{white-space:nowrap}#updates{margin-left:10px}.city:focus-visible circle{stroke:#f6b744;stroke-width:4}
-@media(max-width:1050px){#filters{grid-template-columns:repeat(3,minmax(0,1fr))}#reset{grid-area:auto}.search{grid-column:span 2}nav span{display:none}}
-@media(max-width:760px){#filters{grid-template-columns:repeat(2,minmax(0,1fr))}nav{flex-wrap:wrap;height:auto;padding:10px 0}#updates{order:4;justify-content:center;width:auto;margin:auto}#hubs{order:3;margin:auto}#compare{margin-left:auto}.hubgrid{display:block}.stageRow{gap:7px}#stages button{padding:6px 9px}.maphead small{font-size:12px}#filters select{font-size:14px}#phase{width:100%}}
-.tile{font-size:13px;font-weight:700;overflow:hidden}
-.tile:has(img){background:white;border:1px solid #e0e9ed}
-.tile img{object-fit:contain;border-radius:4px}
-.addressMeta{display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap;font-size:13px}
-.addressMeta a{margin:0}
-#mapPanel{min-width:0;isolation:isolate}#atlas{height:clamp(345px,60vh,665px);background:#deecf0;z-index:0}
-#mapCount{color:#536777;font-size:13px}.maphead h2{margin:0}#expand{border:1px solid #c8d7dc;padding:6px 10px;border-radius:7px}
-.mapOpen{overflow:hidden}#mapPanel.expanded{position:fixed;inset:2vh 2vw;z-index:100;width:auto;display:flex;flex-direction:column;box-shadow:0 0 0 100vmax #142d3c88}
-.expanded .map{flex:1}.expanded #atlas{height:100%}
-#atlas a{margin:0}#atlas .leaflet-control-attribution a{display:inline;font-size:11px}
-#atlas .leaflet-popup-content{margin:14px 22px 14px 16px}
-#atlas .leaflet-control-zoom a{font-size:20px}
-.geoPin,.legend i{--tone:#007b6e}
-.geoPin.campus,.legend i.campus{--tone:#405aa7}
-.geoPin.contact,.legend i.contact{--tone:#8a4596}
-.geoPin.area,.legend i.area{--tone:#a75908}
-.legend{flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:6px}.legend i{background:var(--tone);height:10px;width:10px;border-radius:50%}
-.geoPin{display:grid;place-items:center;background:var(--tone);border:2px solid white;color:white;border-radius:50%;box-shadow:0 2px 6px #09283e4d;font:bold 14px Arial}
-.geoPin span{background:white;border-radius:50%;height:9px;width:9px}
-.geoPin.cluster{background:#153a50;outline:4px solid #20486524}
-.geoPin:hover,.geoPin:focus{outline:4px solid #22bdab7a}
-.pinList strong{font-size:15px;letter-spacing:0}.pinList>div{border-top:1px solid #dfe8eb;padding:8px 0;margin-top:5px}
-.pinList button{text-align:left;line-height:1.35}.pinList small{font-size:12px;color:#546879}
-#atlas .googleLink{font-size:13px;margin-top:4px;color:#00756b}.filterCity{color:#00756b;font-size:13px;padding:6px 0}
-#tileNote,#emptyMap{position:absolute;bottom:24px;left:8px;right:8px;background:white;padding:8px;text-align:center;border-radius:6px;font-size:13px}
-.geoActions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px;margin-top:8px}.geoActions span{color:#586e77}
-@media(max-width:800px){#atlas{height:320px}.maphead h2{font-size:18px}.legend{gap:9px}.legend button{font-size:12px}#mapPanel.expanded{inset:0;border-radius:0}}
-#zoomIn,#zoomOut{width:31px;height:31px;border:1px solid #c8d7dc;border-radius:7px;justify-content:center;font-size:19px}
-.mapTools{flex-wrap:wrap;gap:7px}.maphead{flex-wrap:wrap}.mapTools #fit{padding:4px}
-@media(max-width:440px){.mapTools{gap:4px}.mapTools button{font-size:12px}#expand{padding:6px}.maphead{padding:10px}.maphead h2{font-size:16px}}
-
-.city{cursor:pointer;outline:none}.city text{font:bold 15px Arial;fill:#163445;stroke:#f8fcff;stroke-width:4;paint-order:stroke}.city circle{fill:#007f73;stroke:white;stroke-width:2.5;filter:drop-shadow(0 2px 3px #18394a40)}.city:hover circle,.city:focus circle{fill:#113b51}.city .num{fill:white;stroke:none;font-size:14px}.city.future circle{fill:#a45210}.city text{font-size:14px}.city .num{font-size:13px}.city:focus-visible circle{stroke:#f6b744;stroke-width:4}
-.viewTabs{display:flex;margin:0 15px 12px;border-radius:9px;padding:3px;background:#edf2f5}
-.viewTabs button{flex:1;justify-content:center;min-height:34px;color:#516674;font-size:14px;border-radius:7px}
-.viewTabs button[aria-pressed=true]{color:white;background:#00786d}
-#overview{display:block;width:100%;max-height:calc(100vh - 230px);min-height:230px;cursor:default}
-#overview[hidden],#mapPanel:not(.street) .legend span:not(#cityLegend),#mapPanel.street #cityLegend{display:none}
-#mapPanel.expanded #overview,#mapPanel.expanded #streetWrap{height:100%;max-height:none}
-#mapPanel.expanded #overview{position:absolute;inset:0}
-#mapPanel.expanded .map{min-height:0}
-#overview .city text{pointer-events:all}
-#overview .city[aria-pressed=true] circle{fill:#133b55;stroke:#21cfb7;stroke-width:4}
-#overview .city text{font-size:14px}
-@media(max-width:800px){#overview{max-height:390px}.viewTabs{margin:0 10px 9px}}
-</style>
-<header><nav><svg width="37" height="38" viewBox="0 0 40 40"><path fill="#123d50" d="M1 27L20 17 39 27 20 38Z"/><path fill="#008779" stroke="white" stroke-width="2" d="M0 20L20 9 40 20 20 31Z"/><path fill="#24b8a4" stroke="white" stroke-width="2" d="M0 12L20 1 40 12 20 23Z"/></svg><strong>Fab Atlas</strong><span>Australia</span><button class="push link" id=hubs>ANFF hubs</button><button class=link id=updates>Source updates</button><button id=compare></button></nav></header>
-<main><h1>Facility explorer</h1><p><span id=scope>Explore Australian cleanrooms, specialist services and projects.</span></p>
-<div id=filters><div class=search><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#647987" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id=query type=search placeholder="Search facilities, tools…" aria-label="Search facilities"></div><select id=region></select><select id=city></select><select id=category></select><select id=tech></select><select id=tool></select><select id=type></select><select id=node></select><button id=reset>Reset</button></div>
-<div class="row stageRow"><div id="stages" aria-label="Facility stage"><button data-stage="">All</button><button data-stage="Existing">Existing</button><button data-stage="Projects">Projects</button></div><select id="phase" aria-label="Project stage"></select></div><p id="stageNote" class="small"></p>
-<section><div id=directory><div class="row bar"><h2 id=count aria-live=polite></h2><select aria-label="Sort facilities" id=sort><option>Featured first</option><option>Name A–Z</option><option>City A–Z</option></select></div><div id=cards></div></div>
+<main>
+<div class="intro row"><div><h1>Facility explorer</h1><p id="scope">Australian semiconductor and nanofabrication facilities</p></div>
+<button id="share" class="outline"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>Copy link</button></div>
+<div class="toolbar">
+<div class=search><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#647987" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id=query type=search placeholder="Search facilities, processes or equipment…" aria-label="Search facilities"></div>
+<button id="drawer" class="outline">Filters</button>
+<div id="layout" class="switch"><button data-view="list">List</button><button data-view="split">Split</button><button data-view="map">Map</button></div>
+</div>
+<div id="chips"></div>
+<section id="workspace">
+<div id="filterSlot"><div id="filters" class="box">
+<div class="row"><h2>Filters</h2><button id="reset">Reset</button></div>
+<details open><summary>Location &amp; facility</summary>
+<select id=region></select><select id=city></select><select id=type></select><select id=node></select><select id=category></select></details>
+<details open><summary>Capabilities</summary>
+<div class="switch" id="logic"><button data-match="all">Match all</button><button data-match="any">Match any</button></div>
+<input type="search" id="findCap" placeholder="Find a capability…" aria-label="Find a capability">
+<div id="capList"></div>
+<p class="hint" id="stageNote"></p></details>
+</div></div>
+<div id="directory">
+<div id="stages" aria-label="Facility stage"><button data-stage="">All</button><button data-stage="Existing">Existing</button><button data-stage="Projects">Projects</button></div>
+<select id=phase aria-label="Project stage"></select>
+<div class="row bar"><h2 id=count aria-live=polite></h2><select aria-label="Sort facilities" id=sort><option value="">Best match</option><option value="name">Name A–Z</option><option value="city">City A–Z</option></select></div>
+<div id=cards></div></div>
 <aside class=box id=mapPanel>
 <div class="row maphead"><div><h2>Facility map</h2><span id=mapCount></span></div><div class="flex mapTools"><button aria-label="Zoom out" id=zoomOut>−</button><button aria-label="Zoom in" id=zoomIn>+</button><button class=link id=fit>Fit results</button><button id=expand aria-expanded=false>Expand</button></div></div>
 <div class="viewTabs" role="group" aria-label="Map style"><button id=citiesMode aria-pressed=true>City overview</button><button id=streetMode aria-pressed=false>Street map</button></div>
@@ -73,4 +42,9 @@ details{margin-top:16px;border:1px solid #dfe8eb;border-radius:10px;padding:12px
 <span id=emptyMap hidden></span><span id=tileNote hidden>Street tiles unavailable · Google Maps links still work</span></div></div>
 <div class="flex legend"><span id=cityLegend>Choose a city to filter</span><span><i></i>Site</span><span><i class=campus></i>Campus</span><span><i class=contact></i>Contact only</span><span><i class=area></i>Area</span><button class=push id=about>About the data</button></div>
 </aside></section></main>
-<dialog id=modal></dialog><script src="data.js?v=10"></script><script src="assets/leaflet/leaflet.js"></script><script src="locations.js?v=13"></script><script src="map.js?v=13"></script><script src="app.js?v=13"></script></html>
+
+<dialog id="drawerModal"><div id="drawerContent"></div><button id="done">Show results</button></dialog>
+<dialog id="modal"></dialog>
+<div id="tray" hidden><div id="picks"></div><button id="clearPicks">Clear</button><button id="openCompare"></button></div>
+<noscript>JavaScript is required for interactive filtering. <a href="facilities.json">Open the complete facility data</a></noscript>
+<script src="assets/leaflet/leaflet.js"></script><script type="module" src="app.js"></script></body></html>

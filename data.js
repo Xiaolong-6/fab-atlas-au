@@ -1,27 +1,33 @@
-const rows=[],facilities=[]
+import {$,show} from './ui.js'
+export const facilities=[]
+export const loc={"Perth":"WA","Adelaide":"SA","Toowoomba":"QLD","Brisbane":"QLD","Townsville":"QLD","Darwin":"NT","Sydney":"NSW","Newcastle":"NSW","Wollongong":"NSW","Wagga Wagga":"NSW","Canberra":"ACT","Melbourne":"VIC","Geelong":"VIC","Hobart":"TAS"}
+export const hubKeys=d=>(d.hubs||[]).map(h=>h.node+' / '+h.host)
+export const isProject=d=>d.stage!=='Existing'
 let independent=null
-let marks={}
+export let marks={}
 let audit={runs:[],sources:{}}
 async function loadJSON(file){
   const res=await fetch(file,{cache:'no-cache'})
   if(!res.ok)throw Error(file)
   return res.json()
 }
-async function start(){
-  const [records,report,icons,review]=await Promise.all([loadJSON('facilities.json'),loadJSON('audit.json').catch(()=>null),loadJSON('marks.json').catch(()=>({})),loadJSON('independent.json').catch(()=>null)])
+export async function loadRecords(onReady){
+  const extras=Promise.all(['audit','marks','independent'].map(k=>loadJSON(k+'.json').catch(()=>null)))
+  const records=await loadJSON('facilities.json')
+  facilities.push(...records.map(d=>({...d,region:loc[d.city]})))
+  onReady()
+  const [report,icons,review]=await extras
   independent=review
-  marks=icons
-  if(report)audit=report
-  for(const d of records){
-    facilities.push(d)
-    rows.push([d.city,d.name,d.host,d.type,...[d.fabrication,d.optical,d.electrical,d.equipment].map(a=>a.join('|')),d.access,d.overview,d.sources])
-  }
-  setup()
+  marks=icons||{}
+  if(report?.runs)audit=report
+  $('updates').title='Last automated check: '+dateLabel(audit.runs[0]?.at)
+  $('updates').disabled=false
+  $('updates').onclick=reportView
 }
 const dateLabel=s=>s?new Date(s).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Pending'
 const states={baseline:'First reading',missing:'Link missing',unconfirmed:'Check incomplete',changed:'Text changed',restored:'Access restored',unchanged:'No change'}
-function summary(i){
-  const run=audit.runs[0],facility=facilities[i]
+export function summary(facility){
+  const run=audit.runs[0]
   let msg='Record reviewed '+dateLabel(facility.reviewed)
   if(run){
     const affected=facility.sources.filter(url=>['missing','unconfirmed','changed'].includes(run.events[url]))
@@ -258,11 +264,4 @@ function reportView(){
       }).join('')+'</details>'
   })
   show('Source updates',intro+(panels.join('')||'<h3>First check pending</h3>')+'<a href="https://github.com/Xiaolong-6/fab-atlas-au/actions" target="_blank" rel="noopener">View GitHub Actions history</a>')
-}
-function setup(){
-  initialise()
-  const run=audit.runs[0]
-  $('updates').textContent='Source updates'+(run?' · '+dateLabel(run.at):'')
-  $('updates').onclick=reportView
-  render()
 }

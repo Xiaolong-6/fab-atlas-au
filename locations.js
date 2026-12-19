@@ -1,6 +1,6 @@
 // Coordinates derived from OpenStreetMap contributors (ODbL), Mapcarta and cited campus plans.
-const places={
-  "ANFF South Australia · Mawson Lakes": {
+export const places={
+  "anff-south-australia-mawson-lakes": {
     "kind": "site",
     "level": "Building Q · historical record",
     "zoom": 18,
@@ -10,7 +10,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/69758345"
   },
-  "Queensland Microtechnology Facility": {
+  "queensland-microtechnology-facility": {
     "kind": "site",
     "level": "Building",
     "zoom": 18,
@@ -20,7 +20,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/57221711"
   },
-  "Microelectronics Research Group": {
+  "microelectronics-research-group": {
     "kind": "contact",
     "level": "Group contact · lab unconfirmed",
     "zoom": 18,
@@ -30,7 +30,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/44954850"
   },
-  "Flinders University Cleanroom": {
+  "flinders-university-cleanroom": {
     "kind": "site",
     "level": "Tonsley main building",
     "zoom": 18,
@@ -40,7 +40,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/918518284"
   },
-  "OptoFab Adelaide": {
+  "optofab-adelaide": {
     "kind": "site",
     "level": "Building",
     "zoom": 18,
@@ -50,7 +50,7 @@ const places={
     ],
     "source": "https://mapcarta.com/W106606553"
   },
-  "ANFF Queensland – St Lucia": {
+  "anff-queensland-st-lucia": {
     "kind": "site",
     "level": "AIBN · one of two buildings",
     "zoom": 18,
@@ -60,7 +60,7 @@ const places={
     ],
     "source": "https://mapcarta.com/W24404233"
   },
-  "ANFF Queensland – Long Pocket": {
+  "anff-queensland-long-pocket": {
     "kind": "site",
     "level": "Building 1022 · approximate from UQ plan",
     "coords": [
@@ -70,7 +70,7 @@ const places={
     "zoom": 18,
     "source": "https://about.uq.edu.au/sites/default/files/2025-11/Long-Pocket-site-plan.pdf#page=1"
   },
-  "Central Analytical Research Facility": {
+  "central-analytical-research-facility": {
     "kind": "site",
     "level": "P Block · analytical lab",
     "zoom": 18,
@@ -80,7 +80,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/361538625"
   },
-  "Silanna UV LED Facility": {
+  "silanna-uv-led-facility": {
     "kind": "area",
     "level": "Brisbane area",
     "zoom": 11,
@@ -91,7 +91,7 @@ const places={
     "source": "https://mapcarta.com/Brisbane/Map",
     "query": "Brisbane QLD, Australia"
   },
-  "Focused Ion Beam Facility": {
+  "focused-ion-beam-facility": {
     "kind": "contact",
     "level": "Centre contact · FIB room unconfirmed",
     "zoom": 18,
@@ -101,7 +101,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/36326924"
   },
-  "ANFF ACT": {
+  "anff-act": {
     "kind": "site",
     "level": "Building",
     "zoom": 18,
@@ -111,7 +111,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/935637329"
   },
-  "Sydney Nano Foundry": {
+  "sydney-nano-foundry": {
     "kind": "site",
     "level": "Building",
     "zoom": 18,
@@ -121,7 +121,7 @@ const places={
     ],
     "source": "https://mapcarta.com/W354290800"
   },
-  "ANFF NSW – UNSW": {
+  "anff-nsw-unsw": {
     "kind": "site",
     "level": "Building",
     "zoom": 18,
@@ -131,7 +131,7 @@ const places={
     ],
     "source": "https://mapcarta.com/W45489051"
   },
-  "EpiBlu Foundry": {
+  "epiblu-foundry": {
     "kind": "area",
     "level": "Suburb only",
     "zoom": 13,
@@ -142,7 +142,7 @@ const places={
     "source": "https://mapcarta.com/29041978",
     "query": "74 Asquith Street, Silverwater NSW 2128, Australia"
   },
-  "Centre for Accelerator Science · SIRIUS and ANTARES": {
+  "centre-for-accelerator-science-sirius-and-antares": {
     "kind": "campus",
     "level": "Lucas Heights campus",
     "zoom": 16,
@@ -153,7 +153,7 @@ const places={
     "source": "https://mapcarta.com/es/W50874685",
     "query": "ANSTO Lucas Heights NSW, Australia"
   },
-  "Melbourne Centre for Nanofabrication": {
+  "melbourne-centre-for-nanofabrication": {
     "kind": "site",
     "level": "Building",
     "zoom": 18,
@@ -163,7 +163,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/49036109"
   },
-  "MicroNano Research Facility": {
+  "micronano-research-facility": {
     "kind": "contact",
     "level": "Main office · lab entrance unconfirmed",
     "zoom": 18,
@@ -173,7 +173,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/26564413"
   },
-  "Printed Photovoltaics Facility": {
+  "printed-photovoltaics-facility": {
     "kind": "campus",
     "level": "Campus only",
     "zoom": 16,
@@ -184,7 +184,7 @@ const places={
     "source": "https://www.openstreetmap.org/way/10670465",
     "query": "CSIRO Clayton, Research Way, Clayton VIC 3168, Australia"
   },
-  "Quantum Diamond Foundry": {
+  "quantum-diamond-foundry": {
     "kind": "area",
     "level": "Suburb only",
     "zoom": 13,
@@ -195,7 +195,7 @@ const places={
     "source": "https://mapcarta.com/16655270",
     "query": "Co-Labs, Unit 2, 2 Acacia Place, Notting Hill VIC 3168, Australia"
   },
-  "AMRF Semiconductor Advanced Packaging Facility": {
+  "amrf-semiconductor-advanced-packaging-facility": {
     "kind": "area",
     "level": "Proposed site · suburb only",
     "zoom": 13,
@@ -206,7 +206,7 @@ const places={
     "source": "https://mapcarta.com/N9516069266",
     "query": "AMRF Building 2 development site, 215 Badgerys Creek Road, Bradfield NSW, Australia"
   },
-  "QSi Fab 1 · Sovereign Semiconductor Manufacturing Facility": {
+  "qsi-fab-1-sovereign-semiconductor-manufacturing-facility": {
     "kind": "area",
     "level": "Proposed city",
     "zoom": 11,
@@ -217,7 +217,7 @@ const places={
     "source": "https://mapcarta.com/Toowoomba",
     "query": "Toowoomba QLD 4350, Australia"
   },
-  "Halocell · Perovskite line upgrade": {
+  "halocell-perovskite-line-upgrade": {
     "kind": "area",
     "level": "Suburb only",
     "zoom": 13,
@@ -228,7 +228,7 @@ const places={
     "source": "https://mapcarta.com/16695608",
     "query": "Bomen, Wagga Wagga, NSW, Australia"
   },
-  "Silex · Quantum Silicon Production Plant": {
+  "silex-quantum-silicon-production-plant": {
     "kind": "campus",
     "level": "Lucas Heights campus",
     "zoom": 16,
@@ -239,7 +239,7 @@ const places={
     "source": "https://mapcarta.com/es/W50874685",
     "query": "Lucas Heights Science and Technology Centre NSW, Australia"
   },
-  "Nomad Atomics · Sovereign Manufacturing Facility": {
+  "nomad-atomics-sovereign-manufacturing-facility": {
     "kind": "area",
     "level": "Suburb only",
     "zoom": 13,
@@ -250,7 +250,7 @@ const places={
     "source": "https://mapcarta.com/16648976",
     "query": "Richmond, Victoria, Australia"
   },
-  "Queensland Photon Detector Characterisation Facility": {
+  "queensland-photon-detector-characterisation-facility": {
     "kind": "area",
     "level": "Brisbane area",
     "zoom": 11,
@@ -261,7 +261,7 @@ const places={
     "source": "https://mapcarta.com/Brisbane/Map",
     "query": "Brisbane QLD, Australia"
   },
-  "Queensland Advanced Photonics Packaging Centre": {
+  "queensland-advanced-photonics-packaging-centre": {
     "kind": "site",
     "level": "QCAT street address · building unconfirmed",
     "zoom": 16,
@@ -271,7 +271,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/22818799"
   },
-  "National Advanced Photonics Facility": {
+  "national-advanced-photonics-facility": {
     "kind": "site",
     "level": "Shared EBL lab only",
     "zoom": 18,
@@ -281,7 +281,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/24257798"
   },
-  "Quantum Cryo Lab": {
+  "quantum-cryo-lab": {
     "kind": "campus",
     "level": "Campus only",
     "zoom": 16,
@@ -292,7 +292,7 @@ const places={
     "source": "https://mapcarta.com/W835978874",
     "query": "UniSQ Springfield, 37 Sinnathamby Boulevard, Springfield Central QLD 4300, Australia"
   },
-  "ANFF NSW – UTS": {
+  "anff-nsw-uts": {
     "kind": "site",
     "level": "Building",
     "zoom": 18,
@@ -302,7 +302,7 @@ const places={
     ],
     "source": "https://mapcarta.com/W337698575"
   },
-  "OptoFab Macquarie": {
+  "optofab-macquarie": {
     "kind": "site",
     "level": "Building",
     "zoom": 18,
@@ -312,7 +312,7 @@ const places={
     ],
     "source": "https://mapcarta.com/W271661421"
   },
-  "OptoFab ANU": {
+  "optofab-anu": {
     "kind": "site",
     "level": "Building",
     "zoom": 18,
@@ -322,7 +322,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/935637329"
   },
-  "ANFF Materials – Newcastle": {
+  "anff-materials-newcastle": {
     "kind": "site",
     "level": "Building",
     "zoom": 18,
@@ -332,7 +332,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/620237248"
   },
-  "ANFF Materials – Wollongong": {
+  "anff-materials-wollongong": {
     "kind": "site",
     "level": "AIIM building",
     "zoom": 18,
@@ -342,7 +342,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/88323401"
   },
-  "Materials Characterisation and Fabrication Platform": {
+  "materials-characterisation-and-fabrication-platform": {
     "kind": "campus",
     "level": "Campus only",
     "zoom": 16,
@@ -353,7 +353,7 @@ const places={
     "source": "https://www.openstreetmap.org/relation/15629064",
     "query": "University of Melbourne, Parkville campus, Parkville VIC 3010, Australia"
   },
-  "Institute for Frontier Materials": {
+  "institute-for-frontier-materials": {
     "kind": "campus",
     "level": "Campus only",
     "zoom": 16,
@@ -364,7 +364,7 @@ const places={
     "source": "https://mapcarta.com/30007844",
     "query": "Deakin University, 75 Pigdons Road, Waurn Ponds VIC 3216, Australia"
   },
-  "Centre for Materials and Surface Science": {
+  "centre-for-materials-and-surface-science": {
     "kind": "campus",
     "level": "Campus only",
     "zoom": 16,
@@ -375,7 +375,7 @@ const places={
     "source": "https://www.openstreetmap.org/way/27877532",
     "query": "La Trobe University, Bundoora VIC 3086, Australia"
   },
-  "Biointerface Engineering Hub and Nano Lab": {
+  "biointerface-engineering-hub-and-nano-lab": {
     "kind": "campus",
     "level": "Campus only",
     "zoom": 16,
@@ -386,7 +386,7 @@ const places={
     "source": "https://www.openstreetmap.org/relation/20514062",
     "query": "Swinburne University of Technology, John Street, Hawthorn VIC 3122, Australia"
   },
-  "Biomedical Materials Translational Facility": {
+  "biomedical-materials-translational-facility": {
     "kind": "campus",
     "level": "Campus only",
     "zoom": 16,
@@ -397,7 +397,7 @@ const places={
     "source": "https://www.openstreetmap.org/way/10670465",
     "query": "CSIRO Clayton Central precinct, Research Way, Clayton VIC 3168, Australia"
   },
-  "Monash Centre for Electron Microscopy": {
+  "monash-centre-for-electron-microscopy": {
     "kind": "site",
     "level": "Building",
     "zoom": 18,
@@ -407,337 +407,7 @@ const places={
     ],
     "source": "https://www.openstreetmap.org/way/11526912"
   },
-  "Silanna picoFAB": {
-    "kind": "campus",
-    "level": "Historic campus",
-    "zoom": 16,
-    "coords": [
-      -34.91898,
-      138.60423
-    ],
-    "source": "https://mapcarta.com/28700748",
-    "query": "University of Adelaide North Terrace, Australia"
-  },
-  "PsiQuantum · Asia-Pacific Test & Validation Lab": {
-    "kind": "campus",
-    "level": "Campus only",
-    "zoom": 16,
-    "coords": [
-      -27.55322,
-      153.05109
-    ],
-    "source": "https://mapcarta.com/W24853690",
-    "query": "Griffith University, Brisbane South campus, 170 Kessels Road, Nathan QLD 4111, Australia"
-  },
-  "PsiQuantum · Moreton Bay Central": {
-    "kind": "area",
-    "level": "Petrie area",
-    "zoom": 13,
-    "coords": [
-      -27.26477,
-      152.96599
-    ],
-    "source": "https://mapcarta.com/16652396/Map",
-    "query": "Moreton Bay Central Petrie QLD, Australia"
-  },
-  "SQC · Silicon quantum chip manufacturing": {
-    "kind": "campus",
-    "level": "Campus only",
-    "zoom": 16,
-    "coords": [
-      -33.91751,
-      151.23103
-    ],
-    "source": "https://mapcarta.com/W173530296",
-    "query": "UNSW Sydney, Kensington, NSW, Australia"
-  },
-  "Diraq · Commercial Quantum Laboratory": {
-    "kind": "campus",
-    "level": "Campus only",
-    "zoom": 16,
-    "coords": [
-      -33.91751,
-      151.23103
-    ],
-    "source": "https://mapcarta.com/W173530296",
-    "query": "UNSW Sydney, Kensington, NSW, Australia"
-  },
-  "SunDrive Solar · Pilot production facility": {
-    "kind": "contact",
-    "level": "SunDrive address · pilot line unconfirmed",
-    "zoom": 18,
-    "coords": [
-      -34.022809,
-      151.202046
-    ],
-    "source": "https://www.openstreetmap.org/node/10982537854"
-  },
-  "Finisar Australia · Wavelength management": {
-    "kind": "site",
-    "level": "Street address",
-    "zoom": 18,
-    "coords": [
-      -33.915384,
-      151.206672
-    ],
-    "source": "https://suburby.com.au/nsw/rosebery/rosebery-avenue/21"
-  },
-  "Syenta · Semiconductor cleanroom": {
-    "kind": "area",
-    "level": "Sydney area",
-    "zoom": 11,
-    "coords": [
-      -33.86,
-      151.2111
-    ],
-    "source": "https://mapcarta.com/Sydney",
-    "query": "Sydney, NSW, Australia"
-  },
-  "SCHOTT MINIFAB · Microfluidics": {
-    "kind": "site",
-    "level": "Building",
-    "zoom": 18,
-    "coords": [
-      -37.903197,
-      145.221978
-    ],
-    "source": "https://www.openstreetmap.org/way/39575673"
-  },
-  "Centre for Quantum Materials and Quantum Technologies": {
-    "kind": "site",
-    "level": "MBE laboratory building",
-    "zoom": 18,
-    "coords": [
-      -34.919493,
-      138.603568
-    ],
-    "source": "https://www.openstreetmap.org/way/677412398"
-  },
-  "Adelaide Microscopy": {
-    "kind": "site",
-    "level": "Reception",
-    "zoom": 18,
-    "coords": [
-      -34.91809,
-      138.6071
-    ],
-    "source": "https://mapcarta.com/W153518096"
-  },
-  "CMCA · FIB Nanofabrication": {
-    "kind": "site",
-    "level": "Building",
-    "zoom": 18,
-    "coords": [
-      -31.978518,
-      115.816877
-    ],
-    "source": "https://www.openstreetmap.org/way/4995122"
-  },
-  "COPE · Device Fabrication Cleanroom": {
-    "kind": "site",
-    "level": "Building",
-    "zoom": 18,
-    "coords": [
-      -27.499571,
-      153.012948
-    ],
-    "source": "https://www.openstreetmap.org/way/751440304"
-  },
-  "CMM · Electron Beam Lithography Cleanroom": {
-    "kind": "site",
-    "level": "Building",
-    "zoom": 18,
-    "coords": [
-      -27.50002,
-      153.01377
-    ],
-    "source": "https://mapcarta.com/W24257798"
-  },
-  "Electronic Materials Engineering": {
-    "kind": "area",
-    "level": "Townsville area",
-    "zoom": 11,
-    "coords": [
-      -19.2569,
-      146.824
-    ],
-    "source": "https://mapcarta.com/Townsville",
-    "query": "Townsville QLD, Australia"
-  },
-  "Energy and Resources Institute · Thin Films": {
-    "kind": "site",
-    "level": "Building",
-    "zoom": 18,
-    "coords": [
-      -12.371322,
-      130.866896
-    ],
-    "source": "https://www.openstreetmap.org/way/545010100"
-  },
-  "ACROSS · Microfluidic Chip Fabrication": {
-    "kind": "campus",
-    "level": "Campus only",
-    "zoom": 16,
-    "coords": [
-      -42.90673,
-      147.32038
-    ],
-    "source": "https://mapcarta.com/W23921183",
-    "query": "University of Tasmania, Sandy Bay campus, Hobart, TAS, Australia"
-  },
-  "OPAL · Silicon Irradiation Service": {
-    "kind": "site",
-    "level": "OPAL reactor",
-    "zoom": 18,
-    "coords": [
-      -34.05125,
-      150.97876
-    ],
-    "source": "https://mapcarta.com/es/W50874685"
-  },
-  "Quantum Device Packaging Laboratory": {
-    "kind": "site",
-    "level": "CSIRO street address · building unconfirmed",
-    "zoom": 16,
-    "coords": [
-      -33.783044,
-      151.151129
-    ],
-    "source": "https://www.openstreetmap.org/node/6694291443"
-  },
-  "Nanometrology Laboratory": {
-    "kind": "site",
-    "level": "Laboratory building",
-    "zoom": 18,
-    "coords": [
-      -33.78341,
-      151.15244
-    ],
-    "source": "https://mapcarta.com/W207270900"
-  },
-  "BRIGHT · Nanoprobe beamline (NANO)": {
-    "kind": "site",
-    "level": "Building",
-    "zoom": 18,
-    "coords": [
-      -37.914041,
-      145.14285
-    ],
-    "source": "https://www.openstreetmap.org/way/48113624"
-  },
-  "Advanced Prototype Packaging Facility (APPF)": {
-    "kind": "area",
-    "level": "Sydney area · multiple sites",
-    "zoom": 11,
-    "coords": [
-      -33.86,
-      151.2111
-    ],
-    "source": "https://mapcarta.com/Sydney",
-    "query": "UTS CB04A, Ultimo NSW, Australia"
-  },
-  "HIAF · Space Irradiation Beamline": {
-    "kind": "site",
-    "level": "Building",
-    "zoom": 18,
-    "coords": [
-      -35.283271,
-      149.112376
-    ],
-    "source": "https://www.openstreetmap.org/way/5032696"
-  },
-  "Discovery to Device · D2D": {
-    "kind": "site",
-    "level": "Building",
-    "zoom": 18,
-    "coords": [
-      -37.80751,
-      144.963529
-    ],
-    "source": "https://www.openstreetmap.org/way/26564453"
-  },
-  "Solar Industrial Research Facility (SIRF) and SPREE labs": {
-    "kind": "site",
-    "level": "SIRF building",
-    "zoom": 18,
-    "coords": [
-      -33.918087,
-      151.234099
-    ],
-    "source": "https://www.openstreetmap.org/way/45604880"
-  },
-  "Micro & Nanomechatronic Systems Lab": {
-    "kind": "site",
-    "level": "Tech Lab · BP01",
-    "zoom": 18,
-    "coords": [
-      -33.938764,
-      151.199205
-    ],
-    "source": "https://www.openstreetmap.org/way/175319885"
-  },
-  "Microstructural Analysis Unit": {
-    "kind": "site",
-    "level": "Building",
-    "zoom": 18,
-    "coords": [
-      -33.88295,
-      151.20102
-    ],
-    "source": "https://mapcarta.com/W182625644"
-  },
-  "Solar Cell and Mini-Module Laboratories": {
-    "kind": "campus",
-    "level": "Campus only",
-    "zoom": 16,
-    "coords": [
-      -35.28132,
-      149.11821
-    ],
-    "source": "https://mapcarta.com/W279984863",
-    "query": "Australian National University, School of Engineering, Acton campus, Canberra ACT 2601, Australia"
-  },
-  "Ion Implantation Lab (iiLab)": {
-    "kind": "site",
-    "level": "Building",
-    "zoom": 18,
-    "coords": [
-      -35.283972,
-      149.113019
-    ],
-    "source": "https://www.openstreetmap.org/way/4814155"
-  },
-  "Renewable Energy Laboratory": {
-    "kind": "site",
-    "level": "Building",
-    "zoom": 18,
-    "coords": [
-      -37.908285,
-      145.132675
-    ],
-    "source": "https://www.openstreetmap.org/way/830557318"
-  },
-  "3D Laser Fabrication Laboratories": {
-    "kind": "site",
-    "level": "AMDC · one of two buildings",
-    "zoom": 18,
-    "coords": [
-      -37.822822,
-      145.03927
-    ],
-    "source": "https://www.openstreetmap.org/way/279933879"
-  },
-  "School of Physics Cleanrooms": {
-    "kind": "site",
-    "level": "David Caro building · wing unconfirmed",
-    "zoom": 17,
-    "coords": [
-      -37.79698,
-      144.96387
-    ],
-    "source": "https://www.openstreetmap.org/#map=19/-37.79698/144.96387"
-  },
-  "Norseld Photonics · Thin-film cleanroom": {
+  "norseld-photonics-thin-film-cleanroom": {
     "kind": "area",
     "level": "Adelaide area",
     "zoom": 11,
@@ -748,7 +418,225 @@ const places={
     "source": "https://mapcarta.com/Adelaide",
     "query": "Adelaide SA, Australia"
   },
-  "Kardinia Energy · Printed solar pilot": {
+  "silanna-picofab": {
+    "kind": "campus",
+    "level": "Historic campus",
+    "zoom": 16,
+    "coords": [
+      -34.91898,
+      138.60423
+    ],
+    "source": "https://mapcarta.com/28700748",
+    "query": "University of Adelaide North Terrace, Australia"
+  },
+  "psiquantum-asia-pacific-test-validation-lab": {
+    "kind": "campus",
+    "level": "Campus only",
+    "zoom": 16,
+    "coords": [
+      -27.55322,
+      153.05109
+    ],
+    "source": "https://mapcarta.com/W24853690",
+    "query": "Griffith University, Brisbane South campus, 170 Kessels Road, Nathan QLD 4111, Australia"
+  },
+  "psiquantum-moreton-bay-central": {
+    "kind": "area",
+    "level": "Petrie area",
+    "zoom": 13,
+    "coords": [
+      -27.26477,
+      152.96599
+    ],
+    "source": "https://mapcarta.com/16652396/Map",
+    "query": "Moreton Bay Central Petrie QLD, Australia"
+  },
+  "sqc-silicon-quantum-chip-manufacturing": {
+    "kind": "campus",
+    "level": "Campus only",
+    "zoom": 16,
+    "coords": [
+      -33.91751,
+      151.23103
+    ],
+    "source": "https://mapcarta.com/W173530296",
+    "query": "UNSW Sydney, Kensington, NSW, Australia"
+  },
+  "diraq-commercial-quantum-laboratory": {
+    "kind": "campus",
+    "level": "Campus only",
+    "zoom": 16,
+    "coords": [
+      -33.91751,
+      151.23103
+    ],
+    "source": "https://mapcarta.com/W173530296",
+    "query": "UNSW Sydney, Kensington, NSW, Australia"
+  },
+  "sundrive-solar-pilot-production-facility": {
+    "kind": "contact",
+    "level": "SunDrive address · pilot line unconfirmed",
+    "zoom": 18,
+    "coords": [
+      -34.022809,
+      151.202046
+    ],
+    "source": "https://www.openstreetmap.org/node/10982537854"
+  },
+  "finisar-australia-wavelength-management": {
+    "kind": "site",
+    "level": "Street address",
+    "zoom": 18,
+    "coords": [
+      -33.915384,
+      151.206672
+    ],
+    "source": "https://suburby.com.au/nsw/rosebery/rosebery-avenue/21"
+  },
+  "syenta-semiconductor-cleanroom": {
+    "kind": "area",
+    "level": "Sydney area",
+    "zoom": 11,
+    "coords": [
+      -33.86,
+      151.2111
+    ],
+    "source": "https://mapcarta.com/Sydney",
+    "query": "Sydney, NSW, Australia"
+  },
+  "schott-minifab-microfluidics": {
+    "kind": "site",
+    "level": "Building",
+    "zoom": 18,
+    "coords": [
+      -37.903197,
+      145.221978
+    ],
+    "source": "https://www.openstreetmap.org/way/39575673"
+  },
+  "centre-for-quantum-materials-and-quantum-technologies": {
+    "kind": "site",
+    "level": "MBE laboratory building",
+    "zoom": 18,
+    "coords": [
+      -34.919493,
+      138.603568
+    ],
+    "source": "https://www.openstreetmap.org/way/677412398"
+  },
+  "adelaide-microscopy": {
+    "kind": "site",
+    "level": "Reception",
+    "zoom": 18,
+    "coords": [
+      -34.91809,
+      138.6071
+    ],
+    "source": "https://mapcarta.com/W153518096"
+  },
+  "cmca-fib-nanofabrication": {
+    "kind": "site",
+    "level": "Building",
+    "zoom": 18,
+    "coords": [
+      -31.978518,
+      115.816877
+    ],
+    "source": "https://www.openstreetmap.org/way/4995122"
+  },
+  "cope-device-fabrication-cleanroom": {
+    "kind": "site",
+    "level": "Building",
+    "zoom": 18,
+    "coords": [
+      -27.499571,
+      153.012948
+    ],
+    "source": "https://www.openstreetmap.org/way/751440304"
+  },
+  "cmm-electron-beam-lithography-cleanroom": {
+    "kind": "site",
+    "level": "Building",
+    "zoom": 18,
+    "coords": [
+      -27.50002,
+      153.01377
+    ],
+    "source": "https://mapcarta.com/W24257798"
+  },
+  "electronic-materials-engineering": {
+    "kind": "area",
+    "level": "Townsville area",
+    "zoom": 11,
+    "coords": [
+      -19.2569,
+      146.824
+    ],
+    "source": "https://mapcarta.com/Townsville",
+    "query": "Townsville QLD, Australia"
+  },
+  "energy-and-resources-institute-thin-films": {
+    "kind": "site",
+    "level": "Building",
+    "zoom": 18,
+    "coords": [
+      -12.371322,
+      130.866896
+    ],
+    "source": "https://www.openstreetmap.org/way/545010100"
+  },
+  "across-microfluidic-chip-fabrication": {
+    "kind": "campus",
+    "level": "Campus only",
+    "zoom": 16,
+    "coords": [
+      -42.90673,
+      147.32038
+    ],
+    "source": "https://mapcarta.com/W23921183",
+    "query": "University of Tasmania, Sandy Bay campus, Hobart, TAS, Australia"
+  },
+  "opal-silicon-irradiation-service": {
+    "kind": "site",
+    "level": "OPAL reactor",
+    "zoom": 18,
+    "coords": [
+      -34.05125,
+      150.97876
+    ],
+    "source": "https://mapcarta.com/es/W50874685"
+  },
+  "quantum-device-packaging-laboratory": {
+    "kind": "site",
+    "level": "CSIRO street address · building unconfirmed",
+    "zoom": 16,
+    "coords": [
+      -33.783044,
+      151.151129
+    ],
+    "source": "https://www.openstreetmap.org/node/6694291443"
+  },
+  "nanometrology-laboratory": {
+    "kind": "site",
+    "level": "Laboratory building",
+    "zoom": 18,
+    "coords": [
+      -33.78341,
+      151.15244
+    ],
+    "source": "https://mapcarta.com/W207270900"
+  },
+  "bright-nanoprobe-beamline-nano": {
+    "kind": "site",
+    "level": "Building",
+    "zoom": 18,
+    "coords": [
+      -37.914041,
+      145.14285
+    ],
+    "source": "https://www.openstreetmap.org/way/48113624"
+  },
+  "kardinia-energy-printed-solar-pilot": {
     "kind": "area",
     "level": "Hunter region only",
     "zoom": 8,
@@ -758,5 +646,117 @@ const places={
     ],
     "source": "https://mapcarta.com/Hunter",
     "query": "Hunter region, NSW, Australia"
+  },
+  "advanced-prototype-packaging-facility-appf": {
+    "kind": "area",
+    "level": "Sydney area · multiple sites",
+    "zoom": 11,
+    "coords": [
+      -33.86,
+      151.2111
+    ],
+    "source": "https://mapcarta.com/Sydney",
+    "query": "UTS CB04A, Ultimo NSW, Australia"
+  },
+  "hiaf-space-irradiation-beamline": {
+    "kind": "site",
+    "level": "Building",
+    "zoom": 18,
+    "coords": [
+      -35.283271,
+      149.112376
+    ],
+    "source": "https://www.openstreetmap.org/way/5032696"
+  },
+  "discovery-to-device-d2d": {
+    "kind": "site",
+    "level": "Building",
+    "zoom": 18,
+    "coords": [
+      -37.80751,
+      144.963529
+    ],
+    "source": "https://www.openstreetmap.org/way/26564453"
+  },
+  "solar-industrial-research-facility-sirf-and-spree-labs": {
+    "kind": "site",
+    "level": "SIRF building",
+    "zoom": 18,
+    "coords": [
+      -33.918087,
+      151.234099
+    ],
+    "source": "https://www.openstreetmap.org/way/45604880"
+  },
+  "micro-nanomechatronic-systems-lab": {
+    "kind": "site",
+    "level": "Tech Lab · BP01",
+    "zoom": 18,
+    "coords": [
+      -33.938764,
+      151.199205
+    ],
+    "source": "https://www.openstreetmap.org/way/175319885"
+  },
+  "microstructural-analysis-unit": {
+    "kind": "site",
+    "level": "Building",
+    "zoom": 18,
+    "coords": [
+      -33.88295,
+      151.20102
+    ],
+    "source": "https://mapcarta.com/W182625644"
+  },
+  "solar-cell-and-mini-module-laboratories": {
+    "kind": "campus",
+    "level": "Campus only",
+    "zoom": 16,
+    "coords": [
+      -35.28132,
+      149.11821
+    ],
+    "source": "https://mapcarta.com/W279984863",
+    "query": "Australian National University, School of Engineering, Acton campus, Canberra ACT 2601, Australia"
+  },
+  "ion-implantation-lab-iilab": {
+    "kind": "site",
+    "level": "Building",
+    "zoom": 18,
+    "coords": [
+      -35.283972,
+      149.113019
+    ],
+    "source": "https://www.openstreetmap.org/way/4814155"
+  },
+  "renewable-energy-laboratory": {
+    "kind": "site",
+    "level": "Building",
+    "zoom": 18,
+    "coords": [
+      -37.908285,
+      145.132675
+    ],
+    "source": "https://www.openstreetmap.org/way/830557318"
+  },
+  "3d-laser-fabrication-laboratories": {
+    "kind": "site",
+    "level": "AMDC · one of two buildings",
+    "zoom": 18,
+    "coords": [
+      -37.822822,
+      145.03927
+    ],
+    "source": "https://www.openstreetmap.org/way/279933879"
+  },
+  "school-of-physics-cleanrooms": {
+    "kind": "site",
+    "level": "David Caro building · wing unconfirmed",
+    "zoom": 17,
+    "coords": [
+      -37.79698,
+      144.96387
+    ],
+    "source": "https://www.openstreetmap.org/#map=19/-37.79698/144.96387"
   }
 }
