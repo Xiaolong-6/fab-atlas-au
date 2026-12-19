@@ -53,7 +53,7 @@
     "facilityIds": [
       "optofab-adelaide"
     ],
-    "status": "Pending"
+    "status": "Partial"
   },
   {
     "node": "OptoFab",
@@ -61,7 +61,7 @@
     "facilityIds": [
       "optofab-anu"
     ],
-    "status": "Pending"
+    "status": "In review"
   },
   {
     "node": "OptoFab",
@@ -69,7 +69,7 @@
     "facilityIds": [
       "optofab-macquarie"
     ],
-    "status": "Pending"
+    "status": "In review"
   },
   {
     "node": "OptoFab",
@@ -77,7 +77,7 @@
     "facilityIds": [
       "sydney-nano-foundry"
     ],
-    "status": "Pending"
+    "status": "In review"
   },
   {
     "node": "QLD",
@@ -85,7 +85,7 @@
     "facilityIds": [
       "queensland-microtechnology-facility"
     ],
-    "status": "Pending"
+    "status": "Partial"
   },
   {
     "node": "QLD",
@@ -95,7 +95,7 @@
       "anff-queensland-st-lucia",
       "cope-device-fabrication-cleanroom"
     ],
-    "status": "Pending"
+    "status": "Partial"
   },
   {
     "node": "SA",
@@ -103,7 +103,7 @@
     "facilityIds": [
       "anff-south-australia-mawson-lakes"
     ],
-    "status": "Pending"
+    "status": "Partial"
   },
   {
     "node": "SA",
@@ -111,7 +111,7 @@
     "facilityIds": [
       "flinders-university-cleanroom"
     ],
-    "status": "Pending"
+    "status": "Partial"
   },
   {
     "node": "VIC",
@@ -175,6 +175,6 @@
     "facilityIds": [
       "microelectronics-research-group"
     ],
-    "status": "Pending"
+    "status": "Partial"
   }
 ]

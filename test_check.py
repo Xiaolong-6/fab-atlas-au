@@ -96,9 +96,14 @@ class DirectoryTest(unittest.TestCase):
         self.assertEqual(baseline['counts']['anffInstitutionalHubs'],22)
         self.assertEqual(len(facilities),78)
         self.assertEqual(len(hubs),22)
-        self.assertTrue(all(r['reviewStatus']=='Pending' for r in facilities))
-        self.assertTrue(all(h['status']=='Pending' for h in hubs))
-        self.assertEqual(unresolved['status'],'Baseline only; V2.4 research not yet started')
+        self.assertTrue(all(r['reviewStatus'] in ('Pending','In review','Partial','Verified','Unpublished','Inaccessible','Conflicting','Historical') for r in facilities))
+        self.assertTrue(all(h['status'] in ('Pending','In review','Partial','Verified','Unpublished','Inaccessible','Conflicting','Historical') for h in hubs))
+        p0=json.loads((root/'p0-evidence.json').read_text())
+        evidence={row['facilityId']:row for row in p0['evidence']}
+        self.assertEqual(len(evidence),10)
+        for facility_id,row in evidence.items():
+            review=next(r for r in facilities if r['facilityId']==facility_id)
+            self.assertEqual(review['reviewStatus'],row['status'])
 
     def test_ui_icon_and_node_filter(self):
         from pathlib import Path

@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "batch": "P0 Queensland, South Australia and Western Australia",
+  "reviewStatusDefinition": {
+    "Partial": "Official evidence supports part of the record; instrument-level completeness or current configuration remains to be confirmed.",
+    "In review": "Official-source follow-up is underway.",
+    "Verified": "The facility, current operator, current location and relevant configuration were confirmed without unresolved conflicts."
+  },
+  "reviewedAt": "2026-12-19",
+  "baselineCommit": "40cdcf6095fe16161a5443bf99471860ce0072ef",
+  "evidence": [
+    {
+      "facilityId": "cmm-electron-beam-lithography-cleanroom",
+      "status": "Partial",
+      "sourceUrl": "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl",
+      "evidenceLevel": "A",
+      "confirmed": [
+        "Raith EBPG5150 electron-beam lithography system",
+        "100 kV acceleration",
+        "0.1–350 nA beam-current range",
+        "125 MHz pattern generator",
+        "1 x 1 mm maximum deflection",
+        "150 mm full writing capability",
+        "Hawken Building 50, Cleanroom L117"
+      ],
+      "notConfirmed": [
+        "Current 2026 configuration of optional components",
+        "External booking limits"
+      ]
+    },
+    {
+      "facilityId": "queensland-microtechnology-facility",
+      "status": "Partial",
+      "sourceUrl": "https://anff-qld.org.au/facilities/",
+      "evidenceLevel": "A",
+      "confirmed": [
+        "ANFF-Q facility and Griffith University association",
+        "Griffith University operates a distinct QMF record from UQ St Lucia and Long Pocket",
+        "Facility overview supports a nano-fabrication and SiC epitaxy capability"
+      ],
+      "notConfirmed": [
+        "No current UQ tool is duplicated into the Griffith record",
+        "Individual 2026 equipment configuration remains instrument-specific"
+      ]
+    },
+    {
+      "facilityId": "anff-queensland-st-lucia",
+      "status": "Partial",
+      "sourceUrl": "https://research.uq.edu.au/facilities/nanofabrication",
+      "evidenceLevel": "A",
+      "confirmed": [
+        "UQ St Lucia nanofabrication cleanroom",
+        "100 m² class 10,000 cleanroom",
+        "Raith EBPG5150 EBL",
+        "1.8 nm Gaussian spot and 50/100 kV acceleration",
+        "6-inch, 4-inch and 2-inch wafer support",
+        "Raith eLINE Plus EBL"
+      ],
+      "notConfirmed": [
+        "Which remaining UQ St Lucia instruments are inside ANFF-Q rather than UQ-only suites",
+        "Potential sharing of the CMM cleanroom requires explicit facility-level attribution"
+      ]
+    },
+    {
+      "facilityId": "anff-queensland-long-pocket",
+      "status": "In review",
+      "sourceUrl": "https://maps.uq.edu.au/?campusId=562&zLevel=0&zoom=18&identifier=724b4d81-04f0-411c-b0f9-1e63238331cd",
+      "evidenceLevel": "A",
+      "confirmed": [
+        "UQ Long Pocket Pandanus Building 1022 exists",
+        "ANFF-Q access documentation identifies Long Pocket as a separate UQ location"
+      ],
+      "notConfirmed": [
+        "Local equipment inventory and current instrument allocation",
+        "Whether each listed instrument is physically at Pandanus Building 1022"
+      ]
+    },
+    {
+      "facilityId": "anff-south-australia-mawson-lakes",
+      "status": "Partial",
+      "sourceUrl": "https://www.anff-sa.com/instrument-list-contacts",
+      "evidenceLevel": "A",
+      "confirmed": [
+        "ANFF-SA Mawson Lakes equipment inventory",
+        "EVG 620 mask aligner",
+        "ULVAC NLD-570 and other DRIE/deposition equipment",
+        "Holographic microscope and LynceeTec T1001",
+        "Zeiss Xradia Ultra XRM-L200"
+      ],
+      "notConfirmed": [
+        "Per-instrument model configuration and booking availability",
+        "No Adelaide University merger change was inferred from name alone"
+      ]
+    },
+    {
+      "facilityId": "flinders-university-cleanroom",
+      "status": "Partial",
+      "sourceUrl": "https://www.flinders.edu.au/medical-device-research-institute/facilities",
+      "evidenceLevel": "A",
+      "confirmed": [
+        "Flinders Tonsley cleanroom is a separate ANFF-SA institutional hub",
+        "Facility address and room context are listed by Flinders"
+      ],
+      "notConfirmed": [
+        "Instrument-level specifications",
+        "Whether historical or current ANFF-SA inventory belongs to this room"
+      ]
+    },
+    {
+      "facilityId": "optofab-adelaide",
+      "status": "Partial",
+      "sourceUrl": "https://www.adelaide.edu.au/research/optofab-adelaide/about-optofab-adelaide/",
+      "evidenceLevel": "A",
+      "confirmed": [
+        "OptoFab Adelaide is part of the national OptoFab node",
+        "Adelaide University hub",
+        "Glass, fibre, planar and bulk optical fabrication capabilities",
+        "Custom optical, fibre and advanced manufacturing services"
+      ],
+      "notConfirmed": [
+        "Complete instrument model and parameter inventory",
+        "External-user booking and staff-service configuration"
+      ]
+    },
+    {
+      "facilityId": "microelectronics-research-group",
+      "status": "Partial",
+      "sourceUrl": "https://www.uwa.edu.au/schools/engineering/Microelectronics-Research-Group",
+      "evidenceLevel": "A",
+      "confirmed": [
+        "UWA compound-semiconductor research capability",
+        "HgCdTe/MCT infrared detector research",
+        "AlGaN/GaN ultraviolet and high-power electronics",
+        "Molecular Beam Epitaxy and MEMS capability"
+      ],
+      "notConfirmed": [
+        "Which MBE and characterisation systems are installed and externally accessible",
+        "UWA research capability is not by itself an ANFF booking entitlement"
+      ]
+    },
+    {
+      "facilityId": "focused-ion-beam-facility",
+      "status": "Verified",
+      "sourceUrl": "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/",
+      "evidenceLevel": "A",
+      "confirmed": [
+        "Thermo Fisher FEI Helios G4 PFIB UXe is listed as the Cobra FIB system",
+        "Ga+ Cobra FIB",
+        "0.5–30 kV accelerating voltage",
+        "1 pA–50 nA probe current",
+        "Below 2.5 nm FIB resolution at 30 kV",
+        "MonoGIS deposition and SmarAct nanomanipulator",
+        "MIRA field-emission SEM",
+        "1 nm SEM resolution at 30 kV in-beam secondary-electron imaging"
+      ],
+      "notConfirmed": [
+        "External booking conditions and current instrument uptime"
+      ]
+    },
+    {
+      "facilityId": "spectroscopy-and-surface-science-research-facility",
+      "status": "Partial",
+      "sourceUrl": "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility",
+      "evidenceLevel": "A",
+      "confirmed": [
+        "Nd:YAG-pumped dye laser tunable 205–710 nm",
+        "5 ns pulse width and 0.04 cm⁻¹ linewidth",
+        "Dedicated 266/355/532/1064 nm fixed wavelengths",
+        "RF magnetron sputtering and e-beam evaporation",
+        "Electrochemical cells",
+        "Matrix infrared, time-resolved fluorescence and anion photoelectron spectroscopy"
+      ],
+      "notConfirmed": [
+        "External access conditions",
+        "Whether every fixed laser wavelength is a combined measurement system"
+      ]
+    }
+  ]
+}

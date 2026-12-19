@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T07:00:26+00:00",
+  "generatedAt": "2026-12-19T07:18:36+00:00",
   "branch": "v2.4-baseline-research",
-  "baselineCommit": "40cdcf6095fe16161a5443bf99471860ce0072ef",
-  "baselineCommitDate": "2026-12-19T08:49:34+02:00",
+  "baselineCommit": "d06290e46bf33acecbae3054b226b50afe3eefbd",
+  "baselineCommitDate": "2026-12-19T07:16:27Z",
   "remoteMainCommit": "40cdcf6095fe16161a5443bf99471860ce0072ef",
-  "remoteMainMatchesBaseline": true,
+  "remoteMainMatchesBaseline": false,
   "latestFacilityReviewDate": "2026-12-18",
   "latestSpecificationReviewDate": "2026-12-19",
   "counts": {

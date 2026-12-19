@@ -11,7 +11,7 @@
       "SA:Adelaide University"
     ],
     "sourceCount": 7,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Partial"
   },
   {
     "facilityId": "queensland-microtechnology-facility",
@@ -25,7 +25,7 @@
       "QLD:Griffith University"
     ],
     "sourceCount": 9,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Partial"
   },
   {
     "facilityId": "microelectronics-research-group",
@@ -39,7 +39,7 @@
       "WA:University of Western Australia"
     ],
     "sourceCount": 5,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Partial"
   },
   {
     "facilityId": "flinders-university-cleanroom",
@@ -53,7 +53,7 @@
       "SA:Flinders University"
     ],
     "sourceCount": 7,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Partial"
   },
   {
     "facilityId": "optofab-adelaide",
@@ -67,7 +67,7 @@
       "OptoFab:Adelaide University"
     ],
     "sourceCount": 5,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Partial"
   },
   {
     "facilityId": "anff-queensland-st-lucia",
@@ -81,7 +81,7 @@
       "QLD:University of Queensland"
     ],
     "sourceCount": 10,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Partial"
   },
   {
     "facilityId": "anff-queensland-long-pocket",
@@ -95,7 +95,7 @@
       "QLD:University of Queensland"
     ],
     "sourceCount": 7,
-    "reviewStatus": "Pending"
+    "reviewStatus": "In review"
   },
   {
     "facilityId": "central-analytical-research-facility",
@@ -131,7 +131,7 @@
     "inventoryEntryCount": 4,
     "hubIds": [],
     "sourceCount": 3,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Verified"
   },
   {
     "facilityId": "spectroscopy-and-surface-science-research-facility",
@@ -143,7 +143,7 @@
     "inventoryEntryCount": 4,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Partial"
   },
   {
     "facilityId": "anff-act",
@@ -728,7 +728,7 @@
     "inventoryEntryCount": 4,
     "hubIds": [],
     "sourceCount": 3,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Partial"
   },
   {
     "facilityId": "electronic-materials-engineering",

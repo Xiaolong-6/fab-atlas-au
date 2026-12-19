@@ -31,6 +31,18 @@ def write_json(name, data):
 def main():
     facilities = read_json(ROOT / "facilities.json")
     audit = read_json(ROOT / "audit.json")
+    existing_facility_review = {}
+    if (OUT / "facility-review.json").exists():
+        existing_facility_review = {
+            row["facilityId"]: row
+            for row in read_json(OUT / "facility-review.json")
+        }
+    existing_hub_review = {}
+    if (OUT / "hub-review.json").exists():
+        existing_hub_review = {
+            f'{row["node"]}:{row["institutionalHub"]}': row
+            for row in read_json(OUT / "hub-review.json")
+        }
     places_text = (ROOT / "locations.js").read_text(encoding="utf-8")
     places_json = places_text.partition("export const places=")[2]
     places_json = places_json.rstrip().removesuffix(";")
@@ -76,7 +88,9 @@ def main():
             "node": node,
             "institutionalHub": host,
             "facilityIds": sorted(ids),
-            "status": "Pending",
+            "status": existing_hub_review.get(
+                f"{node}:{host}", {}
+            ).get("status", "Pending"),
         }
         for (node, host), ids in sorted(hubs.items())
     ]
@@ -97,7 +111,9 @@ def main():
                 f'{hub["node"]}:{hub["host"]}' for hub in row.get("hubs", [])
             ],
             "sourceCount": len(row.get("sources", [])),
-            "reviewStatus": "Pending",
+            "reviewStatus": existing_facility_review.get(
+                row["id"], {}
+            ).get("reviewStatus", "Pending"),
         }
         for row in facilities
     ]
@@ -255,6 +271,26 @@ def main():
             },
         ],
     }
+    if (OUT / "unresolved.json").exists():
+        unresolved = read_json(OUT / "unresolved.json")
+        unresolved["generatedAt"] = baseline["generatedAt"]
+        unresolved["items"][0]["count"] = len(existing)
+        unresolved["items"][0]["facilityIds"] = [row["id"] for row in existing]
+        unresolved["items"][1]["count"] = baseline["counts"]["existingFacilitiesWithoutSpecifications"]
+        unresolved["items"][1]["facilityIds"] = [
+            row["id"] for row in existing if not row.get("specs")
+        ]
+        unresolved["items"][2]["count"] = baseline["counts"]["existingFacilitiesWithSpecifications"]
+        unresolved["items"][2]["facilityIds"] = [
+            row["id"] for row in existing if row.get("specs")
+        ]
+        unresolved["items"][3]["count"] = len(projects)
+        unresolved["items"][3]["facilityIds"] = [row["id"] for row in projects]
+        unresolved["items"][4]["count"] = len(hubs)
+        unresolved["items"][4]["hubIds"] = [
+            f"{node}:{host}" for node, host in sorted(hubs)
+        ]
+
     change_summary = {
         "schemaVersion": 1,
         "generatedAt": baseline["generatedAt"],
@@ -269,6 +305,10 @@ def main():
             "and ANFF institutional hubs.",
         ],
     }
+    if (OUT / "change-summary.json").exists():
+        change_summary = read_json(OUT / "change-summary.json")
+        change_summary["generatedAt"] = baseline["generatedAt"]
+        change_summary["baselineCommit"] = main_sha
 
     write_json("baseline.json", baseline)
     write_json("facility-review.json", facility_review)
