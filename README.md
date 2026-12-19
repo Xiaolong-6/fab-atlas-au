@@ -1,29 +1,45 @@
 # Fab Atlas Australia
 
-[Explore the directory](https://xiaolong-6.github.io/fab-atlas-au/) · [Weekly checks](https://github.com/Xiaolong-6/fab-atlas-au/actions/workflows/audit.yml)
+Find Australian semiconductor cleanrooms, micro/nanofabrication facilities, characterisation equipment and planned projects. Compare documented capabilities and follow the evidence back to operators, universities, government agencies and the Australian National Fabrication Facility (ANFF).
 
-Run locally with `python3 -m http.server 8000` and open http://localhost:8000. Test with `python3 -B -m unittest`.
+**[Explore the directory](https://xiaolong-6.github.io/fab-atlas-au/)** · [User guide](https://xiaolong-6.github.io/fab-atlas-au/guide/) · [Equipment](https://xiaolong-6.github.io/fab-atlas-au/equipment/) · [Downloads](https://xiaolong-6.github.io/fab-atlas-au/?panel=data&tab=Downloads)
 
-- facilities.json contains curated records and manual review dates. Update reviewed only after checking the relevant sources. Empty fields mean unknown.
-- check.py checks unique official HTML sources every Sunday at 22:17 UTC (Monday morning in Australia). Run manually from Actions → Fab Atlas updates → Run workflow on main.
-- audit.json stores the last successful text fingerprints, selected keywords and up to 52 reports. Initial readings establish a baseline. No third-party page text is republished. Text changes and term differences require review, including changes to unrelated content. The checker cannot read JavaScript-only pages reliably, PDFs or protected pages.
-- A failed request preserves the previous fingerprint. If no pages are readable the check fails without publishing. See Actions for failures. A 404 or 410 flags a missing link, not a closed facility.
-- index.html, data.js and app.js render the directory and reports. The workflow publishes these files and the two JSON files using GitHub Pages. Pushes to main publish without fetching sites. Scheduled and manual runs also commit the report. No API key required.
+## Start with a question
 
-### Dynamic sources
+| Question | Open a working example |
+| --- | --- |
+| Which Brisbane records list both ALD and photolithography? | [Match both capabilities](https://xiaolong-6.github.io/fab-atlas-au/?city=Brisbane&cap=fabrication.ald&cap=fabrication.photolithography) |
+| What does the operator document for SiC at a nominal 300 mm capacity? | [Check the cited operation](https://xiaolong-6.github.io/fab-atlas-au/?material=SiC&wafer=%E2%89%A5+300+mm) |
+| Where are Adelaide facilities located? | [Street map](https://xiaolong-6.github.io/fab-atlas-au/?city=Adelaide&view=map&map=street) |
+| Which Perth records can I download? | [Filtered exports](https://xiaolong-6.github.io/fab-atlas-au/?city=Perth&panel=data&tab=Downloads) |
 
-The hosted audit uses Playwright with the runner's installed Chrome and a fresh context per host. Targeted records must contain matching page-specific phrases. Access errors stay unconfirmed. Separate supporting documents for CSIRO, QUT and BluGlass have their own results and never count as a successful primary check. PDF comparisons cover the first ten pages using pdftotext. They are historical context only.
+**Read the scope of each match.** Capability checkboxes apply to a facility record. All selected technical parameters must occur on one cited specification. A facility may use different tools for different steps. Unknown means the evidence reviewed did not confirm a capability. Confirm process compatibility, access, cost and availability with the operator.
 
-To rerun on a checker change include `[audit]` in the commit message, or use Run workflow. To reproduce locally use Chrome, Playwright 1.56.0 and poppler-utils.
+## Documentation
 
-### Projects
+- [Using Fab Atlas](https://xiaolong-6.github.io/fab-atlas-au/guide/) covers search, map precision, access routes, comparison and sharing.
+- [Data dictionary and methodology](docs/DATA.md) covers field names, units, evidence, coverage and export joins.
+- [Maintenance and deployment](docs/MAINTENANCE.md) covers the architecture, a reproducible local build, data changes, automated source checks, tests and rollback.
+- [Report an error or suggest a facility](https://xiaolong-6.github.io/fab-atlas-au/?panel=data&tab=Contribute) opens a draft for review. Submit only public information with a verifiable source.
 
-Existing records describe documented facilities. Projects use separate stage, highlight, milestones and planned fields. Do not copy planned processes into fabrication or equipment without evidence of commissioning. The weekly audit monitors source text and flags differences. Review dated project sources before changing stages. The QSi AIP plan is read with pdftotext and checked for the project and location.
+## Data and coverage
 
-### National survey · 18 December 2026
+The national survey spans all six states and both mainland territories. It includes supporting services and related manufacturing. Select a specialisation to narrow the scope. One institution may have several records or ANFF memberships, and multiple services may share one instrument. Counts therefore describe directory records.
 
-The directory covers six states, the ACT and NT. Use **ANFF hubs** to trace the 22 institutional memberships to operator records and official node pages. The eight nodes are ACT (1), Materials (2), NSW (3), OptoFab (4), QLD (2), SA (2), VIC (7) and WA (1). Memberships are keyed by node and institution. The University of Sydney covers two memberships in a single directory record. UQ offers several services at one institutional hub. Shared platforms are not additive tool inventories.
+| Dataset | Spreadsheet | Structured data |
+| --- | --- | --- |
+| Facilities and projects | [CSV](https://xiaolong-6.github.io/fab-atlas-au/facilities.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/facilities.json) |
+| Equipment and specifications | [CSV](https://xiaolong-6.github.io/fab-atlas-au/equipment.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/equipment.json) |
 
-The About panel describes the screening scope. The eight specialisations distinguish direct fabrication from supporting capabilities. Public evidence varies. The weekly checker flags source changes and does not discover new records or decide project status automatically. The source list is broader than the semiconductor fabrication subset. Select a specialisation or node to narrow the results.
+[Published record changes](https://xiaolong-6.github.io/fab-atlas-au/?panel=data&tab=History) come from Git. **Source updates** in the explorer reports automated readings of external pages. The [weekly workflow](https://github.com/Xiaolong-6/fab-atlas-au/actions/workflows/audit.yml) flags changes for review. A person reviews evidence before adding a facility or changing a capability or project stage.
 
-References include the [2026 ANFF Casebook](https://anff.org.au/wp-content/uploads/2026/10/ANFF-2026-Casebook.pdf#page=4), [ANFF network](https://anff.org.au/location/) and [national semiconductor infrastructure map](https://www.ansto.gov.au/media/9687/download#page=14). Each record has operator or government references.
+## Development
+
+The public site runs on GitHub Pages with native JavaScript modules, static HTML and locally bundled Leaflet. No application server or API key is required. From a checkout with Node.js 24 and Python 3, run the fast tests.
+
+```sh
+python3 -B -m unittest
+node --test explorer.test.mjs
+```
+
+For the complete site, [build and serve the generated public directory](docs/MAINTENANCE.md#build-and-preview). Serving the repository root alone omits the generated facility, city, technique, equipment and guide pages.

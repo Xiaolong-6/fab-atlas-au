@@ -75,6 +75,7 @@ page('equipment/','Equipment and specifications','Browse equipment records and l
   '<div class="actions"><input id="lookup" type="search" placeholder="Search equipment, facility or city" aria-label="Search equipment"><small id="inventoryCount">'+items.length+' entries</small>'+link('../equipment.csv','CSV ↓')+link('../equipment.json','JSON ↓')+'</div>'+
   items.sort((a,b)=>a.instrument.localeCompare(b.instrument)).map(t=>'<div class="box directoryItem"><small>'+esc(t.category)+' · '+esc(t.city)+' · '+esc(t.reviewed)+'</small><h2>'+esc(t.instrument)+'</h2><p>'+esc(t.description)+'</p>'+link('../facilities/'+t.facilityId+'/',t.facility)+(t.evidence==='Direct source'?link(t.sources[0],'Specification source ↗'):'')+'</div>').join('')+
   '<script type="module" src="../inventory.js"></script>')
+page('guide/','User guide','Find fabrication tools, check specifications and access, compare facilities and download evidence.',readFileSync('docs/guide.html','utf8'))
 const title='Australian Semiconductor Cleanrooms & Micro/Nanofabrication Facilities'
 const description='Explore Australian fabrication, optical and electrical characterisation, external access and planned projects.'
 write('index.html',html.replace('<body>',meta('',title,description)+'<body>').replace('<div id=cards></div>','<div id=cards>'+list(records,'')+'</div>').replace('<noscript>','<noscript><style>.toolbar,#stages,#filterSlot,#mapPanel,.bar,#share,nav button{display:none!important}#workspace{display:block}</style>'))

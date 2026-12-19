@@ -1,0 +1,130 @@
+# Maintaining Fab Atlas Australia
+
+[Directory](https://xiaolong-6.github.io/fab-atlas-au/) · [Data dictionary](DATA.md) · [Workflow](../.github/workflows/audit.yml) · [Run history](https://github.com/Xiaolong-6/fab-atlas-au/actions/workflows/audit.yml)
+
+## Architecture
+
+The explorer and the generated pages consume the same curated records. The weekly checker has a separate output so that a page edit cannot silently rewrite technical claims.
+
+| Task | Source of truth or entry point |
+| --- | --- |
+| Change a facility, project, access note, technical parameter or citation | `facilities.json` |
+| Change a pin or city overview | `locations.js` for coordinate evidence, `map.js` for the schematic and Leaflet, `data.js` for state codes |
+| Change a process alias or matching rule | `search.js` for keywords and capabilities, `catalog.js` for specification filters and inventory |
+| Change the UI or a shared URL | `index.html`, `atlas.css`, `app.js`, `state.js`, `ui.js` and `records.js` |
+| Change statistics, exports or correction links | `insights.js`, `exports.js` and `inventory.js` |
+| Change crawlable pages or documentation | `build.mjs`, `docs/guide.html` and `atlas.css` |
+| Change source monitoring | `check.py` and `test_check.py`. The explorer reads `audit.json` and optional dated evidence from `independent.json` in `data.js`. |
+| Inspect published data edits | `history.mjs` compares successive Git snapshots of `facilities.json` with permanent IDs. |
+| Update institution icons | `brands.json`, `refresh_marks.py`, `marks.json` and the exceptions in `records.js` |
+
+## Build and preview
+
+Use a full Git checkout, Node.js 24 and Python 3. Run commands from the repository root in a POSIX shell. The static build uses Node’s standard library. Chrome and Playwright are needed for the browser checks. The workflow adds the social preview image using Chrome.
+
+```sh
+git clone https://github.com/Xiaolong-6/fab-atlas-au.git
+cd fab-atlas-au
+python3 -B -m unittest
+node --test explorer.test.mjs
+```
+
+Build into a fresh output directory so that old generated profiles cannot survive a rename. The following subshell stops if a previous build already occupies `public/`. Move an old build aside before rerunning.
+
+```sh
+(
+  set -eu
+  mkdir public
+  cp index.html exports.js insights.js catalog.js inventory.js atlas.css search.js ui.js state.js records.js map.js locations.js app.js data.js facilities.json audit.json marks.json independent.json public/
+  cp -r assets public/
+  node build.mjs
+  node history.mjs
+)
+python3 -m http.server 8760 --bind 127.0.0.1 --directory public
+```
+
+Open [the local explorer](http://127.0.0.1:8760/) and [guide](http://127.0.0.1:8760/guide/). The local build leaves `public/social.html` as a preview. The hosted workflow renders it to a 1200 × 630 PNG and removes the temporary HTML. Do not commit `public/`. When adding a browser module, add it to the workflow copy list and update the command above.
+
+### Browser regression checks
+
+Keep the server running. In another terminal at the repository root, use a temporary dependency directory and an installed Google Chrome. The test selects Chrome by channel.
+
+```sh
+deps=$(mktemp -d)
+npm install --prefix "$deps" --no-save --ignore-scripts playwright@1.56.0
+NODE_PATH="$deps/node_modules" node map_smoke.cjs
+```
+
+The test uses 1366 px and 390 px viewports. It blocks third-party map tiles while checking controls and marker behaviour. Check live tile rendering separately after a map change. Test the narrowest card, a project, an unmapped record, a filtered download, and a comparison across different cities. Verify that a copied URL restores the selection after reload.
+
+## Edit a record
+
+1. Check the operator’s current page or dated official document. Search existing names, host, city, project aliases and ANFF memberships before adding a row. A new source or model can belong to an existing record.
+2. Keep the existing `id` on edits. For new entries choose a unique, stable, lowercase hyphenated ID. Maintain existing public URLs. Reordering records changes default list order.
+3. Populate the fields in the [data dictionary](DATA.md). Use plain text and trusted public HTTPS links. Review any submitted content before inclusion. Keep all four capability arrays present even when empty. Use an existing `accessModes` label and explain eligibility in `access`.
+4. Record the review date for the evidence actually checked. Keep each specification’s date and source separate. Add each specification URL to the facility’s `sources` array so the checker can see it. Resolve redirects to an official page that still supports the claim.
+5. For a project, maintain `planned`, `highlight` and `milestones`. Keep `fabrication`, `optical`, `electrical` and `equipment` empty. Do not add operational parameters for planned instruments. On documented commissioning, update stage and access, move only confirmed capabilities into operational fields, and remove obsolete planning fields. The static renderer checks for `planned` when choosing its layout.
+6. Update `locations.js` only with supporting location evidence. Use the same ID as the record. Check the pin source, address and site qualifier separately. Omit an unsupported point. For a new city also update `loc` in `data.js`, `cityPoints` in `map.js` and any count-based checks.
+7. Run tests and inspect the generated full page, card, map, comparison and exports. Review the diff before committing. A legitimate change to node memberships or coverage may require updating an explicit survey invariant in the tests or About panel.
+
+### Example of a single specification
+
+This example illustrates the existing Griffith reactor entry. Keep the equipment context with the diameter. Do not apply a reactor capacity to the whole cleanroom.
+
+```json
+{
+  "label": "SPT EpiFlx · SiC epitaxy",
+  "detail": "Reactor capacity up to 300 mm. Typical SiC thickness 20 nm–1 µm. Confirm the substrate and batch with QMF.",
+  "url": "https://anff-qld.org.au/facilities/deposition/",
+  "reviewed": "2026-12-19",
+  "diameter": 300,
+  "material": ["Silicon", "SiC", "AlN"]
+}
+```
+
+## Source monitoring
+
+The schedule in [audit.yml](../.github/workflows/audit.yml) is Sunday at **22:17 UTC**. To trigger a check, choose **Actions → Fab Atlas updates → Run workflow → main**. A manual run also builds and publishes the site on success.
+
+| Event | Behaviour |
+| --- | --- |
+| Push to `main` | Tests, static build, browser checks, then Pages deployment. Ordinary pushes skip external source collection. |
+| Scheduled or manual run | Checks official sources, saves the report if changed, runs validation and builds the site. Browser smoke tests are push-only. |
+| Push with `[audit]` in the head commit message | Includes external collection. |
+| Push with both `[audit]` and `[compare-runners]` | Collects on Ubuntu and rechecks previous failures on macOS. A valid second reading can resolve a failed primary reading. Inspect `runnerChecks`. |
+| Push with `[marks]` | Refreshes the institution icon file. Review the generated asset changes and fallback initials. |
+
+The checker deduplicates URLs from `sources`, groups by hostname and uses HTML retrieval, selected Chrome rendering and PDF text extraction. Standalone address and map links are outside this list unless explicitly included. A separate supporting document can provide context while the primary source remains unreadable.
+
+For a local network audit use a disposable checkout, Chrome, curl and `pdftotext` from Poppler. This command can update the checkout’s `audit.json`.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install playwright==1.56.0
+.venv/bin/python check.py
+git diff --stat -- audit.json
+```
+
+### Interpret the report
+
+| Audit event | Next action |
+| --- | --- |
+| `baseline` | First successful reading. Check whether it corresponds to the intended source. |
+| `unchanged` | The content fingerprint matched. The manual review date stays unchanged. |
+| `changed` | Inspect the live page and any tracked terms added or removed. Navigation and formatting can affect the digest. Review each linked facility before updating facts. |
+| `restored` | A previously unsuccessful URL returned the same content as its last successful reading. |
+| `missing` | HTTP 404 or 410. Look for an official replacement and check whether it supports the same claim. |
+| `unconfirmed` | A timeout, inaccessible document, content mismatch or another unsuccessful check. Keep the last evidence and investigate. |
+
+If no source is readable the checker raises an error and keeps the previous audit. Partial success can still publish. `audit.json` retains up to 52 runs and successful fingerprints. **History** uses up to 100 revisions of `facilities.json` with a stable-ID baseline. Code-only changes, standalone pin edits and source observations are separate. Use the Git log for the full repository history.
+
+## Deployment and recovery
+
+The [Actions workflow](https://github.com/Xiaolong-6/fab-atlas-au/actions/workflows/audit.yml) uploads only the generated `public/` artifact. Confirm the final **deploy** job and the intended commit SHA. Review the [live guide](https://xiaolong-6.github.io/fab-atlas-au/guide/), one facility permalink and a saved search. A successful scheduled publication may still have sources flagged for manual review.
+
+- **Missing content or module** — Check the browser import path, workflow copy list and static build. Regenerate from a fresh output directory.
+- **Missing history** — Use a Git checkout with full history. GitHub Actions uses `fetch-depth: 0`. Changes appear after the dataset edit is committed.
+- **Broken shared links** — Restore the original ID, verify the pin key, rebuild, and check the direct profile and query URL.
+- **Failed build or browser test** — Inspect the failing step and reproduce it locally. A failed audit job skips deployment. A generated audit commit can precede a later build failure, so compare the deployed SHA with the branch head.
+- **Incorrect published change** — Review the offending diff, then revert the specific commit on a branch with `git revert <commit-sha>`. Review tests and merge the correction into `main`. Keep subsequent unrelated changes and verify the new deployment.
+- **Hosting path changes** — Update the canonical base in `build.mjs`, the correction URLs in `exports.js`, links in the guide, documentation and any hard-coded repository references. GitHub Pages serves this project beneath `/fab-atlas-au/`.
