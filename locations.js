@@ -193,7 +193,7 @@ export const places={
       145.14556
     ],
     "source": "https://mapcarta.com/16655270",
-    "query": "Co-Labs, Unit 2, 2 Acacia Place, Notting Hill VIC 3168, Australia"
+    "query": "Co-Labs, Notting Hill VIC, Australia"
   },
   "amrf-semiconductor-advanced-packaging-facility": {
     "kind": "area",
@@ -871,13 +871,13 @@ export const places={
   },
   "laser-physics-photonics-devices-labs": {
     "kind": "campus",
-    "level": "Historical Building Q · current room unconfirmed",
+    "level": "Mawson Lakes campus only · lab building unconfirmed",
     "zoom": 16,
     "coords": [
       -34.809925,
       138.618889
     ],
-    "source": "https://www.openstreetmap.org/way/69758345",
+    "source": "https://adelaide.edu.au/life-at-adelaide/campuses/mawson-lakes-campus/",
     "query": "Adelaide University, Mawson Lakes campus, SA, Australia"
   }
 }

@@ -83,7 +83,16 @@ page('equipment/','Equipment and specifications','Browse equipment records and l
   '<div class="actions"><input id="lookup" type="search" placeholder="Search equipment, facility or city" aria-label="Search equipment"><small id="inventoryCount">'+items.length+' entries</small>'+link('../equipment.csv','CSV ↓')+link('../equipment.json','JSON ↓')+'</div>'+
   items.sort((a,b)=>a.instrument.localeCompare(b.instrument)).map(t=>'<div class="box directoryItem"><small>'+esc(t.category)+' · '+esc(t.city)+' · '+esc(t.reviewed)+'</small><h2>'+esc(t.instrument)+'</h2><p>'+esc(t.description)+'</p>'+link('../facilities/'+t.facilityId+'/',t.facility)+(t.evidence==='Direct source'?t.sources.map((url,i)=>link(url,'Source '+(i+1)+' ↗')).join(' '):'')+'</div>').join('')+
   '<script type="module" src="../inventory.js"></script>')
-const censusRows=JSON.parse(readFileSync('research/v2.5/census-review.json'))
+const repairRoot='research/v2.5.1/'
+const sourceReview=JSON.parse(readFileSync(repairRoot+'source-review.json'))
+const repairSummary=JSON.parse(readFileSync(repairRoot+'summary.json'))
+const migrations=JSON.parse(readFileSync(repairRoot+'source-migrations.json'))
+const overlay=JSON.parse(readFileSync(repairRoot+'census-overlay.json'))
+const censusRows=JSON.parse(readFileSync('research/v2.5/census-review.json')).map(r=>{
+  const patch=overlay[r.facilityId]||{}
+  return {...r,rationale:patch.rationale||r.rationale,
+    evidenceUrls:[...new Set([...r.evidenceUrls.flatMap(u=>migrations[u]||[u]),...(patch.addEvidence||[])])]}
+})
 const censusSummary=JSON.parse(readFileSync('research/v2.5/summary.json'))
 const censusGroups=new Map()
 for(const r of censusRows){
@@ -93,16 +102,34 @@ for(const r of censusRows){
 }
 const countedGroups=censusRows.filter(r=>r.countsTowardDocumentedFab)
 if(countedGroups.length!==censusSummary.documentedFabGroups||censusRows.length!==records.length)throw Error('Census summary out of sync')
-write('census.json',JSON.stringify({summary:censusSummary,records:censusRows},null,2))
+write('census.json',JSON.stringify({version:'2.5.1',summary:censusSummary,sourceReview:repairSummary,records:censusRows},null,2))
 write('census.csv',csv(censusRows.map(r=>({...r,evidenceUrls:r.evidenceUrls.join(' | ')}))))
 page('census/','Australian fab census','Documentary census of Australian fabrication facility groups, including the counting method, evidence and unresolved identities.',
-  '<h1>Australian fab census</h1><p class="hint">Preliminary documentary review · 19 December 2026. Counts represent documented facility groups. The census is incomplete and is not a count of physical cleanrooms or all Australian fabs.</p>'+
+  '<h1>Australian fab census</h1><p class="hint">V2.5.1 · 19 December 2026 · Preliminary documentary review. Counts represent documented facility groups. The census is incomplete and is not a count of physical cleanrooms or all Australian fabs.</p>'+
   '<div class="totals"><div><b>'+censusSummary.documentedFabGroups+'</b>Documented fab groups</div><div><b>'+censusSummary.classes['Semiconductor/general fab']+'</b>Semiconductor / general</div><div><b>'+censusSummary.classes['Specialised device fab']+'</b>Specialised device</div><div><b>'+censusSummary.classes.Project+'</b>Projects</div></div>'+
   '<p>Shared or potentially overlapping records count once pending room or equipment evidence. Process services, packaging, testing, materials and unresolved records are listed separately. One facility group may contain multiple cleanrooms.</p>'+
-  '<div class="actions">'+link('../census.csv','Census CSV ↓')+link('../census.json','Census JSON ↓')+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/research/v2.5','Review and method ↗')+'</div>'+
+  '<div class="actions">'+link('../census.csv','Census CSV ↓')+link('../census.json','Census JSON ↓')+link('../sources/','Source repair review →')+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/research/v2.5','Review and method ↗')+'</div>'+
   '<h2>Documented groups by operator type</h2><div class="tags">'+Object.entries(censusSummary.byOperatorType).map(([type,n])=>'<span>'+esc(type)+' · '+n+'</span>').join('')+'</div>'+
   '<h2>Documented groups by city</h2><div class="tags">'+Object.entries(censusSummary.byCity).map(([city,n])=>'<span>'+esc(city)+' · '+n+'</span>').join('')+'</div>'+
   [...censusGroups].sort(([a],[b])=>a.localeCompare(b)).map(([label,rows])=>'<details class="box directoryItem" '+(rows[0].countsTowardDocumentedFab?'open':'')+'><summary><b>'+esc(label)+'</b> · '+rows.length+'</summary>'+rows.map(r=>'<div class="directoryItem"><a href="../facilities/'+esc(r.facilityId)+'/">'+esc(r.name)+'</a><small>'+esc(r.city)+'</small><p>'+esc(r.rationale)+'</p><div class="actions">'+(r.countGroup&&r.countGroup!==r.facilityId?link('../facilities/'+r.countGroup+'/','Related facility group'):'')+r.evidenceUrls.map((u,i)=>link(u,'Source '+(i+1)+' ↗')).join('')+'</div></div>').join('')+'</details>').join('')
+)
+const rawAudit=JSON.parse(readFileSync('audit.json'))
+const latestAudit=rawAudit.runs[0]
+const sourceById=new Map(records.map(d=>[d.id,d]))
+write('source-review.json',JSON.stringify({summary:repairSummary,records:sourceReview},null,2))
+write('source-review.csv',csv(sourceReview.map(r=>({...r,affectedFacilityIds:r.affectedFacilityIds.join(' | '),alternatives:r.alternatives.map(a=>a.url+' ['+a.mode+'] '+a.scope).join(' | '),activeReplacementUrls:r.activeReplacementUrls.join(' | ')}))))
+page('sources/','Source verification · V2.5.1','Source-by-source review of the 55 incomplete V2.5 checks; replacement evidence, remaining limitations and independent automated results.',
+  '<h1>Source verification</h1><p>V2.5.1 · 19 December 2026. A dated documentary review of all 55 incomplete V2.5 source checks. Public web retrieval may use cached snapshots, and indexed documents are not live readings.</p>'+
+  '<div class="totals"><div><b>'+repairSummary.reviewedSources+'</b>Original failures reviewed</div><div><b>'+repairSummary.replacementOriginalUrls+'</b>Original URLs replaced</div><div><b>'+repairSummary.affectedFacilityRecords+'</b>Facility records reviewed</div><div><b>'+repairSummary.documentedFabGroups+'</b>Fab groups (unchanged)</div></div>'+
+  '<p><strong>Automated source check:</strong> '+latestAudit.read+'/'+latestAudit.total+' readable · '+esc(latestAudit.at.slice(0,10))+' '+esc(latestAudit.at.slice(11,16))+' UTC. These totals count successful automated reads only; the review below does not change them.</p>'+
+  '<p>V2.5 baseline: 164/219 readable, 55 incomplete. Replacement does not certify commissioning, independent fab identity, tool availability or live access.</p>'+
+  '<div class="actions">'+link('../census/','Census →')+link('../source-review.csv','CSV ↓')+link('../source-review.json','JSON ↓')+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/research/v2.5.1','Review dossier ↗')+'</div>'+
+  '<h2>Review results</h2>'+
+  sourceReview.map(r=>'<details class="box directoryItem"><summary><b>'+r.id+'. '+esc(new URL(r.originalUrl).hostname)+'</b> · '+esc(r.decision)+'</summary><p><strong>V2.5 result:</strong> '+esc(r.baselineResult)+' · <strong>Evidence:</strong> '+esc(r.evidenceMode)+(r.snapshotAge?' · snapshot '+esc(r.snapshotAge):'')+'</p>'+
+    '<p>'+esc(r.evidence)+'</p><p>'+link(r.originalUrl,'Original URL (historical or access-limited) ↗')+'</p>'+
+    (r.alternatives.length?'<h3>Supporting or replacement evidence</h3>'+r.alternatives.map(a=>'<p>'+link(a.url,new URL(a.url).hostname+' ↗')+' · '+esc(a.mode)+' — '+esc(a.scope)+'</p>').join(''):'')+
+    (r.activeReplacementUrls.length?'<div class="actions">'+r.activeReplacementUrls.map((u,i)=>link(u,'Active replacement '+(i+1)+' ↗')).join('')+'</div>':'')+
+    '<div class="actions">'+r.affectedFacilityIds.map(id=>link('../facilities/'+id+'/',sourceById.get(id)?.name||id)).join('')+'</div><small>'+esc(r.countEffect)+'</small></details>').join('')
 )
 page('guide/','User guide','Find fabrication tools, check specifications and access, compare facilities and download evidence.',readFileSync('docs/guide.html','utf8'))
 const title='Australian Semiconductor Cleanrooms & Micro/Nanofabrication Facilities'

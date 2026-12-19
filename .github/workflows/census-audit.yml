@@ -1,8 +1,8 @@
-name: V2.5 fab census candidate
+name: Fab census candidate
 on:
   workflow_dispatch:
   push:
-    branches: ['v2.5-national-fab-census']
+    branches: ['v2.5-national-fab-census', 'v2.5.1-source-repair']
 permissions:
   contents: read
 jobs:
@@ -56,3 +56,21 @@ jobs:
           python3 -m http.server 8760 --bind 127.0.0.1 --directory public >/dev/null 2>&1 &
           trap 'kill $!' EXIT
           NODE_PATH="$RUNNER_TEMP/map/node_modules" FAB_WIDTHS="${{ matrix.widths }}" node map_smoke.cjs
+
+  marks:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[marks]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/marks"
+          "$RUNNER_TEMP/marks/bin/pip" install --quiet Pillow
+          "$RUNNER_TEMP/marks/bin/python" refresh_marks.py --only FIN NMI WearOptimo MP Hendon Neo-Bionica Innofocus
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-marks
+          path: marks.json
+          retention-days: 14

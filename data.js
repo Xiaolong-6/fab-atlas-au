@@ -243,7 +243,7 @@ function independentSummary(run){
 }
 function reportView(){
   const runs=audit.runs
-  const intro='<p>Weekly checks compare official webpage text. Dated review notes and supporting documents are separate from the automatic totals. Indexed sources may reflect older versions. Changes in wording or equipment terms need human review. Access errors do not establish that a facility or instrument is unavailable.</p>'
+  const intro='<p><a href="sources/">V2.5.1: source-by-source review and repaired links →</a></p><p>Weekly checks compare official webpage text. Dated review notes and supporting documents are separate from the automatic totals. Indexed sources may reflect older versions. Changes in wording or equipment terms need human review. Access errors do not establish that a facility or instrument is unavailable.</p>'
   const panels=runs.map((run,i)=>{
     const entries=Object.entries(run.events)
     const supported=entries.filter(([url,state])=>['missing','unconfirmed'].includes(state)&&run.support?.[url]?.digest).length

@@ -1,0 +1,42 @@
+{
+  "version": "2.5.1",
+  "reviewed": "2026-12-19",
+  "baselineAt": "2026-12-19T13:15:09+00:00",
+  "baselineFailed": 55,
+  "reviewedSources": 55,
+  "originalRetrieval": {
+    "unavailable": 8,
+    "content": 42,
+    "not-found": 2,
+    "redirect": 2,
+    "access-check": 1
+  },
+  "decisions": {
+    "Retain · alternate body verified": 2,
+    "Retain · body reviewed": 39,
+    "Replace · retired stale URL": 2,
+    "Replace · weak evidence": 1,
+    "Retain · indexed evidence": 3,
+    "Replace · redundant inaccessible copy": 1,
+    "Replace · conflicting accessibility": 1,
+    "Replace · canonical redirect": 1,
+    "Replace · partial historical recovery": 2,
+    "Retain · contextual only": 1,
+    "Retain · indexed plus operator body": 1,
+    "Replace · migrated map": 1
+  },
+  "replacementOriginalUrls": 9,
+  "affectedFacilityRecords": 41,
+  "baselineAffectedFacilityRecords": 40,
+  "countEffect": 0,
+  "documentedFabGroups": 44,
+  "directoryRecords": 89,
+  "unresolvedSpecifics": [
+    "PicoFAB current MBE configuration/room",
+    "Laser lab current building and floorplan",
+    "3D nanofabrication physical tool installation and site",
+    "CSIRO Lindfield current operator and tool inventory",
+    "QCIP direct accessibility, indexed paper and repository records",
+    "Other unresolved classifications and physical overlaps retained from V2.5"
+  ]
+}

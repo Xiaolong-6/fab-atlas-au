@@ -841,7 +841,6 @@
     "sources": [
       "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility",
       "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admt.202301786",
-      "https://eprints.qut.edu.au/254409/",
       "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant"
     ],
     "reviewed": "2026-12-19",
@@ -1606,16 +1605,17 @@
     "overview": "Quantum-grade synthetic diamonds.",
     "sources": [
       "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/",
-      "https://www.premier.vic.gov.au/world-first-lab-grown-diamonds-transform-tech"
+      "https://djsir.vic.gov.au/news-and-articles/victorias-quantum-computing-shining-bright-like-a-diamond",
+      "https://breakthroughvictoria.com/stories/investment-update-quantum-brilliance-opens-worlds-first-quantum-diamond-foundry/"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
     "category": "Semiconductor fabrication",
     "brand": "QB",
     "address": {
-      "address": "Co-Labs, Unit 2, 2 Acacia Place, Notting Hill VIC 3168",
-      "level": "Building",
-      "url": "https://www.premier.vic.gov.au/world-first-lab-grown-diamonds-transform-tech"
+      "address": "Co-Labs, Notting Hill VIC (specific foundry unit unconfirmed)",
+      "level": "Area only",
+      "url": "https://djsir.vic.gov.au/news-and-articles/victorias-quantum-computing-shining-bright-like-a-diamond"
     },
     "accessModes": [
       "Access unconfirmed"
@@ -1716,20 +1716,21 @@
     "host": "Halocell Energy · Existing factory",
     "type": "Commercial",
     "stage": "Funded upgrade",
-    "overview": "Halocell lists an Industry Growth Program grant in May 2026. Its indexed announcement describes roll-to-roll upgrades in Wagga Wagga. Installation and commissioning remain unconfirmed.",
+    "overview": "Federal Industry Growth Program grant recipients identify the planned Wagga Wagga R2R upgrade and a target increase from 7,000 to 100,000 modules per year. Installation and achieved output are unconfirmed.",
     "access": "External equipment access unknown.",
     "sources": [
-      "https://www.halocell.energy/news"
+      "https://www.halocell.energy/news",
+      "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients"
     ],
     "planned": [
       "Roll-to-roll equipment",
       "Perovskite PV module production"
     ],
     "milestones": [
-      "Grant announced · 22 May 2026",
-      "Installation, commissioning and capacity · unconfirmed"
+      "Grant announced · May 2026",
+      "Installation, commissioning and achieved output · unconfirmed"
     ],
-    "highlight": "Grant announced May 2026 · Installation date unconfirmed",
+    "highlight": "Government-funded upgrade · Installation date unconfirmed",
     "fabrication": [],
     "optical": [],
     "electrical": [],
@@ -1751,13 +1752,15 @@
     "id": "3d-nanofabrication-facility",
     "city": "Canberra",
     "name": "3D Nanofabrication Facility",
-    "host": "Australian National University",
+    "host": "Australian National University · partner in UTS-led ARC project",
     "type": "University",
     "stage": "Active project",
-    "overview": "ANU lists a research infrastructure project for planar and non-planar fabrication. A project end date does not establish operational readiness or a separate new building.",
+    "overview": "ARC LE260100016 identifies UTS as administering organisation for a multi-university 3D nanofabrication project, with ANU among the partners. Canberra indexes ANU participation, not a confirmed physical installation site. The ARC equipment register lists availability, but commissioning, room location, independent identity and external access are not established.",
     "access": "External bookings and commissioning unconfirmed.",
     "sources": [
-      "https://researchportalplus.anu.edu.au/en/projects/3d-nanofabrication-facility/"
+      "https://researchportalplus.anu.edu.au/en/projects/3d-nanofabrication-facility/",
+      "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE260100016",
+      "https://research-repository.uwa.edu.au/en/organisations/electrical-electronic-and-computer-engineering/projects/"
     ],
     "planned": [
       "3D nanofabrication",
@@ -1765,10 +1768,11 @@
       "Meta-optics and photovoltaics"
     ],
     "milestones": [
-      "Project period · 27 July to 31 December 2026",
-      "Opening date · unknown"
+      "ARC grant period · 1 January to 31 December 2026",
+      "ANU partner period · 27 July to 31 December 2026",
+      "Physical installation/opening · unconfirmed"
     ],
-    "highlight": "Active research project · Project period ends 31 Dec 2026",
+    "highlight": "Active multi-university research infrastructure project · physical installation site unconfirmed",
     "fabrication": [],
     "optical": [],
     "electrical": [],
@@ -2491,7 +2495,7 @@
     "overview": "Functional fibres and nanomaterials at the Waurn Ponds campus. The ANFF hub supports polymer nanofibre processing and microscopy. Wafer-device fabrication is unconfirmed.",
     "sources": [
       "https://nanomelbourne.com/about-us/governance-and-network/deakin-university/",
-      "https://www.deakin.edu.au/ifm",
+      "https://www.deakin.edu.au/frontier-materials",
       "https://anff.org.au/locations/vic-node/",
       "https://anff.org.au/services/"
     ],
@@ -2876,14 +2880,11 @@
     ],
     "optical": [],
     "electrical": [],
-    "equipment": [
-      "MBE system: Veeco, original installation"
-    ],
+    "equipment": [],
     "access": "University–industry collaboration. Third-party access unknown.",
-    "overview": "Semiconductor growth laboratory listed in the 2026 national roadmap. The original host report documents a custom Veeco molecular beam epitaxy tool with three ultra-high-vacuum deposition chambers. Confirm present configuration. Separate from Silanna’s Brisbane factory. Possible overlap with Adelaide University quantum materials infrastructure. Do not sum growth tools across the two records.",
+    "overview": "Semiconductor growth laboratory listed in the 2026 national roadmap. Indexed 2019 host report describes a Silanna–university MBE installation; legacy PDF no longer resolves. Present configuration and room are unconfirmed. Separate from Silanna’s Brisbane factory; possible overlap with Adelaide University quantum materials infrastructure. Do not sum growth tools across the two records.",
     "sources": [
       "https://www.ansto.gov.au/media/9687/download",
-      "https://www.adelaide.edu.au/ipas/system/files/media/documents/2020-06/IPAS%20Annual%20Report%202019.pdf#page=31",
       "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/",
       "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/quantum-nanophotonics/"
     ],
@@ -2892,14 +2893,14 @@
     "category": "Semiconductor fabrication",
     "brand": "SL",
     "address": {
-      "level": "Campus",
-      "address": "University of Adelaide, North Terrace campus, Adelaide SA (2019 location, confirm before visiting)",
-      "url": "https://www.adelaide.edu.au/ipas/system/files/media/documents/2020-06/IPAS%20Annual%20Report%202019.pdf#page=31"
+      "level": "Area only",
+      "address": "Adelaide SA (North Terrace historical location; current room unconfirmed)",
+      "url": "https://www.ansto.gov.au/media/9687/download#page=14"
     },
     "accessModes": [
       "Access unconfirmed"
     ],
-    "reviewNote": "The original installation is documented in 2019. No newer machine configuration was confirmed."
+    "reviewNote": "Historical installation context survives in the search index; no current Veeco model, chamber count or room verified."
   },
   {
     "id": "psiquantum-asia-pacific-test-validation-lab",
@@ -3102,7 +3103,9 @@
     "access": "Commercial supplier. External tool access unknown.",
     "overview": "Related photonics manufacturing site for wavelength selective switches and wavelength management instruments. In-house semiconductor fabrication and cleanroom grade are unconfirmed.",
     "sources": [
-      "https://buy.nsw.gov.au/supplier/profile/12462134"
+      "https://buy.nsw.gov.au/supplier/profile/12462134",
+      "https://modernslaveryregister.gov.au/statements/zVftZQ6d9qMhoKp/pdf/#page=3",
+      "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -3116,7 +3119,7 @@
     "accessModes": [
       "Access unconfirmed"
     ],
-    "reviewNote": "The NSW supplier profile identifies wavelength switching and management production. No local metrology range or equipment list was confirmed."
+    "reviewNote": "The indexed NSW supplier profile and 2022 company filing identify WSS and wavelength management manufacture at Rosebery; no local front-end device processing or instrument list established."
   },
   {
     "id": "syenta-semiconductor-cleanroom",
@@ -4613,9 +4616,10 @@
     "category": "Photonics & optical coatings",
     "brand": "MP",
     "address": {
-      "address": "16 University Avenue, North Ryde NSW 2109",
-      "level": "Building",
-      "url": "https://www.modularphotonics.com/contact-us/"
+      "address": "16 University Avenue, Macquarie University NSW (operator contact: Macquarie Park 2113; ANFF: North Ryde 2109)",
+      "level": "Contact only",
+      "url": "https://www.modularphotonics.com/contact-us/",
+      "support": "https://anff.org.au/locations/optofab-node/"
     },
     "accessModes": [
       "Contract work"
@@ -4647,19 +4651,18 @@
     "access": "Internal production; no public facility access confirmed.",
     "overview": "Existing flexible perovskite film/module manufacturing at Wagga Wagga. The funded expansion is a separate project record at the same operation.",
     "sources": [
-      "https://www.halocell.energy/news-posts/infinity-pv-explains-how-halocell-is-using-r2r-technology",
+      "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy",
       "https://www.pv-magazine.com/2026/06/08/halocell-energy-secures-grant-for-perovskite-pv-scale-up/",
-      "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant",
-      "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy"
+      "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
     "category": "Solar & printed electronics",
-    "brand": "Halocell",
+    "brand": "HC",
     "address": {
       "address": "Wagga Wagga NSW (specific process room unconfirmed)",
       "level": "Area only",
-      "url": "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant"
+      "url": "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients"
     },
     "accessModes": [
       "Access unconfirmed"
@@ -4668,7 +4671,7 @@
       {
         "id": "halocell-perovskite-manufacturing-spec-01",
         "label": "Roll-to-roll perovskite film printing",
-        "detail": "Equipment supplier case study describes a compact roll-to-roll lab coater used to produce functional perovskite modules and optimise settings for production. The operator’s May 2026 announcement separately identifies Wagga Wagga site upgrade.",
+        "detail": "Equipment supplier case study documents lab-scale roll-to-roll coating used to produce functional perovskite modules and optimise settings for production. Federal grant register separately identifies the planned Wagga Wagga upgrade.",
         "url": "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy",
         "reviewed": "2026-12-19",
         "evidenceLevel": "A"
@@ -4698,7 +4701,7 @@
     "reviewed": "2026-12-19",
     "stage": "Existing",
     "category": "Microfluidics & materials",
-    "brand": "Monash",
+    "brand": "MU",
     "address": {
       "address": "Room 3101b, New Horizons Building 82, 20 Research Way, Monash University, Clayton VIC 3800",
       "level": "Building",
@@ -4810,13 +4813,15 @@
     "electrical": [],
     "equipment": [],
     "access": "Research facility; external access not established.",
-    "overview": "MCN partner lists a Lindfield microfabrication cleanroom for high-temperature superconductors. A September 2026 CSIRO Lindfield paper reports YBCO nanobridge fabrication using a thermal scanning probe. A December 2026 CSIRO project identifies Lindfield as an active research location. The exact present cleanroom inventory, access and operator arrangements remain unconfirmed; site ownership transferred to DISR in July 2025.",
+    "overview": "MCN partner lists a Lindfield microfabrication cleanroom for high-temperature superconductors. A September 2026 paper (indexed abstract) reports YBCO nanobridges using a thermal scanning probe, with CSIRO Lindfield affiliation. A December 2026 CSIRO project identifies Lindfield as an active research location. Site ownership transferred to DISR in July 2025; current tool inventory, laboratory access and operating arrangements remain unconfirmed.",
     "sources": [
       "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
       "https://pubmed.ncbi.nlm.nih.gov/42660191/",
       "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/",
       "https://www.csiro.au/en/about/locations/state-locations/NSW",
-      "https://www.csiro.au/-/media/About/AnnualReport/Files/2025-26/26-00132_CORP_REPORT_AnnualReport2025-26_WEB_261015.pdf#page=112"
+      "https://www.csiro.au/-/media/About/AnnualReport/Files/2025-26/26-00132_CORP_REPORT_AnnualReport2025-26_WEB_261015.pdf#page=112",
+      "https://www.csiro.au/-/media/About/AnnualReport/Files/2024-25/25-00169_CORP_REPORT_AnnualReport2024-25_WEB_251022.pdf#page=101",
+      "https://www.industry.gov.au/publications/emissions-reduction-plan-update-2025-26"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -4856,7 +4861,7 @@
     "sources": [
       "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities",
       "https://scholars.latrobe.edu.au/cpakes/grants",
-      "https://www.latrobe.edu.au/research/researcher-support/contact"
+      "https://www.latrobe.edu.au/melbourne/contact"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -4865,7 +4870,8 @@
     "address": {
       "address": "La Trobe University, Bundoora VIC 3086 (laboratory room unconfirmed)",
       "level": "Campus",
-      "url": "https://scholars.latrobe.edu.au/cpakes/grants"
+      "url": "https://scholars.latrobe.edu.au/cpakes/grants",
+      "support": "https://www.latrobe.edu.au/melbourne/contact"
     },
     "accessModes": [
       "Access unconfirmed"
@@ -4988,21 +4994,22 @@
       "6-axis ultrafast laser CNC system"
     ],
     "access": "Research collaborations; external tool access unconfirmed.",
-    "overview": "Dedicated optical prototyping laboratories with waveguide laser inscription. Current university list identifies three dedicated semi-clean laser laboratories; historical campus map locates the group in Building Q. ANFF-SA provides complementary processes; separate specialised operation provisionally counted.",
+    "overview": "Dedicated optical prototyping laboratories with waveguide laser inscription. Current university description identifies an ultrafast laser CNC system for waveguide and grating fabrication and complementary ANFF-SA processing. Historical UniSA floorplan is unavailable; current room/building assignment is unconfirmed. Separate specialised operation provisionally counted.",
     "sources": [
       "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/",
       "https://adelaide.edu.au/about/college/engineering-and-information-technology/",
-      "https://www.unisa.edu.au/siteassets/campus-facilities/maps/mawson-lakes-campus-map.pdf#page=1",
-      "https://i.unisa.edu.au/siteassets/staff/facilities/documents/space-information/master-plans/unisa-mlk-strategic-master-plan-report-part-b.pdf#page=131"
+      "https://adelaide.edu.au/life-at-adelaide/campuses/mawson-lakes-campus/",
+      "https://adelaide.edu.au/content/dam/adelaideuniversity/documents/life-at-adelaide/pdfs/mawson-lakes-campus-map.pdf"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
     "category": "Photonics & optical coatings",
     "brand": "AU",
     "address": {
-      "address": "Adelaide University, Mawson Lakes SA 5095 (historical Building Q; room unconfirmed)",
+      "address": "Adelaide University, Mawson Lakes SA 5095 (campus only; lab room/building unconfirmed)",
       "level": "Campus",
-      "url": "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/"
+      "url": "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/",
+      "support": "https://adelaide.edu.au/life-at-adelaide/campuses/mawson-lakes-campus/"
     },
     "accessModes": [
       "Access unconfirmed"

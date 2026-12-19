@@ -17,7 +17,7 @@ function stats(ds){
  const existing=ds.filter(d=>!isProject(d)).length
  const counts=[[existing,'Existing'],[ds.length-existing,'Projects'],[ds.filter(d=>places[d.id]?.kind==='site').length,'Site-level pins'],[ds.filter(d=>d.specs?.length).length,'With cited specs']]
  return '<div class="totals">'+counts.map(([n,t])=>'<div><b>'+n+'</b>'+t+'</div>').join('')+'</div>'+
-  '<p><a href="census/">Australian fab census and counting method →</a></p>'+
+  '<p><a href="census/">Australian fab census and counting method →</a> · <a href="sources/">Source verification →</a></p>'+
   '<p class="hint">Select a row to filter the explorer. Totals count directory records. Shared sites, tools and overlapping access routes may appear more than once.</p>'+
   '<div class="charts">'+chart('City or region',ds.map(d=>d.city),'city')+
   '<div>'+chart('Project stage',ds.map(d=>d.stage),'stage')+chart('External access',ds.flatMap(d=>d.accessModes),'access')+'</div></div>'

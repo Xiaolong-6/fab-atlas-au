@@ -1,5 +1,5 @@
 """Collect small site icons for the directory. All icon links are fixed to known public origins."""
-import base64, json, concurrent.futures,io,re
+import argparse, base64, json, concurrent.futures,io,re
 from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.parse import urljoin,urlsplit
@@ -60,6 +60,18 @@ def fetch(item):
     return key,best
 
 if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--only',nargs='+',help='Collect a subset; preserve all other reviewed marks')
+    args=parser.parse_args()
+    brands=json.loads(Path('brands.json').read_text())
+    if args.only:
+        if set(args.only)-brands.keys(): parser.error('Unknown configured brand')
+        brands={k:brands[k] for k in args.only}
+    path=Path('marks.json')
+    old=json.loads(path.read_text()) if path.exists() else {}
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
-        result=dict(pool.map(fetch,json.loads(Path('brands.json').read_text()).items()))
-    Path('marks.json').write_text(json.dumps({k:v for k,v in result.items() if v},indent=1)+'\n')
+        result=dict(pool.map(fetch,brands.items()))
+    # Preserve known assets when an origin is temporarily unavailable.
+    old.update({k:v for k,v in result.items() if v})
+    path.write_text(json.dumps(old,indent=1)+'\n')
+
