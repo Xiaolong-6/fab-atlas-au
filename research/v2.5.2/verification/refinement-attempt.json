@@ -1,0 +1,308 @@
+{
+  "run": 50499587701,
+  "job": 155819733466,
+  "commit": "04e47c61e0075b658995de4a0ff0af74b5e7535c",
+  "note": "Actual runner log outcomes only. Final report serialization failed; successful fingerprints were not materialized. Failed outcomes are retained, successful reads are repeated once to materialize evidence.",
+  "results": {
+    "https://innofocus.com.au/company/": {
+      "at": "2026-12-19T14:34:59.4444830Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://anff-qld.org.au/access/inductions-and-training/": {
+      "at": "2026-12-19T14:34:59.8785342Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://silanna.com/silanna-to-accelerate-future-technology-advances-with-unification-of-semiconductor-and-uv-businesses-2/": {
+      "at": "2026-12-19T14:34:59.9539997Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://dtb.solutions/news/announcement/trailblazer-boosts-defence-industry-manufacturing-capability-through-csiro-partnership/": {
+      "at": "2026-12-19T14:35:00.2234262Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://amio.net.au/news/queensland-photon-detector-characterisation-facility/": {
+      "at": "2026-12-19T14:35:00.8097262Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://innofocus.com.au/semiconductor-sector-service-bureau-s3b-director-dr-nadia-court-visited-innofocus/": {
+      "at": "2026-12-19T14:35:01.1433687Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://silanna.com/silanna-uv/": {
+      "at": "2026-12-19T14:35:01.9354208Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://innofocus.com.au/": {
+      "at": "2026-12-19T14:35:02.9716435Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://anff-qld.org.au/instrument/": {
+      "at": "2026-12-19T14:35:03.0823954Z",
+      "result": "instrument rows absent",
+      "route": "Targeted direct read"
+    },
+    "https://silanna.com/about-us/": {
+      "at": "2026-12-19T14:35:04.3463330Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://innofocus.com.au/job-8/": {
+      "at": "2026-12-19T14:35:04.6386998Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://anff-qld.org.au/facilities/deposition/": {
+      "at": "2026-12-19T14:35:05.7031907Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://innofocus.com.au/ufbg/": {
+      "at": "2026-12-19T14:35:06.4440877Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://anff-qld.org.au/facilities/device-testing/": {
+      "at": "2026-12-19T14:35:08.0730695Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://anff-qld.org.au/facilities/etching/": {
+      "at": "2026-12-19T14:35:10.2027254Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://anff-qld.org.au/facilities/imaging-surface-characterisation/": {
+      "at": "2026-12-19T14:35:12.8955871Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://anff-qld.org.au/facilities/lithography/": {
+      "at": "2026-12-19T14:35:15.2066468Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://anff-qld.org.au/facilities/synthesis/": {
+      "at": "2026-12-19T14:35:17.1631299Z",
+      "result": "ok",
+      "route": "Targeted direct read"
+    },
+    "https://www.nzea.gov.au/new-manufacturing-facility-coming-hunter": {
+      "at": "2026-12-19T14:35:22.6672779Z",
+      "result": "TimeoutError",
+      "route": "Targeted direct read"
+    },
+    "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services": {
+      "at": "2026-12-19T14:35:22.8604205Z",
+      "result": "TimeoutError",
+      "route": "Targeted direct read"
+    },
+    "https://www.directory.gov.au/portfolios/industry-science-and-resources/department-industry-science-and-resources/silicon-quantum-computing-pty-ltd": {
+      "at": "2026-12-19T14:35:22.8762892Z",
+      "result": "TimeoutError",
+      "route": "Targeted direct read"
+    },
+    "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services/nanometrology-equipment": {
+      "at": "2026-12-19T14:35:48.3399979Z",
+      "result": "TimeoutError",
+      "route": "Targeted direct read"
+    },
+    "https://www.industry.gov.au/news/69-million-manufacturing-printed-solar-and-semiconductor-packaging-tool": {
+      "at": "2026-12-19T14:36:13.4056671Z",
+      "result": "TimeoutError",
+      "route": "Targeted direct read"
+    },
+    "https://www.industry.gov.au/sites/default/files/aip/2026-03/sovereign-semiconductor-manufacturing-facility-aipp-summary.pdf": {
+      "at": "2026-12-19T14:37:04.4885336Z",
+      "result": "TimeoutError",
+      "route": "Targeted direct read"
+    },
+    "https://www.industry.gov.au/national-measurement-institute/about-us/locations": {
+      "at": "2026-12-19T14:37:29.8240333Z",
+      "result": "TimeoutError",
+      "route": "Targeted direct read"
+    },
+    "https://www.industry.gov.au/publications/emissions-reduction-plan-update-2025-26": {
+      "at": "2026-12-19T14:37:55.3530044Z",
+      "result": "TimeoutError",
+      "route": "Targeted direct read"
+    },
+    "https://sasic.sa.gov.au/wp-content/uploads/2021/03/Norseld-Quadchart-2025.pdf#page=1": {
+      "at": "2026-12-19T14:37:55.4729018Z",
+      "result": "HTTP 403",
+      "route": "HTTP"
+    },
+    "https://www.manmonthly.com.au/quantum-sensing-expansion-to-create-51-jobs/": {
+      "at": "2026-12-19T14:37:55.5189939Z",
+      "result": "HTTP 403",
+      "route": "HTTP"
+    },
+    "https://www.anff-sa.com/location": {
+      "at": "2026-12-19T14:37:55.5708052Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://www.psiquantum.com/about": {
+      "at": "2026-12-19T14:37:56.1323335Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://researchinfrastructureportal.griffith.edu.au/en-US/l/612512": {
+      "at": "2026-12-19T14:37:56.5101720Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/": {
+      "at": "2026-12-19T14:37:56.5276210Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://scmb.uq.edu.au/node/1260": {
+      "at": "2026-12-19T14:37:56.7593747Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://solar.anu.edu.au/facilities": {
+      "at": "2026-12-19T14:37:56.9352231Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://www.defenceconnect.com.au/industry/19031-nomad-atomics-to-expand-domestic-manufacturing-in-victoria": {
+      "at": "2026-12-19T14:37:57.0962668Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3": {
+      "at": "2026-12-19T14:37:57.1107516Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients": {
+      "at": "2026-12-19T14:37:58.0183391Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://www.ansto.gov.au/media/9686/download?inline=#page=14": {
+      "at": "2026-12-19T14:37:58.0709758Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://www.adelaide.edu.au/ipas/ua/media/816/IPAS%20Annual%20Report%202020_resized.pdf#page=30": {
+      "at": "2026-12-19T14:37:58.2833083Z",
+      "result": "non-PDF response",
+      "route": "HTTP"
+    },
+    "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing": {
+      "at": "2026-12-19T14:37:58.4775749Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://quantumbrilliance.com/blog/is-diamond-quantum-technology-practical/": {
+      "at": "2026-12-19T14:37:58.6044359Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://researchinfrastructureportal.griffith.edu.au/l/425695": {
+      "at": "2026-12-19T14:37:58.6204004Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://news.uq.edu.au/2024-10-04-uq-lead-quantum-evolution-29m-10-new-projects": {
+      "at": "2026-12-19T14:37:58.6773281Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities": {
+      "at": "2026-12-19T14:37:59.1990621Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://www.innovationaus.com/the-electricity-free-cooling-tech-reducing-food-waste/": {
+      "at": "2026-12-19T14:37:59.3173625Z",
+      "result": "HTTP 403",
+      "route": "HTTP"
+    },
+    "https://www.amblab.com/contact": {
+      "at": "2026-12-19T14:37:59.4033099Z",
+      "result": "redirect unverified",
+      "route": "HTTP"
+    },
+    "https://scholars.latrobe.edu.au/cpakes/grants": {
+      "at": "2026-12-19T14:37:59.5888713Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://accelerators.org.au/capabilities/space-irradiation-beamline-testing-components-for-space/": {
+      "at": "2026-12-19T14:37:59.7090058Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://iceds.anu.edu.au/solar-photovoltaics": {
+      "at": "2026-12-19T14:38:00.2135744Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://www.qld-semi.com/documents/QSI-Investment-Prospectus.pdf#page=5": {
+      "at": "2026-12-19T14:38:00.2719410Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://innofocus.com.cn/new-plant/": {
+      "at": "2026-12-19T14:38:00.7654315Z",
+      "result": "HTTP 500",
+      "route": "HTTP"
+    },
+    "https://researchers.mq.edu.au/en/persons/michael-withford/": {
+      "at": "2026-12-19T14:38:00.9575586Z",
+      "result": "HTTP 403",
+      "route": "HTTP"
+    },
+    "https://www.ansto.gov.au/media/9686/download?inline=#page=18": {
+      "at": "2026-12-19T14:38:01.4053391Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://silannauv.com/": {
+      "at": "2026-12-19T14:38:02.2325703Z",
+      "result": "redirect unverified",
+      "route": "HTTP"
+    },
+    "https://announcements.asx.com.au/asxpdf/20260831/pdf/073hn1fvbtk7wz.pdf#page=11": {
+      "at": "2026-12-19T14:38:02.9680496Z",
+      "result": "ok",
+      "route": "HTTP"
+    },
+    "https://anff.org.au/locations/optofab-node/": {
+      "at": "2026-12-19T14:38:05.4586341Z",
+      "result": "ok",
+      "route": "Browser"
+    },
+    "https://dtb.solutions/proto-lab-network/quantum/": {
+      "at": "2026-12-19T14:38:06.8690153Z",
+      "result": "ok",
+      "route": "Browser"
+    },
+    "https://anff.org.au/locations/qld-node/": {
+      "at": "2026-12-19T14:38:08.8502624Z",
+      "result": "ok",
+      "route": "Browser"
+    },
+    "https://anff-qld.org.au/about-us/locations/": {
+      "at": "2026-12-19T14:38:31.7913530Z",
+      "result": "unconfigured source",
+      "route": "Browser"
+    },
+    "https://www.minister.industry.gov.au/ministers/husic/media-releases/world-leading-solar-cell-printing-facility-unveiled": {
+      "at": "2026-12-19T14:39:01.5664718Z",
+      "result": "TimeoutError",
+      "route": "HTTP"
+    }
+  }
+}

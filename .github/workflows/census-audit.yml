@@ -30,6 +30,14 @@ jobs:
           else
             "$RUNNER_TEMP/monitor/bin/python" check.py
           fi
+      - name: Preserve targeted readings even if report validation fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: refinement-readings
+          path: refinement-readings.json
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Validate generated report and site
         run: |
           python3 -B -m unittest

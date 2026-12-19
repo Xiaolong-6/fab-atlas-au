@@ -64,6 +64,7 @@ SIGNALS = {
 
 QLD = {
     'inductions-and-training': ('access and training','griffith','st lucia'),
+    'locations': ('long pocket','griffith','queensland microtechnology facility'),
     'deposition': ('deposition','sic','specifications'),
     'device-testing': ('semiprobe','qex7','wire bonder','specifications'),
     'etching': ('multiplex','prog 200','specifications'),
@@ -89,7 +90,7 @@ def validate(url,html):
             return {'result':'unconfigured source'}
         if urlsplit(url).path.rstrip('/')=='/instrument':
             # Dynamic archives can paginate. Require real model rows on the first page.
-            if body.count('make and model')<2 or not any(m in body for m in ('nt1100','cary 630','1260 infinity','cypher afm')):
+            if body.count('make and model')<2 or not any(m in body for m in ('nt1100','cary 630','1260 infinity','cypher afm','mask aligner nxq','nanowizard 4 xp','silanisation bell jar','raith ebpg')):
                 return {'result':'instrument rows absent'}
     if urlsplit(url).hostname in GOV_HOSTS:
         signals=GOV_EVIDENCE.get(urlsplit(url).path.rstrip('/').split('/')[-1],())

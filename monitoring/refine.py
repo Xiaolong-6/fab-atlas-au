@@ -62,33 +62,47 @@ def main(baseline_contract_path):
     targets |= direct
     limited={urlsplit(u).hostname:r for u,r in original.items() if r.get('http')==429}
     blocked={u for u in targets if urlsplit(u).hostname in limited}
-    print('Targeted candidate rechecks:',len(targets-blocked),'host-limited:',len(blocked),flush=True)
-    fetched=direct_recheck(direct-blocked)
+    recovery_path=Path('research/v2.5.2/verification/refinement-attempt.json')
+    recovery=json.loads(recovery_path.read_text()) if recovery_path.exists() else None
+    retained={}
+    if recovery:
+        assert set(recovery['results'])==targets, 'Recovery log and initial recheck plan differ'
+        retained={u:r for u,r in recovery['results'].items() if r['result'] not in ('ok','unconfigured source','instrument rows absent')}
+    actual_targets=targets-blocked-set(retained)
+    print('Targeted candidate rechecks:',len(actual_targets),'host-limited:',len(blocked),'retained failure logs:',len(retained),flush=True)
+    fetched=direct_recheck(direct & actual_targets)
     # Do not retry failed direct readings with an alternate client.
-    fetched.update(collect(targets-blocked-direct))
+    fetched.update(collect(actual_targets-direct))
+    # The previous run logged actual failure outcomes but crashed before report serialization.
+    # Keep only verified negative status; never fabricate a body hash or successful match.
+    for u,r in retained.items():
+        result=r['result']
+        fetched[u]={'result':result,'http':int(result.split()[1]) if result.startswith('HTTP ') else None,'provenance':'failed reading recorded in candidate runner log','observedAt':r['at']}
+    Path('refinement-readings.json').write_text(json.dumps({'at':stamp,'readings':fetched},indent=2)+'\n')
     for u in blocked:
         fetched[u]={'result':'host rate limited','http':429,'retryAfter':limited[urlsplit(u).hostname].get('retryAfter')}
     records={u:original[u] for u in urls-targets}
     events={u:previous['events'].get(u,'unchanged' if original[u]['result']=='ok' else 'unconfirmed') for u in urls-targets}
     for a in data['monitor']['alerts']:
-        if a.get('url') in events and a['type']=='source changed':
+        if a.get('url') in events and a['type']=='source changed' and original[a['url']]['result']=='ok' and 'added' in original[a['url']] and 'removed' in original[a['url']]:
             events[a['url']]='changed'
         elif a.get('url') in events and a['type']=='source missing':
             events[a['url']]='missing'
     for u in sorted(targets):
         new=fetched[u]
-        records[u],events[u]=compare(original.get(u,{}),new,stamp)
-        records[u].update(engine.schedule(original.get(u,{}),new,stamp))
+        when=new.get('observedAt',stamp)
+        records[u],events[u]=compare(original.get(u,{}),new,when)
+        records[u].update(engine.schedule(original.get(u,{}),new,when))
         if events[u]=='unchanged' and previous['events'].get(u)=='changed':
             events[u]='changed'
             for k in ('added','removed'):
                 records[u][k]=original[u].get(k,[])
     monitor=engine.report(facilities,records,{},stamp,events)
-    monitor['refinement']={'initialAt':previous['at'],'refinedAt':stamp,'rechecked':sorted(targets-blocked),'directRetries':sorted(direct-blocked),'hostLimited':sorted(blocked),
+    monitor['refinement']={'initialAt':previous['at'],'refinedAt':stamp,'rechecked':sorted(actual_targets),'directRetries':sorted(direct & actual_targets),'hostLimited':sorted(blocked),'retainedFailureLogs':sorted(retained),'priorAttemptRun':recovery['run'] if recovery else None,
         'retainedObservations':len(urls-targets)}
     run=dict(at=stamp,read=sum(records[u]['result']=='ok' for u in primary),total=len(primary),
              events={u:events[u] for u in sorted(primary)},results={u:records[u]['result'] for u in sorted(primary)},
-             support=supporting_sources(records),diffs={u:{k:records[u][k] for k in ('added','removed')} for u in primary if events[u]=='changed'},
+             support=supporting_sources(records),diffs={u:{k:records[u].get(k,[]) for k in ('added','removed')} for u in primary if events[u]=='changed' and records[u]['result']=='ok'},
              monitorSummary=monitor['summary'],refinement=monitor['refinement'])
     output=dict(sources={u:records[u] for u in sorted(primary)},supplementarySources={u:records[u] for u in sorted(urls-primary)},
                 monitor=monitor,runs=[run]+data['runs'][1:52])
