@@ -274,7 +274,7 @@
     "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Verified"
   },
   {
     "facilityId": "qsi-fab-1-sovereign-semiconductor-manufacturing-facility",
@@ -286,7 +286,7 @@
     "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Verified"
   },
   {
     "facilityId": "halocell-perovskite-line-upgrade",
@@ -298,7 +298,7 @@
     "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "reviewStatus": "In review"
   },
   {
     "facilityId": "3d-nanofabrication-facility",
@@ -310,19 +310,19 @@
     "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Verified"
   },
   {
     "facilityId": "silex-quantum-silicon-production-plant",
     "name": "Silex · Quantum Silicon Production Plant",
     "city": "Sydney",
     "recordType": "Project",
-    "currentStage": "Build complete",
+    "currentStage": "Commissioning",
     "specificationCount": 0,
     "inventoryEntryCount": 0,
     "hubIds": [],
-    "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "sourceCount": 3,
+    "reviewStatus": "Verified"
   },
   {
     "facilityId": "nomad-atomics-sovereign-manufacturing-facility",
@@ -334,7 +334,7 @@
     "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "reviewStatus": "In review"
   },
   {
     "facilityId": "queensland-photon-detector-characterisation-facility",
@@ -582,7 +582,7 @@
     "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Verified"
   },
   {
     "facilityId": "sqc-silicon-quantum-chip-manufacturing",
@@ -642,7 +642,7 @@
     "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Partial"
   },
   {
     "facilityId": "schott-minifab-microfluidics",
@@ -824,7 +824,7 @@
     "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 1,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Verified"
   },
   {
     "facilityId": "kardinia-energy-printed-solar-pilot",
@@ -836,7 +836,7 @@
     "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Verified"
   },
   {
     "facilityId": "advanced-prototype-packaging-facility-appf",
@@ -848,7 +848,7 @@
     "inventoryEntryCount": 0,
     "hubIds": [],
     "sourceCount": 2,
-    "reviewStatus": "Pending"
+    "reviewStatus": "Verified"
   },
   {
     "facilityId": "hiaf-space-irradiation-beamline",

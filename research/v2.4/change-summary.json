@@ -1,14 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T07:20:11+00:00",
+  "generatedAt": "2026-12-19T07:45:46+00:00",
   "baselineCommit": "40cdcf6095fe16161a5443bf99471860ce0072ef",
-  "implementationStatus": "V2.3 baseline complete; P0 evidence batch in progress",
-  "dataClaimsAdded": 1,
-  "recordsResearched": 10,
+  "implementationStatus": "V2.3 baseline complete; P0 evidence and project review batches in progress",
+  "dataClaimsAdded": 2,
+  "recordsResearched": 21,
   "changes": [
     "Captured the current facilities, specifications, inventory, hub, location and source-audit counts.",
     "Created review registers for all facilities, projects and ANFF institutional hubs.",
     "Recorded an official-source P0 evidence batch for ten Queensland, Adelaide and Perth records.",
+    "Recorded a project-status evidence batch for all 11 projects.",
+    "Changed Silex from Build complete to Commissioning based on an official ASX announcement.",
+    "Recorded source-audit execution as Blocked because the local runner could not resolve official sources.",
     "Added one ECU laser specification from an official source and corrected the Curtin FIB record to preserve the model conflict rather than infer it."
   ]
 }

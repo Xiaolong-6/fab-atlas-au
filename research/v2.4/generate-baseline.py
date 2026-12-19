@@ -43,6 +43,12 @@ def main():
             f'{row["node"]}:{row["institutionalHub"]}': row
             for row in read_json(OUT / "hub-review.json")
         }
+    project_review = {}
+    if (OUT / "project-review.json").exists():
+        project_review = {
+            row["facilityId"]: row
+            for row in read_json(OUT / "project-review.json").get("projects", [])
+        }
     places_text = (ROOT / "locations.js").read_text(encoding="utf-8")
     places_json = places_text.partition("export const places=")[2]
     places_json = places_json.rstrip().removesuffix(";")
@@ -111,9 +117,13 @@ def main():
                 f'{hub["node"]}:{hub["host"]}' for hub in row.get("hubs", [])
             ],
             "sourceCount": len(row.get("sources", [])),
-            "reviewStatus": existing_facility_review.get(
-                row["id"], {}
-            ).get("reviewStatus", "Pending"),
+            "reviewStatus": (
+                project_review[row["id"]]["status"]
+                if row["id"] in project_review
+                else existing_facility_review.get(
+                    row["id"], {}
+                ).get("reviewStatus", "Pending")
+            ),
         }
         for row in facilities
     ]

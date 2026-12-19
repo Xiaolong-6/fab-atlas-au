@@ -1336,26 +1336,28 @@
     "name": "Silex · Quantum Silicon Production Plant",
     "host": "Silex Systems · Semiconductor materials",
     "type": "Commercial",
-    "stage": "Build complete",
-    "overview": "Upstream material supply for quantum chips. A silicon-28 production plant, distinct from Queensland’s QSi Fab 1. Silex reports construction complete. Routine production has not been confirmed.",
+    "stage": "Commissioning",
+    "overview": "Upstream material supply for quantum chips. A silicon-28 production plant, distinct from Queensland’s QSi Fab 1. Silex reports construction complete and hot commissioning underway. Routine production has not been confirmed.",
     "access": "Commercial partner project with SQC and UNSW. No public tool access confirmed.",
     "sources": [
       "https://www.silex.com.au/silex-technology/silex-zs-si-production-for-quantum-computing/",
-      "https://sqc.com/news/silex-and-sqc-accelerate-production-of-quantum-silicon"
+      "https://sqc.com/news/silex-and-sqc-accelerate-production-of-quantum-silicon",
+      "https://announcements.asx.com.au/asxpdf/20260629/pdf/0713j341mdv4h9.pdf"
     ],
     "planned": [
       "Quantum-grade silicon supply"
     ],
     "milestones": [
       "Construction complete · June 2026",
+      "Hot commissioning and initial silicon-enrichment tests · December 2026",
       "Sample production · Q1 2027 target"
     ],
-    "highlight": "Materials supply · Construction complete, first samples targeted for Q1 2027",
+    "highlight": "Materials supply · Hot commissioning; first samples targeted for Q1 2027",
     "fabrication": [],
     "optical": [],
     "electrical": [],
     "equipment": [],
-    "reviewed": "2026-12-18",
+    "reviewed": "2026-12-19",
     "category": "Materials supply",
     "brand": "SLX",
     "address": {

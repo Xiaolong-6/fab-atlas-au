@@ -2,6 +2,11 @@ import unittest
 from check import parse,compare
 
 class AuditTest(unittest.TestCase):
+    def test_chromium_container_launch_is_configured(self):
+        from pathlib import Path
+        source=Path('check.py').read_text()
+        self.assertIn("chromium_sandbox=False",source)
+        self.assertIn("'--no-sandbox'",source)
     def test_changes(self):
         sample='<main>'+'Optical instruments for research. '*8
         a=parse(sample+'Raman</main>')
@@ -111,6 +116,13 @@ class DirectoryTest(unittest.TestCase):
             for spec in by_id[facility_id].get('specs',[]):
                 if spec['reviewed']=='2026-12-19':
                     self.assertIn(spec['url'],by_id[facility_id]['sources'])
+        project_review=json.loads((root/'project-review.json').read_text())
+        self.assertEqual(len(project_review['projects']),11)
+        for project in project_review['projects']:
+            record=by_id[project['facilityId']]
+            self.assertEqual(record['stage'],project['stage'])
+            review=next(r for r in facilities if r['facilityId']==project['facilityId'])
+            self.assertEqual(review['reviewStatus'],project['status'])
 
     def test_ui_icon_and_node_filter(self):
         from pathlib import Path

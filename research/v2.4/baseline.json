@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T07:20:11+00:00",
+  "generatedAt": "2026-12-19T07:45:46+00:00",
   "branch": "v2.4-baseline-research",
   "baselineCommit": "40cdcf6095fe16161a5443bf99471860ce0072ef",
   "baselineCommitDate": "2026-12-19T08:49:34+02:00",
   "remoteMainCommit": "40cdcf6095fe16161a5443bf99471860ce0072ef",
   "remoteMainMatchesBaseline": true,
-  "latestFacilityReviewDate": "2026-12-18",
+  "latestFacilityReviewDate": "2026-12-19",
   "latestSpecificationReviewDate": "2026-12-19",
   "counts": {
     "records": 78,
@@ -14,7 +14,7 @@
     "projects": 11,
     "projectStages": {
       "Active project": 3,
-      "Build complete": 1,
+      "Commissioning": 1,
       "Funded upgrade": 1,
       "Planning": 3,
       "Under construction": 3
@@ -34,9 +34,9 @@
       "contact": 4,
       "site": 40
     },
-    "uniqueOfficialSourceUrls": 159,
+    "uniqueOfficialSourceUrls": 160,
     "sourceUrlsInAudit": 153,
-    "sourceUrlsNotInAudit": 6
+    "sourceUrlsNotInAudit": 7
   },
   "sourceAudit": {
     "latestRecordedRun": {

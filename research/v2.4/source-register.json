@@ -1051,6 +1051,15 @@
     "specifications": []
   },
   {
+    "url": "https://announcements.asx.com.au/asxpdf/20260629/pdf/0713j341mdv4h9.pdf",
+    "facilityIds": [
+      "silex-quantum-silicon-production-plant"
+    ],
+    "auditCoverage": "Not monitored",
+    "lastAudit": null,
+    "specifications": []
+  },
+  {
     "url": "https://arena.gov.au/projects/sundrive-technology-development/",
     "facilityIds": [
       "sundrive-solar-pilot-production-facility"
