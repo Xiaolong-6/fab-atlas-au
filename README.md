@@ -4,6 +4,10 @@ Find Australian semiconductor cleanrooms, micro/nanofabrication facilities, char
 
 **[Explore the directory](https://xiaolong-6.github.io/fab-atlas-au/)** · [User guide](https://xiaolong-6.github.io/fab-atlas-au/guide/) · [Equipment](https://xiaolong-6.github.io/fab-atlas-au/equipment/) · [Downloads](https://xiaolong-6.github.io/fab-atlas-au/?panel=data&tab=Downloads)
 
+## V2.5.2
+
+[Automated facility monitoring](https://xiaolong-6.github.io/fab-atlas-au/monitor/) · [Monitoring methodology](monitoring/README.md) · [Release dossier](research/v2.5.2/README.md). Every directory record has explicit source evidence rules. Current facility evidence, project evidence, documentary-only and unverified records are reported separately. Weekly checks track source failures, changes and review tasks without automatically modifying the census.
+
 ## V2.5.1
 
 [Source repair dossier](research/v2.5.1/README.md) · [Source verification page](https://xiaolong-6.github.io/fab-atlas-au/sources/). All 55 incomplete V2.5 checks were individually reviewed; nine original links were replaced or migrated. The release re-check read 170/223 primary URLs (53 incomplete), compared with 164/219 in V2.5. Automated results remain separate from indexed or manually retrieved evidence. The physical fab group tally is unchanged. Current source evidence is overlaid on the archived V2.5 census.
@@ -44,6 +48,7 @@ The national survey spans all six states and both mainland territories. It inclu
 | Dataset | Spreadsheet | Structured data |
 | --- | --- | --- |
 | Facilities and projects | [CSV](https://xiaolong-6.github.io/fab-atlas-au/facilities.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/facilities.json) |
+| V2.5.2 automated monitoring | [CSV](https://xiaolong-6.github.io/fab-atlas-au/monitor.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/monitor.json) |
 | V2.5.1 source verification | [CSV](https://xiaolong-6.github.io/fab-atlas-au/source-review.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/source-review.json) |
 | Fab census decisions and groups | [CSV](https://xiaolong-6.github.io/fab-atlas-au/census.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/census.json) |
 | Equipment and specifications | [CSV](https://xiaolong-6.github.io/fab-atlas-au/equipment.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/equipment.json) |

@@ -4,7 +4,7 @@
 
 ## Repository layout
 
-Keep the lightweight static site modules and build entry points at the repository root to preserve existing import paths and deployment. Use `docs/` for durable end-user/developer methodology and changelog, `research/<version>/` for dated decisions, coverage and checks, `assets/` for static assets, `.github/workflows/` for CI, and generated `public/` for build output only. The [research index](../research/README.md) explains the versioned structure. Do not commit generated site output, scratch files, or downloaded source archives.
+Keep the lightweight static site modules and build entry points at the repository root to preserve existing import paths and deployment. Use `docs/` for durable end-user/developer methodology and changelog, `research/<version>/` for dated decisions, coverage and checks, `assets/` for static assets, `.github/workflows/` for CI, `monitoring/` for the evidence contract registry, monitoring policy, report verification and rendering, and generated `public/` for build output only. The [research index](../research/README.md) explains the versioned structure. Do not commit generated site output, scratch files, or downloaded source archives.
 
 ## Architecture
 
@@ -19,7 +19,7 @@ The explorer and the generated pages consume the same curated records. The weekl
 | Change the UI or a shared URL | `index.html`, `atlas.css`, `app.js`, `state.js`, `ui.js` and `records.js` |
 | Change statistics, exports or correction links | `insights.js`, `exports.js` and `inventory.js` |
 | Change crawlable pages or documentation | `build.mjs`, `docs/guide.html` and `atlas.css` |
-| Change source monitoring | `check.py` and `test_check.py`. The explorer reads `audit.json` and optional dated evidence from `independent.json` in `data.js`. |
+| Change source monitoring | `check.py`, [monitoring/](../monitoring/README.md), `test_check.py` and `test_monitoring.py`. The explorer reads `audit.json` and optional dated evidence from `independent.json` in `data.js`. |
 | Inspect published data edits | `history.mjs` compares successive Git snapshots of `facilities.json` with permanent IDs. |
 | Update institution icons | `brands.json`, `refresh_marks.py`, `marks.json` and the exceptions in `records.js`; reuse existing brand keys across records. |
 | Repair incomplete citations | Versioned [source-review ledger](../research/v2.5.1/README.md), migrations and census overlay. Preserve original audit outcomes separately. |
@@ -72,7 +72,7 @@ The test uses 1366 px and 390 px viewports. It blocks third-party map tiles whil
 5. For a project, maintain `planned`, `highlight` and `milestones`. Keep `fabrication`, `optical`, `electrical` and `equipment` empty. Do not add operational parameters for planned instruments. On documented commissioning, update stage and access, move only confirmed capabilities into operational fields, and remove obsolete planning fields. The static renderer checks for `planned` when choosing its layout.
 6. Update `locations.js` only with supporting location evidence. Use the same ID as the record. Check the pin source, address and site qualifier separately. Omit an unsupported point. For a new city also update `loc` in `data.js`, `cityPoints` in `map.js` and any count-based checks.
 7. For V2.5 census changes, update the corresponding census decision, additions manifest when applicable, follow-up and batch evidence. Regenerate `python3 research/v2.5/summarise.py`. Keep past version files immutable.
-8. Run tests and inspect the generated full page, card, map, comparison and exports. Review the diff before committing. A legitimate change to node memberships or coverage may require updating an explicit survey invariant in the tests or About panel.
+8. Register independently reviewed evidence contracts for every added or changed facility ID in `monitoring/contracts.json`. Validate scope and anchors. Run tests and inspect the generated full page, card, map, comparison and exports. Review the diff before committing. A legitimate change to node memberships or coverage may require updating an explicit survey invariant in the tests or About panel.
 
 ### Example of a single specification
 
@@ -91,7 +91,7 @@ This example illustrates the existing Griffith reactor entry. Keep the equipment
 
 ## Candidate verification
 
-On `v2.5-national-fab-census`, [census-audit.yml](../.github/workflows/census-audit.yml) runs browser checks at 1440, 1366, 1120, 768, 390 and 360 px, builds the full static site, and verifies the generated summary matches Git. A push with `[audit]` also collects external sources and uploads a read-only candidate audit artifact; no Pages or production audit write. A completed workflow can contain incomplete source reads, so inspect the artifact and retain a compact pinned result under `research/v2.5/verification/`. This is separate from the production audit.
+On `v2.5.2-monitoring`, `v2.5-national-fab-census` or `v2.5.1-source-repair`, [census-audit.yml](../.github/workflows/census-audit.yml) runs browser checks at 1440, 1366, 1120, 768, 390 and 360 px, builds the full static site, and verifies the generated summary matches Git. A push with `[audit]` also collects external sources and uploads a read-only candidate audit artifact; no Pages or production audit write. A completed workflow can contain incomplete source reads, so inspect the artifact and retain a compact pinned result under `research/v2.5/verification/`. This is separate from the production audit.
 
 ## Source monitoring
 
@@ -100,26 +100,31 @@ The schedule in [audit.yml](../.github/workflows/audit.yml) is Sunday at **22:17
 | Event | Behaviour |
 | --- | --- |
 | Push to `main` | Tests, static build, browser checks, then Pages deployment. Ordinary pushes skip external source collection. |
-| Scheduled or manual run | Checks official sources, saves the report if changed, runs validation and builds the site. Browser smoke tests are push-only. |
+| Scheduled or manual run | Checks eligible official sources, verifies the report, builds the site and runs browser tests before saving and deployment. |
 | Push with `[audit]` in the head commit message | Includes external collection. |
-| Push with both `[audit]` and `[compare-runners]` | Collects on Ubuntu and rechecks previous failures on macOS. A valid second reading can resolve a failed primary reading. Inspect `runnerChecks`. |
+| Access restrictions | Do not retry an explicit denial via a different runner or client. Defer according to the retry policy; review independently registered evidence routes. |
 | Push with `[marks]` | Refreshes the institution icon file. Review the generated asset changes and fallback initials. |
 
-The checker deduplicates URLs from `sources`, groups by hostname and uses HTML retrieval, selected Chrome rendering and PDF text extraction. Standalone address and map links are outside this list unless explicitly included. A separate supporting document can provide context while the primary source remains unreadable.
+The checker deduplicates URLs from `sources`, groups by hostname and uses HTML retrieval, selected Chrome rendering and PDF text extraction. The contract registry and legacy supporting URLs are also monitored, separately from primary counts. Standalone address and map links are outside this list unless explicitly included. A separate supporting document can provide context while the primary source remains unreadable.
 
-For a local network audit use a disposable checkout, Chrome, curl and `pdftotext` from Poppler. This command can update the checkout’s `audit.json`.
+For a local network audit use a disposable checkout, Chrome, curl, Poppler (`pdftotext`, `pdftoppm`) and Tesseract. This command can update the checkout’s `audit.json`.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install playwright==1.56.0
 .venv/bin/python check.py
+python3 -B -m monitoring.verify
 git diff --stat -- audit.json
 ```
+
+See [the monitoring method](../monitoring/README.md) for anchors, independent evidence scope, backoff, OCR limits, output schema and review workflow.
 
 ### Interpret the report
 
 | Audit event | Next action |
 | --- | --- |
+| `deferred` | No fresh attempt; respect next eligible date. Not counted as readable. |
+| `extractor changed` | Extraction method changed; establish a new comparison baseline. |
 | `baseline` | First successful reading. Check whether it corresponds to the intended source. |
 | `unchanged` | The content fingerprint matched. The manual review date stays unchanged. |
 | `changed` | Inspect the live page and any tracked terms added or removed. Navigation and formatting can affect the digest. Review each linked facility before updating facts. |
@@ -136,7 +141,7 @@ The [Actions workflow](https://github.com/Xiaolong-6/fab-atlas-au/actions/workfl
 - **Missing content or module** — Check the browser import path, workflow copy list and static build. Regenerate from a fresh output directory.
 - **Missing history** — Use a Git checkout with full history. GitHub Actions uses `fetch-depth: 0`. Changes appear after the dataset edit is committed.
 - **Broken shared links** — Restore the original ID, verify the pin key, rebuild, and check the direct profile and query URL.
-- **Failed build or browser test** — Inspect the failing step and reproduce it locally. A failed audit job skips deployment. A generated audit commit can precede a later build failure, so compare the deployed SHA with the branch head.
+- **Failed build or browser test** — Inspect the failing step and reproduce it locally. A failed audit job skips deployment. Build and browser validation precede the generated audit commit; deployment failure can still leave the branch ahead of the published site, so compare the deployed SHA with the branch head.
 - **Incorrect published change** — Review the offending diff, then revert the specific commit on a branch with `git revert <commit-sha>`. Review tests and merge the correction into `main`. Keep subsequent unrelated changes and verify the new deployment.
 - **Hosting path changes** — Update the canonical base in `build.mjs`, the correction URLs in `exports.js`, links in the guide, documentation and any hard-coded repository references. GitHub Pages serves this project beneath `/fab-atlas-au/`.
 

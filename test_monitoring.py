@@ -24,6 +24,17 @@ class MonitorTests(TestCase):
             with patch('check.fetch',return_value={'result':result}) as fetch, patch('check.render_group') as render, patch('check.transport_retry') as retry:
                 self.assertEqual(audit(['https://example.org/page'])['https://example.org/page']['result'],result)
                 fetch.assert_called_once(); render.assert_not_called(); retry.assert_not_called()
+    def test_rate_limit_stops_host_queue(self):
+        with patch('check.fetch',return_value={'result':'HTTP 429','http':429,'retryAfter':'3600'}) as fetch:
+            result=audit(['https://example.org/a','https://example.org/b'])
+        fetch.assert_called_once()
+        self.assertEqual(result['https://example.org/b']['result'],'host rate limited')
+    def test_browser_rate_limit_suppresses_transport_retry(self):
+        urls=['https://anff.org.au/a','https://anff.org.au/b']
+        with patch('check.render_group',return_value=iter([(urls[0],{'result':'ERR_HTTP2_PROTOCOL_ERROR'}),(urls[1],{'result':'HTTP 429','http':429})])),patch('check.transport_retry') as retry:
+            result=audit(urls)
+        self.assertEqual(result[urls[0]]['result'],'ERR_HTTP2_PROTOCOL_ERROR')
+        retry.assert_not_called()
     def test_backoff_and_deferred(self):
         stamp='2026-12-19T14:00:00+00:00'
         old={'result':'ok','read':'2026-12-12','digest':'abc'}
@@ -35,6 +46,8 @@ class MonitorTests(TestCase):
         rec,event=compare(existing,{'result':'deferred'},stamp)
         self.assertEqual(event,'deferred'); self.assertEqual(rec['read'],old['read'])
         self.assertEqual(engine.schedule(existing,{'result':'deferred'},stamp),schedule)
+        deferred_success={'result':'deferred','digest':'abc','terms':[],'lastFailure':None}
+        self.assertEqual(compare(deferred_success,{'result':'ok','digest':'abc','terms':[]},stamp)[1],'unchanged')
     def test_legacy_shared_support_independent(self):
         shared='https://example.org/shared'
         support={'a':(shared,'A',['alpha']),'b':(shared,'B',['beta'])}
@@ -45,10 +58,24 @@ class MonitorTests(TestCase):
         self.assertEqual(r['b']['status'],'content unconfirmed')
     def test_coverage_never_counts_stale_data(self):
         f=json.loads(Path('facilities.json').read_text())
-        readings={c['url']:{'result':'deferred','contractMatches':[c['id']],'read':'2026-12-12'} for c in engine.registry()}
+        readings={c['url']:{'result':'deferred','contractMatches':[c['id']],'read':'2026-12-12T00:00:00+00:00','lastFailure':'HTTP 403'} for c in engine.registry()}
         readings.update({u:readings.get(u,{'result':'deferred'}) for r in f for u in r['sources']})
-        report=engine.report(f,readings,{},'2026-12-19',{u:'deferred' for u in readings})
+        report=engine.report(f,readings,{},'2026-12-19T00:00:00+00:00',{u:'deferred' for u in readings})
         self.assertEqual(report['summary']['coverage'],{'unverified':89})
+    def test_systemic_outage_guard(self):
+        urls={str(n) for n in range(50)}
+        prior={u:{'result':'ok'} for u in urls}
+        results={u:{'result':'TimeoutError'} for u in urls}
+        self.assertFalse(engine.collection_healthy(urls,urls,results,prior))
+        self.assertTrue(engine.collection_healthy(urls,{'1'},results,prior))
+        results.update({str(n):{'result':'ok'} for n in range(26)})
+        self.assertTrue(engine.collection_healthy(urls,urls,results,prior))
+    def test_review_queue_persists_content_changes(self):
+        a={'type':'source changed','severity':'review','url':'https://example.org/a'}
+        queue=engine.review_queue([a],{}, {a['url']:{'digest':'x'}}, '1')
+        self.assertEqual(len(queue),1)
+        next_queue=engine.review_queue([],{'reviewQueue':queue},{},'2')
+        self.assertEqual(next_queue,queue)
     def test_pdf_page_ocr(self):
         import subprocess
         from check import parse_pdf

@@ -3,7 +3,7 @@ import shutil, subprocess, tempfile
 import concurrent.futures, datetime, hashlib, json, os, re, time
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
 from urllib.error import HTTPError
 from urllib.parse import urlsplit, urldefrag
 from monitoring import engine
@@ -72,6 +72,8 @@ QLD = {
 }
 
 def validate(url,html):
+    if len(html)>5000000:
+        return {'result':'oversize HTML'}
     result=parse(html)
     if result['result']!='ok':
         return result
@@ -97,7 +99,7 @@ def evidence(url, body):
     support_matches=[]
     for original,(link,label,signal) in {**SUPPORT,**RELATED}.items():
         if link==url and signal:
-            required=signal if isinstance(signal,list) else [signal]
+            required=signal if isinstance(signal,list) else [signal] if urlsplit(url).path.endswith('.pdf') else [signal,'csiro' if 'arena.gov.au' in url else 'microscopy']
             if engine.matches(body,[[t] for t in required]):
                 support_matches.append(original)
     return dict(contractMatches=engine.observe(url, body),supportMatches=support_matches)
@@ -128,7 +130,15 @@ def render_group(urls):
         browser=pw.chromium.launch(channel='chrome',headless=True,chromium_sandbox=True)
         try:
             ctx=browser.new_context(accept_downloads=False)
+            rate_limit=None
+            deadline=time.monotonic()+540
             for url in urls:
+                if time.monotonic()>=deadline:
+                    yield url, {'result':'host time budget'}
+                    continue
+                if rate_limit is not None:
+                    yield url, {'result':'host rate limited','retryAfter':rate_limit,'http':429}
+                    continue
                 page=ctx.new_page()
                 result={'result':'render timeout'}
                 try:
@@ -137,7 +147,7 @@ def render_group(urls):
                     if status and status>=400:
                         result={'result':f'HTTP {status}','http':status,'retryAfter':response.headers.get('retry-after')}
                     else:
-                        end=time.monotonic()+(28 if urlsplit(url).hostname in ("anff.org.au","anff-qld.org.au") else 15)
+                        end=min(deadline,time.monotonic()+(28 if urlsplit(url).hostname=='anff-qld.org.au' else 12 if urlsplit(url).hostname=='anff.org.au' else 15))
                         stable=None
                         while time.monotonic()<end:
                             page.wait_for_timeout(1000)
@@ -169,6 +179,8 @@ def render_group(urls):
                     result={**render_page(url),'http':200}
                 print('Browser',url,result['result'],flush=True)
                 yield url,result
+                if result.get('http')==429:
+                    rate_limit=result.get('retryAfter') or ''
                 time.sleep(2 if urlsplit(url).hostname=='anff-qld.org.au' else 1)
         finally:
             browser.close()
@@ -227,10 +239,11 @@ def transport_retry(url,previous):
     try:
         with tempfile.TemporaryDirectory() as work:
             dest=Path(work)/'response'
+            head=Path(work)/'headers'
             cmd=['curl','-q','--http1.1','--proto','=https','--silent','--show-error',
                  '--connect-timeout','12','--max-time','35','--max-filesize',str(limit),
                  '--compressed','--user-agent','FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)',
-                 '--output',str(dest),'--write-out','%{http_code} %{content_type}',url]
+                 '--dump-header',str(head),'--output',str(dest),'--write-out','%{http_code} %{content_type}',url]
             p=subprocess.run(cmd,capture_output=True,timeout=40)
             if p.returncode:
                 return {**previous,'retry':'curl '+str(p.returncode)}
@@ -238,7 +251,8 @@ def transport_retry(url,previous):
             if not code.isdigit():
                 return previous
             if code!='200':
-                return {'result':'HTTP '+code,'http':int(code)}
+                retry=re.search(r'^Retry-After:\s*(.+)$',head.read_text(errors='replace'),re.I|re.M) if head.exists() else None
+                return {'result':'HTTP '+code,'http':int(code),'retryAfter':retry[1].strip() if retry else None}
             if dest.stat().st_size>limit:
                 return {'result':'oversize'}
             data=dest.read_bytes()
@@ -252,11 +266,19 @@ def transport_retry(url,previous):
     except Exception as exc:
         return {**previous,'retry':type(exc).__name__}
 
+
+class PublicRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        old,new=urlsplit(req.full_url),urlsplit(newurl)
+        if new.scheme!='https' or new.hostname is None or new.hostname.removeprefix('www.')!=old.hostname.removeprefix('www.') or new.username or new.password:
+            raise HTTPError(req.full_url,code,'Unverified redirect',headers,fp)
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+
 def fetch(url):
     try:
         req = Request(url,headers={'User-Agent':'FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'})
         pdf=urlsplit(url).path.lower().endswith(('.pdf','/download'))
-        with urlopen(req, timeout=50 if pdf else 24) as res:
+        with build_opener(PublicRedirect()).open(req, timeout=50 if pdf else 24) as res:
             final=res.geturl()
             if urlsplit(final).scheme!='https' or urlsplit(final).hostname.removeprefix('www.')!=urlsplit(url).hostname.removeprefix('www.'):
                 return {'result':'other host','http':res.status,'finalUrl':final}
@@ -272,6 +294,8 @@ def fetch(url):
             result=validate(url,raw.decode(res.headers.get_content_charset() or 'utf8','replace'))
             return {**result,'http':res.status,'finalUrl':final}
     except HTTPError as err:
+        if err.code in (301,302,303,307,308):
+            return {'result':'redirect unverified','http':err.code,'finalUrl':err.headers.get('Location') if err.headers else None}
         return {'result':'HTTP '+str(err.code),'http':err.code,'retryAfter':err.headers.get('Retry-After') if err.headers else None}
     except Exception as err:
         return {'result':type(err).__name__}
@@ -279,7 +303,15 @@ def fetch(url):
 def audit(group):
     output={}
     browser_urls=[]
+    rate_limit=None
+    deadline=time.monotonic()+540
     for url in group:
+        if time.monotonic()>=deadline:
+            output[url]={'result':'host time budget'}
+            continue
+        if rate_limit is not None:
+            output[url]={'result':'host rate limited','http':429,'retryAfter':rate_limit}
+            continue
         if urlsplit(url).hostname in ('anff.org.au','anff-qld.org.au','silanna.com','amio.net.au','dtb.solutions','www.industry.gov.au','www.nzea.gov.au') and not urlsplit(url).path.endswith('.pdf'):
             browser_urls.append(url)
             continue
@@ -291,18 +323,25 @@ def audit(group):
             result=transport_retry(url,result)
         print(url,result['result'],flush=True)
         output[url]=result
+        if result.get('http')==429:
+            rate_limit=result.get('retryAfter') or ''
         if not engine.denied(result) and not urlsplit(url).path.lower().endswith(('.pdf','/download')) and result['result'] in ('unreadable','expected content absent','instrument rows absent'):
             browser_urls.append(url)
+    if browser_urls and rate_limit is not None:
+        for url in browser_urls:
+            output[url]={'result':'host rate limited','http':429,'retryAfter':rate_limit}
+        browser_urls=[]
     if browser_urls:
         try:
             for link,doc in render_group(browser_urls):
                 output[link]=doc
         except Exception as error:
             print('Browser unavailable:',str(error)[:350],flush=True)
+        limit=next((r for r in output.values() if r.get('http')==429),None)
         for url in browser_urls:
             if url not in output:
-                output[url]=fetch(url)
-            elif engine.transient(output[url]):
+                output[url]={'result':'host rate limited','http':429,'retryAfter':limit.get('retryAfter')} if limit else fetch(url)
+            elif not limit and engine.transient(output[url]):
                 time.sleep(2)
                 output[url]=transport_retry(url,output[url])
     return output
@@ -315,8 +354,9 @@ def compare(old,new,stamp):
     if new['result']!='ok':
         return record,'missing' if new.get('http') in (404,410) else 'unconfirmed'
     changed=old.get('digest')!=new['digest']
-    status='baseline' if not old.get('digest') else 'changed' if changed else 'restored' if old.get('result')!='ok' else 'unchanged'
-    if status=='changed' and new.get('method','html')!=old.get('method','pdf-text' if urlsplit(old.get('finalUrl','')).path.endswith('.pdf') else 'html') and new.get('method') in ('pdf-page','pdf-ocr-page','pdf-ocr-first-3'):
+    was_healthy=old.get('result')=='ok' or (old.get('result')=='deferred' and not old.get('lastFailure'))
+    status='baseline' if not old.get('digest') else 'changed' if changed else 'restored' if not was_healthy else 'unchanged'
+    if status=='changed' and new.get('method','html')!=old.get('method','pdf-text' if urlsplit(old.get('finalUrl') or '').path.endswith('.pdf') else 'html') and new.get('method') in ('pdf-page','pdf-ocr-page','pdf-ocr-first-3'):
         status='extractor changed'
     if status=='changed':
         record.update(added=sorted(set(new['terms'])-set(old['terms'])),
@@ -561,6 +601,9 @@ def supporting_sources(results):
             continue
         item=results.get(link,{})
         valid=item.get('result')=='ok' and (not signals or url in item.get('supportMatches',[]))
+        if valid and isinstance(signals,str):
+            fac_ids={r['id'] for r in json.loads(Path('facilities.json').read_text()) if url in r['sources']}
+            valid=any(c['id'] in item.get('contractMatches',[]) and c['facilityId'] in fac_ids for c in engine.by_url().get(link,[]))
         if item:
             docs[url]=dict(url=link,label=label,status='readable' if valid else 'content unconfirmed' if item.get('result')=='ok' else item.get('result','unconfirmed'),digest=item.get('digest') if valid else None)
     return docs
@@ -580,7 +623,7 @@ def collect(only=None):
         groups.setdefault(parsed.hostname,set()).add(url)
     results={}
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
-        for batch in pool.map(audit,[sorted(group) for group in sorted(groups.values(),key=len,reverse=True)]):
+        for batch in pool.map(audit,[sorted(group,key=lambda u:(u not in engine.by_url(),u)) for group in sorted(groups.values(),key=len,reverse=True)]):
             results.update(batch)
     assert set(results)==urls, 'Incomplete collection'
     return results
@@ -623,8 +666,8 @@ def main():
         print(status,new['result'],url,flush=True)
     total=len(primary)
     read=sum(results[u]['result']=='ok' for u in primary)
-    if due and not any(r['result']=='ok' for r in results.values()):
-        raise RuntimeError('No readable sources. Keeping previous audit.')
+    if not engine.collection_healthy(primary,due,results,last):
+        raise RuntimeError('Systemic source-reader failure; keeping previous audit. Review workflow logs.')
     # Do not publish a spurious all-deferred audit; normal recurring checks have 7-day cadence.
     if not due:
         print('No sources due; keeping previous audit.')

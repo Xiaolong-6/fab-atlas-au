@@ -1,0 +1,45 @@
+# Automated facility monitoring
+
+## Purpose and scope
+
+The monitor covers every permanent record ID, not just URLs. This is a risk-based evidence check, **not** a remote determination of cleanroom operations. V2.5.2 does not change the curated national fab census, deduplication decisions, facility stages, equipment inventory or logos.
+
+| File | Role |
+|---|---|
+| `contracts.json` | Explicit facility-source evidence rules. Each URL and scope has groups of required terms. |
+| `engine.py` | Normalised anchor matching, retry policy, facility aggregation, alert queue. |
+| `dispositions.json` | Explicit human closure ledger keyed by review alert ID (with review date, evidence and reason). |
+| `verify.py` | Report consistency and release gate. |
+| `page.mjs` | Static dashboard and downloadable reports. |
+| `../check.py` | Host-grouped HTTPS fetch, public Chrome rendering, PDF extraction, history. |
+| `../test_monitoring.py` | Regression tests for independent contracts, access policy, PDF fallback and coverage. |
+| `../audit.json` | Latest evidence report, source states and bounded 52-run primary history. |
+
+## Contracts
+
+A contract has a permanent `id`, `facilityId`, exact HTTPS `url`, `scope`, and `anchors`. Every group in `anchors` must match, with alternatives within a group. Matching is case-insensitive, token-boundary aware and punctuation-normalised. Public HTML is stripped of script/style/navigation/footer/header, then interpreted as text; PDF sections are extracted locally. The same shared URL can support multiple facilities only when **each** distinct contract matches. A readable page alone cannot establish facility evidence. A failed or deferred read never counts as a current match, even if a previous digest exists.
+
+Scopes:
+
+- `facility`: the specific facility or a named capability is documented on an operator/institution/partner page. This is evidence availability, not operating status, access or independent physical fab identity.
+- `project`: specific funding, planning, construction or commissioning documentation. No stage progression is inferred.
+- `documentary`: dated announcements, historical publications or narrow supporting records, including accreditation. These cannot establish present operating status.
+
+The 44 provisional physical fab groups also receive a separate coverage count, using only the already-counted representative ID from the census; related rows cannot inflate this metric. A facility summary ranks fresh matched facility/project evidence above documentary-only evidence. If nothing matches, it is unverified this run. Anchor absence can reflect a redesign, changed terminology, partial extraction or real change; manual verification is required. Review the report before editing technical records.
+
+## Weekly execution
+
+The production workflow runs Sunday 22:17 UTC, or manually. HTTP, Chrome and PDF readers are bounded and grouped by host; evidence-contract endpoints are prioritised, and each host queue has a nine-minute budget (remaining checks explicitly skipped, not counted as readable). independently registered supplementary sources do not change the primary URL denominator. On temporary network failures an HTTP/1.1 retry is permitted. Explicit 401/403/429/451 or challenge pages are not reattempted in the same cycle; no proxy, login, CAPTCHA handling or alternate runner is used to get around access restrictions. Unsuccessful checks retain last successful digest/date for reference, but not fresh coverage. Success next eligible after six days; temporary/other failures after 7/14/28 days; blocked after 14/28/56 days. HTTP 429 Retry-After can extend that period. Deferred URLs remain in reports and the facility registry. If any host returns 429 the remainder of that host queue is skipped. A separate rolling eight-day metric counts recent successful matches not yet due and excludes any subsequent failure. It is not a fresh run metric. A systemic outage guard fails the workflow rather than replacing the last validated report when a large set of previously readable primary sources collapses by more than half, or no source is readable in a large run. A scheduled run is a scan of all records, not a promise to contact every source every week.
+
+PDF text extraction is bounded to 64 MB. Explicit #page fragments use the designated page. OCR uses the selected page or at most the first three pages, 150 dpi; the extraction method is visible. OCR text is not a full-document verification. Changes in extraction method may invalidate fingerprint comparability and are flagged as extraction changes. No body text, cookies or credentials are persisted. Source hashes are for change detection, not a semantic certification.
+
+## Maintenance and review
+
+- Add or update at least one independently supportable contract per permanent facility ID when changing the directory. Prefer current official facility and service pages, then public partner, grant or accreditation documents. Label dated documents honestly. Do not use company home/contact pages to confirm factory operations.
+- To repair a missing or blocked endpoint, verify an official replacement and add its own rule. Do not change the authoritative source list simply to improve a metric.
+- Inspect unverified records, evidence-anchor mismatches, changes, repeated failures and redirects in `monitor-alerts.json`. Content and source-change alerts persist in the review queue even after later unchanged checks. Close by adding the alert ID to `dispositions.json` with review date, evidence URL and rationale. Current coverage gaps and documentary-only reminders are recalculated each run. An alert is a review task, not a proposed automatic amendment. Source text and equipment keyword differences may be unrelated to operations. Previously unlisted or private sites are outside the monitor.
+- No model API, token budget or secrets are required for scheduled checks. Manual research is still needed for new sources and meaningful data amendments.
+
+Public outputs: `monitor/`, `monitor.json`, `monitor.csv` (one row per evidence contract), `monitor-alerts.json`. The output is generated, not committed. `audit.json` is the canonical snapshot: `sources` primary records, `supplementarySources` separately registered alternate endpoints, `monitor` current facility status and review queue, `runs` historical primary status and monitor summaries.
+
+Run `python3 -B -m unittest`, `python3 -B -m monitoring.verify`, `node --test explorer.test.mjs`, `node build.mjs`. Real-network candidate checks are non-publishing; production validates and builds before writing/deploying the snapshot.

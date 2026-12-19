@@ -7,6 +7,8 @@ import {buildIndex} from './search.js'
 import {buildMonitor} from './monitoring/page.mjs'
 const base='https://xiaolong-6.github.io/fab-atlas-au/'
 const records=JSON.parse(readFileSync('facilities.json'))
+const rawAudit=JSON.parse(readFileSync('audit.json'))
+const monitorByFacility=new Map((rawAudit.monitor?.facilities||[]).map(r=>[r.facilityId,r]))
 const html=readFileSync('index.html','utf8')
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const slug=v=>v.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
@@ -44,6 +46,8 @@ const tags=items=>'<div class="tags">'+items.map(t=>'<span>'+esc(t)+'</span>').j
 const {options,indexed}=buildIndex(records)
 for(const {d,keys} of indexed){
   const p=places[d.id],addr=d.address
+  const monitor=monitorByFacility.get(d.id)
+  const monitoring=monitor?'Latest check: '+esc(rawAudit.monitor.at)+'<br><strong>'+esc({facility:'Facility-specific evidence',project:'Project-specific evidence',documentary:'Documentary only',unverified:'Unverified this run'}[monitor.status])+'</strong><br>'+link('../../monitor/#'+d.id,'View source evidence and check status →'):link('../../monitor/','Automated monitoring →')
   const address=addr?.address?esc(addr.address)+'<br><small>'+esc(addr.level)+'</small>'+link(addr.url,'Address source ↗')+(addr.support?link(addr.support,'Context ↗'):''):'Site address unconfirmed'
   const pin=p?'<small>'+esc(p.level)+'</small>'+link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.query||p.coords.join(',')),'Google Maps ↗')+link(p.source,'Pin source ↗'):''
   const fab=[...keys].filter(k=>options.get(k).field==='fabrication').map(k=>link('../../techniques/'+slug(k.slice(12))+'/',options.get(k).label)).join('')
@@ -55,7 +59,7 @@ for(const {d,keys} of indexed){
     <div class="facts">${block('Overview',esc(d.overview||d.highlight))}${block('Location',address+pin)}
     ${d.planned?block('Planned scope',tags(d.planned))+block('Milestones',d.milestones.map(esc).join('<br>')):block('Fabrication',fab)+['Optical characterisation','Electrical characterisation','Other equipment'].map((t,i)=>{const a=[d.optical,d.electrical,d.equipment][i];return block(t,a.length?tags(a):'')}).join('')}
     ${block('External access',tags(d.accessModes)+'<p>'+esc(d.access||'Unknown')+'</p>')}
-    ${block('Technical specifications',specHTML(d,esc))}${block('Official sources','<small>Record reviewed '+esc(d.reviewed)+'</small>'+d.sources.map((u,i)=>link(u,(i+1)+' · '+new URL(u).hostname+' ↗')).join(''))}</div>
+    ${block('Technical specifications',specHTML(d,esc))}${block('Automated source monitoring',monitoring)}${block('Official sources','<small>Record reviewed '+esc(d.reviewed)+'</small>'+d.sources.map((u,i)=>link(u,(i+1)+' · '+new URL(u).hostname+' ↗')).join(''))}</div>
     <p class="hint">Unknown means the available documentation did not confirm this capability. Confirm availability and visitor access with the operator.</p>`)
 }
 function collection(path,title,items,query){
@@ -114,7 +118,6 @@ page('census/','Australian fab census','Documentary census of Australian fabrica
   '<h2>Documented groups by city</h2><div class="tags">'+Object.entries(censusSummary.byCity).map(([city,n])=>'<span>'+esc(city)+' · '+n+'</span>').join('')+'</div>'+
   [...censusGroups].sort(([a],[b])=>a.localeCompare(b)).map(([label,rows])=>'<details class="box directoryItem" '+(rows[0].countsTowardDocumentedFab?'open':'')+'><summary><b>'+esc(label)+'</b> · '+rows.length+'</summary>'+rows.map(r=>'<div class="directoryItem"><a href="../facilities/'+esc(r.facilityId)+'/">'+esc(r.name)+'</a><small>'+esc(r.city)+'</small><p>'+esc(r.rationale)+'</p><div class="actions">'+(r.countGroup&&r.countGroup!==r.facilityId?link('../facilities/'+r.countGroup+'/','Related facility group'):'')+r.evidenceUrls.map((u,i)=>link(u,'Source '+(i+1)+' ↗')).join('')+'</div></div>').join('')+'</details>').join('')
 )
-const rawAudit=JSON.parse(readFileSync('audit.json'))
 const latestAudit=rawAudit.runs[0]
 buildMonitor({monitor:rawAudit.monitor,write,page,esc,link,csv})
 const sourceById=new Map(records.map(d=>[d.id,d]))

@@ -54,6 +54,16 @@ const records=require('./facilities.json')
  await inventory.locator('details.directoryItem').first().locator('summary').click()
  assert.match(await inventory.locator('details.directoryItem').first().textContent(),/Lindfield/)
  assert(await inventory.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ await inventory.click('a[href="../monitor/"]')
+ assert.match(await inventory.textContent('h1'),/Automated facility monitoring|Automated monitoring/)
+ const monitor=require('./audit.json').monitor
+ if(monitor){
+   assert.equal(Number(await inventory.locator('.totals b').first().textContent()),89)
+   assert.equal(await inventory.locator('details.directoryItem').count(),90)
+   assert(await inventory.locator('a[href="../monitor.csv"]').isVisible())
+   assert(await inventory.locator('a[href="../monitor-alerts.json"]').isVisible())
+   assert(await inventory.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ }
  await inventory.close()
  console.log(width,'static directory, profiles, technique pages passed')
  const p=await br.newPage({viewport:{width,height:855}})

@@ -2,6 +2,15 @@
 
 Released versions and candidate checkpoints. Counts describe directory rows unless explicitly qualified as fab groups.
 
+## V2.5.2 — 19 December 2026
+
+- Independent, facility-specific evidence contracts for all 89 records; separate project, documentary and unverified coverage.
+- Respectful bounded retry policy, PDF OCR, supplementary checks and generated review queue.
+- New monitoring page/CSV/JSON and consistency gate; candidate and production checks before publishing.
+- No changes to the 44 provisional fab groups, existing facility IDs, curated specifications or logos.
+
+See [release verification](../research/v2.5.2/README.md).
+
 ## V2.5.1 — 19 December 2026
 
 Developed on `v2.5.1-source-repair`. [Source repair dossier](../research/v2.5.1/README.md) preserves the 55 original failures and all dispositions; nine links are migrated/replaced. Adds a public source verification page and downloadable evidence, while keeping independent review separate from the automated monitoring results.

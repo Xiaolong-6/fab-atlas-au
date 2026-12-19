@@ -620,10 +620,13 @@
       "scope": "project",
       "anchors": [
         [
-          "halocell"
+          "halocell energy"
         ],
         [
-          "perovskite"
+          "scaling next generation indoor perovskite photovoltaics"
+        ],
+        [
+          "wagga wagga"
         ]
       ]
     },
@@ -1202,14 +1205,13 @@
       "scope": "documentary",
       "anchors": [
         [
-          "finisar"
+          "finisar australia"
         ],
         [
-          "wavelength"
+          "rosebery"
         ],
         [
-          "alexandria",
-          "sydney"
+          "manufacture of photonic modules"
         ]
       ]
     },
@@ -1963,7 +1965,7 @@
       "id": "centre-for-atomaterials-and-nanomanufacturing:1",
       "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
       "url": "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing",
-      "scope": "facility",
+      "scope": "documentary",
       "anchors": [
         [
           "centre for atomaterials and nanomanufacturing"
@@ -2050,6 +2052,10 @@
       "anchors": [
         [
           "modular photonics"
+        ],
+        [
+          "commercialises 3d photonic waveguide devices",
+          "commercializes 3d photonic waveguide devices"
         ]
       ]
     },
@@ -2109,23 +2115,6 @@
       "anchors": [
         [
           "microfabrication lab"
-        ],
-        [
-          "monash"
-        ]
-      ]
-    },
-    {
-      "id": "monash-applied-microfluidics-bioengineering-lab:3",
-      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
-      "url": "https://www.amblab.com/",
-      "scope": "documentary",
-      "anchors": [
-        [
-          "applied microfluidics"
-        ],
-        [
-          "bioengineering"
         ],
         [
           "monash"
@@ -2300,6 +2289,287 @@
         [
           "labs",
           "laboratories"
+        ]
+      ]
+    },
+    {
+      "id": "kardinia-energy-printed-solar-pilot:4",
+      "facilityId": "kardinia-energy-printed-solar-pilot",
+      "url": "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
+      "scope": "project",
+      "anchors": [
+        [
+          "kardinia energy"
+        ],
+        [
+          "scaling australian made printed solar for renewable energy growth"
+        ],
+        [
+          "pilot scale manufacturing"
+        ]
+      ]
+    },
+    {
+      "id": "printed-photovoltaics-facility:3",
+      "facilityId": "printed-photovoltaics-facility",
+      "url": "https://www.minister.industry.gov.au/ministers/husic/media-releases/world-leading-solar-cell-printing-facility-unveiled",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "csiro printed photovoltaics facility"
+        ],
+        [
+          "clayton"
+        ],
+        [
+          "roll to roll printing"
+        ]
+      ]
+    },
+    {
+      "id": "monash-applied-microfluidics-bioengineering-lab:4",
+      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+      "url": "https://www.amblab.com/contact",
+      "scope": "facility",
+      "anchors": [
+        [
+          "microfabrication lab"
+        ],
+        [
+          "monash university"
+        ],
+        [
+          "new horizons"
+        ]
+      ]
+    },
+    {
+      "id": "anff-south-australia-mawson-lakes:3",
+      "facilityId": "anff-south-australia-mawson-lakes",
+      "url": "https://www.anff-sa.com/location",
+      "scope": "facility",
+      "anchors": [
+        [
+          "mawson lakes campus"
+        ],
+        [
+          "device fabrication facilities"
+        ],
+        [
+          "cleanroom",
+          "clean room"
+        ]
+      ]
+    },
+    {
+      "id": "flinders-university-cleanroom:3",
+      "facilityId": "flinders-university-cleanroom",
+      "url": "https://www.anff-sa.com/location",
+      "scope": "facility",
+      "anchors": [
+        [
+          "flinders university"
+        ],
+        [
+          "dagard class 1 000 cleanroom",
+          "dagard class 1000 cleanroom"
+        ],
+        [
+          "tonsley"
+        ]
+      ]
+    },
+    {
+      "id": "qsi-fab-1-sovereign-semiconductor-manufacturing-facility:3",
+      "facilityId": "qsi-fab-1-sovereign-semiconductor-manufacturing-facility",
+      "url": "https://www.qld-semi.com/documents/QSI-Investment-Prospectus.pdf#page=5",
+      "scope": "project",
+      "anchors": [
+        [
+          "queensland semiconductor initiative"
+        ],
+        [
+          "fab 1 capital raise active"
+        ]
+      ]
+    },
+    {
+      "id": "quantum-cryo-lab:2",
+      "facilityId": "quantum-cryo-lab",
+      "url": "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
+      "scope": "facility",
+      "anchors": [
+        [
+          "quantum cryo lab"
+        ],
+        [
+          "unisq springfield",
+          "springfield"
+        ],
+        [
+          "cryogenic electronics measurement"
+        ]
+      ]
+    },
+    {
+      "id": "queensland-photon-detector-characterisation-facility:2",
+      "facilityId": "queensland-photon-detector-characterisation-facility",
+      "url": "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
+      "scope": "facility",
+      "anchors": [
+        [
+          "queensland photon detector characterisation facility"
+        ],
+        [
+          "photon detection",
+          "photon detector"
+        ]
+      ]
+    },
+    {
+      "id": "queensland-advanced-photonics-packaging-centre:4",
+      "facilityId": "queensland-advanced-photonics-packaging-centre",
+      "url": "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
+      "scope": "facility",
+      "anchors": [
+        [
+          "queensland advanced photonics packaging facility",
+          "queensland advanced photonics packaging centre"
+        ],
+        [
+          "pullenvale"
+        ],
+        [
+          "photonic integrated circuits packaging",
+          "photonic integrated circuit packaging"
+        ]
+      ]
+    },
+    {
+      "id": "national-advanced-photonics-facility:3",
+      "facilityId": "national-advanced-photonics-facility",
+      "url": "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
+      "scope": "facility",
+      "anchors": [
+        [
+          "national advanced photonics facility"
+        ],
+        [
+          "photonics"
+        ]
+      ]
+    },
+    {
+      "id": "psiquantum-asia-pacific-test-validation-lab:2",
+      "facilityId": "psiquantum-asia-pacific-test-validation-lab",
+      "url": "https://www.psiquantum.com/about",
+      "scope": "facility",
+      "anchors": [
+        [
+          "test and validation lab in brisbane",
+          "test validation lab in brisbane"
+        ],
+        [
+          "global facilities"
+        ]
+      ]
+    },
+    {
+      "id": "hiaf-space-irradiation-beamline:3",
+      "facilityId": "hiaf-space-irradiation-beamline",
+      "url": "https://accelerators.org.au/capabilities/space-irradiation-beamline-testing-components-for-space/",
+      "scope": "facility",
+      "anchors": [
+        [
+          "space irradiation beamline"
+        ],
+        [
+          "hiaf",
+          "heavy ion accelerators facility"
+        ],
+        [
+          "radiation testing"
+        ]
+      ]
+    },
+    {
+      "id": "quantum-device-packaging-laboratory:3",
+      "facilityId": "quantum-device-packaging-laboratory",
+      "url": "https://dtb.solutions/proto-lab-network/quantum/",
+      "scope": "facility",
+      "anchors": [
+        [
+          "csiro lindfield"
+        ],
+        [
+          "wire bonder"
+        ],
+        [
+          "flip chip bonder"
+        ]
+      ]
+    },
+    {
+      "id": "finisar-australia-wavelength-management:3",
+      "facilityId": "finisar-australia-wavelength-management",
+      "url": "https://buy.nsw.gov.au/supplier/profile/12462134",
+      "scope": "facility",
+      "anchors": [
+        [
+          "finisar australia"
+        ],
+        [
+          "wavelength selective switching"
+        ],
+        [
+          "rosebery",
+          "sydney"
+        ]
+      ]
+    },
+    {
+      "id": "halocell-perovskite-manufacturing:3",
+      "facilityId": "halocell-perovskite-manufacturing",
+      "url": "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "halocell energy"
+        ],
+        [
+          "wagga wagga facility"
+        ],
+        [
+          "scaling next generation indoor perovskite photovoltaics"
+        ]
+      ]
+    },
+    {
+      "id": "quantum-diamond-foundry:3",
+      "facilityId": "quantum-diamond-foundry",
+      "url": "https://quantumbrilliance.com/blog/is-diamond-quantum-technology-practical/",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "quantum diamond foundry"
+        ],
+        [
+          "quantum grade diamond substrates"
+        ]
+      ]
+    },
+    {
+      "id": "modular-photonics-glass-chip-manufacturing:4",
+      "facilityId": "modular-photonics-glass-chip-manufacturing",
+      "url": "https://researchers.mq.edu.au/en/persons/michael-withford/",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "modular photonics"
+        ],
+        [
+          "manufactures award winning glass microchip devices",
+          "manufactures award winning glass micro chip devices"
         ]
       ]
     }

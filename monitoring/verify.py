@@ -11,6 +11,7 @@ def verify(data,facilities):
     run=data['runs'][0]
     assert monitor['at']==run['at']
     assert set(run['results'])==primary
+    assert all(v==data['sources'][u]['result'] for u,v in run['results'].items())
     assert run['read']==sum(v=='ok' for v in run['results'].values())
     assert run['total']==len(primary)
     assert monitor['summary']['primaryRead']==run['read']
@@ -23,12 +24,18 @@ def verify(data,facilities):
     assert set(data['sources']).isdisjoint(data['supplementarySources'])
     assert monitor['summary']['supplementaryTotal']==len(data['supplementarySources'])
     assert monitor['summary']['supplementaryRead']==sum(r['result']=='ok' for r in data['supplementarySources'].values())
+    facilities_by_id={f['id']:f for f in facilities}
     seen=set()
     for row in monitor['facilities']:
         scopes=set()
+        primary_urls=set(facilities_by_id[row['facilityId']]['sources'])
+        assert row['primaryTotal']==len(primary_urls)
+        assert row['primaryRead']==sum(readings[u]['result']=='ok' for u in primary_urls)
+        assert row['alternativeMatches']==sum(e['url'] not in primary_urls and e['result']=='matched' for e in row['evidence'])
         for e in row['evidence']:
             c=contracts[e['contractId']]
             assert c['facilityId']==row['facilityId'] and c['url']==e['url'] and c['scope']==e['scope']
+            assert e['anchorGroups']==c['anchors']
             assert c['id'] not in seen; seen.add(c['id'])
             r=readings[c['url']]
             matched=r['result']=='ok' and c['id'] in r.get('contractMatches',[])
@@ -36,6 +43,18 @@ def verify(data,facilities):
             if matched: scopes.add(c['scope'])
         assert row['status']==next((s for s in ('facility','project','documentary') if s in scopes),'unverified')
     assert seen==set(contracts)
+    assert monitor['summary']['recordsWithReadablePrimary']==sum(r['primaryRead']>0 for r in monitor['facilities'])
+    assert monitor['summary']['recordsWithNoReadablePrimaryAndMatchedAlternative']==sum(r['primaryRead']==0 and r['alternativeMatches']>0 for r in monitor['facilities'])
+    from collections import Counter
+    census=json.loads(Path('research/v2.5/census-review.json').read_text())
+    counted={r['facilityId'] for r in census if r['countsTowardDocumentedFab']}
+    assert monitor['summary']['documentedFabGroups']==len(counted)
+    assert monitor['summary']['fabGroupCoverage']==dict(Counter(r['status'] for r in monitor['facilities'] if r['facilityId'] in counted))
+    assert monitor['summary']['recentCoverage']==dict(Counter(r['recentStatus'] for r in monitor['facilities']))
+    assert monitor['summary']['hostBudgetSkipped']==sum(r['result']=='host time budget' for r in readings.values())
+    assert monitor['summary']['hostRateLimited']==sum(r['result']=='host rate limited' for r in readings.values())
+    assert monitor['summary']['pendingReview']==len(monitor['reviewQueue'])
+    assert len({a['id'] for a in monitor['reviewQueue']})==len(monitor['reviewQueue'])
     assert monitor['summary']['alerts']==len(monitor['alerts'])
     assert monitor['summary']['deferred']==sum(r['result']=='deferred' for r in readings.values())
     print('Monitoring report verified:',monitor['summary'])

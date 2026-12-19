@@ -4,6 +4,7 @@ Versioned documentary evidence and investigation history for Fab Atlas Australia
 
 | Path | Purpose |
 |---|---|
+| [v2.5.2/](v2.5.2/README.md) | Facility monitoring baseline, policy and release verification. |
 | [v2.4/](v2.4/README.md) | Historical baseline, facility/hub/source review, release status and unresolved issues. Preserve as a snapshot. |
 | [v2.5.1/](v2.5.1/README.md) | Source repair patch, 55 individual decisions, URL migrations, evidence overlay, and verification. |
 | [v2.5/](v2.5/README.md) | National physical fab census release dossier. |
