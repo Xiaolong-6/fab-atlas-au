@@ -671,7 +671,7 @@
       },
       {
         "label": "Agilent B1500A · Parnell",
-        "detail": "Device sweeps and quasi-static or high-frequency C–V up to 5 MHz. ANFF-Q lists Room 110, Parnell Building 7. COPE also mentions this system. Confirm the measurement location.",
+        "detail": "Device sweeps and quasi-static or high-frequency C–V up to 5 MHz. ANFF-Q lists Room 110, Parnell Building 7. COPE also mentions this model. Confirm the measurement location.",
         "url": "https://anff-qld.org.au/facilities/device-testing/",
         "reviewed": "2026-12-19",
         "additionalUrls": [
@@ -1706,11 +1706,10 @@
     "host": "Halocell Energy · Existing factory",
     "type": "Commercial",
     "stage": "Funded upgrade",
-    "overview": "Expansion of an existing factory. An Industry Growth Program grant supports roll-to-roll production of flexible perovskite PV modules. Installation and commissioning remain unconfirmed.",
+    "overview": "Halocell lists an Industry Growth Program grant in May 2026. Its indexed announcement describes roll-to-roll upgrades in Wagga Wagga. Installation and commissioning remain unconfirmed.",
     "access": "External equipment access unknown.",
     "sources": [
-      "https://www.halocell.energy/news",
-      "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant"
+      "https://www.halocell.energy/news"
     ],
     "planned": [
       "Roll-to-roll equipment",
@@ -2970,10 +2969,11 @@
     "electrical": [],
     "equipment": [],
     "access": "Commercial R&D. External fabrication and equipment access unknown.",
-    "overview": "In-house atomic-precision chip fabrication and measurement. The December 2026 Maybell agreement describes a cooling expansion, with installation status unconfirmed. Distinct from Silex silicon material supply.",
+    "overview": "In-house atomic-precision chip fabrication and measurement. The December 2026 Maybell agreement describes a cooling expansion, with installation status unconfirmed. Distinct from Silex silicon material supply. In 2023 SQC described STM inspection of patterned qubits and gates with sub-nanometre precision. Present tool configuration is unconfirmed.",
     "sources": [
       "https://sqc.com/news/silicon-quantum-computing-awarded-darpa-qbi-contract",
-      "https://sqc.com/news/sqc-maybell-partner-to-scale-cryogenic-infrastructure"
+      "https://sqc.com/news/sqc-maybell-partner-to-scale-cryogenic-infrastructure",
+      "https://sqc.com/news/atomic-precision-experiments-redefine-our-understanding-of-quantum-tunnelling"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -2987,7 +2987,7 @@
     "accessModes": [
       "Access unconfirmed"
     ],
-    "reviewNote": "Atomic-precision fabrication is documented. Confirm installed instruments separately from announced cooling infrastructure."
+    "reviewNote": "SQC reported scanning tunnelling microscopy in a 2023 experiment. The installed model, present configuration and outside access remain unconfirmed."
   },
   {
     "id": "diraq-commercial-quantum-laboratory",
@@ -4044,7 +4044,16 @@
     "accessModes": [
       "Booking or access enquiry"
     ],
-    "reviewNote": "ANU reports electronics testing on the space irradiation beamline. Request ion species, energy and exposure limits for the proposed test."
+    "specs": [
+      {
+        "label": "HIAF-SIBL · sensor irradiation",
+        "detail": "ANU reports irradiating Hall sensors with chlorine or nickel ions for linear energy transfer testing. Request the beam energy and exposure limits for your test.",
+        "url": "https://physics.anu.edu.au/news_events/?NewsID=436",
+        "reviewed": "2026-12-19",
+        "id": "hiaf-space-irradiation-beamline-spec-01",
+        "evidenceLevel": "A"
+      }
+    ]
   },
   {
     "id": "discovery-to-device-d2d",

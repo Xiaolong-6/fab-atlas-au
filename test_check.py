@@ -39,6 +39,24 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(validate(url,menu+'Heidelberg photolithography')['result'],'ok')
         self.assertNotEqual(validate(url,'Access denied '+menu+'Heidelberg photolithography')['result'],'ok')
 
+    def test_queensland_etching_and_device_testing(self):
+        from check import validate, QLD
+        from urllib.parse import urlsplit
+        from pathlib import Path
+        import json
+        urls={u for d in json.loads(Path('facilities.json').read_text()) for u in d['sources']}
+        for url in urls:
+            if urlsplit(url).hostname=='anff-qld.org.au':
+                self.assertIn(urlsplit(url).path.strip('/').split('/')[-1],QLD)
+        base='https://anff-qld.org.au/facilities/'
+        for path, body in [('etching','STS ICP Multiplex and Prog 200 etcher'),
+                           ('device-testing','Semiprobe SA-6 QEX7 and wire bonder')]:
+            page=base+path+'/'
+            menu='ANFF Queensland instrument menu '*10
+            self.assertNotEqual(validate(page,menu)['result'],'ok')
+            self.assertEqual(validate(page,menu+body+' Specifications')['result'],'ok')
+        self.assertEqual(validate(base+'new/',menu)['result'],'unconfigured source')
+
     def test_instrument_archive(self):
         from check import validate
         url='https://anff-qld.org.au/instrument/'

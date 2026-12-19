@@ -62,6 +62,8 @@ SIGNALS = {
 QLD = {
     'inductions-and-training': ('access and training','griffith','st lucia'),
     'deposition': ('deposition','sic','specifications'),
+    'device-testing': ('semiprobe','qex7','wire bonder','specifications'),
+    'etching': ('multiplex','prog 200','specifications'),
     'imaging-surface-characterisation': ('microscope','afm','material systems'),
     'lithography': ('lithography','heidelberg','photolithography'),
     'synthesis': ('synthesis','thermal processor','specifications'),
@@ -77,7 +79,9 @@ def validate(url,html):
     body=' '.join(re.findall('[a-z0-9]+',' '.join(parser.parts).lower()))
     signals=SIGNALS.get(urlsplit(url).path.strip('/').split('/')[-1],()) if urlsplit(url).hostname in ('anff.org.au','www.csiro.au','www.qut.edu.au','bluglass.com') else ()
     if urlsplit(url).hostname=='anff-qld.org.au':
-        signals=QLD[urlsplit(url).path.strip('/').split('/')[-1]]
+        signals=QLD.get(urlsplit(url).path.strip('/').split('/')[-1])
+        if not signals:
+            return {'result':'unconfigured source'}
         if urlsplit(url).path.rstrip('/')=='/instrument':
             # Dynamic archives can paginate. Require real model rows on the first page.
             if body.count('make and model')<2 or not any(m in body for m in ('nt1100','cary 630','1260 infinity','cypher afm')):
