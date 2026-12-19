@@ -11,46 +11,7 @@ concurrency:
   group: fab-atlas-pages
   cancel-in-progress: false
 jobs:
-  second-runner:
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[compare-runners]')
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 18
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - name: Prepare PDF and browser readers
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: '1'
-        run: |
-          if ! command -v pdftotext; then
-            if [ "$RUNNER_OS" = macOS ]; then brew install poppler
-            else sudo apt-get update -qq && sudo apt-get install -y poppler-utils
-            fi
-          fi
-          python3 -m venv "$RUNNER_TEMP/monitor"
-          "$RUNNER_TEMP/monitor/bin/pip" install --quiet playwright==1.56.0
-      - name: Check sources without publishing
-        run: |
-          if [ "$RUNNER_OS" = macOS ]; then export FAB_RECHECK=1
-          else export FAB_COLLECT_ONLY=1
-          fi
-          "$RUNNER_TEMP/monitor/bin/python" check.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: readings-${{ runner.os }}
-          path: |
-            primary.json
-            secondary.json
-          if-no-files-found: error
-          retention-days: 2
   audit:
-    needs: second-runner
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -62,18 +23,12 @@ jobs:
           fetch-depth: 0
       - name: Test change detection
         run: python3 -B -m unittest && node --check app.js && node --check data.js && node --check locations.js && node --check map.js
-      - uses: actions/download-artifact@v4
-        if: needs.second-runner.result != 'skipped'
-        with:
-          pattern: readings-*
-          merge-multiple: true
       - name: Check official sources
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[audit]')
         run: |
-          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+          (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
           python3 -m venv "$RUNNER_TEMP/monitor"
           "$RUNNER_TEMP/monitor/bin/pip" install --quiet playwright==1.56.0
-          if [ -f primary.json ]; then export FAB_FINALIZE=1; fi
           "$RUNNER_TEMP/monitor/bin/python" check.py
       - name: Collect institution icons for review
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[marks]')
@@ -82,15 +37,8 @@ jobs:
           "$RUNNER_TEMP/marks/bin/pip" install --quiet Pillow
           "$RUNNER_TEMP/marks/bin/python" refresh_marks.py
           git add marks.json
-      - name: Save audit history
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add audit.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Update generated directory assets"
-            git push origin HEAD:main
-          fi
+      - name: Verify monitoring report
+        run: python3 -B -m monitoring.verify
       - name: Verify permanent IDs, professional search and shareable filters
         run: node --test explorer.test.mjs
       - name: Prepare public site
@@ -104,12 +52,20 @@ jobs:
           test -s public/share.png
           rm public/social.html
       - name: Test V2 explorer at desktop and mobile widths
-        if: github.event_name == 'push'
         run: |
           npm install --prefix "$RUNNER_TEMP/map" --no-save --ignore-scripts playwright@1.56.0
           python3 -m http.server 8760 --bind 127.0.0.1 --directory public &
           trap 'kill $!' EXIT
           NODE_PATH="$RUNNER_TEMP/map/node_modules" node map_smoke.cjs
+      - name: Save audit history
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add audit.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update generated directory assets"
+            git push origin HEAD:main
+          fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public

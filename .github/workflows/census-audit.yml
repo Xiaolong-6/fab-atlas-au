@@ -2,7 +2,7 @@ name: Fab census candidate
 on:
   workflow_dispatch:
   push:
-    branches: ['v2.5-national-fab-census', 'v2.5.1-source-repair']
+    branches: ['v2.5-national-fab-census', 'v2.5.1-source-repair', 'v2.5.2-monitoring']
 permissions:
   contents: read
 jobs:
@@ -21,10 +21,15 @@ jobs:
           node build.mjs
       - name: Read official sources without publishing
         run: |
-          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+          (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
           python3 -m venv "$RUNNER_TEMP/monitor"
           "$RUNNER_TEMP/monitor/bin/pip" install --quiet playwright==1.56.0
           "$RUNNER_TEMP/monitor/bin/python" check.py
+      - name: Validate generated report and site
+        run: |
+          python3 -B -m unittest
+          python3 -B -m monitoring.verify
+          node build.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: candidate-audit

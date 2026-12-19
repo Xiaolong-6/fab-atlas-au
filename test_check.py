@@ -87,8 +87,8 @@ class AuditTest(unittest.TestCase):
         with patch('check.subprocess.run',side_effect=respond) as run:
             denied={'http':403,'result':'HTTP 403'}
             self.assertIs(transport_retry(url,denied),denied)
-            self.assertIs(transport_retry('https://example.org/',failure),failure)
             run.assert_not_called()
+            self.assertEqual(transport_retry('https://example.org/',failure)['result'],'ok')
             self.assertEqual(transport_retry(url,failure)['result'],'ok')
             self.assertEqual(transport_retry(url.replace('locations','nanometrology-equipment'),failure)['result'],'expected content absent')
             self.assertEqual(parse_pdf('test.pdf',b'<html>',200)['result'],'non-PDF response')
@@ -97,10 +97,11 @@ class AuditTest(unittest.TestCase):
         from check import compare_runners
         good=dict(result='ok',http=200,digest='b'*64,terms=['AFM'])
         error=dict(result='HTTP 403',http=403)
-        results={'a':error,'b':good,'c':error}
-        log=compare_runners(results,{'a':good,'b':error,'c':dict(good,digest=''),'d':good})
-        self.assertEqual(results,{'a':good,'b':good,'c':error})
-        self.assertEqual(log['a']['ubuntu'],'HTTP 403')
+        temporary={'result':'ERR_HTTP2_PROTOCOL_ERROR'}
+        results={'a':temporary,'b':good,'c':error,'e':error}
+        log=compare_runners(results,{'a':good,'b':error,'c':dict(good,digest=''),'d':good,'e':good})
+        self.assertEqual(results,{'a':good,'b':good,'c':error,'e':error})
+        self.assertEqual(log['a']['ubuntu'],'ERR_HTTP2_PROTOCOL_ERROR')
         self.assertEqual(log['a']['used'],'macos')
 
 class DirectoryTest(unittest.TestCase):

@@ -5,7 +5,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urldefrag
+from monitoring import engine
 
 terms = ['RFI','RFP','construction','commissioning','operator','funding','procurement','packaging','pilot production','ICP-RIE','DRIE','RIE','ALD','LPCVD','PECVD','MOCVD','EBL','SEM','TEM',
          'AFM','FIB','FTIR','DLTS','Raman','photolithography','photoluminescence',
@@ -90,7 +91,16 @@ def validate(url,html):
         signals=GOV_EVIDENCE.get(urlsplit(url).path.rstrip('/').split('/')[-1],())
     if not all(s in body for s in signals):
         return {'result':'expected content absent'}
-    return result
+    return {**result, **evidence(url, body), 'method':'html'}
+
+def evidence(url, body):
+    support_matches=[]
+    for original,(link,label,signal) in {**SUPPORT,**RELATED}.items():
+        if link==url and signal:
+            required=signal if isinstance(signal,list) else [signal]
+            if engine.matches(body,[[t] for t in required]):
+                support_matches.append(original)
+    return dict(contractMatches=engine.observe(url, body),supportMatches=support_matches)
 
 def render_page(url):
     # A disposable browser for public scripted pages. No login, challenges or credentials.
@@ -125,7 +135,7 @@ def render_group(urls):
                     response=page.goto(url,wait_until='commit',timeout=32000)
                     status=response.status if response else None
                     if status and status>=400:
-                        result={'result':f'HTTP {status}','http':status}
+                        result={'result':f'HTTP {status}','http':status,'retryAfter':response.headers.get('retry-after')}
                     else:
                         end=time.monotonic()+(28 if urlsplit(url).hostname in ("anff.org.au","anff-qld.org.au") else 15)
                         stable=None
@@ -149,6 +159,7 @@ def render_group(urls):
                                     break
                                 stable=result['digest']
                         result['http']=status
+                        result['finalUrl']=page.url
                 except Exception as exc:
                     reason=re.search(r'net::(ERR_[A-Z0-9_]+)',str(exc))
                     result={'result':reason[1] if reason else 'browser '+type(exc).__name__}
@@ -167,14 +178,36 @@ def parse_pdf(url,data,status):
         return {'result':'PDF over 64 MB'}
     if not data.startswith(b'%PDF'):
         return {'result':'non-PDF response','http':status}
-    proc=subprocess.run(['pdftotext','-','-'],input=data,capture_output=True,timeout=40,check=True)
+    page = re.search(r'(?:^|&)page=(\d+)',urlsplit(url).fragment)
+    selected = int(page[1]) if page and int(page[1]) > 0 else None
+    args=['pdftotext']+(['-f',str(selected),'-l',str(selected)] if selected else [])+['-','-']
+    proc=subprocess.run(args,input=data,capture_output=True,timeout=40,check=True)
     body=' '.join(proc.stdout.decode('utf8','replace').lower().split())
+    method='pdf-page' if selected else 'pdf-text'
     if len(body)<120:
-        return {'result':'no readable PDF text'}
+        # Only trusted local parsers, at most three pages; do not imply complete OCR.
+        if not (shutil.which('pdftoppm') and shutil.which('tesseract')):
+            return {'result':'no readable PDF text'}
+        with tempfile.TemporaryDirectory() as work:
+            pdf=Path(work)/'source.pdf'; pdf.write_bytes(data)
+            prefix=str(Path(work)/'page')
+            first=selected or 1
+            last=selected or 3
+            subprocess.run(['pdftoppm','-f',str(first),'-l',str(last),'-r','150','-png',str(pdf),prefix],
+                           capture_output=True,timeout=40,check=True)
+            parts=[]
+            for image in sorted(Path(work).glob('page-*.png')):
+                ocr=subprocess.run(['tesseract',str(image),'stdout','--psm','11'],capture_output=True,timeout=25,check=True)
+                parts.append(ocr.stdout.decode('utf8','replace'))
+            body=' '.join(' '.join(parts).lower().split())
+            method='pdf-ocr-page' if selected else 'pdf-ocr-first-3'
+        if len(body)<120:
+            return {'result':'no readable PDF text'}
     if 'aipp-summary.pdf' in url and ('semiconductor' not in body or 'toowoomba' not in body):
         return {'result':'project PDF needs review'}
     return dict(result='ok',http=status,digest=hashlib.sha256(body.encode()).hexdigest(),
-                terms=sorted(k for k,v in patterns.items() if v.search(body)))
+                terms=sorted(k for k,v in patterns.items() if v.search(body)),method=method,**evidence(url,body))
+
 
 GOV_HOSTS={'www.industry.gov.au','www.nzea.gov.au'}
 GOV_EVIDENCE={
@@ -187,9 +220,7 @@ GOV_EVIDENCE={
 
 def transport_retry(url,previous):
     # Retry only network failures, never HTTP denials, challenges or invalid content.
-    host=urlsplit(url).hostname
-    if host not in GOV_HOSTS or previous.get('http') is not None or previous['result'] not in (
-        'ERR_HTTP2_PROTOCOL_ERROR','TimeoutError','browser TimeoutError','ERR_TIMED_OUT'):
+    if not engine.transient(previous):
         return previous
     pdf=urlsplit(url).path.endswith('.pdf')
     limit=64000000 if pdf else 5000000
@@ -204,6 +235,8 @@ def transport_retry(url,previous):
             if p.returncode:
                 return {**previous,'retry':'curl '+str(p.returncode)}
             code,_,kind=p.stdout.decode('ascii','replace').partition(' ')
+            if not code.isdigit():
+                return previous
             if code!='200':
                 return {'result':'HTTP '+code,'http':int(code)}
             if dest.stat().st_size>limit:
@@ -224,19 +257,22 @@ def fetch(url):
         req = Request(url,headers={'User-Agent':'FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'})
         pdf=urlsplit(url).path.lower().endswith(('.pdf','/download'))
         with urlopen(req, timeout=50 if pdf else 24) as res:
+            final=res.geturl()
+            if urlsplit(final).scheme!='https' or urlsplit(final).hostname.removeprefix('www.')!=urlsplit(url).hostname.removeprefix('www.'):
+                return {'result':'other host','http':res.status,'finalUrl':final}
             if pdf or res.headers.get_content_type()=='application/pdf':
                 import subprocess
                 data=res.read(64000001)
-                return parse_pdf(url,data,res.status)
+                return {**parse_pdf(url,data,res.status),'finalUrl':final}
             if res.headers.get_content_type() not in ('text/html','application/xhtml+xml'):
                 return {'result':'unsupported format'}
             raw=res.read(5000001)
             if len(raw)>5000000:
                 return {'result':'oversize'}
             result=validate(url,raw.decode(res.headers.get_content_charset() or 'utf8','replace'))
-            return {**result,'http':res.status}
+            return {**result,'http':res.status,'finalUrl':final}
     except HTTPError as err:
-        return {'result':'HTTP '+str(err.code),'http':err.code}
+        return {'result':'HTTP '+str(err.code),'http':err.code,'retryAfter':err.headers.get('Retry-After') if err.headers else None}
     except Exception as err:
         return {'result':type(err).__name__}
 
@@ -250,14 +286,12 @@ def audit(group):
         if output:
             time.sleep(1)
         result=fetch(url)
-        if urlsplit(url).hostname not in GOV_HOSTS and result['result']!='ok' and result.get('http') in (None,500,502,503,504):
+        if engine.transient(result):
             time.sleep(2)
-            result=fetch(url)
+            result=transport_retry(url,result)
         print(url,result['result'],flush=True)
         output[url]=result
-        if not urlsplit(url).path.lower().endswith(('.pdf','/download')) and (
-            result['result'] in ('unreadable','expected content absent','instrument rows absent','TimeoutError','HTTP 403')
-        ):
+        if not engine.denied(result) and not urlsplit(url).path.lower().endswith(('.pdf','/download')) and result['result'] in ('unreadable','expected content absent','instrument rows absent'):
             browser_urls.append(url)
     if browser_urls:
         try:
@@ -268,20 +302,22 @@ def audit(group):
         for url in browser_urls:
             if url not in output:
                 output[url]=fetch(url)
-    for url,doc in output.items():
-        retry=transport_retry(url,doc)
-        if retry is not doc:
-            print('Transport retry',url,retry['result'],retry.get('retry',''),flush=True)
-            output[url]=retry
-            time.sleep(1)
+            elif engine.transient(output[url]):
+                time.sleep(2)
+                output[url]=transport_retry(url,output[url])
     return output
 
 def compare(old,new,stamp):
-    record={**old,'checked':stamp,'result':new['result'],'http':new.get('http')}
+    if new['result']=='deferred':
+        return {**old,'result':'deferred','checked':stamp},'deferred'
+    record={**old,**new,'checked':stamp,'result':new['result'],'http':new.get('http')}
+    record.pop('added',None); record.pop('removed',None)
     if new['result']!='ok':
         return record,'missing' if new.get('http') in (404,410) else 'unconfirmed'
     changed=old.get('digest')!=new['digest']
     status='baseline' if not old.get('digest') else 'changed' if changed else 'restored' if old.get('result')!='ok' else 'unchanged'
+    if status=='changed' and new.get('method','html')!=old.get('method','pdf-text' if urlsplit(old.get('finalUrl','')).path.endswith('.pdf') else 'html') and new.get('method') in ('pdf-page','pdf-ocr-page','pdf-ocr-first-3'):
+        status='extractor changed'
     if status=='changed':
         record.update(added=sorted(set(new['terms'])-set(old['terms'])),
                       removed=sorted(set(old['terms'])-set(new['terms'])),changed=stamp)
@@ -518,92 +554,37 @@ RELATED = {
   ]
 }
 
-def support_attempt(item):
-    url,(link,label,signal)=item
-    try:
-        if urlsplit(link).path.endswith('.pdf'):
-            import subprocess
-            req=Request(link,headers={'User-Agent':'FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'})
-            with urlopen(req,timeout=22) as response:
-                data=response.read(64000001)
-            if not data.startswith(b'%PDF') or len(data)>64000000:
-                raise ValueError('Not a PDF')
-            proc=subprocess.run(['pdftotext','-','-'],input=data,
-                                capture_output=True,timeout=40,check=True)
-            plain=' '.join(proc.stdout.decode('utf8','replace').lower().split())
-            valid=all(t in plain for t in signal) if isinstance(signal,list) else signal in plain
-            digest=hashlib.sha256(plain.encode()).hexdigest()
-        else:
-            req=Request(link,headers={'User-Agent':'FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'})
-            with urlopen(req,timeout=22) as response:
-                html=response.read(5000000).decode('utf8','replace')
-            parser=Text()
-            parser.feed(html)
-            plain=' '.join(' '.join(parser.parts).lower().split())
-            required=signal if isinstance(signal,list) else [signal,'csiro' if 'arena.gov.au' in link else 'microscopy']
-            valid=parse(html)['result']=='ok' and all(t in plain for t in required)
-            digest=hashlib.sha256(plain.encode()).hexdigest()
-        status='readable' if valid else 'content unconfirmed'
-    except HTTPError as exc:
-        status=f'HTTP {exc.code}'
-    except Exception as exc:
-        status=type(exc).__name__
-    print('Supporting document',link,status,flush=True)
-    return url,dict(url=link,label=label,status=status,digest=digest if status=='readable' else None)
-
-def support_check(item):
-    url,record=support_attempt(item)
-    if record['status']!='readable' and 'science.qld.gov.au' in record['url']:
-        secondary=('https://cmm.centre.uq.edu.au/article/2019/03/qut-and-uq-join-forces-optimise-research-efforts',
-                   'University of Queensland · CARF and CMM collaboration (2019)','central analytical research facility')
-        _,other=support_attempt((url,secondary))
-        if other['status']=='readable':
-            record=other
-    return url,record
-
 def supporting_sources(results):
     docs={}
-    requests={}
-    for url,(link,label,terms) in {**SUPPORT,**RELATED}.items():
+    for url,(link,label,signals) in {**SUPPORT,**RELATED}.items():
         if url not in results or results[url]['result']=='ok':
             continue
-        if not terms:
-            item=results.get(link,{})
-            if item.get('result')=='ok':
-                docs[url]=dict(url=link,label=label,status='readable',digest=item['digest'])
-            continue
-        requests.setdefault(link,[]).append((url,(link,label,terms)))
-    with concurrent.futures.ThreadPoolExecutor(3) as pool:
-        for first,doc in pool.map(support_check,[group[0] for group in requests.values()]):
-            link=({**SUPPORT,**RELATED})[first][0]
-            for url,_ in requests[link]:
-                docs[url]=dict(doc)
+        item=results.get(link,{})
+        valid=item.get('result')=='ok' and (not signals or url in item.get('supportMatches',[]))
+        if item:
+            docs[url]=dict(url=link,label=label,status='readable' if valid else 'content unconfirmed' if item.get('result')=='ok' else item.get('result','unconfirmed'),digest=item.get('digest') if valid else None)
     return docs
 
 def collect(only=None):
     facilities=json.loads(Path('facilities.json').read_text())
+    urls={url for row in facilities for url in row['sources']}
+    urls.update(engine.by_url())
+    urls.update(v[0] for v in {**SUPPORT,**RELATED}.values())
+    if only is not None:
+        urls &= set(only)
     groups={}
-    for row in facilities:
-        for url in row['sources']:
-            if only is not None and url not in only:
-                continue
-            parsed=urlsplit(url)
-            assert parsed.scheme=='https' and parsed.hostname
-            groups.setdefault(parsed.hostname,set()).add(url)
+    # PDF fragments retain evidence scope but a source is never used as a substitute for another.
+    for url in urls:
+        parsed=urlsplit(url)
+        assert parsed.scheme=='https' and parsed.hostname
+        groups.setdefault(parsed.hostname,set()).add(url)
     results={}
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         for batch in pool.map(audit,[sorted(group) for group in sorted(groups.values(),key=len,reverse=True)]):
             results.update(batch)
-    # Retry only temporary failures after other hosts finish. Never retry a denial.
-    for host in ('anff-qld.org.au','silanna.com','amio.net.au','dtb.solutions'):
-        for url in sorted(groups.get(host,())):
-            if results[url]['result'] in ('render timeout','browser TimeoutError','unreadable','render failed','browser Error','instrument rows absent','expected content absent'):
-                retry=fetch(url)
-                print('Recheck',url,retry['result'],flush=True)
-                if retry['result']=='ok':
-                    results[url]=retry
-                time.sleep(2)
+    assert set(results)==urls, 'Incomplete collection'
     return results
+
 
 def compare_runners(results,second):
     # Compare only the same source URL, never a supporting page.
@@ -613,7 +594,7 @@ def compare_runners(results,second):
             continue
         first=results[url]
         comparisons[url]={'ubuntu':first['result'],'macos':other['result']}
-        if first['result']!='ok' and other['result']=='ok':
+        if engine.transient(first) and other['result']=='ok':
             if (other.get('http')==200 and re.fullmatch('[a-f0-9]{64}',other.get('digest',''))
                 and isinstance(other.get('terms'),list) and set(other['terms'])<=set(terms)):
                 results[url]=other
@@ -623,48 +604,47 @@ def compare_runners(results,second):
 def main():
     path=Path('audit.json')
     prev=json.loads(path.read_text())
+    facilities=json.loads(Path('facilities.json').read_text())
+    engine.validate_registry(facilities)
     stamp=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
-    if os.environ.get('FAB_RECHECK')=='1':
-        failed={url for url,status in prev['runs'][0]['results'].items() if status!='ok'}
-        Path('secondary.json').write_text(json.dumps(collect(failed)))
-        return
-    snapshot=Path('primary.json')
-    if os.environ.get('FAB_FINALIZE')=='1':
-        snapshot_data=json.loads(snapshot.read_text())
-        results=snapshot_data['results']
-        stamp=snapshot_data['at']
-    else:
-        results=collect()
-    if os.environ.get('FAB_COLLECT_ONLY')=='1':
-        Path('primary.json').write_text(json.dumps({'at':stamp,'results':results}))
-        return
-    comparisons={}
-    if os.environ.get('FAB_FINALIZE')=='1' and Path('secondary.json').exists():
-        comparisons=compare_runners(results,json.loads(Path('secondary.json').read_text()))
+    primary={u for f in facilities for u in f['sources']}
+    urls=primary|set(engine.by_url())|{v[0] for v in {**SUPPORT,**RELATED}.values()}
+    last={**prev.get('supplementarySources',{}),**prev['sources']}
+    due={u for u in urls if engine.due(last.get(u,{}),stamp)}
+    results=collect(due)
+    for u in urls-due:
+        results[u]={'result':'deferred'}
     records,events={},{}
     for url,new in sorted(results.items()):
-        records[url],status=compare(prev['sources'].get(url,{}),new,stamp)
+        old=last.get(url,{})
+        records[url],status=compare(old,new,stamp)
+        records[url].update(engine.schedule(old,new,stamp))
         events[url]=status
         print(status,new['result'],url,flush=True)
-    total=len(results)
-    read=sum(r['result']=='ok' for r in results.values())
-    if not read:
+    total=len(primary)
+    read=sum(results[u]['result']=='ok' for u in primary)
+    if due and not any(r['result']=='ok' for r in results.values()):
         raise RuntimeError('No readable sources. Keeping previous audit.')
-    report={'at':stamp,'read':read,'total':total,'events':events}
-    if comparisons:
-        report['runnerChecks']=comparisons
+    # Do not publish a spurious all-deferred audit; normal recurring checks have 7-day cadence.
+    if not due:
+        print('No sources due; keeping previous audit.')
+        return
+    report={'at':stamp,'read':read,'total':total,'events':{u:events[u] for u in sorted(primary)}}
     report['support']=supporting_sources(results)
     for url,doc in report['support'].items():
-        last=next((r['support'][url] for r in prev['runs'] if r.get('support',{}).get(url,{}).get('digest')),None)
-        if last and last['url']==doc['url'] and doc['digest'] and last['digest']!=doc['digest']:
+        last_doc=next((r['support'][url] for r in prev['runs'] if r.get('support',{}).get(url,{}).get('digest')),None)
+        if last_doc and last_doc['url']==doc['url'] and doc['digest'] and last_doc['digest']!=doc['digest']:
             doc['status']='supporting document changed'
-    report['results']={k:v['result'] for k,v in results.items()}
-    report['diffs']={k:{field:records[k][field] for field in ('added','removed')} for k in events if events[k]=='changed'}
-    path.write_text(json.dumps({'sources':records,'runs':[report]+prev['runs'][:51]},indent=2)+'\n')
+    report['results']={u:results[u]['result'] for u in sorted(primary)}
+    report['diffs']={k:{field:records[k][field] for field in ('added','removed')} for k in primary if events[k]=='changed'}
+    monitor=engine.report(facilities,records,prev.get('monitor',{}),stamp,events)
+    report['monitorSummary']=monitor['summary']
+    payload={'sources':{u:records[u] for u in sorted(primary)},'supplementarySources':{u:records[u] for u in sorted(urls-primary)},'monitor':monitor,'runs':[report]+prev['runs'][:51]}
+    temp=path.with_suffix('.tmp')
+    temp.write_text(json.dumps(payload,indent=2)+'\n')
+    temp.replace(path)
     if 'GITHUB_STEP_SUMMARY' in os.environ:
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
-            print(f'### {read}/{total} sources readable\n\nSource | Check | Result\n---|---|---',file=out)
-            for url,status in events.items():
-                print(url,status,results[url]['result'],sep=' | ',file=out)
+            print(f'### {read}/{total} primary sources readable\n\nFacility evidence: {monitor["summary"]["coverage"]}\n\nDeferred: {monitor["summary"]["deferred"]}; alerts: {len(monitor["alerts"])}',file=out)
 if __name__=='__main__':
     main()

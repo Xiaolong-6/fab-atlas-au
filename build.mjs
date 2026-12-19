@@ -4,6 +4,7 @@ import {correction,csv,facilityRows} from './exports.js'
 import {inventory,specHTML} from './catalog.js'
 import {places} from './locations.js'
 import {buildIndex} from './search.js'
+import {buildMonitor} from './monitoring/page.mjs'
 const base='https://xiaolong-6.github.io/fab-atlas-au/'
 const records=JSON.parse(readFileSync('facilities.json'))
 const html=readFileSync('index.html','utf8')
@@ -108,13 +109,14 @@ page('census/','Australian fab census','Documentary census of Australian fabrica
   '<h1>Australian fab census</h1><p class="hint">V2.5.1 · 19 December 2026 · Preliminary documentary review. Counts represent documented facility groups. The census is incomplete and is not a count of physical cleanrooms or all Australian fabs.</p>'+
   '<div class="totals"><div><b>'+censusSummary.documentedFabGroups+'</b>Documented fab groups</div><div><b>'+censusSummary.classes['Semiconductor/general fab']+'</b>Semiconductor / general</div><div><b>'+censusSummary.classes['Specialised device fab']+'</b>Specialised device</div><div><b>'+censusSummary.classes.Project+'</b>Projects</div></div>'+
   '<p>Shared or potentially overlapping records count once pending room or equipment evidence. Process services, packaging, testing, materials and unresolved records are listed separately. One facility group may contain multiple cleanrooms.</p>'+
-  '<div class="actions">'+link('../census.csv','Census CSV ↓')+link('../census.json','Census JSON ↓')+link('../sources/','Source repair review →')+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/research/v2.5','Review and method ↗')+'</div>'+
+  '<div class="actions">'+link('../census.csv','Census CSV ↓')+link('../census.json','Census JSON ↓')+link('../monitor/','Automated monitoring →')+link('../sources/','Source repair review →')+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/research/v2.5','Review and method ↗')+'</div>'+
   '<h2>Documented groups by operator type</h2><div class="tags">'+Object.entries(censusSummary.byOperatorType).map(([type,n])=>'<span>'+esc(type)+' · '+n+'</span>').join('')+'</div>'+
   '<h2>Documented groups by city</h2><div class="tags">'+Object.entries(censusSummary.byCity).map(([city,n])=>'<span>'+esc(city)+' · '+n+'</span>').join('')+'</div>'+
   [...censusGroups].sort(([a],[b])=>a.localeCompare(b)).map(([label,rows])=>'<details class="box directoryItem" '+(rows[0].countsTowardDocumentedFab?'open':'')+'><summary><b>'+esc(label)+'</b> · '+rows.length+'</summary>'+rows.map(r=>'<div class="directoryItem"><a href="../facilities/'+esc(r.facilityId)+'/">'+esc(r.name)+'</a><small>'+esc(r.city)+'</small><p>'+esc(r.rationale)+'</p><div class="actions">'+(r.countGroup&&r.countGroup!==r.facilityId?link('../facilities/'+r.countGroup+'/','Related facility group'):'')+r.evidenceUrls.map((u,i)=>link(u,'Source '+(i+1)+' ↗')).join('')+'</div></div>').join('')+'</details>').join('')
 )
 const rawAudit=JSON.parse(readFileSync('audit.json'))
 const latestAudit=rawAudit.runs[0]
+buildMonitor({monitor:rawAudit.monitor,write,page,esc,link,csv})
 const sourceById=new Map(records.map(d=>[d.id,d]))
 write('source-review.json',JSON.stringify({summary:repairSummary,records:sourceReview},null,2))
 write('source-review.csv',csv(sourceReview.map(r=>({...r,affectedFacilityIds:r.affectedFacilityIds.join(' | '),relatedFacilityIds:(r.relatedFacilityIds||[]).join(' | '),alternatives:r.alternatives.map(a=>a.url+' ['+a.mode+'] '+a.scope).join(' | '),activeReplacementUrls:r.activeReplacementUrls.join(' | ')}))))
@@ -123,7 +125,7 @@ page('sources/','Source verification · V2.5.1','Source-by-source review of the 
   '<div class="totals"><div><b>'+repairSummary.reviewedSources+'</b>Original failures reviewed</div><div><b>'+repairSummary.replacementOriginalUrls+'</b>Original URLs replaced</div><div><b>'+repairSummary.affectedFacilityRecords+'</b>Facility records reviewed</div><div><b>'+repairSummary.documentedFabGroups+'</b>Fab groups (unchanged)</div></div>'+
   '<p><strong>Automated source check:</strong> '+latestAudit.read+'/'+latestAudit.total+' readable · '+esc(latestAudit.at.slice(0,10))+' '+esc(latestAudit.at.slice(11,16))+' UTC. These totals count successful automated reads only; the review below does not change them.</p>'+
   '<p>V2.5 baseline: 164/219 readable, 55 incomplete. The review retained 39 original sources with relevant body evidence, seven with indexed, alternate or context-only evidence, and replaced nine active URLs. Replacement does not certify commissioning, independent fab identity, tool availability or live access.</p>'+
-  '<div class="actions">'+link('../census/','Census →')+link('../source-review.csv','CSV ↓')+link('../source-review.json','JSON ↓')+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/research/v2.5.1','Review dossier ↗')+'</div>'+
+  '<div class="actions">'+link('../monitor/','Automated facility monitoring →')+link('../census/','Census →')+link('../source-review.csv','CSV ↓')+link('../source-review.json','JSON ↓')+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/research/v2.5.1','Review dossier ↗')+'</div>'+
   '<h2>Review results</h2>'+
   sourceReview.map(r=>'<details class="box directoryItem"><summary><b>'+r.id+'. '+esc(r.title)+'</b> · '+esc(r.decision)+'</summary><p><strong>V2.5 result:</strong> '+esc(r.baselineResult)+' · <strong>Evidence:</strong> '+esc(r.evidenceMode)+(r.snapshotAge?' · snapshot '+esc(r.snapshotAge):'')+'</p>'+
     '<p>'+esc(r.evidence)+'</p><p>'+link(r.originalUrl,'Original: '+new URL(r.originalUrl).hostname+' ↗')+'</p>'+
