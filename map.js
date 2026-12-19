@@ -26,7 +26,7 @@ function initAtlas(){
   tiles.on('tileerror',()=>{if(!tileOk)$('tileNote').hidden=false})
   tiles.addTo(atlas)
   markers=L.layerGroup().addTo(atlas)
-  atlas.on('zoomend',paintPins)
+  atlas.on('zoomend',()=>{if(atlas.hasLayer(markers)&&markers.getLayers().length)paintPins()})
   $('fit').onclick=fit
   $('expand').onclick=()=>{
     const active=$('mapPanel').classList.toggle('expanded')
@@ -80,7 +80,7 @@ function paintPins(){
     const symbol=n>1?n:'<span></span>'
     const icon=L.divIcon({className:'geoPin '+cls,html:String(symbol),iconSize:[32,32]})
     const marker=L.marker(p.coords,{icon,title,keyboard:true}).addTo(markers)
-    marker.getElement().setAttribute('aria-label',title)
+    marker.getElement()?.setAttribute('aria-label',title)
     marker.on('click',()=>{
       if(n>1&&atlas.getZoom()<16&&ids.some(i=>placeOf(facilities[i]).coords.join()!==p.coords.join())){
         atlas.fitBounds(ids.map(i=>placeOf(facilities[i]).coords),{padding:[48,48],maxZoom:16,animate:false})

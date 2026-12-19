@@ -6,6 +6,7 @@ for(let width of [1366,390]){
  const p=await br.newPage({viewport:{width,height:855}})
  p.setDefaultTimeout(7000)
  let err=[]
+ p.on('console',m=>{if(m.type()==='error'&&!m.text().includes('Failed to load resource'))console.log(m.text())})
  p.on('pageerror',e=>{err.push(e.message);console.log(e.message)})
  await p.route('https://tile.openstreetmap.org/**',r=>r.abort())
  await p.goto('http://127.0.0.1:8760/')

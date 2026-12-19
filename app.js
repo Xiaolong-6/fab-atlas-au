@@ -49,7 +49,7 @@ $('count').textContent=matches.length+(matches.some(r=>isProject(facilities[rows
 $('cards').innerHTML=matches.map(r=>{
 let i=rows.indexOf(r),d=facilities[i],tags=isProject(d)?d.planned:(r[4]?list(r[4]):equipment(r));return `<article class=box data-id="${i}"><div class=top><div class=tile>${brandMark(d)}</div><div><button class=name>${r[1]}</button><p class=small>${r[2]}</p></div></div><div class=focusName>${d.category}</div><div class=meta>${isProject(d)?'<span class="pill project">'+d.stage+'</span>':''}${pin}${r[0]}, ${loc[r[0]]} &nbsp; ${r[3].split(' · ').map(x=>'<span class="pill '+x+'">'+x+'</span>').join('')}</div>${isProject(d)?'<p class=small>Planned capabilities</p>':''}<div class=tags>${tags.slice(0,3).map(x=>'<span>'+x+'</span>').join('')}${tags.length>3?'<span>+'+(tags.length-3)+'</span>':''}</div>${isProject(d)?'<p class=milestone>'+d.highlight+'</p>':''}<div class="row bottom">${check(i)}${placeOf(d)&&atlas?'<button class="link locate">Map</button>':''}<button class=link>View details</button></div></article>`
 }).join('')||'<div class="box empty">No verified matches. Try fewer filters.<br><br><button class=link onclick="clearFilters()">Reset filters</button></div>'
-updateMap(matches)
+try{updateMap(matches)}catch(error){console.error(error.stack);$('mapCount').textContent='Map unavailable'}
 }
 const modal=$('modal'),unknown='<span class=unknown>Unknown</span>'
 function show(title,html,wide=false){modal.style.width=wide?'min(1200px,96vw)':'';modal.innerHTML='<div class="row head"><h2>'+title+'</h2><button aria-label="Close" onclick="modal.close()">'+icon('M5 5L19 19M5 19L19 5',24)+'</button></div><div class=body>'+html+'</div>';if(!modal.open)modal.showModal();modal.scrollTop=0}
@@ -96,5 +96,5 @@ $('hubs').onclick=()=>{
 function focusHub(i){
  show(rows[i][1],'<div class=row><button class=link onclick="document.getElementById(&quot;hubs&quot;).onclick()">All ANFF hubs</button>'+check(i)+'</div>'+Object.entries(fields(i,true)).map(([k,v])=>'<h3>'+k+'</h3>'+(v||unknown)).join('')+note)
 }
-start().catch(()=>{$('cards').innerHTML='<div class="box empty">Directory could not load. <button onclick="location.reload()">Retry</button></div>'})
+start().catch(error=>{console.error(error.stack);$('cards').innerHTML='<div class="box empty">Directory could not load. <button onclick="location.reload()">Retry</button></div>'})
 
