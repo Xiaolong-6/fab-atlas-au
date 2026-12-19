@@ -12,6 +12,8 @@ Versioned documentary evidence and investigation history for Fab Atlas Australia
 | [v2.5/follow-up.json](v2.5/follow-up.json) | Leads and decisions outside the count; preserve uncertainty. |
 | [v2.5/discovery-log.json](v2.5/discovery-log.json) | Discovery queries and material source links. |
 | [v2.5/university-coverage.md](v2.5/university-coverage.md) | Working institution roster and search status. |
+| [v2.5/industry-government-coverage.md](v2.5/industry-government-coverage.md) | Jurisdiction and agency screening. |
+| [v2.5/duplicate-review.json](v2.5/duplicate-review.json) | Physical identity and grouping decisions. |
 | [v2.5/batches/](v2.5/batches/) | Incremental research decisions and supporting evidence. |
 | [v2.5/verification/](v2.5/verification/) | Compact verification results pinned to specific candidate commits. |
 

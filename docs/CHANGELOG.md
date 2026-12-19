@@ -8,6 +8,7 @@ Working branch: `v2.5-national-fab-census`. Not yet deployed.
 
 - Batch 01: review of 78 V2.4 rows; six new directory entries; 84 total rows and 38 provisionally documented fab groups; first-pass 38-university roster.
 - Batch 02: CSIRO Lindfield and La Trobe Atom-Scale Laboratory added; QUT CARF reclassified on device-fabrication evidence, with no second QUT lab counted. 86 directory entries and 41 provisional fab groups. Halocell supplier evidence added. Additional candidate/exclusion cases recorded.
+- Batch 03: add Neo-Bionica, Innofocus and Adelaide LPPDL; record 16 identity checks and eight-jurisdiction industry/government coverage. 89 directory rows, 44 provisional fab groups; 47 follow-up decisions.
 - New census page and exports, permanent ID-based classification, conservative duplicate handling and a generated summary.
 - Documentation separated into durable methodology, version-indexed research evidence, batch narratives and pinned verification. No redesign or broader supply-chain inventory.
 

@@ -34,7 +34,9 @@
       "https://anff.org.au/services/",
       "https://anff.org.au/locations/sa-node/",
       "https://www.anff-sa.com/Instruments/mask-aligner",
-      "https://www.anff-sa.com/Instruments/deep-reactive-ion-etcher-%28drie%29"
+      "https://www.anff-sa.com/Instruments/deep-reactive-ion-etcher-%28drie%29",
+      "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/",
+      "https://adelaide.edu.au/about/college/engineering-and-information-technology/"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -1139,7 +1141,10 @@
       "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry/our-capabilities.html",
       "https://anff.org.au/locations/nsw-node/",
       "https://anff.org.au/services/",
-      "https://anff.org.au/locations/optofab-node/"
+      "https://anff.org.au/locations/optofab-node/",
+      "https://www.sydney.edu.au/news-opinion/news/2023/02/21/future-qubit-foundry-at-forefront-quantum-technology.html",
+      "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry.html",
+      "https://www.sydney.edu.au/nano/about/facilities/sydney-nanoscience-hub/sydney-nano-core-research-facilities.html"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -1600,7 +1605,8 @@
     "access": "Commercial supply. External tool access unknown.",
     "overview": "Quantum-grade synthetic diamonds.",
     "sources": [
-      "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/"
+      "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/",
+      "https://www.premier.vic.gov.au/world-first-lab-grown-diamonds-transform-tech"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -1948,7 +1954,8 @@
     "sources": [
       "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability",
       "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
-      "https://napf.services/"
+      "https://napf.services/",
+      "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl"
     ],
     "planned": [],
     "milestones": [],
@@ -2190,7 +2197,9 @@
       "https://anff.org.au/equipment/sputtering/",
       "https://anff.org.au/equipment/multiple-mask-lithography/",
       "https://anff.org.au/equipment/optical-microscopy/",
-      "https://anff.org.au/services/"
+      "https://anff.org.au/services/",
+      "https://anff.org.au/news/new-anff-act-facility-manager/",
+      "https://anff.org.au/locations/act-node/"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -2627,7 +2636,9 @@
       "https://www.swinburne.edu.au/research/strengths-achievements/specialist-facilities/anff-vic-biointerface-engineering-hub/",
       "https://anff.org.au/locations/vic-node/",
       "https://anff.org.au/services/",
-      "https://www.swinburne.edu.au/research/facilities-equipment/anff-vic-biointerface-engineering-hub/"
+      "https://www.swinburne.edu.au/research/facilities-equipment/anff-vic-biointerface-engineering-hub/",
+      "https://nanomelbourne.com/app/uploads/2025/05/PQMS1-MCN-POL-0027-V25-MCN-Access-and-Pricing-Policy.pdf#page=8",
+      "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -2872,7 +2883,9 @@
     "overview": "Semiconductor growth laboratory listed in the 2026 national roadmap. The original host report documents a custom Veeco molecular beam epitaxy tool with three ultra-high-vacuum deposition chambers. Confirm present configuration. Separate from Silanna’s Brisbane factory. Possible overlap with Adelaide University quantum materials infrastructure. Do not sum growth tools across the two records.",
     "sources": [
       "https://www.ansto.gov.au/media/9687/download",
-      "https://www.adelaide.edu.au/ipas/system/files/media/documents/2020-06/IPAS%20Annual%20Report%202019.pdf#page=31"
+      "https://www.adelaide.edu.au/ipas/system/files/media/documents/2020-06/IPAS%20Annual%20Report%202019.pdf#page=31",
+      "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/",
+      "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/quantum-nanophotonics/"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -2977,7 +2990,9 @@
     "sources": [
       "https://sqc.com/news/silicon-quantum-computing-awarded-darpa-qbi-contract",
       "https://sqc.com/news/sqc-maybell-partner-to-scale-cryogenic-infrastructure",
-      "https://sqc.com/news/atomic-precision-experiments-redefine-our-understanding-of-quantum-tunnelling"
+      "https://sqc.com/news/atomic-precision-experiments-redefine-our-understanding-of-quantum-tunnelling",
+      "https://www.unsw.edu.au/content/dam/images/research-and-enterprise/2024-09-dri/2024-10%20Future%20Defence%20Booklet.pdf#page=44",
+      "https://www.directory.gov.au/portfolios/industry-science-and-resources/department-industry-science-and-resources/silicon-quantum-computing-pty-ltd"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -4406,7 +4421,9 @@
     "overview": "3D Nano-Printing Industry Hub and CUDOS laser laboratory. Nanophotonic structures in photosensitive polymers including SU8.",
     "access": "Researchers from other universities may request access through the laboratory team. Industry terms unknown.",
     "sources": [
-      "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/"
+      "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/",
+      "https://www.swinburne.edu.au/research/facilities-equipment/nano-lab/",
+      "https://nanomelbourne.com/app/uploads/2025/05/PQMS1-MCN-POL-0027-V25-MCN-Access-and-Pricing-Policy.pdf#page=8"
     ],
     "fabrication": [
       "3D printing",
@@ -4588,7 +4605,8 @@
     "sources": [
       "https://www.modularphotonics.com/about-us/",
       "https://www.modularphotonics.com/custompics/",
-      "https://www.modularphotonics.com/contact-us/"
+      "https://www.modularphotonics.com/contact-us/",
+      "https://anff.org.au/locations/optofab-node/"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -4866,6 +4884,135 @@
         "label": "Microwave hydrogen plasma",
         "detail": "University lists microwave hydrogen plasma for diamond surface passivation; power and process dimensions unpublished.",
         "url": "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities",
+        "reviewed": "2026-12-19",
+        "evidenceLevel": "A"
+      }
+    ]
+  },
+  {
+    "id": "neo-bionica-microfabrication",
+    "name": "Neo-Bionica · Implantable device microfabrication",
+    "city": "Melbourne",
+    "host": "Neo-Bionica",
+    "type": "Commercial",
+    "fabrication": [
+      "Custom microfabrication",
+      "Electrode fabrication",
+      "Seam welding"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "Commercial device development; access by agreement, cleanroom access unconfirmed.",
+    "overview": "Implantable neurotechnology development and electrode microfabrication in Melbourne. Operator describes ISO 7 cleanroom space; Bionics Institute describes fabrication within this same site. Not a semiconductor wafer foundry.",
+    "sources": [
+      "https://neo-bionica.com/about-us",
+      "https://www.breakthroughvictoria.com/stories/neo-bionica-media-release/",
+      "https://www.bionicsinstitute.org/latest-news-newsletter/whats-the-connection-between-jewellery-and-electrodes/"
+    ],
+    "reviewed": "2026-12-19",
+    "stage": "Existing",
+    "category": "Microfluidics & materials",
+    "brand": "Neo-Bionica",
+    "address": {
+      "address": "St Vincent’s Hospital Melbourne campus, Fitzroy VIC (room unconfirmed)",
+      "level": "Campus",
+      "url": "https://www.breakthroughvictoria.com/stories/neo-bionica-media-release/"
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ],
+    "specs": [
+      {
+        "id": "neo-bionica-microfabrication-spec-01",
+        "label": "ISO 7 cleanrooms",
+        "detail": "Operator lists ISO 7 certified cleanrooms. Number of rooms is not the count unit.",
+        "url": "https://neo-bionica.com/about-us",
+        "reviewed": "2026-12-19",
+        "evidenceLevel": "A"
+      }
+    ]
+  },
+  {
+    "id": "innofocus-nano-manufacturing-plant",
+    "name": "Innofocus · Nano Manufacturing Plant",
+    "city": "Melbourne",
+    "host": "Innofocus",
+    "type": "Commercial",
+    "fabrication": [
+      "Femtosecond laser writing",
+      "Fibre Bragg grating fabrication"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [
+      "Femtosecond laser processing system"
+    ],
+    "access": "Commercial manufacturing; enquiries to operator.",
+    "overview": "Operator identifies its Heidelberg West Nano Manufacturing Plant and ultrafast-laser FBG production. The adjacent Customer Innovation and Practice Center is not a second production operation. No wafer line, throughput or cleanroom class inferred.",
+    "sources": [
+      "https://innofocus.com.au/",
+      "https://innofocus.com.au/ufbg/",
+      "https://innofocus.com.au/job-8/",
+      "https://innofocus.com.au/company/",
+      "https://innofocus.com.au/semiconductor-sector-service-bureau-s3b-director-dr-nadia-court-visited-innofocus/"
+    ],
+    "reviewed": "2026-12-19",
+    "stage": "Existing",
+    "category": "Photonics & optical coatings",
+    "brand": "Innofocus",
+    "address": {
+      "address": "Unit 10, 17 Helen Street, Heidelberg West VIC 3081",
+      "level": "Building",
+      "url": "https://innofocus.com.au/"
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
+  },
+  {
+    "id": "laser-physics-photonics-devices-labs",
+    "name": "Laser Physics and Photonics Devices Labs",
+    "city": "Adelaide",
+    "host": "Adelaide University · Mawson Lakes",
+    "type": "University",
+    "fabrication": [
+      "Ultrafast laser writing",
+      "Glass waveguide chip fabrication",
+      "Bragg grating fabrication",
+      "Fibre processing"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [
+      "6-axis ultrafast laser CNC system"
+    ],
+    "access": "Research collaborations; external tool access unconfirmed.",
+    "overview": "Dedicated optical prototyping laboratories with waveguide laser inscription. Current university list identifies three dedicated semi-clean laser laboratories; historical campus map locates the group in Building Q. ANFF-SA provides complementary processes; separate specialised operation provisionally counted.",
+    "sources": [
+      "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/",
+      "https://adelaide.edu.au/about/college/engineering-and-information-technology/",
+      "https://www.unisa.edu.au/siteassets/campus-facilities/maps/mawson-lakes-campus-map.pdf#page=1",
+      "https://i.unisa.edu.au/siteassets/staff/facilities/documents/space-information/master-plans/unisa-mlk-strategic-master-plan-report-part-b.pdf#page=131"
+    ],
+    "reviewed": "2026-12-19",
+    "stage": "Existing",
+    "category": "Photonics & optical coatings",
+    "brand": "AU",
+    "address": {
+      "address": "Adelaide University, Mawson Lakes SA 5095 (historical Building Q; room unconfirmed)",
+      "level": "Campus",
+      "url": "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/"
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ],
+    "specs": [
+      {
+        "id": "laser-physics-photonics-devices-labs-spec-01",
+        "label": "Ultrafast laser CNC",
+        "detail": "University describes a six-axis ultrafast laser CNC system for waveguide and Bragg-grating writing.",
+        "url": "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/",
         "reviewed": "2026-12-19",
         "evidenceLevel": "A"
       }

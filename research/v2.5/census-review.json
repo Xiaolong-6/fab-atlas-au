@@ -7,14 +7,16 @@
     "classification": "Specialised device fab",
     "countGroup": "anff-south-australia-mawson-lakes",
     "countsTowardDocumentedFab": true,
-    "rationale": "Mawson Lakes ANFF cleanroom cluster; node also covers separate Flinders site.",
+    "rationale": "ANFF-SA cleanroom processes remain distinct from the dedicated LPPDL laser chip-prototyping laboratory cluster. Current ANFF room and the full tool-sharing boundary are not established; no ANFF equipment duplicated in the LPPDL record.",
     "evidenceUrls": [
       "https://www.anff-sa.com/location",
       "https://www.anff-sa.com/facilities",
-      "https://www.anff-sa.com/instrument-list-contacts"
+      "https://www.anff-sa.com/instrument-list-contacts",
+      "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/",
+      "https://adelaide.edu.au/about/college/engineering-and-information-technology/"
     ],
     "reviewed": "2026-12-19",
-    "basis": "V2.4 evidence and scope review"
+    "basis": "V2.5 batch 03 identity/coverage review"
   },
   {
     "facilityId": "queensland-microtechnology-facility",
@@ -207,14 +209,16 @@
     "classification": "Semiconductor/general fab",
     "countGroup": "sydney-nano-foundry",
     "countsTowardDocumentedFab": true,
-    "rationale": "Sydney Nano Foundry, formerly Research and Prototype Foundry; same university facility.",
+    "rationale": "Sydney Nano Foundry (formerly Research and Prototype Foundry) is the existing Nano Hub operation. Future Qubit Foundry announced as Nano Hub expansion, with no distinct operating physical fab evidence; do not add another group.",
     "evidenceUrls": [
       "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry.html",
       "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry/our-capabilities.html",
-      "https://anff.org.au/locations/nsw-node/"
+      "https://anff.org.au/locations/nsw-node/",
+      "https://www.sydney.edu.au/news-opinion/news/2023/02/21/future-qubit-foundry-at-forefront-quantum-technology.html",
+      "https://www.sydney.edu.au/nano/about/facilities/sydney-nanoscience-hub/sydney-nano-core-research-facilities.html"
     ],
     "reviewed": "2026-12-19",
-    "basis": "V2.4 evidence and scope review"
+    "basis": "V2.5 batch 03 identity/coverage review"
   },
   {
     "facilityId": "anff-nsw-unsw",
@@ -318,13 +322,13 @@
     "classification": "Semiconductor/general fab",
     "countGroup": "quantum-diamond-foundry",
     "countsTowardDocumentedFab": true,
-    "rationale": "Commercial quantum diamond foundry opened at Notting Hill.",
+    "rationale": "Operator and state government identify local commercial diamond foundry at Co-Labs, Notting Hill. Distinct from MCN despite the shared precinct.",
     "evidenceUrls": [
       "https://www.premier.vic.gov.au/world-first-lab-grown-diamonds-transform-tech",
       "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/"
     ],
     "reviewed": "2026-12-19",
-    "basis": "V2.4 evidence and scope review"
+    "basis": "V2.5 batch 03 identity/coverage review"
   },
   {
     "facilityId": "amrf-semiconductor-advanced-packaging-facility",
@@ -459,13 +463,15 @@
     "classification": "Shared/possible duplicate",
     "countGroup": "cmm-electron-beam-lithography-cleanroom",
     "countsTowardDocumentedFab": false,
-    "rationale": "NAPF shares CMM and ANFF-Q infrastructure. No extra physical site demonstrated.",
+    "rationale": "Current CMM description explicitly links NAPF to the upgraded CMM Raith EBL and partner ANFF-Q infrastructure. No extra physical fab shown; link to CMM, not a second operation.",
     "evidenceUrls": [
       "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability",
-      "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities"
+      "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
+      "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl",
+      "https://napf.services/"
     ],
     "reviewed": "2026-12-19",
-    "basis": "V2.4 evidence and scope review"
+    "basis": "V2.5 batch 03 identity/coverage review"
   },
   {
     "facilityId": "quantum-cryo-lab",
@@ -523,14 +529,16 @@
     "classification": "Shared/possible duplicate",
     "countGroup": "anff-act",
     "countsTowardDocumentedFab": false,
-    "rationale": "Same ANU building and level as ANFF ACT. Separate service retained; separate cleanroom identity unproven.",
+    "rationale": "ANFF identifies co-located ACT and optics activities at ANU; shared service and building evidence, but no room/tool separation proven. Conservatively group with ANFF ACT.",
     "evidenceUrls": [
       "https://anff-act.anu.edu.au/HTML/Contact_us.html",
       "https://anff.org.au/locations/optofab-node/",
-      "https://anff.org.au/equipment/optical-profilometry/"
+      "https://anff.org.au/equipment/optical-profilometry/",
+      "https://anff.org.au/news/new-anff-act-facility-manager/",
+      "https://anff.org.au/locations/act-node/"
     ],
     "reviewed": "2026-12-19",
-    "basis": "V2.4 evidence and scope review"
+    "basis": "V2.5 batch 03 identity/coverage review"
   },
   {
     "facilityId": "anff-materials-newcastle",
@@ -622,13 +630,15 @@
     "classification": "Semiconductor/general fab",
     "countGroup": "biointerface-engineering-hub-and-nano-lab",
     "countsTowardDocumentedFab": true,
-    "rationale": "Nano Lab cleanroom at Hawthorn; Biointerface service spans other labs. Count conservative cluster.",
+    "rationale": "Nano Lab and ANFF Biointerface service already grouped. ANFF pricing explicitly repeats the Raith, Samco and Lesker equipment; do not create an additional Nano Lab row. Separate laser facilities have distinct room and instrument descriptions.",
     "evidenceUrls": [
       "https://www.swinburne.edu.au/research/facilities-equipment/nano-lab/",
-      "https://nanomelbourne.com/about-us/governance-and-network/swinburne-university/"
+      "https://nanomelbourne.com/about-us/governance-and-network/swinburne-university/",
+      "https://nanomelbourne.com/app/uploads/2025/05/PQMS1-MCN-POL-0027-V25-MCN-Access-and-Pricing-Policy.pdf#page=8",
+      "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/"
     ],
     "reviewed": "2026-12-19",
-    "basis": "V2.4 evidence and scope review"
+    "basis": "V2.5 batch 03 identity/coverage review"
   },
   {
     "facilityId": "biomedical-materials-translational-facility",
@@ -686,14 +696,16 @@
     "classification": "Shared/possible duplicate",
     "countGroup": "centre-for-quantum-materials-and-quantum-technologies",
     "countsTowardDocumentedFab": false,
-    "rationale": "Silanna PicoFAB growth capability overlaps potentially with University quantum materials MBE lab; no second site counted before room/tool identity verified.",
+    "rationale": "2019 report identifies Silanna–university picoFAB MBE at North Terrace; current university quantum-materials MBE lab overlaps in site and scope. No exact tool/room match verified; conservatively one group pending identity evidence.",
     "evidenceUrls": [
       "https://www.ansto.gov.au/media/9687/download?inline=#page=14",
       "https://www.ansto.gov.au/media/9687/download",
-      "https://www.adelaide.edu.au/ipas/system/files/media/documents/2020-06/IPAS%20Annual%20Report%202019.pdf#page=31"
+      "https://www.adelaide.edu.au/ipas/system/files/media/documents/2020-06/IPAS%20Annual%20Report%202019.pdf#page=31",
+      "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/",
+      "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/quantum-nanophotonics/"
     ],
     "reviewed": "2026-12-19",
-    "basis": "V2.4 evidence and scope review"
+    "basis": "V2.5 batch 03 identity/coverage review"
   },
   {
     "facilityId": "psiquantum-asia-pacific-test-validation-lab",
@@ -735,13 +747,15 @@
     "classification": "Semiconductor/general fab",
     "countGroup": "sqc-silicon-quantum-chip-manufacturing",
     "countsTowardDocumentedFab": true,
-    "rationale": "In-house atomic-precision chip fabrication by SQC; exact tools and room footprint unconfirmed.",
+    "rationale": "UNSW describes dedicated SQC cleanroom infrastructure on campus, distinct from ANFF facilities; count one SQC operation rather than separate specialist rooms.",
     "evidenceUrls": [
       "https://sqc.com/news/silicon-quantum-computing-awarded-darpa-qbi-contract",
-      "https://sqc.com/news/sqc-maybell-partner-to-scale-cryogenic-infrastructure"
+      "https://sqc.com/news/sqc-maybell-partner-to-scale-cryogenic-infrastructure",
+      "https://www.unsw.edu.au/content/dam/images/research-and-enterprise/2024-09-dri/2024-10%20Future%20Defence%20Booklet.pdf#page=44",
+      "https://www.directory.gov.au/portfolios/industry-science-and-resources/department-industry-science-and-resources/silicon-quantum-computing-pty-ltd"
     ],
     "reviewed": "2026-12-19",
-    "basis": "V2.4 evidence and scope review"
+    "basis": "V2.5 batch 03 identity/coverage review"
   },
   {
     "facilityId": "diraq-commercial-quantum-laboratory",
@@ -1209,12 +1223,14 @@
     "classification": "Specialised device fab",
     "countGroup": "3d-laser-fabrication-laboratories",
     "countsTowardDocumentedFab": true,
-    "rationale": "Separate titled 3D laser fabrication laboratories in AMDC and AS buildings; group conservatively as one specialized facility.",
+    "rationale": "Swinburne lists AMDC1002 and AS115 laser labs with Fianium and Coherent tools, distinct from the ATC Nano Lab’s WoP FemtoLAB. Retain one specialised operation for these laser labs, not one group per room.",
     "evidenceUrls": [
-      "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/"
+      "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/",
+      "https://www.swinburne.edu.au/research/facilities-equipment/nano-lab/",
+      "https://nanomelbourne.com/app/uploads/2025/05/PQMS1-MCN-POL-0027-V25-MCN-Access-and-Pricing-Policy.pdf#page=8"
     ],
     "reviewed": "2026-12-19",
-    "basis": "V2.4 evidence and scope review"
+    "basis": "V2.5 batch 03 identity/coverage review"
   },
   {
     "facilityId": "school-of-physics-cleanrooms",
@@ -1271,14 +1287,15 @@
     "classification": "Shared/possible duplicate",
     "countGroup": "optofab-macquarie",
     "countsTowardDocumentedFab": false,
-    "rationale": "Existing Sydney glass PIC manufacturing, co-located with OptoFab. Retain the distinct operator; independent facility/tool identity unresolved.",
+    "rationale": "Glass PIC production in Sydney; official operator and ANFF contact lists share the university address and phone. No independent fabrication tool/room proved. Preserve distinct operator but count one group with OptoFab Macquarie.",
     "evidenceUrls": [
       "https://www.modularphotonics.com/about-us/",
       "https://www.modularphotonics.com/custompics/",
-      "https://www.modularphotonics.com/contact-us/"
+      "https://www.modularphotonics.com/contact-us/",
+      "https://anff.org.au/locations/optofab-node/"
     ],
     "reviewed": "2026-12-19",
-    "basis": "New V2.5 source review"
+    "basis": "V2.5 batch 03 identity/coverage review"
   },
   {
     "facilityId": "halocell-perovskite-manufacturing",
@@ -1384,5 +1401,59 @@
     ],
     "reviewed": "2026-12-19",
     "basis": "V2.5 batch 02 evidence review"
+  },
+  {
+    "facilityId": "neo-bionica-microfabrication",
+    "name": "Neo-Bionica · Implantable device microfabrication",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "neo-bionica-microfabrication",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Operator lists local custom microfabrication and electrode fabrication in ISO 7 cleanrooms; public investor confirms the facility. The partner research team works in the same site, so counted once.",
+    "evidenceUrls": [
+      "https://neo-bionica.com/about-us",
+      "https://www.breakthroughvictoria.com/stories/neo-bionica-media-release/",
+      "https://www.bionicsinstitute.org/latest-news-newsletter/whats-the-connection-between-jewellery-and-electrodes/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.5 batch 03 operator/site review"
+  },
+  {
+    "facilityId": "innofocus-nano-manufacturing-plant",
+    "name": "Innofocus · Nano Manufacturing Plant",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "innofocus-nano-manufacturing-plant",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Operator identifies the local plant, laser-written fibre grating product and production role operating femtosecond tools. Separate from Swinburne campus laboratories; count one local operation.",
+    "evidenceUrls": [
+      "https://innofocus.com.au/",
+      "https://innofocus.com.au/ufbg/",
+      "https://innofocus.com.au/job-8/",
+      "https://innofocus.com.au/company/",
+      "https://innofocus.com.au/semiconductor-sector-service-bureau-s3b-director-dr-nadia-court-visited-innofocus/"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.5 batch 03 operator/site review"
+  },
+  {
+    "facilityId": "laser-physics-photonics-devices-labs",
+    "name": "Laser Physics and Photonics Devices Labs",
+    "city": "Adelaide",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "laser-physics-photonics-devices-labs",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Current official descriptions document dedicated 330 m² semi-clean laser laboratory cluster, in-house waveguide and grating fabrication and complementary ANFF-SA facilities. Old campus map identifies Building Q; current room identity and tool sharing not fully confirmed.",
+    "evidenceUrls": [
+      "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/",
+      "https://adelaide.edu.au/about/college/engineering-and-information-technology/",
+      "https://www.unisa.edu.au/siteassets/campus-facilities/maps/mawson-lakes-campus-map.pdf#page=1",
+      "https://i.unisa.edu.au/siteassets/staff/facilities/documents/space-information/master-plans/unisa-mlk-strategic-master-plan-report-part-b.pdf#page=131"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.5 batch 03 operator/site review"
   }
 ]

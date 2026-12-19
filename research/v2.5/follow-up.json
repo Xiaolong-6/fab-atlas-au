@@ -25,14 +25,16 @@
   {
     "lead": "CSIRO Clayton Micro and Nano Devices Laboratory",
     "jurisdiction": "VIC",
-    "decision": "Potential additional physical facility; no separate group yet",
+    "decision": "Potential facility; present fabrication-room identity unresolved",
     "evidence": [
       "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
-      "https://www.csiro.au/en/research/production/materials/microfluidics"
+      "https://www.csiro.au/en/research/production/materials/microfluidics",
+      "https://www.csiro.au/en/research/health-medical/biomedical/BMTF",
+      "https://anff.org.au/locations/vic-node/"
     ],
-    "note": "CSIRO microfluidics page describes chip fabrication without tying a process room to Clayton; MCN partner listing names the laboratory. Distinct present operation versus BMTF, printed PV and MCN remains unresolved.",
+    "note": "CSIRO microfluidics and BMTF capability described, but independent current physical device-structure fabrication not tied to a specific room. BMTF remains unresolved, not a second counted group.",
     "reviewed": "2026-12-19",
-    "batch": "02"
+    "batch": "03"
   },
   {
     "lead": "CSIRO Lindfield superconducting cleanroom",
@@ -79,14 +81,14 @@
   {
     "lead": "Trajan Ringwood",
     "jurisdiction": "VIC",
-    "decision": "Local precision manufacturing confirmed; device chip fabrication unconfirmed",
+    "decision": "Micro-scale glass component production; device structure fabrication unresolved",
     "evidence": [
       "https://www.trajanscimed.com/pages/facilities",
       "https://www.manmonthly.com.au/where-precision-manufacturing-meets-healthcare/"
     ],
-    "note": "Operator identifies Ringwood glass/tubing fabrication and clean manufacture but no direct local microfluidic chip fabrication process. No additional fab counted.",
+    "note": "Operator confirms local fused silica drawing and tubing; secondary article describes micrometre-scale channels and clean assembly. Specific chip/device microstructure workflow not established.",
     "reviewed": "2026-12-19",
-    "batch": "02"
+    "batch": "03"
   },
   {
     "lead": "Micro-X Tonsley",
@@ -103,12 +105,13 @@
   {
     "lead": "DST scientific engineering microfabrication",
     "jurisdiction": "National",
-    "decision": "Historical capability; current physical site unresolved",
+    "decision": "Historical Edinburgh capability; current fab status unresolved",
     "evidence": [
-      "https://www.dst.defence.gov.au/sites/default/files/publications/documents/DSC%202038%20SES%20Fact%20Sheet%20PRO.pdf#page=1"
+      "https://www.dst.defence.gov.au/sites/default/files/publications/documents/DSC%202038%20SES%20Fact%20Sheet%20PRO.pdf#page=1",
+      "https://www.dst.defence.gov.au/sites/default/files/vacancies/documents/ECRRSD019%20-%20Microelectronic%20Specialist.pdf#page=1"
     ],
-    "note": "Public 2018 factsheet mentions microfabrication, no operating location or tool list inferred.",
-    "batch": "01",
+    "note": "2019 public DSTG recruitment document establishes historical operation only. No current site-specific confirmation retrieved; no group added.",
+    "batch": "03",
     "reviewed": "2026-12-19"
   },
   {
@@ -125,12 +128,13 @@
   {
     "lead": "Tindo Solar",
     "jurisdiction": "SA",
-    "decision": "Module assembly; wafer-to-cell processing unconfirmed",
+    "decision": "Module assembly; no wafer-to-cell manufacture",
     "evidence": [
-      "https://iea-pvps.org/wp-content/uploads/2025/11/IEA-PVPS-Task-1-NSR-Australia-2024.pdf#page=37"
+      "https://iea-pvps.org/wp-content/uploads/2025/11/IEA-PVPS-Task-1-NSR-Australia-2024.pdf#page=37",
+      "https://apvi.org.au/wp-content/uploads/2026/12/National-Survey-Report-of-PV-Power-Applications-in-AUSTRALIA-2025-v1.pdf#page=34"
     ],
-    "note": "Separate module manufacturing from solar cell fab.",
-    "batch": "01",
+    "note": "APVI 2025 national survey published December 2026 records no local cells for Tindo module assembly; does not negate separate pilot/R&D groups.",
+    "batch": "03",
     "reviewed": "2026-12-19"
   },
   {
@@ -287,5 +291,278 @@
     "note": "July 2026 NSW supplier profile confirms local wavelength selective switch manufacture and calibration. Silicon backplane fabrication/process site is not stated.",
     "reviewed": "2026-12-19",
     "batch": "02"
+  },
+  {
+    "lead": "Neo-Bionica / Bionics Institute",
+    "jurisdiction": "VIC",
+    "decision": "Added one specialised fab group",
+    "evidence": [
+      "https://neo-bionica.com/about-us",
+      "https://www.breakthroughvictoria.com/stories/neo-bionica-media-release/",
+      "https://www.bionicsinstitute.org/latest-news-newsletter/whats-the-connection-between-jewellery-and-electrodes/"
+    ],
+    "note": "Same Melbourne fabrication site. Do not separately count Bionics Institute electrode team.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Innofocus Nano Manufacturing Plant / Customer Innovation and Practice Center",
+    "jurisdiction": "VIC",
+    "decision": "Added one specialised fab group",
+    "evidence": [
+      "https://innofocus.com.au/",
+      "https://innofocus.com.au/ufbg/",
+      "https://innofocus.com.au/job-8/",
+      "https://innofocus.com.au/company/",
+      "https://innofocus.com.au/semiconductor-sector-service-bureau-s3b-director-dr-nadia-court-visited-innofocus/"
+    ],
+    "note": "Separate customer workshop nearby not another production site.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Adelaide University LPPDL / ANFF Mawson Lakes",
+    "jurisdiction": "SA",
+    "decision": "Added specialised fab group; physical boundary provisional",
+    "evidence": [
+      "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/",
+      "https://adelaide.edu.au/about/college/engineering-and-information-technology/",
+      "https://www.unisa.edu.au/siteassets/campus-facilities/maps/mawson-lakes-campus-map.pdf#page=1",
+      "https://i.unisa.edu.au/siteassets/staff/facilities/documents/space-information/master-plans/unisa-mlk-strategic-master-plan-report-part-b.pdf#page=131"
+    ],
+    "note": "Dedicated laser lab and complementary ANFF service; no duplication of shared ANFF tools.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Swinburne Nano Lab / Biointerface / laser labs",
+    "jurisdiction": "VIC",
+    "decision": "Existing group and separately described specialist laser labs retained",
+    "evidence": [
+      "https://www.swinburne.edu.au/research/facilities-equipment/nano-lab/",
+      "https://nanomelbourne.com/app/uploads/2025/05/PQMS1-MCN-POL-0027-V25-MCN-Access-and-Pricing-Policy.pdf#page=8",
+      "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/"
+    ],
+    "note": "Nano Lab already included. Distinct building/room and tool lists support separate laser operation; do not split the Nano Lab by service name.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "CSIRO Marsfield former semiconductor activity",
+    "jurisdiction": "NSW",
+    "decision": "Historical activity; present fab status unresolved",
+    "evidence": [
+      "https://www.anff-nsw.org/staff/page/9/",
+      "https://www.csiro.au/en/about/locations/state-locations/NSW/Marsfield"
+    ],
+    "note": "Former staff reference and current campus page do not establish an operating fab today.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "QinetiQ Fishermans Bend Scientific Engineering Services",
+    "jurisdiction": "VIC",
+    "decision": "Current engineering services; independent wafer/device fab not established",
+    "evidence": [
+      "https://www.qinetiq.com/en/what-we-do/services-and-products/integrated-engineering-services"
+    ],
+    "note": "No local current device-structure fabrication evidence in operator service page.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Advanced Navigation photonic chip development",
+    "jurisdiction": "NSW / VIC / QLD",
+    "decision": "Partner-facility development; no separate operating fab confirmed",
+    "evidence": [
+      "https://www.advancednavigation.com/news/department-of-defence-awards-advanced-navigation-photonic-chip-grant/",
+      "https://anff.org.au/news/moving-in-the-right-direction/"
+    ],
+    "note": "Grant and later partner report identify photonic chip development via RMIT, MCN and UQ. No independent current site shown.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Arkwright Technologies FBG sensors",
+    "jurisdiction": "NSW",
+    "decision": "Device integration; locally written gratings not established",
+    "evidence": [
+      "https://www.arkwright-technologies.com/technology/"
+    ],
+    "note": "Operator describes sourced FBGS gratings. Do not count as a local grating-fabrication site.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "ScaleFibre Brisbane",
+    "jurisdiction": "QLD",
+    "decision": "Fibre assembly; no demonstrated microfabrication",
+    "evidence": [
+      "https://oceania.scalefibre.com/en/press/scalefibre-launches-in-australia-2025/"
+    ],
+    "note": "Local optical fibre/cable assembly is not a device fab.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "ZiP Diagnostics Collingwood",
+    "jurisdiction": "VIC",
+    "decision": "Cartridge manufacturing; microstructure formation unresolved",
+    "evidence": [
+      "https://www.zipdiag.com/about-us",
+      "https://www.zipdiag.com/services"
+    ],
+    "note": "Local diagnostics production established, origin of microstructured device part unclear.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Planet Innovation Box Hill",
+    "jurisdiction": "VIC",
+    "decision": "Contract manufacturing/clean assembly; chip fabrication unproven",
+    "evidence": [
+      "https://planetinnovation.com/manufacturing/",
+      "https://planetinnovation.com/facilities/"
+    ],
+    "note": "Clean manufacture alone is not device microfabrication evidence.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Geoinventions MEMS Gold Coast",
+    "jurisdiction": "QLD",
+    "decision": "Historical planned site; no independent current production confirmed",
+    "evidence": [
+      "https://www.imcrc.org/wp-content/uploads/2023/01/PR88_Geoinventions_FINAL.pdf#page=1"
+    ],
+    "note": "2023 collaboration and proposed manufacturing site; no current operating fab evidence.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "CVX Semiconductors Adelaide",
+    "jurisdiction": "SA",
+    "decision": "Historical proposed manufacture; current status unresolved",
+    "evidence": [
+      "https://eida.asn.au/topic/cvx-semiconductors-opens-in-adelaide/"
+    ],
+    "note": "2020 business announcement; no current installed fab confirmed.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Silanna / AWA / QSA / IDT / Peregrine Homebush",
+    "jurisdiction": "NSW",
+    "decision": "Historical site; current operation unconfirmed",
+    "evidence": [
+      "https://www.eetimes.com/australian-fab-obtains-u-s-accreditation/",
+      "https://silanna.com/silanna-to-accelerate-future-technology-advances-with-unification-of-semiconductor-and-uv-businesses-2/"
+    ],
+    "note": "Former corporate identity chain and historical fab; current operator statement describes Brisbane manufacturing. No closure date inferred.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Morse Micro Sydney and Picton",
+    "jurisdiction": "NSW",
+    "decision": "Explicitly fabless; production hub not evidence of wafer fab",
+    "evidence": [
+      "https://www.morsemicro.com/about-us",
+      "https://www.nrf.gov.au/our-investments/morse-micro"
+    ],
+    "note": "Both company and NRFC describe fabless business. Local design/test/production hub language does not prove front-end.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Atto Devices",
+    "jurisdiction": "NSW",
+    "decision": "Design collaboration; independent fab unconfirmed",
+    "evidence": [
+      "https://attodevices.com/about/"
+    ],
+    "note": "Company describes university-linked design and technology work; no local fab location documented.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Deteqt",
+    "jurisdiction": "NSW",
+    "decision": "Processing route disclosed; independent fab unconfirmed",
+    "evidence": [
+      "https://deteqt.tech/"
+    ],
+    "note": "Silicon-compatible product/process does not establish company-owned facility.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Emergence Quantum",
+    "jurisdiction": "QLD",
+    "decision": "University/CSIRO collaboration; independent fab unconfirmed",
+    "evidence": [
+      "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/"
+    ],
+    "note": "Current joint research opportunity does not identify a company-owned fab.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "RayGen Australian PV production",
+    "jurisdiction": "VIC",
+    "decision": "No cell manufacturing shown in national survey",
+    "evidence": [
+      "https://apvi.org.au/wp-content/uploads/2026/12/National-Survey-Report-of-PV-Power-Applications-in-AUSTRALIA-2025-v1.pdf#page=34"
+    ],
+    "note": "No company cell output reported in table; local system production does not establish wafer fab.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "NH Micro Sydney",
+    "jurisdiction": "NSW",
+    "decision": "Precision parts machining; no micro/nano device fab demonstrated",
+    "evidence": [
+      "https://www.nhmicro.com/"
+    ],
+    "note": "Operator lists high-precision machining for semiconductor and microfluidic clients, not a demonstrated device fabrication workflow.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Future Qubit Foundry / Sydney Nano Foundry",
+    "jurisdiction": "NSW",
+    "decision": "Existing Nano Hub expansion; no separate group",
+    "evidence": [
+      "https://www.sydney.edu.au/news-opinion/news/2023/02/21/future-qubit-foundry-at-forefront-quantum-technology.html",
+      "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry.html",
+      "https://www.sydney.edu.au/nano/about/facilities/sydney-nanoscience-hub/sydney-nano-core-research-facilities.html"
+    ],
+    "note": "Current Sydney Nano Foundry facility includes cleanroom, packaging and fibre services; project announcement linked to the same hub.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "RedChip Photonics",
+    "jurisdiction": "SA",
+    "decision": "University spinout; independent processing site unconfirmed",
+    "evidence": [
+      "https://redchipphotonics.com/about-us",
+      "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/"
+    ],
+    "note": "Product and university laboratory evidence; no separate company fab shown.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Cochlear Australia",
+    "jurisdiction": "NSW",
+    "decision": "Medical device manufacture/assembly; independent device microstructure formation unresolved",
+    "evidence": [
+      "https://assets.cochlear.com/api/public/content/c3672024f95c4141aee6fb6bb59dbf35?v=dfe97c01#page=26"
+    ],
+    "note": "Historical corporate manufacturing report alone does not establish onshore chip fabrication.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
   }
 ]

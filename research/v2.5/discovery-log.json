@@ -1040,5 +1040,318 @@
     "reviewed": "2026-12-19",
     "kind": "Batch 02 alternate evidence after possible 404 audit reading",
     "batch": "02"
+  },
+  {
+    "query": "Neo-Bionica physical site, fabrication methods and independence",
+    "resultUrls": [
+      "https://neo-bionica.com/about-us",
+      "https://www.breakthroughvictoria.com/stories/neo-bionica-media-release/",
+      "https://www.bionicsinstitute.org/latest-news-newsletter/whats-the-connection-between-jewellery-and-electrodes/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Operator and corroborating site evidence",
+    "batch": "03"
+  },
+  {
+    "query": "Innofocus physical site, fabrication methods and independence",
+    "resultUrls": [
+      "https://innofocus.com.au/",
+      "https://innofocus.com.au/ufbg/",
+      "https://innofocus.com.au/job-8/",
+      "https://innofocus.com.au/company/",
+      "https://innofocus.com.au/semiconductor-sector-service-bureau-s3b-director-dr-nadia-court-visited-innofocus/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Operator and corroborating site evidence",
+    "batch": "03"
+  },
+  {
+    "query": "Adelaide University · Mawson Lakes physical site, fabrication methods and independence",
+    "resultUrls": [
+      "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/",
+      "https://adelaide.edu.au/about/college/engineering-and-information-technology/",
+      "https://www.unisa.edu.au/siteassets/campus-facilities/maps/mawson-lakes-campus-map.pdf#page=1",
+      "https://i.unisa.edu.au/siteassets/staff/facilities/documents/space-information/master-plans/unisa-mlk-strategic-master-plan-report-part-b.pdf#page=131"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Operator and corroborating site evidence",
+    "batch": "03"
+  },
+  {
+    "query": "Neo-Bionica / Bionics Institute local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://neo-bionica.com/about-us",
+      "https://www.breakthroughvictoria.com/stories/neo-bionica-media-release/",
+      "https://www.bionicsinstitute.org/latest-news-newsletter/whats-the-connection-between-jewellery-and-electrodes/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Innofocus Nano Manufacturing Plant / Customer Innovation and Practice Center local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://innofocus.com.au/",
+      "https://innofocus.com.au/ufbg/",
+      "https://innofocus.com.au/job-8/",
+      "https://innofocus.com.au/company/",
+      "https://innofocus.com.au/semiconductor-sector-service-bureau-s3b-director-dr-nadia-court-visited-innofocus/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Adelaide University LPPDL / ANFF Mawson Lakes local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/",
+      "https://adelaide.edu.au/about/college/engineering-and-information-technology/",
+      "https://www.unisa.edu.au/siteassets/campus-facilities/maps/mawson-lakes-campus-map.pdf#page=1",
+      "https://i.unisa.edu.au/siteassets/staff/facilities/documents/space-information/master-plans/unisa-mlk-strategic-master-plan-report-part-b.pdf#page=131"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Swinburne Nano Lab / Biointerface / laser labs local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://www.swinburne.edu.au/research/facilities-equipment/nano-lab/",
+      "https://nanomelbourne.com/app/uploads/2025/05/PQMS1-MCN-POL-0027-V25-MCN-Access-and-Pricing-Policy.pdf#page=8",
+      "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "DST scientific engineering microfabrication local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://www.dst.defence.gov.au/sites/default/files/vacancies/documents/ECRRSD019%20-%20Microelectronic%20Specialist.pdf#page=1"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "CSIRO Marsfield former semiconductor activity local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://www.anff-nsw.org/staff/page/9/",
+      "https://www.csiro.au/en/about/locations/state-locations/NSW/Marsfield"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "CSIRO Clayton Micro and Nano Devices Laboratory local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://www.csiro.au/en/research/health-medical/biomedical/BMTF",
+      "https://www.csiro.au/en/research/production/materials/microfluidics",
+      "https://anff.org.au/locations/vic-node/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "QinetiQ Fishermans Bend Scientific Engineering Services local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://www.qinetiq.com/en/what-we-do/services-and-products/integrated-engineering-services"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Advanced Navigation photonic chip development local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://www.advancednavigation.com/news/department-of-defence-awards-advanced-navigation-photonic-chip-grant/",
+      "https://anff.org.au/news/moving-in-the-right-direction/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Arkwright Technologies FBG sensors local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://www.arkwright-technologies.com/technology/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "ScaleFibre Brisbane local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://oceania.scalefibre.com/en/press/scalefibre-launches-in-australia-2025/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "ZiP Diagnostics Collingwood local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://www.zipdiag.com/about-us",
+      "https://www.zipdiag.com/services"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Planet Innovation Box Hill local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://planetinnovation.com/manufacturing/",
+      "https://planetinnovation.com/facilities/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Geoinventions MEMS Gold Coast local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://www.imcrc.org/wp-content/uploads/2023/01/PR88_Geoinventions_FINAL.pdf#page=1"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "CVX Semiconductors Adelaide local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://eida.asn.au/topic/cvx-semiconductors-opens-in-adelaide/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Silanna / AWA / QSA / IDT / Peregrine Homebush local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://www.eetimes.com/australian-fab-obtains-u-s-accreditation/",
+      "https://silanna.com/silanna-to-accelerate-future-technology-advances-with-unification-of-semiconductor-and-uv-businesses-2/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Morse Micro Sydney and Picton local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://www.morsemicro.com/about-us",
+      "https://www.nrf.gov.au/our-investments/morse-micro"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Atto Devices local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://attodevices.com/about/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Deteqt local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://deteqt.tech/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Emergence Quantum local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Tindo Solar local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://apvi.org.au/wp-content/uploads/2026/12/National-Survey-Report-of-PV-Power-Applications-in-AUSTRALIA-2025-v1.pdf#page=34"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "RayGen Australian PV production local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://apvi.org.au/wp-content/uploads/2026/12/National-Survey-Report-of-PV-Power-Applications-in-AUSTRALIA-2025-v1.pdf#page=34"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Trajan Ringwood local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://www.trajanscimed.com/pages/facilities",
+      "https://www.manmonthly.com.au/where-precision-manufacturing-meets-healthcare/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "NH Micro Sydney local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://www.nhmicro.com/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Future Qubit Foundry / Sydney Nano Foundry local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://www.sydney.edu.au/news-opinion/news/2023/02/21/future-qubit-foundry-at-forefront-quantum-technology.html",
+      "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry.html",
+      "https://www.sydney.edu.au/nano/about/facilities/sydney-nanoscience-hub/sydney-nano-core-research-facilities.html"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "RedChip Photonics local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://redchipphotonics.com/about-us",
+      "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "Cochlear Australia local fabrication site and status / ownership",
+    "resultUrls": [
+      "https://assets.cochlear.com/api/public/content/c3672024f95c4141aee6fb6bb59dbf35?v=dfe97c01#page=26"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Targeted identity and fabrication scope screening",
+    "batch": "03"
+  },
+  {
+    "query": "NSW semiconductor sector study fabrication roster, S3B design industry roster, national semiconductor roadmap",
+    "resultUrls": [
+      "https://www.chiefscientist.nsw.gov.au/__data/assets/pdf_file/0011/1415/Australian-Semiconductor-Sector-Study.pdf#page=22",
+      "https://s3b.au/events/careers-in-semiconductor-design/",
+      "https://www.ansto.gov.au/media/9686/download?inline=#page=48"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Cross-check rosters; not lists of operating fab sites",
+    "batch": "03"
   }
 ]

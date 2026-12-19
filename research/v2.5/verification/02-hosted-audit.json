@@ -1,0 +1,220 @@
+{
+  "commit": "db2c4b4a26c2e6123cc849cb144d7769730471f5",
+  "workflowRun": "https://github.com/Xiaolong-6/fab-atlas-au/actions/runs/50490897622",
+  "artifactId": 17311610426,
+  "artifactSHA256": "dcb2a50bda255620e5c240d9408c279defa27426496fa0204e7082dd4d567e1b",
+  "at": "2026-12-19T13:05:52+00:00",
+  "read": 149,
+  "total": 199,
+  "resultCounts": {
+    "ok": 149,
+    "HTTP 403": 39,
+    "URLError": 1,
+    "access check": 1,
+    "non-PDF response": 1,
+    "possible 404": 2,
+    "ERR_HTTP2_PROTOCOL_ERROR": 5,
+    "TimeoutError": 1
+  },
+  "browserWidths": [
+    1440,
+    1366,
+    1120,
+    768,
+    390,
+    360
+  ],
+  "browserResult": "passed",
+  "newRecordSources": [
+    {
+      "facilityId": "wearoptimo-advanced-manufacturing-facility",
+      "url": "https://wearoptimo.com/our-platform/",
+      "result": "ok",
+      "http": 200,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "wearoptimo-advanced-manufacturing-facility",
+      "url": "https://wearoptimo.com/australian-manufacturing-technology-spotlights-wearoptimo-amf/",
+      "result": "ok",
+      "http": 200,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "wearoptimo-advanced-manufacturing-facility",
+      "url": "https://www.statedevelopment.qld.gov.au/news-and-events/queensland-leading-the-charge-in-biomedical-innovation",
+      "result": "HTTP 403",
+      "http": 403,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "modular-photonics-glass-chip-manufacturing",
+      "url": "https://www.modularphotonics.com/about-us/",
+      "result": "HTTP 403",
+      "http": 403,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "modular-photonics-glass-chip-manufacturing",
+      "url": "https://www.modularphotonics.com/custompics/",
+      "result": "HTTP 403",
+      "http": 403,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "modular-photonics-glass-chip-manufacturing",
+      "url": "https://www.modularphotonics.com/contact-us/",
+      "result": "HTTP 403",
+      "http": 403,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "halocell-perovskite-manufacturing",
+      "url": "https://www.halocell.energy/news-posts/infinity-pv-explains-how-halocell-is-using-r2r-technology",
+      "result": "possible 404",
+      "http": 200,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "halocell-perovskite-manufacturing",
+      "url": "https://www.pv-magazine.com/2026/06/08/halocell-energy-secures-grant-for-perovskite-pv-scale-up/",
+      "result": "ok",
+      "http": 200,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "halocell-perovskite-manufacturing",
+      "url": "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant",
+      "result": "possible 404",
+      "http": 200,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "halocell-perovskite-manufacturing",
+      "url": "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy",
+      "result": "ok",
+      "http": 200,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+      "url": "https://www.monash.edu/engineering/amblab/facilities",
+      "result": "HTTP 403",
+      "http": 403,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+      "url": "https://www.monash.edu/engineering/amblab",
+      "result": "HTTP 403",
+      "http": 403,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+      "url": "https://www.monash.edu/engineering/amblab/contact",
+      "result": "HTTP 403",
+      "http": 403,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "hendon-semiconductors-hybrid-packaging",
+      "url": "https://www.hendonsemiconductors.com.au/about-us",
+      "result": "ok",
+      "http": 200,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "hendon-semiconductors-hybrid-packaging",
+      "url": "https://www.hendonsemiconductors.com.au/solutions/electronic-manufacturing-services",
+      "result": "ok",
+      "http": 200,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "hendon-semiconductors-hybrid-packaging",
+      "url": "https://defencesa.com/industry/industry-directory/hendon-semi-conductors/",
+      "result": "HTTP 403",
+      "http": 403,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "unsw-biomedical-engineering-device-prototyping",
+      "url": "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities/advanced-manufacturing--electronics-and-medical-device-prototypi",
+      "result": "ok",
+      "http": 200,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "unsw-biomedical-engineering-device-prototyping",
+      "url": "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities",
+      "result": "ok",
+      "http": 200,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "unsw-biomedical-engineering-device-prototyping",
+      "url": "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/about-us/contact-us",
+      "result": "ok",
+      "http": 200,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "csiro-lindfield-superconducting-microfabrication",
+      "url": "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+      "result": "ok",
+      "http": 200,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "csiro-lindfield-superconducting-microfabrication",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42660191/",
+      "result": "access check",
+      "http": 203,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "csiro-lindfield-superconducting-microfabrication",
+      "url": "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/",
+      "result": "HTTP 403",
+      "http": 403,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "csiro-lindfield-superconducting-microfabrication",
+      "url": "https://www.csiro.au/en/about/locations/state-locations/NSW",
+      "result": "HTTP 403",
+      "http": 403,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "csiro-lindfield-superconducting-microfabrication",
+      "url": "https://www.csiro.au/-/media/About/AnnualReport/Files/2025-26/26-00132_CORP_REPORT_AnnualReport2025-26_WEB_261015.pdf#page=112",
+      "result": "HTTP 403",
+      "http": 403,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "la-trobe-atom-scale-laboratory",
+      "url": "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities",
+      "result": "HTTP 403",
+      "http": 403,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "la-trobe-atom-scale-laboratory",
+      "url": "https://scholars.latrobe.edu.au/cpakes/grants",
+      "result": "ok",
+      "http": 200,
+      "checked": "2026-12-19T13:05:52+00:00"
+    },
+    {
+      "facilityId": "la-trobe-atom-scale-laboratory",
+      "url": "https://www.latrobe.edu.au/research/researcher-support/contact",
+      "result": "HTTP 403",
+      "http": 403,
+      "checked": "2026-12-19T13:05:52+00:00"
+    }
+  ],
+  "note": "Partial source reads are explicitly recorded, not treated as facility closure. Artifact expires; compact results retained."
+}

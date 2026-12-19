@@ -30,5 +30,17 @@
   {
     "facilityId": "la-trobe-atom-scale-laboratory",
     "batch": "02"
+  },
+  {
+    "facilityId": "neo-bionica-microfabrication",
+    "batch": "03"
+  },
+  {
+    "facilityId": "innofocus-nano-manufacturing-plant",
+    "batch": "03"
+  },
+  {
+    "facilityId": "laser-physics-photonics-devices-labs",
+    "batch": "03"
   }
 ]

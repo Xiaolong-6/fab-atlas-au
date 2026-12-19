@@ -24,7 +24,8 @@ class CensusTest(unittest.TestCase):
     def test_documentation_links(self):
         for name in ('README.md','docs/CENSUS.md','docs/CHANGELOG.md',
                      'docs/DATA.md','docs/MAINTENANCE.md','research/README.md',
-                     'research/v2.5/README.md','research/v2.5/batches/02-follow-up.md'):
+                     'research/v2.5/README.md','research/v2.5/batches/02-follow-up.md',
+                     'research/v2.5/industry-government-coverage.md','research/v2.5/batches/03-industry-government.md'):
             path=Path(name)
             for url in re.findall(r'\]\(([^ )]+)\)',path.read_text()):
                 if url.startswith(('https://','http://','#')):
@@ -45,5 +46,20 @@ class CensusTest(unittest.TestCase):
             self.assertEqual(d[alias]['countGroup'],group)
         self.assertTrue(d['halocell-perovskite-manufacturing']['countsTowardDocumentedFab'])
         self.assertFalse(d['halocell-perovskite-line-upgrade']['countsTowardDocumentedFab'])
+    def test_batch03_identity_ledger(self):
+        rows={r['facilityId']:r for r in json.loads((RESEARCH/'census-review.json').read_text())}
+        cases=json.loads((RESEARCH/'duplicate-review.json').read_text())
+        self.assertTrue(cases)
+        covered=set()
+        for case in cases:
+            self.assertTrue(set(case['records']) <= rows.keys())
+            self.assertTrue(set(case['countGroups']) <= set(case['records']))
+            self.assertTrue(case['evidence'] and all(u.startswith('https://') for u in case['evidence']))
+            self.assertTrue(all(rows[i]['countsTowardDocumentedFab'] for i in case['countGroups']))
+            covered.update(case['records'])
+        self.assertTrue(all(i in covered for i,r in rows.items() if r['classification']=='Shared/possible duplicate'))
+        for i in ('neo-bionica-microfabrication','innofocus-nano-manufacturing-plant','laser-physics-photonics-devices-labs'):
+            self.assertTrue(rows[i]['countsTowardDocumentedFab'])
+            self.assertEqual(rows[i]['classification'],'Specialised device fab')
 if __name__=='__main__':
     unittest.main()

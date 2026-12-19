@@ -15,19 +15,23 @@ The [2026 National Semiconductor Roadmap](https://www.ansto.gov.au/media/9687/do
 | [follow-up.json](follow-up.json) | Current lead, excluded/ambiguous sites, evidence and next question. Some investigated leads have now been added; consult their disposition. |
 | [discovery-log.json](discovery-log.json) | Targeted searches and material result URLs, not complete SERPs. An indexed result is not a direct check. |
 | [university-coverage.md](university-coverage.md) | First-pass Universities Australia roster, additional providers and follow-up. |
+| [industry-government-coverage.md](industry-government-coverage.md) | State-by-state and government/corporate discovery coverage, explicit gaps. |
+| [duplicate-review.json](duplicate-review.json) | Pairwise/cluster identity checks, canonical counted groups and source links. |
+| [batches/03-industry-government.md](batches/03-industry-government.md) | Batch 03 decisions and bounded coverage. |
+| [verification/02-hosted-audit.json](verification/02-hosted-audit.json) | Pinned checkpoint 02 source and browser results. |
 | [batches/02-follow-up.md](batches/02-follow-up.md) | Batch 02 decision notes and source limitations. |
 | [verification/01-hosted-audit.json](verification/01-hosted-audit.json) | Pinned checkpoint 01 hosted audit: source-level results for the first six additions and actual browser checks. |
 | [summary.json](summary.json) | Derived totals; regenerate with `python3 research/v2.5/summarise.py`. |
 
 ## Current checkpoint
 
-See the [generated summary](summary.json) for the authoritative counts. Current candidate totals: 86 directory records, 75 existing records and 11 project records. 41 provisionally counted fab groups (19 semiconductor/general and 22 specialised), 11 process services, 4 shared/possible duplicate records, and 7 unresolved. Eight additions relative to V2.4. These counts do not estimate all operating fabs in Australia or the number of cleanrooms. No operator was contacted.
+See the [generated summary](summary.json) for the authoritative counts. Current candidate totals: 89 directory records, 78 existing records and 11 project records. 44 provisionally counted fab groups (19 semiconductor/general and 25 specialised), 11 process services, 4 shared/possible duplicate records, and 7 unresolved. Eleven additions relative to V2.4; 47 lead/decision rows and 16 duplicate identity cases. These counts do not estimate all operating fabs in Australia or the number of cleanrooms. No operator was contacted.
 
-The earlier 84-record hosted source audit completed with 134/189 readable URLs. The 55 incomplete readings are not all invalid URLs, and the audit result does not by itself validate a facility claim. The earlier browser checks passed all six viewport widths. See the pinned verification record. Batch 02 addresses Halocell corroboration and resolves additional leads; latest source and browser checks remain to be collected.
+The 86-record hosted source audit completed with 149/199 readable URLs. The 50 incomplete readings are not all invalid URLs, and the audit result does not by itself validate a facility claim. Browser checks passed all six viewport widths. See the pinned verification record. Batch 03 completes the bounded commercial and government screening; candidate audit 03 is pending.
 
 ## Remaining work
 
 - Resolve campus/room/equipment identity in provisional groups and review the current operational status of historical leads.
-- Complete targeted coverage beyond the initial university roster and across corporate/government facilities. No positive or negative search alone establishes saturation.
+- Extend corporate and public-agency rosters and unresolved site-level evidence beyond the completed targeted coverage pass. No positive or negative search alone establishes saturation.
 - Verify current evidence for projects before changing operating counts; bounded source failures and uncertainties must be documented before release.
 - Run tests and the candidate workflow. The production branch remains V2.4 until candidate review and release verification are complete.
