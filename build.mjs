@@ -1,0 +1,75 @@
+// The same source records feed the interactive explorer and the crawlable pages.
+import {mkdirSync,readFileSync,writeFileSync,existsSync} from 'node:fs'
+import {places} from './locations.js'
+import {buildIndex} from './search.js'
+const base='https://xiaolong-6.github.io/fab-atlas-au/'
+const records=JSON.parse(readFileSync('facilities.json'))
+const html=readFileSync('index.html','utf8')
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const slug=v=>v.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+const urls=[]
+const paths=new Set()
+function write(name,content){
+  if(paths.has(name))throw Error('Duplicate '+name)
+  paths.add(name)
+  mkdirSync('public/'+name.slice(0,name.lastIndexOf('/')+1),{recursive:true})
+  writeFileSync('public/'+name,content)
+}
+function meta(path,title,description){
+  const url=base+path
+  urls.push(url)
+  return `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Fab Atlas Australia">
+  <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
+  <meta property="og:image" content="${base}share.png"><meta property="og:image:alt" content="Fab Atlas Australia · Semiconductor cleanrooms and micro/nanofabrication">
+  <meta name="twitter:card" content="summary_large_image">`
+}
+function page(path,title,desc,body){
+  const root='../'.repeat(path.split('/').length-1)
+  write(path+'index.html',`<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>${esc(title)} | Fab Atlas Australia</title><meta name="description" content="${esc(desc)}">
+  ${meta(path,title,desc)}<link rel="stylesheet" href="${root}atlas.css"></head>
+  <body class="archive"><header><nav><a href="${root}" class="wordmark">Fab Atlas <small>Australia</small></a><a href="${root}" class="push">← Explorer</a></nav></header>
+  <main>${body}</main></body></html>`)
+}
+function list(items,prefix){
+  return items.map(d=>`<div class="box directoryItem"><a href="${prefix}facilities/${d.id}/">${esc(d.name)}</a><small>${esc(d.city)} · ${esc(d.host)} · ${esc(d.stage)}</small><p>${esc(d.overview||d.highlight)}</p></div>`).join('')
+}
+const link=(url,label)=>`<a href="${esc(url)}">${esc(label)}</a>`
+const block=(title,body)=>`<div class="box fact"><h2>${esc(title)}</h2>${body||'<span class="unknown">Unknown</span>'}</div>`
+const tags=items=>'<div class="tags">'+items.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'
+const {options,indexed}=buildIndex(records)
+for(const {d,keys} of indexed){
+  const p=places[d.id],addr=d.address
+  const address=addr?.address?esc(addr.address)+'<br><small>'+esc(addr.level)+'</small>'+link(addr.url,'Address source ↗')+(addr.support?link(addr.support,'Context ↗'):''):'Site address unconfirmed'
+  const pin=p?'<small>'+esc(p.level)+'</small>'+link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.query||p.coords.join(',')),'Google Maps ↗')+link(p.source,'Pin source ↗'):''
+  const fab=[...keys].filter(k=>options.get(k).field==='fabrication').map(k=>link('../../techniques/'+slug(k.slice(12))+'/',options.get(k).label)).join('')
+  const desc=[d.host,d.city,d.overview||d.highlight].join(' · ')
+  page('facilities/'+d.id+'/',d.name+' · '+d.city,desc,`
+    <div class="actions">${link('../../cities/'+slug(d.city)+'/',d.city)}<span class="pill">${esc(d.stage)}</span><small>${esc(d.type)}</small></div>
+    <h1>${esc(d.name)}</h1><p>${esc(d.host)} · ${esc(d.category)}</p>
+    <div class="actions">${link('../../?facility='+d.id,'Open in explorer')}${link('../../?selected='+d.id,'Add to a new comparison')}</div>
+    <div class="facts">${block('Overview',esc(d.overview||d.highlight))}${block('Location',address+pin)}
+    ${d.planned?block('Planned scope',tags(d.planned))+block('Milestones',d.milestones.map(esc).join('<br>')):block('Fabrication',fab)+['Optical characterisation','Electrical characterisation','Other equipment'].map((t,i)=>{const a=[d.optical,d.electrical,d.equipment][i];return block(t,a.length?tags(a):'')}).join('')}
+    ${block('External access',esc(d.access))}${block('Official sources','<small>Record reviewed '+esc(d.reviewed)+'</small>'+d.sources.map((u,i)=>link(u,(i+1)+' · '+new URL(u).hostname+' ↗')).join(''))}</div>
+    <p class="hint">Unknown means the available documentation did not confirm this capability. Confirm availability and visitor access with the operator.</p>`)
+}
+function collection(path,title,items,query){
+  page(path,title,title+' · '+items.length+' directory records in Australia.',`<h1>${esc(title)}</h1><div class="actions">${link('../../?'+query,'View in explorer')}<small>${items.length} records</small></div>${list(items,'../../')}`)
+}
+for(const city of new Set(records.map(d=>d.city))){
+  collection('cities/'+slug(city)+'/',city+' · Facilities and projects',records.filter(d=>d.city===city),'city='+encodeURIComponent(city))
+}
+for(const [k,o] of options){
+  if(o.field==='fabrication')collection('techniques/'+slug(k.slice(12))+'/',o.label+' in Australia',indexed.filter(r=>r.keys.has(k)).map(r=>r.d),'cap='+encodeURIComponent(k))
+}
+const title='Australian Semiconductor Cleanrooms & Micro/Nanofabrication Facilities'
+const description='Explore Australian fabrication, optical and electrical characterisation, external access and planned projects.'
+write('index.html',html.replace('<body>',meta('',title,description)+'<body>').replace('<div id=cards></div>','<div id=cards>'+list(records,'')+'</div>').replace('<noscript>','<noscript><style>.toolbar,#stages,#filterSlot,#mapPanel,.bar,#share,nav button{display:none!important}#workspace{display:block}</style>'))
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'</urlset>')
+write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
+for(const d of records)if(!existsSync('public/facilities/'+d.id+'/index.html'))throw Error(d.id)
+console.log('Built',records.length,'profiles and',urls.length,'sitemap URLs')
+const mark=html.match(/<nav>(<svg.*?<\/svg>)/)[1]
+const map=html.match(/<svg id=overview[\s\S]*?<\/svg>/)[0]
+write('social.html',`<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#103846;color:white;display:flex;align-items:center;font:600 36px Arial;height:630px}div{padding-left:67px;width:580px}h1{font-size:57px;line-height:1.13;letter-spacing:-2px}small{color:#55dfc2}#overview{width:530px}svg{vertical-align:middle}</style><div>${mark} Fab Atlas <small>Australia</small><h1>Semiconductor cleanrooms &amp; micro/nanofabrication</h1><small>${records.length} facilities, services &amp; projects</small></div>${map}`)

@@ -68,9 +68,9 @@ export function fields(d,detail=false){
     'Official sources':d.sources.map(url=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(new URL(url).hostname.replace(/^www\./,'')+' · '+url.split('/').filter(Boolean).pop().replace(/\.html$/,'').replaceAll('-',' '))+'</a>').join('')}
 }
 export function details(d,s){
-  show(d.name,'<div class="actions">'+check(d,s)+'<button class="link" id="recordLink">Copy link</button><button class="link" id="allHubs">ANFF hubs</button></div>'+
+  show(d.name,'<div class="actions">'+check(d,s)+'<a href="facilities/'+d.id+'/">Full page ↗</a><button class="link" id="recordLink">Copy link</button><button class="link" id="allHubs">ANFF hubs</button></div>'+
     Object.entries(fields(d,true)).map(([k,v])=>'<h3>'+k+'</h3>'+(v||unknown)).join('')+note)
-  $('recordLink').onclick=e=>share(e.currentTarget)
+  $('recordLink').onclick=e=>share(e.currentTarget,new URL("facilities/"+d.id+"/",location.href).href)
   $('allHubs').onclick=()=>$('hubs').click()
 }
 export function comparison(records,s){

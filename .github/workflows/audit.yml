@@ -97,6 +97,10 @@ jobs:
           mkdir public
           cp index.html atlas.css search.js ui.js state.js records.js map.js locations.js app.js data.js facilities.json audit.json marks.json independent.json public/
           cp -r assets public/
+          node build.mjs
+          google-chrome --headless --disable-gpu --no-sandbox --hide-scrollbars --window-size=1200,630 --screenshot="$PWD/public/share.png" "file://$PWD/public/social.html"
+          test -s public/share.png
+          rm public/social.html
       - name: Test V2 explorer at desktop and mobile widths
         if: github.event_name == 'push'
         run: |

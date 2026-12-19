@@ -417,3 +417,19 @@ td{line-height:1.7}
  #workspace.map #mapPanel.expanded{position:fixed}
  #tray{z-index:10}
 }
+
+/* Permanent pages and pre-rendered directory */
+.archive main,.archive nav{max-width:1020px}
+.archive main{padding-top:32px}
+.archive .actions{margin:18px 0}
+.archive a,.directoryItem a{font-weight:600;text-decoration:none}
+.archive a:hover,.directoryItem a:hover{text-decoration:underline}
+.archive .wordmark{font-size:22px;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:14px}
+.fact,.directoryItem{padding:20px;overflow-wrap:anywhere;min-width:0}
+.fact h2{margin-bottom:12px}
+.fact .tags span{max-width:100%}
+.directoryItem{margin-bottom:12px}
+.directoryItem a{font-size:17px}
+.directoryItem p{font-size:14px;margin-top:8px}
+.actions a{margin:0;font-weight:600;text-decoration:none}

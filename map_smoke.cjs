@@ -11,6 +11,17 @@ const records=require('./facilities.json')
  const br=await chromium.launch({channel:'chrome'})
  try{
  for(const width of [1366,390]){
+ const archive=await br.newPage({javaScriptEnabled:false,viewport:{width,height:855}})
+ await archive.goto('http://127.0.0.1:8760/')
+ assert.equal(await archive.locator('#cards a').count(),records.length)
+ await archive.locator('#cards a').first().click()
+ assert.equal(await archive.textContent('h1'),records[0].name)
+ assert(await archive.locator('link[rel=canonical]').getAttribute('href').then(v=>v.endsWith('/'+records[0].id+'/')))
+ assert(await archive.locator('meta[property="og:image"]').count())
+ await archive.locator('a[href*="techniques/"]').first().click()
+ assert(await archive.locator('.directoryItem').count())
+ await archive.close()
+ console.log(width,'static directory, profiles, technique pages passed')
  const p=await br.newPage({viewport:{width,height:855}})
  p.setDefaultTimeout(7500)
  const err=[]
