@@ -30,6 +30,30 @@ let zoom=1,x=320,y=260,drag,moved=false
 const map=$('overview')
 function view(){let w=320/zoom,h=260/zoom;x=Math.max(w,Math.min(640-w,x));y=Math.max(h,Math.min(520-h,y));map.setAttribute('viewBox',[x-w,y-h,w*2,h*2].join(' '));map.style.touchAction=zoom>1?'none':'pan-y';map.style.cursor=zoom>1?'grab':''}
 function resetCityView(){zoom=1;view()}
+// Non-passive only over map content. Leave browser zoom elsewhere alone.
+function wheel(e){
+  if(e.target.closest('.leaflet-popup,.leaflet-control'))return
+  const expanded=$('mapPanel').classList.contains('expanded')
+  if(!(e.ctrlKey||e.metaKey||expanded)||!e.deltaY)return
+  if(street&&!atlas)return
+  e.preventDefault()
+  const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?400:1)
+  const step=Math.sign(-pixels)*Math.min(1,Math.max(0.25,Math.abs(pixels)/120))
+  if(street){
+    const target=Math.min(atlas.getMaxZoom(),Math.max(atlas.getMinZoom(),atlas.getZoom()+step))
+    atlas.setZoomAround(atlas.mouseEventToContainerPoint(e),target,{animate:false})
+  }else{
+    const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse())
+    const next=Math.max(1,Math.min(4,zoom*1.5**step))
+    x+=(point.x-x)*(1-zoom/next)
+    y+=(point.y-y)*(1-zoom/next)
+    zoom=next
+    view()
+  }
+}
+map.addEventListener('wheel',wheel,{passive:false})
+$('atlas').addEventListener('wheel',wheel,{passive:false})
+$('wheelKey').textContent=/Mac/.test(navigator.platform)?'⌘':'Ctrl'
 map.onpointerdown=e=>{moved=false;if(zoom>1)drag=[e.clientX,e.clientY,x,y]}
 map.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.abs(dx)+Math.abs(dy)>4){moved=true;map.setPointerCapture(e.pointerId);x=drag[2]-dx/map.getScreenCTM().a;y=drag[3]-dy/map.getScreenCTM().a;view()}}
 map.onpointerup=map.onpointercancel=()=>drag=null
@@ -42,7 +66,7 @@ map.onclick=e=>{if(!moved)pick(e)};map.onkeydown=e=>{if(['Enter',' '].includes(e
   $('fit').onclick=()=>street?fit():resetCityView()
   resetCityView()
 }
-// Coordinates are matched by facility name. Never infer a precise site from a city.
+// Coordinates are matched by permanent ID. Never infer a precise site from a city.
 let atlas, markers, mapped=[], mapKey='', tileOk=false
 export const placeOf=d=>places[d.id]
 function googleLink(d){
@@ -72,14 +96,12 @@ export function initAtlas(records,callbacks){
   tiles.on('tileerror',()=>{if(!tileOk)$('tileNote').hidden=false})
   tiles.addTo(atlas)
   markers=L.layerGroup().addTo(atlas)
-  atlas.on('zoomend',()=>{if(atlas.hasLayer(markers)&&markers.getLayers().length)paintPins()})
+  atlas.on('zoomend',()=>{$('atlas').dataset.zoom=atlas.getZoom();if(atlas.hasLayer(markers)&&markers.getLayers().length)paintPins()})
   $('expand').onclick=()=>{
     const active=$('mapPanel').classList.toggle('expanded')
     $('expand').textContent=active?'Close map':'Expand'
     $('expand').setAttribute('aria-expanded',active)
     document.body.classList.toggle('mapOpen',active)
-    if(active)atlas.scrollWheelZoom.enable()
-    else atlas.scrollWheelZoom.disable()
     atlas.invalidateSize({pan:true,animate:false})
     fit()
   }

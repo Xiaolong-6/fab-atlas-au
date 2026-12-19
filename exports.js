@@ -17,10 +17,10 @@ export function facilityRows(records){
      id:d.id,name:d.name,city:d.city,host:d.host,type:d.type,category:d.category,stage:d.stage,
      ANFF:(d.hubs||[]).map(h=>h.node+' / '+h.host),overview:d.overview,planned:d.planned,milestones:d.milestones,
      fabrication:d.fabrication,optical:d.optical,electrical:d.electrical,equipment:d.equipment,
-     accessModes:d.accessModes,access:d.access,reviewed:d.reviewed,sources:d.sources,
+     reviewNote:d.reviewNote,accessModes:d.accessModes,access:d.access,reviewed:d.reviewed,sources:d.sources,
      address:d.address?.address,addressLevel:d.address?.level,addressSource:d.address?.url,
      latitude:pin?.coords[0],longitude:pin?.coords[1],pinPrecision:pin?.level,pinSource:pin?.source,
-     specifications:d.specs?.map(t=>t.label+' — '+t.detail+' ('+t.url+')')
+     specifications:d.specs?.map(t=>t.label+' — '+t.detail+' ('+[t.url,...t.additionalUrls||[]].join(' | ')+')')
    }
  })
 }

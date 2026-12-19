@@ -66,6 +66,14 @@ for(const city of new Set(records.map(d=>d.city))){
 for(const [k,o] of options){
   if(o.field==='fabrication')collection('techniques/'+slug(k.slice(12))+'/',o.label+' in Australia',indexed.filter(r=>r.keys.has(k)).map(r=>r.d),'cap='+encodeURIComponent(k))
 }
+// Keep previously published links useful after qualifying the CAN listing.
+for(const key of ['3d-laser-nanoprinting','laser-patterning']){
+  if(!options.has('fabrication.'+key)){
+    const can=records.find(d=>d.id==='centre-for-atomaterials-and-nanomanufacturing')
+    if(can)page('techniques/'+key+'/', 'Fabrication status under review',can.reviewNote,
+      '<h1>Fabrication status under review</h1><p>'+esc(can.reviewNote)+'</p>'+link('../../facilities/'+can.id+'/',can.name))
+  }
+}
 const items=inventory(records)
 write('facilities.csv',csv(facilityRows(records)))
 write('equipment.csv',csv(items))
@@ -73,7 +81,7 @@ write('equipment.json',JSON.stringify(items,null,2))
 page('equipment/','Equipment and specifications','Browse equipment records and linked specifications in Australia.',
   '<h1>Equipment and specifications</h1><p>Inventory entries link to facility records. Specifications have direct sources. Shared equipment and related entries can appear more than once.</p>'+
   '<div class="actions"><input id="lookup" type="search" placeholder="Search equipment, facility or city" aria-label="Search equipment"><small id="inventoryCount">'+items.length+' entries</small>'+link('../equipment.csv','CSV ↓')+link('../equipment.json','JSON ↓')+'</div>'+
-  items.sort((a,b)=>a.instrument.localeCompare(b.instrument)).map(t=>'<div class="box directoryItem"><small>'+esc(t.category)+' · '+esc(t.city)+' · '+esc(t.reviewed)+'</small><h2>'+esc(t.instrument)+'</h2><p>'+esc(t.description)+'</p>'+link('../facilities/'+t.facilityId+'/',t.facility)+(t.evidence==='Direct source'?link(t.sources[0],'Specification source ↗'):'')+'</div>').join('')+
+  items.sort((a,b)=>a.instrument.localeCompare(b.instrument)).map(t=>'<div class="box directoryItem"><small>'+esc(t.category)+' · '+esc(t.city)+' · '+esc(t.reviewed)+'</small><h2>'+esc(t.instrument)+'</h2><p>'+esc(t.description)+'</p>'+link('../facilities/'+t.facilityId+'/',t.facility)+(t.evidence==='Direct source'?t.sources.map((url,i)=>link(url,'Source '+(i+1)+' ↗')).join(' '):'')+'</div>').join('')+
   '<script type="module" src="../inventory.js"></script>')
 page('guide/','User guide','Find fabrication tools, check specifications and access, compare facilities and download evidence.',readFileSync('docs/guide.html','utf8'))
 const title='Australian Semiconductor Cleanrooms & Micro/Nanofabrication Facilities'

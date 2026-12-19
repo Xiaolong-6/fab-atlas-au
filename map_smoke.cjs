@@ -8,9 +8,9 @@ const records=require('./facilities.json')
  const either=records.filter(d=>has(d,ald)||has(d,photo)).length
  const ebl=records.filter(d=>has(d,'Electron beam lithography (EBL)')).length
  const citySize=city=>records.filter(r=>r.city===city).length
- const br=await chromium.launch({channel:'chrome'})
+ const br=await chromium.launch(process.env.FAB_CHROME?{executablePath:process.env.FAB_CHROME}:{channel:'chrome'})
  try{
- for(const width of [1366,390]){
+ for(const width of (process.env.FAB_WIDTHS||"1366,390").split(",").map(Number)){
  const archive=await br.newPage({javaScriptEnabled:false,viewport:{width,height:855}})
  await archive.goto('http://127.0.0.1:8760/')
  assert.equal(await archive.locator('#cards a').count(),records.length)
@@ -37,7 +37,7 @@ const records=require('./facilities.json')
  await inventory.goto('http://127.0.0.1:8760/equipment/')
  await inventory.fill('#lookup','Picosun')
  assert(await inventory.locator('.directoryItem:visible').count()>0)
- assert.match(await inventory.textContent('.directoryItem:visible'),/Picosun/)
+ assert.match((await inventory.locator('.directoryItem:visible').allTextContents()).join(' '),/Picosun/)
  await inventory.close()
  console.log(width,'static directory, profiles, technique pages passed')
  const p=await br.newPage({viewport:{width,height:855}})
@@ -69,6 +69,32 @@ const records=require('./facilities.json')
  assert(await p.isVisible('#overview'))
  assert.equal(await p.locator('#pins .city').count(),14)
  assert.match(await p.textContent('#mapCount'),/^14 cities/)
+ if(width>=1121){
+   const scroll=(selector,dy,key)=>p.locator(selector).evaluate((el,[dy,key])=>{
+     const r=el.getBoundingClientRect()
+     const e=new WheelEvent('wheel',{bubbles:true,cancelable:true,clientX:r.x+r.width*.6,clientY:r.y+r.height*.6,deltaY:dy,[key]:true})
+     el.dispatchEvent(e)
+     return e.defaultPrevented
+   },[dy,key])
+   const widthOfView=()=>p.locator('#overview').evaluate(el=>el.viewBox.baseVal.width)
+   assert.equal(await scroll('#overview',-120,'plain'),false)
+   assert.equal(await widthOfView(),640)
+   assert(await scroll('#overview',-120,'ctrlKey'))
+   assert(await widthOfView()<640)
+   assert(await scroll('#overview',120,'metaKey'))
+   assert.equal(await widthOfView(),640)
+   await click('#streetMode')
+   const zoom=()=>p.locator('#atlas').evaluate(el=>Number(el.dataset.zoom))
+   const initial=await zoom()
+   assert.equal(await scroll('#atlas',-120,'plain'),false)
+   assert.equal(await zoom(),initial)
+   assert(await scroll('#atlas',-120,'metaKey'))
+   assert(await zoom()>initial)
+   assert(await scroll('#atlas',120,'ctrlKey'))
+   assert.equal(await zoom(),initial)
+   await click('#citiesMode')
+   console.log(width,'Ctrl/Meta wheel, unmodified page scrolling and map switch passed')
+ }
  await click('[data-city="Adelaide"] .num')
  await count(citySize('Adelaide'))
  assert(p.url().includes('city=Adelaide'))

@@ -70,3 +70,22 @@ test('CSV escapes formula-like text, commas and quotes while preserving southern
  assert.equal(issue.pathname,'/Xiaolong-6/fab-atlas-au/issues/new')
  assert(issue.searchParams.get('body').includes(facilities[0].id))
 })
+
+test('fixed laser lines are discrete and preserve continuous tuning ranges',()=>{
+ const ecu=ids.get('spectroscopy-and-surface-science-research-facility')
+ for(const nm of [205,266,355,532,710,1064])assert.equal(matchingSpecs(ecu,{wavelength:nm+' nm'}).length,1)
+ for(const nm of [711,850,940,1063,1065])assert.equal(matchingSpecs(ecu,{wavelength:nm+' nm'}).length,0)
+ const qld=ids.get('anff-queensland-st-lucia')
+ assert.equal(matchingSpecs(qld,{instrument:'Heidelberg MLA150',wavelength:'390 nm'}).length,0)
+ assert.equal(matchingSpecs(qld,{instrument:'Heidelberg MLA150',wavelength:'405 nm'}).length,1)
+})
+test('all specification IDs are unique and additional citations are tracked',()=>{
+ const specs=facilities.flatMap(d=>d.specs||[])
+ assert.equal(new Set(specs.map(t=>t.id)).size,specs.length)
+ for(const d of facilities)for(const t of d.specs||[]){
+   assert(t.id.startsWith(d.id+'-spec-'))
+   for(const u of t.additionalUrls||[])assert(d.sources.includes(u))
+ }
+ assert(!ids.get('anff-queensland-st-lucia').specs.some(t=>t.label.includes('EBPG')))
+ assert.match(ids.get('focused-ion-beam-facility').specs[0].label,/LYRA3 GM/)
+})

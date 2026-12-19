@@ -502,3 +502,10 @@ td{line-height:1.7}
  .pinKey{grid-template-columns:1fr;gap:3px}
  .pinKey dd{margin-bottom:9px}
 }
+
+#wheelHint{display:none}
+@media(any-pointer:fine){
+ #wheelHint{display:block;color:#426070;text-align:center;font-size:12px;line-height:19px;margin:-4px 0 7px}
+ #wheelHint kbd{font:600 12px system-ui;border:1px solid #becfd8;border-radius:4px;padding:0 4px;background:#f6fafb}
+ .expanded #wheelHint span{display:none}
+}

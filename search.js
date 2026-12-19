@@ -23,7 +23,7 @@ export function tokens(value) {
   return normalise(value).split(' ').filter(Boolean)
 }
 export function searchable(d) {
-  const values = [d.city,d.name,d.host,d.type,d.access,d.overview,d.category,d.stage,d.highlight,...(d.specs||[]).flatMap(t=>[t.label,t.detail,...t.material||[]]),
+  const values = [d.city,d.name,d.host,d.type,d.access,d.overview,d.category,d.stage,d.highlight,...(d.specs||[]).flatMap(t=>[t.label,t.detail,...(t.fixedWavelengths||[]).map(n=>n+" nm"),...t.material||[]]),
     ...d.fabrication,...d.optical,...d.electrical,...d.equipment,...(d.planned||[]),...(d.milestones||[]),
     ...(d.hubs||[]).flatMap(h=>[h.node,h.host])]
   return values.filter(Boolean).map(v=>normalise(v)+' '+clean(v).replace(/\bicp rie\b/g,'icprie')).join(' ')
