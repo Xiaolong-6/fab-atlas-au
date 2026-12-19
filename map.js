@@ -1,3 +1,38 @@
+let street=false,currentRows=[]
+const cityPoints={Perth:[74,355,21,5,'WA'],Adelaide:[364,394,-19,20,'SA'],Toowoomba:[539,292,-21,10,'QLD'],Brisbane:[575,279,-19,-14,'QLD'],Townsville:[498,157,20,-7,'QLD'],Darwin:[262,59,-19,-1,'NT'],Sydney:[538,381,18,4,'NSW'],Newcastle:[552,348,18,3,'NSW'],Wollongong:[541,413,17,5,'NSW'],'Wagga Wagga':[465,381,-19,-3,'NSW'],Canberra:[508,406,10,37,'ACT'],Melbourne:[453,437,17,26,'VIC'],Geelong:[418,450,-19,8,'VIC'],Hobart:[470,490,20,6,'TAS']}
+function drawOverview(matches){
+  $('pins').innerHTML=Object.entries(cityPoints).map(([name,[x,y,dx,dy]])=>{let group=matches.filter(r=>r[0]==name),n=group.length;return n?`<g class="city ${group.every(r=>isProject(facilities[rows.indexOf(r)]))?'future':''}" tabindex="0" role="button" aria-pressed="${name===$('city').value}" aria-label="${name}, ${n} records" data-city="${name}" transform="translate(${x} ${y})"><circle r="14"/><text class=num y="5" text-anchor="middle">${n}</text><text x="${dx}" y="${dy}" text-anchor="${dx<0?'end':'start'}">${name}</text></g>`:''}).join('')
+  const count=new Set(matches.map(r=>r[0])).size
+  $('mapCount').textContent=count+(count===1?' city':' cities')+' · '+matches.length+' records'
+  $('cityLegend').textContent=$('city').value?'Select again to clear city':matches.length?'Choose a city to filter':'No matching facilities'
+}
+function selectView(next){
+  street=next
+  $('mapPanel').classList.toggle('street',next)
+  $('citiesMode').setAttribute('aria-pressed',!next)
+  $('streetMode').setAttribute('aria-pressed',next)
+  $('overview').toggleAttribute('hidden',next)
+  $('streetWrap').hidden=!next
+  if(next&&atlas)atlas.invalidateSize({animate:false})
+  updateMap(currentRows)
+}
+function initOverview(){
+let zoom=1,x=320,y=260,drag,moved=false
+const map=$('overview')
+function view(){let w=320/zoom,h=260/zoom;x=Math.max(w,Math.min(640-w,x));y=Math.max(h,Math.min(520-h,y));map.setAttribute('viewBox',[x-w,y-h,w*2,h*2].join(' '));map.style.touchAction=zoom>1?'none':'pan-y';map.style.cursor=zoom>1?'grab':''}
+function resetCityView(){zoom=1;view()}
+map.onpointerdown=e=>{moved=false;if(zoom>1)drag=[e.clientX,e.clientY,x,y]}
+map.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.abs(dx)+Math.abs(dy)>4){moved=true;map.setPointerCapture(e.pointerId);x=drag[2]-dx/map.getScreenCTM().a;y=drag[3]-dy/map.getScreenCTM().a;view()}}
+map.onpointerup=map.onpointercancel=()=>drag=null
+function pick(e){let v=e.target.closest('[data-city]')?.dataset.city;if(v){$('city').value=$('city').value===v?'':v;render()}}
+map.onclick=e=>{if(!moved)pick(e)};map.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();pick(e)}}
+  $('citiesMode').onclick=()=>selectView(false)
+  $('streetMode').onclick=()=>selectView(true)
+  $('zoomIn').onclick=()=>{if(street)return atlas?.zoomIn();zoom=Math.min(4,zoom*1.5);view()}
+  $('zoomOut').onclick=()=>{if(street)return atlas?.zoomOut();zoom=Math.max(1,zoom/1.5);view()}
+  $('fit').onclick=()=>street?fit():resetCityView()
+  resetCityView()
+}
 // Coordinates are matched by facility name. Never infer a precise site from a city.
 let atlas, markers, mapped=[], mapKey='', tileOk=false
 const placeOf=d=>places[d.name]
@@ -13,13 +48,12 @@ function locationActions(d){
   return '<div class="geoActions"><span>'+p.level+'</span><a target="_blank" rel="noopener" href="'+p.source+'">Pin source ↗</a>'+(atlas?'<button class=link onclick="locate('+facilities.indexOf(d)+')">Show on map</button>':'')+googleLink(d)+'</div>'
 }
 function initAtlas(){
+  initOverview()
   if(!window.L){
     $('atlas').textContent='Interactive map unavailable. Open Google Maps from a facility’s details.'
     return
   }
   atlas=L.map('atlas',{minZoom:2.5,maxZoom:19,zoomSnap:0.25,scrollWheelZoom:false,zoomControl:false,worldCopyJump:true})
-  $('zoomIn').onclick=()=>atlas.zoomIn()
-  $('zoomOut').onclick=()=>atlas.zoomOut()
   const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
   })
@@ -28,7 +62,6 @@ function initAtlas(){
   tiles.addTo(atlas)
   markers=L.layerGroup().addTo(atlas)
   atlas.on('zoomend',()=>{if(atlas.hasLayer(markers)&&markers.getLayers().length)paintPins()})
-  $('fit').onclick=fit
   $('expand').onclick=()=>{
     const active=$('mapPanel').classList.toggle('expanded')
     $('expand').textContent=active?'Close map':'Expand'
@@ -43,13 +76,15 @@ function initAtlas(){
   new ResizeObserver(()=>atlas.invalidateSize({animate:false})).observe($('atlas'))
 }
 function fit(){
-  if(!atlas)return
+  if(!street||!atlas)return
   atlas.closePopup()
   if(!mapped.length){atlas.setView([-26,134],3,{animate:false});return}
   atlas.fitBounds(mapped.map(i=>placeOf(facilities[i]).coords),{padding:[36,40],maxZoom:Math.max(...mapped.map(i=>placeOf(facilities[i]).zoom)),animate:false})
   paintPins()
 }
 function updateMap(matches){
+  currentRows=matches
+  if(!street){mapKey="";drawOverview(matches);return}
   if(!atlas)return
   const ids=matches.map(r=>rows.indexOf(r)).filter(i=>placeOf(facilities[i])).sort((a,b)=>a-b)
   const key=ids.join(',')+'|'+matches.length
@@ -108,6 +143,7 @@ function openGroup(ids){
 function locate(i){
   if(!atlas)return
   if(modal.open)modal.close()
+  if(!street)selectView(true)
   if(!mapped.includes(i))clearFilters()
   const p=placeOf(facilities[i])
   atlas.setView(p.coords,p.zoom,{animate:false})

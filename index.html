@@ -24,6 +24,7 @@ details{margin-top:16px;border:1px solid #dfe8eb;border-radius:10px;padding:12px
 #atlas .leaflet-control-zoom a{font-size:20px}
 .geoPin,.legend i{--tone:#007b6e}
 .geoPin.campus,.legend i.campus{--tone:#405aa7}
+.geoPin.contact,.legend i.contact{--tone:#8a4596}
 .geoPin.area,.legend i.area{--tone:#a75908}
 .legend{flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:6px}.legend i{background:var(--tone);height:10px;width:10px;border-radius:50%}
 .geoPin{display:grid;place-items:center;background:var(--tone);border:2px solid white;color:white;border-radius:50%;box-shadow:0 2px 6px #09283e4d;font:bold 14px Arial}
@@ -39,6 +40,19 @@ details{margin-top:16px;border:1px solid #dfe8eb;border-radius:10px;padding:12px
 #zoomIn,#zoomOut{width:31px;height:31px;border:1px solid #c8d7dc;border-radius:7px;justify-content:center;font-size:19px}
 .mapTools{flex-wrap:wrap;gap:7px}.maphead{flex-wrap:wrap}.mapTools #fit{padding:4px}
 @media(max-width:440px){.mapTools{gap:4px}.mapTools button{font-size:12px}#expand{padding:6px}.maphead{padding:10px}.maphead h2{font-size:16px}}
+
+.city{cursor:pointer;outline:none}.city text{font:bold 15px Arial;fill:#163445;stroke:#f8fcff;stroke-width:4;paint-order:stroke}.city circle{fill:#007f73;stroke:white;stroke-width:2.5;filter:drop-shadow(0 2px 3px #18394a40)}.city:hover circle,.city:focus circle{fill:#113b51}.city .num{fill:white;stroke:none;font-size:14px}.city.future circle{fill:#a45210}.city text{font-size:14px}.city .num{font-size:13px}.city:focus-visible circle{stroke:#f6b744;stroke-width:4}
+.viewTabs{display:flex;margin:0 15px 12px;border-radius:9px;padding:3px;background:#edf2f5}
+.viewTabs button{flex:1;justify-content:center;min-height:34px;color:#516674;font-size:14px;border-radius:7px}
+.viewTabs button[aria-pressed=true]{color:white;background:#00786d}
+#overview{display:block;width:100%;max-height:calc(100vh - 230px);min-height:230px;cursor:default}
+#overview[hidden],#mapPanel:not(.street) .legend span:not(#cityLegend),#mapPanel.street #cityLegend{display:none}
+#mapPanel.expanded #overview,#mapPanel.expanded #streetWrap{height:100%;max-height:none}
+#mapPanel.expanded #overview{position:absolute;inset:0}
+#mapPanel.expanded .map{min-height:0}
+#overview .city[aria-pressed=true] circle{fill:#133b55;stroke:#21cfb7;stroke-width:4}
+#overview .city text{font-size:14px}
+@media(max-width:800px){#overview{max-height:390px}.viewTabs{margin:0 10px 9px}}
 </style>
 <header><nav><svg width="37" height="38" viewBox="0 0 40 40"><path fill="#123d50" d="M1 27L20 17 39 27 20 38Z"/><path fill="#008779" stroke="white" stroke-width="2" d="M0 20L20 9 40 20 20 31Z"/><path fill="#24b8a4" stroke="white" stroke-width="2" d="M0 12L20 1 40 12 20 23Z"/></svg><strong>Fab Atlas</strong><span>Australia</span><button class="push link" id=hubs>ANFF hubs</button><button class=link id=updates>Source updates</button><button id=compare></button></nav></header>
 <main><h1>Facility explorer</h1><p><span id=scope>Explore Australian cleanrooms, specialist services and projects.</span></p>
@@ -47,8 +61,15 @@ details{margin-top:16px;border:1px solid #dfe8eb;border-radius:10px;padding:12px
 <section><div id=directory><div class="row bar"><h2 id=count aria-live=polite></h2><select aria-label="Sort facilities" id=sort><option>Featured first</option><option>Name A–Z</option><option>City A–Z</option></select></div><div id=cards></div></div>
 <aside class=box id=mapPanel>
 <div class="row maphead"><div><h2>Facility map</h2><span id=mapCount></span></div><div class="flex mapTools"><button aria-label="Zoom out" id=zoomOut>−</button><button aria-label="Zoom in" id=zoomIn>+</button><button class=link id=fit>Fit results</button><button id=expand aria-expanded=false>Expand</button></div></div>
-<div class=map><div id=atlas role=region aria-label="Facility locations"></div>
-<span id=emptyMap hidden></span><span id=tileNote hidden>Street tiles unavailable · Google Maps links still work</span></div>
-<div class="flex legend"><span><i></i>Site</span><span><i class=campus></i>Campus</span><span><i class=area></i>Area</span><button class=push id=about>About the data</button></div>
+<div class="viewTabs" role="group" aria-label="Map style"><button id=citiesMode aria-pressed=true>City overview</button><button id=streetMode aria-pressed=false>Street map</button></div>
+<div class=map><svg id=overview role=group aria-label="Filter by city" viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id=grid width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0V46" stroke="#cddfe9" fill="none"/></pattern>
+<path id=land d="M81 384L73 375 74 357 67 334 54 310 50 292 40 276 38 257 48 271 45 252 36 228 40 214 47 202 49 213 57 202 64 191 80 185 87 177 101 179 122 173 142 163 156 143 154 126 163 119 165 129 171 122 176 106 174 99 184 102 185 91 196 89 202 80 214 85 220 79 227 91 233 94 247 83 244 73 250 64 260 65 256 56 269 52 280 55 288 44 304 42 309 54 326 55 336 61 354 57 349 72 345 86 337 84 332 99 348 109 367 117 386 129 396 127 402 113 408 88 410 62 416 53 422 29 428 24 435 46 434 57 442 68 445 83 456 78 465 95 466 109 479 131 480 143 492 155 510 161 516 154 522 165 524 179 532 186 540 208 556 216 566 237 573 248 570 262 577 270 575 287 581 299 576 318 565 343 554 359 538 382 523 400 516 418 515 434 491 439 466 451 454 443 441 437 430 446 408 436 393 435 382 418 370 400 362 396 356 383 342 386 351 365 334 380 324 366 321 354 309 349 293 346 270 335 248 337 224 347 210 349 204 361 195 366 184 363 167 370 153 369 140 378 127 380 115 388 102 391 93 385Z M439 464L453 469 465 471 481 467 477 485 463 503 449 496Z M342 395l14 -4 5 5 -15 4Z M256 42l13 -7 10 5 -8 6Z"/>
+<clipPath id=clip><use href="#land"/></clipPath></defs>
+<rect width="100%" height="100%" fill="url(#grid)"/><use href="#land" fill="#fafbf7" stroke="#abbdbe" stroke-width="1.6"/>
+<path d="M231 60V359M231 263H420V450M383 105V263M420 263V300H515L534 296 546 302 561 297 590 301M420 384L430 388 436 399 451 400 462 408 477 404 488 411 499 409 520 429" fill="none" stroke="#bdcbca" stroke-width="1.5" clip-path="url(#clip)"/>
+<g fill="#889fa3" font-family="Arial" font-weight="bold" font-size="15" letter-spacing="2"><text x="134" y="270">WA</text><text x="293" y="170">NT</text><text x="443" y="222">QLD</text><text x="305" y="314">SA</text><text x="466" y="347">NSW</text><text x="435" y="425">VIC</text><text x="442" y="489" font-size="13">TAS</text></g><g id=pins></g></svg><div id=streetWrap hidden><div id=atlas role=region aria-label="Facility locations"></div>
+<span id=emptyMap hidden></span><span id=tileNote hidden>Street tiles unavailable · Google Maps links still work</span></div></div>
+<div class="flex legend"><span id=cityLegend>Choose a city to filter</span><span><i></i>Site</span><span><i class=campus></i>Campus</span><span><i class=contact></i>Contact only</span><span><i class=area></i>Area</span><button class=push id=about>About the data</button></div>
 </aside></section></main>
-<dialog id=modal></dialog><script src="data.js?v=10"></script><script src="assets/leaflet/leaflet.js"></script><script src="locations.js"></script><script src="map.js"></script><script src="app.js?v=11"></script></html>
+<dialog id=modal></dialog><script src="data.js?v=10"></script><script src="assets/leaflet/leaflet.js"></script><script src="locations.js?v=12"></script><script src="map.js?v=12"></script><script src="app.js?v=12"></script></html>

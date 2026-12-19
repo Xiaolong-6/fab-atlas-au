@@ -43,9 +43,10 @@
     "category": "Semiconductor fabrication",
     "brand": "ANFF",
     "address": {
-      "level": "Campus",
-      "address": "Future Industries Institute, Mawson Lakes Campus, Adelaide University, Mawson Lakes SA 5095 (institute contact at Building X)",
-      "url": "https://adelaide.edu.au/research/future-industries-institute/our-facilities/"
+      "address": "Level 2, Building Q, Mawson Lakes campus, Mawson Lakes SA 5095 (campus master plan, confirm current location before visiting. Institute contact at Building X.)",
+      "level": "Historical building",
+      "url": "https://i.unisa.edu.au/siteassets/staff/facilities/documents/space-information/master-plans/unisa-mlk-strategic-master-plan-report-part-1.pdf#page=18",
+      "support": "https://adelaide.edu.au/research/future-industries-institute/our-facilities/"
     }
   },
   {
@@ -143,9 +144,9 @@
     "category": "Semiconductor fabrication",
     "brand": "UWA",
     "address": {
-      "address": "University of Western Australia, 35 Stirling Highway, Crawley WA 6009",
-      "level": "Campus",
-      "url": "https://anff.org.au/locations/wa-node/"
+      "address": "Room 1.52, Electrical and Electronic Engineering Building, University of Western Australia, 35 Stirling Highway, Crawley WA 6009 (group contact)",
+      "level": "Contact only",
+      "url": "https://www.uwa.edu.au/schools/engineering/microelectronics-research-group"
     }
   },
   {
@@ -365,9 +366,10 @@
     "category": "Characterisation & device testing",
     "brand": "QUT",
     "address": {
-      "address": "Main node, Science and Engineering Centre, QUT Gardens Point, 2 George Street, Brisbane QLD",
+      "address": "CARF Analytical Laboratory, Level 6, P Block, Gardens Point campus, QUT, 2 George Street, Brisbane QLD (one of several labs)",
       "level": "Building",
-      "url": "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility"
+      "url": "https://cms.qut.edu.au/__data/assets/pdf_file/0004/546286/analysis-of-greenhouse-gas-soil-plants.pdf#page=3",
+      "support": "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility"
     }
   },
   {
@@ -629,9 +631,10 @@
     "category": "Semiconductor fabrication",
     "brand": "BLG",
     "address": {
-      "address": "Silverwater, NSW",
-      "level": "Area only",
-      "url": "https://bluglass.com/app/uploads/BluGlass-Limited-App-4D-and-Half-Year-Financial-Statements-31-December-2020-signed1.pdf#page=8"
+      "address": "74 Asquith Street, Silverwater NSW 2128 (BluGlass leased premises)",
+      "level": "Street address",
+      "url": "https://bluglass.com/app/uploads/BLUGLASS_ANNUAL-REPORT-2025.pdf#page=42",
+      "support": "https://bluglass.com/app/uploads/BluGlass-Limited-App-4D-and-Half-Year-Financial-Statements-31-December-2020-signed1.pdf#page=8"
     }
   },
   {
@@ -756,9 +759,10 @@
     "category": "Semiconductor fabrication",
     "brand": "RMIT",
     "address": {
-      "address": "Micro Nano Research Facility, Bowen Street, Melbourne VIC 3000",
-      "level": "Facility",
-      "url": "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities/micronano-research-facility"
+      "address": "MNRF main office, Building 7 South, Level 4, Room 10, Bowen Street, Melbourne VIC 3000",
+      "level": "Contact only",
+      "url": "https://rmit.ilab.agilent.com/service_center/show_external/4492?name=micro-nano-research-facility",
+      "support": "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities/micronano-research-facility"
     }
   },
   {
@@ -921,9 +925,10 @@
     "category": "Solar & printed electronics",
     "brand": "HC",
     "address": {
-      "address": "Bomen, Wagga Wagga, NSW",
-      "level": "Area only",
-      "url": "https://www.energy.nsw.gov.au/business-and-industry/programs-grants-and-schemes/clean-technology-innovation/about-our-clean"
+      "address": "286 Byrnes Road, Bomen NSW 2650 (Halocell contact, line location unconfirmed)",
+      "level": "Contact only",
+      "url": "https://www.halocell.energy/contact",
+      "support": "https://www.energy.nsw.gov.au/business-and-industry/programs-grants-and-schemes/clean-technology-innovation/about-our-clean"
     }
   },
   {
@@ -1114,9 +1119,10 @@
     "category": "Photonics & optical coatings",
     "brand": "UQ",
     "address": {
-      "address": "University of Queensland, St Lucia QLD 4072 (shared CMM lithography site)",
-      "level": "Campus",
-      "url": "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability"
+      "address": "Cleanroom L117, Hawken Building 50, University of Queensland, St Lucia QLD 4072 (shared EBPG 5150 only)",
+      "level": "Shared facility",
+      "url": "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl",
+      "support": "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability"
     }
   },
   {
@@ -1858,9 +1864,10 @@
     "category": "Solar & printed electronics",
     "brand": "SD",
     "address": {
-      "address": "Kurnell NSW 2231",
-      "level": "Area only",
-      "url": "https://www.sundrivesolar.com/news-page-posts/today-the-prime-minister-the-hon-anthony-albanese-mp-and-minister-for-climate-change-and-energy-the-hon-chris-bowen-mp-officially-opened-sundrives-solar-manufacturing-pilot-production-and-commercialisation-facility-in-kurnell-nsw-today"
+      "address": "Unit C, 230 Captain Cook Drive, Kurnell NSW 2231 (company correspondence address, pilot line address unconfirmed)",
+      "level": "Contact only",
+      "url": "https://files.parliament.nsw.gov.au/fileapi/ParlFiles/GetArtifact/Submission%205%20-%20SunDrive%20Solar.pdf?serverRelativeUrl=%2Fladocs%2Fsubmissions%2F82426%2FSubmission+5+-+SunDrive+Solar.pdf#page=2",
+      "support": "https://www.sundrivesolar.com/news-page-posts/today-the-prime-minister-the-hon-anthony-albanese-mp-and-minister-for-climate-change-and-energy-the-hon-chris-bowen-mp-officially-opened-sundrives-solar-manufacturing-pilot-production-and-commercialisation-facility-in-kurnell-nsw-today"
     }
   },
   {
@@ -2006,9 +2013,10 @@
     "category": "Semiconductor fabrication",
     "brand": "AU",
     "address": {
-      "level": "Contact only",
-      "address": "Physics Building, City Campus, Adelaide University, Adelaide SA (centre contact, laboratory address unconfirmed)",
-      "url": "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/"
+      "address": "Quantum Materials MBE Laboratory, ground floor, Physics Building, North Terrace, Adelaide SA 5005",
+      "level": "Building",
+      "url": "https://www.adelaide.edu.au/infrastructure/system/files/media/documents/2025-06/2024-infrastructure-report-a4-landscape-250526.pdf#page=45",
+      "support": "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/"
     }
   },
   {
@@ -2487,9 +2495,10 @@
     "category": "Packaging & integration",
     "brand": "UTS",
     "address": {
-      "address": "Tech Central, Sydney NSW · two planned sites at UTS and the University of Sydney",
-      "level": "Area only",
-      "url": "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients"
+      "address": "UTS CB04A cleanroom project, Ultimo NSW. Second site at the University of Sydney, building unconfirmed.",
+      "level": "Planned building",
+      "url": "https://www.uts.edu.au/globalassets/sites/default/files/2025-05/uts-annual-report-2024-volume-one.pdf#page=41",
+      "support": "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients"
     }
   },
   {
@@ -2814,9 +2823,10 @@
     "category": "Semiconductor fabrication",
     "brand": "UM",
     "address": {
-      "address": "University of Melbourne, Parkville campus, Parkville VIC 3010",
-      "level": "Campus",
-      "url": "https://physics.unimelb.edu.au/about/contact-us"
+      "address": "David Caro Building, University of Melbourne, Parkville VIC 3010 (cleanrooms B05 and 431)",
+      "level": "Building",
+      "url": "https://unimelb.ilab.agilent.com/service_center/show_external/4585?name=school-of-physics-fabrication-and-characterisation-facilities",
+      "support": "https://physics.unimelb.edu.au/about/contact-us"
     }
   },
   {

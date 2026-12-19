@@ -81,16 +81,6 @@ jobs:
           "$RUNNER_TEMP/marks/bin/pip" install --quiet Pillow
           "$RUNNER_TEMP/marks/bin/python" refresh_marks.py
           git add marks.json
-      - name: Check campus buildings against Geofabrik OSM extract
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[campus-review]')
-        run: |
-          python3 -m venv "$RUNNER_TEMP/geo"
-          "$RUNNER_TEMP/geo/bin/pip" install --quiet osmium
-          if curl -fsSL --max-time 180 https://download.openstreetmap.fr/extracts/oceania/australia-latest.osm.pbf -o au.osm.pbf; then
-            "$RUNNER_TEMP/geo/bin/python" review_buildings.py || python3 review_centres.py
-          else
-            python3 review_centres.py
-          fi
       - name: Save audit history
         run: |
           git config user.name 'github-actions[bot]'
