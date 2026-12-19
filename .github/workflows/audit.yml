@@ -81,6 +81,9 @@ jobs:
           "$RUNNER_TEMP/marks/bin/pip" install --quiet Pillow
           "$RUNNER_TEMP/marks/bin/python" refresh_marks.py
           git add marks.json
+      - name: Collect OpenStreetMap coordinates for one-time review
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[osm-review]')
+        run: python3 review_osm.py && git add osm-review.json
       - name: Save audit history
         run: |
           git config user.name 'github-actions[bot]'
