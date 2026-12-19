@@ -16,13 +16,13 @@ The 2026 [National Semiconductor Roadmap](https://www.ansto.gov.au/media/9687/do
 
 ## Checkpoint files
 
-- [Review](census-review.json): a decision with rationale, group ID and source URLs for each of the 83 candidate records. The 78 existing baseline decisions are based on the V2.4 evidence review with targeted follow-up. Some sources in those rows establish only the original scope. New evidence is separately registered.
-- [New records](new-records.json): five previously unlisted existing manufacturing/device lab listings or services. CSIRO Lindfield is retained in the follow-up register because its continuing physical cleanroom operation is not confirmed. Modular Photonics is an existing operator, co-located with OptoFab Macquarie, with independent physical infrastructure unresolved. Hendon is classified as backend/hybrid manufacturing pending front-end evidence.
+- [Review](census-review.json): a decision with rationale, group ID and source URLs for each of the 84 candidate records. The 78 existing baseline decisions are based on the V2.4 evidence review with targeted follow-up. Some sources in those rows establish only the original scope. New evidence is separately registered.
+- [New records](new-records.json): six previously unlisted existing manufacturing/device lab listings or services. CSIRO Lindfield is retained in the follow-up register because its continuing physical cleanroom operation is not confirmed. Modular Photonics is an existing operator, co-located with OptoFab Macquarie, with independent physical infrastructure unresolved. Hendon is classified as backend/hybrid manufacturing pending front-end evidence.
 - [Follow-up](follow-up.json): excluded and unresolved leads, historical closure, possible same-site identities, evidence and follow-up question.
 - [Discovery log](discovery-log.json): institution-targeted and commercial search query/result URLs, including limited/irrelevant results. A search with no match is not proof of no fab. Search results may be indexed rather than live page text.
 - [Summary](summary.json): derived counts. Run `python3 research/v2.5/summarise.py` and `python3 -B -m unittest`.
 
-Current candidate totals are 83 directory rows, 11 project rows and 72 non-project records. There are 37 provisionally counted fab groups (17 semiconductor/general and 20 specialised), four aliases or possible duplicates, and seven unresolved non-project records. This is a conservative classification in the existing directory, not a census of every Australian fab. Dedicated process-only facilities are reported separately (12). Do not use any of these figures as an estimate of all operating fabs in Australia.
+Current candidate totals are 84 directory rows, 11 project rows and 73 non-project records. There are 38 provisionally counted fab groups (17 semiconductor/general and 21 specialised), four aliases or possible duplicates, and seven unresolved non-project records. This is a conservative classification in the existing directory, not a census of every Australian fab. Dedicated process-only facilities are reported separately (12). Do not use any of these figures as an estimate of all operating fabs in Australia.
 
 ## Remaining work
 

@@ -1,8 +1,8 @@
 {
   "baselineCommit": "c5950840d6e3ad7e5d1a6b63d76538b1dae0820d",
   "baselineDirectoryRecords": 78,
-  "newExistingFacilityRecords": 5,
-  "candidateDirectoryRecords": 83,
+  "newExistingFacilityRecords": 6,
+  "candidateDirectoryRecords": 84,
   "classes": {
     "Materials/related": 2,
     "Packaging/assembly": 3,
@@ -10,11 +10,11 @@
     "Project": 11,
     "Semiconductor/general fab": 17,
     "Shared/possible duplicate": 4,
-    "Specialised device fab": 20,
+    "Specialised device fab": 21,
     "Test/characterisation": 7,
     "Unresolved": 7
   },
-  "documentedFabGroups": 37,
+  "documentedFabGroups": 38,
   "byCity": {
     "Adelaide": 4,
     "Brisbane": 7,
@@ -24,7 +24,7 @@
     "Melbourne": 10,
     "Newcastle": 1,
     "Perth": 1,
-    "Sydney": 8,
+    "Sydney": 9,
     "Wagga Wagga": 1,
     "Wollongong": 1
   },

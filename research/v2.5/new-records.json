@@ -203,5 +203,50 @@
     "accessModes": [
       "Contract work"
     ]
+  },
+  {
+    "id": "unsw-biomedical-engineering-device-prototyping",
+    "city": "Sydney",
+    "name": "UNSW Biomedical Engineering · Device Prototyping Laboratories",
+    "host": "UNSW · School of Biomedical Engineering",
+    "type": "University",
+    "fabrication": [
+      "Laser micromachining",
+      "Microfluidic chip fabrication",
+      "Hot moulding and bonding",
+      "Flip-chip bonding"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "Research facility; external access not established.",
+    "overview": "School laboratory provides laser microwelding/patterning, flip-chip bonding and automated heated pressing for plastic microfluidic chips. An implant assembly cleanroom is also listed. Exact tool rooms and ANFF overlap require verification.",
+    "sources": [
+      "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities/advanced-manufacturing--electronics-and-medical-device-prototypi",
+      "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities",
+      "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/about-us/contact-us"
+    ],
+    "reviewed": "2026-12-19",
+    "stage": "Existing",
+    "category": "Microfluidics & materials",
+    "brand": "UNSW",
+    "address": {
+      "address": "UNSW Kensington campus, Sydney NSW (school contact at Building F25; tool room unconfirmed)",
+      "level": "Campus",
+      "url": "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/about-us/contact-us"
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ],
+    "specs": [
+      {
+        "id": "unsw-biomedical-engineering-device-prototyping-spec-01",
+        "label": "Microfluidic heated press",
+        "detail": "School lists automated heated pressing for moulding and bonding plastic microfluidic devices; machine model and process limits unconfirmed.",
+        "url": "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities/advanced-manufacturing--electronics-and-medical-device-prototypi",
+        "reviewed": "2026-12-19",
+        "evidenceLevel": "A"
+      }
+    ]
   }
 ]

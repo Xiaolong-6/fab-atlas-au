@@ -13,7 +13,7 @@ class CensusTest(unittest.TestCase):
     def test_new_records(self):
         d={r['id']:r for r in json.loads(Path('facilities.json').read_text())}
         new=json.loads((RESEARCH/'new-records.json').read_text())
-        self.assertEqual(len(new),5)
+        self.assertEqual(len(new),6)
         for r in new:
             self.assertEqual(d[r['id']],r)
             self.assertEqual(r['stage'],'Existing')

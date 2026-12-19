@@ -869,5 +869,19 @@
     ],
     "reviewed": "2026-12-19",
     "kind": "Discovery results; only sources in census-review/new-records are decision evidence."
+  },
+  {
+    "query": "Australian university device fabrication and microfluidic cleanroom laboratory / BioFabriX / La Trobe / UNSW",
+    "resultUrls": [
+      "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities/advanced-manufacturing--electronics-and-medical-device-prototypi",
+      "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities",
+      "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/about-us/contact-us",
+      "https://biofabrix.com.au/",
+      "https://biofabrix.com.au/technology.html",
+      "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities",
+      "https://www.unsw.edu.au/engineering/our-schools/mechanical-and-manufacturing-engineering/our-research/facilities/microfluids"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Follow-up discovery; decisions in census-review and follow-up."
   }
 ]

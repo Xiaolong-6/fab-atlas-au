@@ -1327,5 +1327,22 @@
     ],
     "reviewed": "2026-12-19",
     "basis": "New V2.5 source review"
+  },
+  {
+    "facilityId": "unsw-biomedical-engineering-device-prototyping",
+    "name": "UNSW Biomedical Engineering · Device Prototyping Laboratories",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Specialised device fab",
+    "countGroup": "unsw-biomedical-engineering-device-prototyping",
+    "countsTowardDocumentedFab": true,
+    "rationale": "School-specific local microfluidic press and laser prototyping capability; separate service supported, exact cleanroom identity still to verify.",
+    "evidenceUrls": [
+      "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities/advanced-manufacturing--electronics-and-medical-device-prototypi",
+      "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities",
+      "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/about-us/contact-us"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "New V2.5 source review"
   }
 ]
