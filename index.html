@@ -17,7 +17,12 @@
 <div id="filterSlot"><div id="filters" class="box">
 <div class="row"><h2>Filters</h2><button id="reset">Reset</button></div>
 <details open><summary>Location &amp; facility</summary>
-<select id=region></select><select id=city></select><select id=type></select><select id=node></select><select id=category></select></details>
+<select id=region></select><select id=city></select><select id=type></select><select id=node></select><select id=category></select><select id=access></select></details>
+<details id="technical"><summary>Technical parameters</summary>
+<p class="hint">Only cited values match. These filters must match the same specification. Capabilities below apply to the whole facility.</p>
+<select id=instrument></select><select id=material></select><select id=wafer></select><select id=feature></select><select id=wavelength></select><select id=room></select>
+<p class="hint">Wafer sizes are nominal capacities. Check smaller sizes, process limits and wavelength coverage with the operator.</p>
+<a href="equipment/">Browse equipment →</a></details>
 <details open><summary>Capabilities</summary>
 <div class="switch" id="logic"><button data-match="all">Match all</button><button data-match="any">Match any</button></div>
 <input type="search" id="findCap" placeholder="Find a capability…" aria-label="Find a capability">

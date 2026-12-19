@@ -2,12 +2,13 @@ import {$,esc,modal,share} from './ui.js'
 import {facilities,loadRecords,isProject,hubKeys,loc} from './data.js'
 import {groups,buildIndex,results,tokens,contains,normalise} from './search.js'
 import {filterKeys,readURL,syncURL} from './state.js'
+import {facets,filterTitles,technical} from './catalog.js'
 import {card,initReference,details,comparison} from './records.js'
 import {initAtlas,renderMap,locate,highlightMap,resizeMap} from './map.js'
 
 let s,byId,options,indexed,allowed,matches=[],typing=false
 const mobile=matchMedia('(max-width:800px)')
-const titles={region:'State or territory',city:'All cities',category:'Specialisation',type:'Facility type',node:'ANFF node',phase:'Project stage'}
+const titles={...filterTitles,region:'State or territory',city:'All cities',category:'Specialisation',type:'Facility type',node:'ANFF node',phase:'Project stage'}
 const unique=a=>[...new Set(a)].sort()
 const read=(query=location.search)=>readURL(query,allowed,byId,options)
 const selected=()=>[...s.selected].map(id=>byId.get(id))
@@ -15,6 +16,7 @@ function init(){
   byId=new Map(facilities.map(d=>[d.id,d]))
   ;({options,indexed}=buildIndex(facilities))
   allowed={
+    ...facets(facilities),
     city:unique(facilities.map(d=>d.city)),region:unique(facilities.map(d=>d.region)),
     category:unique(facilities.map(d=>d.category)),type:unique(facilities.flatMap(d=>d.type.split(' · '))),
     node:unique(facilities.flatMap(d=>(d.hubs||[]).map(h=>h.node))),
@@ -50,7 +52,12 @@ function filter(key,value){
   if(key==='type'&&value!=='ANFF')s.node=''
   if(key==='stage')s.phase=''
   if(key==='phase'&&value)s.stage='Projects'
-  if(s.stage==='Projects')s.caps.clear()
+  if(s.stage==='Projects'){
+    s.caps.clear()
+    for(const k of technical)s[k]=''
+    if(s.access!=='Project only')s.access=''
+  }
+  if(s.stage==='Existing'&&s.access==='Project only')s.access=''
   change()
 }
 function change(patch={},replace=false){
@@ -93,6 +100,9 @@ function render(){
   nodeEl.disabled=typeEl.value!=='ANFF'
   nodeEl.hidden=nodeEl.disabled
   $('phase').hidden=!projects
+  $('technical').hidden=projects
+  $('access').hidden=projects
+  if(technical.some(k=>s[k]))$('technical').open=true
   $('query').value=s.q
   $('sort').value=s.sort
   for(const b of $('stages').children){
@@ -106,7 +116,7 @@ function render(){
   for(const id of ['capList','findCap','logic'])$(id).hidden=projects
   $('stageNote').textContent=projects?'Search planned capabilities by keyword. Select All or Existing for verified equipment filters.':'Counts cover the full directory. Capability filters apply to existing facilities. Unknown means the source did not confirm a match.'
   for(const el of document.querySelectorAll('[data-cap]'))el.checked=s.caps.has(el.dataset.cap)
-  const chips=[...filterKeys,'q','stage'].filter(k=>s[k]).map(k=>'<button data-clear="'+k+'">'+esc(s[k])+' ×</button>')
+  const chips=[...filterKeys,'q','stage'].filter(k=>s[k]).map(k=>'<button data-clear="'+k+'">'+esc((technical.includes(k)?titles[k]+' · ':'')+s[k])+' ×</button>')
   for(const k of s.caps)chips.push('<button data-drop="'+esc(k)+'">'+esc(options.get(k).label)+' ×</button>')
   $('chips').innerHTML=chips.join('')
   $('drawer').textContent='Filters'+(chips.length?' · '+chips.length:'')

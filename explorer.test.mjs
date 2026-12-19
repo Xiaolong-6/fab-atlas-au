@@ -42,3 +42,23 @@ test('URL roundtrip and invalid fields',()=>{
   assert.deepEqual(parse(encode(s)),s)
   assert.equal(parse('?city=unknown&facility=no').facility,'')
 })
+import {matchingSpecs,inventory} from './catalog.js'
+test('source coverage and inventory scope',()=>{
+ for(const d of facilities){
+  assert(d.accessModes.length)
+  for(const spec of d.specs||[]){
+    assert(d.sources.includes(spec.url))
+    assert(spec.reviewed && spec.label && spec.detail)
+    if(spec.range)assert(spec.range[0]<spec.range[1])
+  }
+ }
+ assert.equal(inventory(facilities).length,facilities.reduce((n,d)=>n+d.optical.length+d.electrical.length+d.equipment.length+(d.specs||[]).length,0))
+})
+test('bind material, capacity and spectral filters to a single specification',()=>{
+ const qmf=ids.get('queensland-microtechnology-facility')
+ assert.equal(matchingSpecs(qmf,{material:'Sapphire',wafer:'≥ 300 mm'}).length,0)
+ assert.match(matchingSpecs(qmf,{material:'SiC',wafer:'≥ 300 mm'})[0].label,/EpiFlx/)
+ assert(!run('',{wavelength:'1550 nm'}).includes('queensland-photon-detector-characterisation-facility'))
+ assert(!run('',{wafer:'≥ 150 mm'}).includes('opal-silicon-irradiation-service'))
+ assert(run('',{access:'Trained use'}).includes('anff-queensland-st-lucia'))
+})

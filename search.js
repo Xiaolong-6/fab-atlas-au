@@ -1,4 +1,5 @@
 // Treat compound processes as one term, never as words from different fields.
+import {matchingSpecs} from './catalog.js'
 const aliases = [
   [/\b(?:e|electron) beam lithography\b|电子束(?:光刻|曝光)/g, 'ebl'],
   [/\b(?:e|electron) beam evaporation\b|电子束蒸发/g, 'ebeam evaporation'],
@@ -22,7 +23,7 @@ export function tokens(value) {
   return normalise(value).split(' ').filter(Boolean)
 }
 export function searchable(d) {
-  const values = [d.city,d.name,d.host,d.type,d.access,d.overview,d.category,d.stage,d.highlight,
+  const values = [d.city,d.name,d.host,d.type,d.access,d.overview,d.category,d.stage,d.highlight,...(d.specs||[]).flatMap(t=>[t.label,t.detail,...t.material||[]]),
     ...d.fabrication,...d.optical,...d.electrical,...d.equipment,...(d.planned||[]),...(d.milestones||[]),
     ...(d.hubs||[]).flatMap(h=>[h.node,h.host])]
   return values.filter(Boolean).map(v=>normalise(v)+' '+clean(v).replace(/\bicp rie\b/g,'icprie')).join(' ')
@@ -56,9 +57,12 @@ export function results(index,s) {
        s.node && !d.hubs?.some(h=>h.node===s.node) ||
        s.stage && (s.stage==='Projects'?d.stage==='Existing':d.stage!==s.stage) ||
        s.phase && d.stage!==s.phase || !words.every(w=>contains(text,w))) continue
+    if(s.access&&!d.accessModes?.includes(s.access))continue
+    const specs=matchingSpecs(d,s)
+    if(specs&&!specs.length)continue
     const hits=selected.filter(k=>keys.has(k))
     if(selected.length && (s.match==='any'?!hits.length:hits.length!==selected.length))continue
-    matches.push({d,hits})
+    matches.push({d,hits,specs})
   }
   return matches.sort((a,b)=>s.sort?a.d[s.sort].localeCompare(b.d[s.sort]):b.hits.length-a.hits.length)
 }

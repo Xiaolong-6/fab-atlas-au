@@ -31,7 +31,9 @@
       "https://www.anff-sa.com/instrument-list-contacts",
       "https://www.anff-sa.com/make-a-booking",
       "https://anff.org.au/services/",
-      "https://anff.org.au/locations/sa-node/"
+      "https://anff.org.au/locations/sa-node/",
+      "https://www.anff-sa.com/Instruments/mask-aligner",
+      "https://www.anff-sa.com/Instruments/deep-reactive-ion-etcher-%28drie%29"
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
@@ -48,7 +50,47 @@
       "level": "Historical building",
       "url": "https://i.unisa.edu.au/siteassets/staff/facilities/documents/space-information/master-plans/unisa-mlk-strategic-master-plan-report-part-1.pdf#page=18",
       "support": "https://adelaide.edu.au/research/future-industries-institute/our-facilities/"
-    }
+    },
+    "specs": [
+      {
+        "label": "Cleanroom environments",
+        "detail": "ISO 5 and 6 on the ANFF-SA facilities page. Check campus and room assignment before booking.",
+        "url": "https://www.anff-sa.com/facilities",
+        "reviewed": "2026-12-19",
+        "cleanroom": [
+          "ISO 5",
+          "ISO 6"
+        ]
+      },
+      {
+        "label": "EVG 620 · ANFF-SA inventory",
+        "detail": "6-inch wafers, double-sided mask alignment and UV nanoimprint. Confirm campus.",
+        "url": "https://www.anff-sa.com/Instruments/mask-aligner",
+        "reviewed": "2026-12-19",
+        "diameter": 150,
+        "material": [
+          "Glass",
+          "Polymers",
+          "Metal"
+        ]
+      },
+      {
+        "label": "ULVAC NLD-570 · ANFF-SA inventory",
+        "detail": "4-inch wafers. Deep reactive ion etching for glass, silicon and plastic. Confirm campus.",
+        "url": "https://www.anff-sa.com/Instruments/deep-reactive-ion-etcher-%28drie%29",
+        "reviewed": "2026-12-19",
+        "diameter": 100,
+        "material": [
+          "Silicon",
+          "Glass",
+          "Polymers"
+        ]
+      }
+    ],
+    "accessModes": [
+      "Staff service",
+      "Booking or access enquiry"
+    ]
   },
   {
     "id": "queensland-microtechnology-facility",
@@ -62,7 +104,8 @@
       "LPCVD",
       "ICP-CVD",
       "Sputtering",
-      "E-beam evaporation"
+      "E-beam evaporation",
+      "ICP etching"
     ],
     "optical": [
       "Ellipsometer: J.A. Woollam VUV-VASE GEN-II",
@@ -83,7 +126,8 @@
       "https://anff-qld.org.au/access/inductions-and-training/",
       "https://anff.org.au/services/",
       "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
-      "https://anff.org.au/locations/qld-node/"
+      "https://anff.org.au/locations/qld-node/",
+      "https://anff-qld.org.au/facilities/etching/"
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
@@ -99,7 +143,55 @@
       "address": "Building N74, Griffith University, 170 Kessels Road, Nathan QLD 4111",
       "level": "Building",
       "url": "https://anff-qld.org.au/access/inductions-and-training/"
-    }
+    },
+    "specs": [
+      {
+        "label": "QMF lithography",
+        "detail": "150 mm wafer processing. Check resist and pattern requirements with the hub.",
+        "url": "https://anff-qld.org.au/facilities/lithography/",
+        "reviewed": "2026-12-19",
+        "diameter": 150
+      },
+      {
+        "label": "SPT EpiFlx · SiC epitaxy",
+        "detail": "Reactor capacity up to 300 mm. Typical SiC thickness 20 nm–1 µm. Confirm the substrate and batch with QMF.",
+        "url": "https://anff-qld.org.au/facilities/deposition/",
+        "reviewed": "2026-12-19",
+        "diameter": 300,
+        "material": [
+          "Silicon",
+          "SiC",
+          "AlN"
+        ]
+      },
+      {
+        "label": "HiTech LPCVD furnace",
+        "detail": "SiO₂ at 600 °C. Ten 6-inch wafers or one 8-inch wafer per batch.",
+        "url": "https://anff-qld.org.au/facilities/deposition/",
+        "reviewed": "2026-12-19",
+        "diameter": 200,
+        "material": [
+          "Silicon",
+          "SiO₂"
+        ]
+      },
+      {
+        "label": "STS Multiplex · ICP etching",
+        "detail": "6-inch wafers. SF₆, C₄F₈, Ar, O₂, Cl₂ and BCl₃ listed. Confirm the chemistry for your substrate.",
+        "url": "https://anff-qld.org.au/facilities/etching/",
+        "reviewed": "2026-12-19",
+        "diameter": 150,
+        "material": [
+          "Silicon",
+          "SiC",
+          "Sapphire",
+          "Quartz"
+        ]
+      }
+    ],
+    "accessModes": [
+      "Training enquiry"
+    ]
   },
   {
     "id": "microelectronics-research-group",
@@ -150,7 +242,21 @@
       "address": "Room 1.52, Electrical and Electronic Engineering Building, University of Western Australia, 35 Stirling Highway, Crawley WA 6009 (group contact)",
       "level": "Contact only",
       "url": "https://www.uwa.edu.au/schools/engineering/microelectronics-research-group"
-    }
+    },
+    "specs": [
+      {
+        "label": "Infrared detector development",
+        "detail": "UWA documents testing of mercury cadmium telluride detector technology. External wafer processing terms are unconfirmed.",
+        "url": "https://www.uwa.edu.au/facilities/microelectronic-clean-room",
+        "reviewed": "2026-12-19",
+        "material": [
+          "HgCdTe"
+        ]
+      }
+    ],
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "flinders-university-cleanroom",
@@ -199,7 +305,10 @@
       "level": "Facility",
       "address": "Nanostructures Clean Room, Level 5, Room 5.26, Flinders at Tonsley campus, 4 MAB Eastern Promenade, Tonsley SA 5042",
       "url": "https://www.flinders.edu.au/medical-device-research-institute/facilities"
-    }
+    },
+    "accessModes": [
+      "Booking or access enquiry"
+    ]
   },
   {
     "id": "optofab-adelaide",
@@ -240,7 +349,23 @@
       "level": "Building",
       "address": "Ground floor, The Braggs Building, North Terrace Campus, Adelaide University, Adelaide SA 5005",
       "url": "https://adelaide.edu.au/research/optofab-adelaide/contact-us/"
-    }
+    },
+    "specs": [
+      {
+        "label": "Transmission spectroscopy & ellipsometry",
+        "detail": "200 nm–30 µm across the instrument suite. Check individual instrument coverage and samples.",
+        "url": "https://adelaide.edu.au/research/optofab-adelaide/our-services/",
+        "reviewed": "2026-12-19",
+        "range": [
+          200,
+          30000
+        ]
+      }
+    ],
+    "accessModes": [
+      "Training enquiry",
+      "Staff service"
+    ]
   },
   {
     "id": "anff-queensland-st-lucia",
@@ -282,7 +407,9 @@
       "https://anff-qld.org.au/access/inductions-and-training/",
       "https://anff-qld.org.au/facilities/synthesis/",
       "https://anff.org.au/services/",
-      "https://anff.org.au/locations/qld-node/"
+      "https://anff.org.au/locations/qld-node/",
+      "https://anff-qld.org.au/facilities/etching/",
+      "https://anff-qld.org.au/facilities/device-testing/"
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
@@ -298,7 +425,69 @@
       "address": "Levels 2 and 4, AIBN Building 75, and Level 9, Chemistry Building 68, University of Queensland, St Lucia QLD 4072",
       "level": "Building",
       "url": "https://anff-qld.org.au/about-us/locations/"
-    }
+    },
+    "specs": [
+      {
+        "label": "SUSS MicroTec MA/BA6 Gen4",
+        "detail": "50–150 mm wafers, thickness up to 10 mm. Approximate alignment accuracy ±0.5 µm front, ±1 µm back.",
+        "url": "https://anff-qld.org.au/facilities/lithography/",
+        "reviewed": "2026-12-19",
+        "diameter": 150,
+        "cleanroom": [
+          "Class 1,000"
+        ]
+      },
+      {
+        "label": "Heidelberg MLA150",
+        "detail": "375 and 405 nm exposure. Approximate minimum feature 1 µm depending on resist and process.",
+        "url": "https://anff-qld.org.au/facilities/lithography/",
+        "reviewed": "2026-12-19",
+        "feature": 1000,
+        "cleanroom": [
+          "Class 1,000"
+        ]
+      },
+      {
+        "label": "Picosun R200 Advanced · ALD",
+        "detail": "Single circular substrate up to 150 mm. Thermal deposition up to 500 °C. Verify recipes with ANFF-Q.",
+        "url": "https://anff-qld.org.au/facilities/deposition/",
+        "reviewed": "2026-12-19",
+        "diameter": 150,
+        "material": [
+          "Al₂O₃",
+          "TiO₂",
+          "SiO₂",
+          "Nb₂O₅",
+          "SiN",
+          "TiN",
+          "AlN",
+          "SiON"
+        ]
+      },
+      {
+        "label": "Plasma-Therm Versaline · DRIE",
+        "detail": "Silicon only, 6-inch wafer. Typical stated etch rate 3–5 µm/min. SF₆, C₄F₈, Ar and O₂.",
+        "url": "https://anff-qld.org.au/facilities/etching/",
+        "reviewed": "2026-12-19",
+        "diameter": 150,
+        "material": [
+          "Silicon"
+        ],
+        "cleanroom": [
+          "Class 10,000"
+        ]
+      },
+      {
+        "label": "Semiprobe SA-6 · COPE shared tool",
+        "detail": "Four-probe DC testing inside a glovebox. One wafer up to 6 inches.",
+        "url": "https://anff-qld.org.au/facilities/device-testing/",
+        "reviewed": "2026-12-19",
+        "diameter": 150
+      }
+    ],
+    "accessModes": [
+      "Trained use"
+    ]
   },
   {
     "id": "anff-queensland-long-pocket",
@@ -341,7 +530,28 @@
       "address": "Level 3, Pandanus Building 1022, UQ Long Pocket, 80 Meiers Road, Indooroopilly QLD 4068",
       "level": "Facility",
       "url": "https://anff-qld.org.au/facilities/deposition/"
-    }
+    },
+    "specs": [
+      {
+        "label": "Tergeo tabletop plasma cleaner",
+        "detail": "Substrates up to 4 inches. Oxygen and nitrogen plasma up to 75 W.",
+        "url": "https://anff-qld.org.au/facilities/lithography/",
+        "reviewed": "2026-12-19",
+        "material": [
+          "PDMS",
+          "Glass",
+          "Silicon",
+          "Metal",
+          "Polymers"
+        ],
+        "cleanroom": [
+          "Class 10,000"
+        ]
+      }
+    ],
+    "accessModes": [
+      "Training enquiry"
+    ]
   },
   {
     "id": "central-analytical-research-facility",
@@ -378,7 +588,19 @@
       "level": "Building",
       "url": "https://cms.qut.edu.au/__data/assets/pdf_file/0004/546286/analysis-of-greenhouse-gas-soil-plants.pdf#page=3",
       "support": "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility"
-    }
+    },
+    "specs": [
+      {
+        "label": "Evident FluoView 4000",
+        "detail": "Confocal excitation lines at 405, 445, 488, 514, 561, 594, 640, 685, 730 and 785 nm.",
+        "url": "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility",
+        "reviewed": "2026-12-19"
+      }
+    ],
+    "accessModes": [
+      "Training enquiry",
+      "Staff service"
+    ]
   },
   {
     "id": "silanna-uv-led-facility",
@@ -406,7 +628,10 @@
       "address": "Brisbane QLD",
       "level": "Area only",
       "url": "https://silanna.com/silanna-to-accelerate-future-technology-advances-with-unification-of-semiconductor-and-uv-businesses-2/"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "focused-ion-beam-facility",
@@ -441,7 +666,19 @@
       "address": "Building 301, John de Laeter Centre, Curtin University, Kent Street campus, Bentley WA 6102 (centre contact, FIB instrument room unconfirmed)",
       "level": "Contact only",
       "url": "https://jdlc.curtin.edu.au/contact/"
-    }
+    },
+    "specs": [
+      {
+        "label": "Tescan LYRA3 GM · FIB-SEM",
+        "detail": "Ga⁺ column at 0.5–30 kV. FIB resolution below 2.5 nm at 30 kV. Sub-100 nm fabrication reported separately.",
+        "url": "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/",
+        "reviewed": "2026-12-19"
+      }
+    ],
+    "accessModes": [
+      "Training enquiry",
+      "Research partnership"
+    ]
   },
   {
     "id": "spectroscopy-and-surface-science-research-facility",
@@ -474,7 +711,10 @@
     "brand": "ECU",
     "address": {
       "level": "Unconfirmed"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "anff-act",
@@ -515,7 +755,11 @@
       "address": "Level 3, Building 160, Research School of Physics, end of Mills Road, Australian National University, Canberra ACT 2601",
       "level": "Building",
       "url": "https://anff-act.anu.edu.au/HTML/Contact_us.html"
-    }
+    },
+    "accessModes": [
+      "Training enquiry",
+      "Staff service"
+    ]
   },
   {
     "id": "sydney-nano-foundry",
@@ -575,7 +819,20 @@
       "address": "Research wing, Sydney Nanoscience Hub (A31), Physics Road, University of Sydney NSW 2006",
       "level": "Building",
       "url": "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry.html"
-    }
+    },
+    "specs": [
+      {
+        "label": "Semiprobe wafer prober",
+        "detail": "Semi-automatic probing for 150 mm wafers.",
+        "url": "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry/our-capabilities.html",
+        "reviewed": "2026-12-19",
+        "diameter": 150
+      }
+    ],
+    "accessModes": [
+      "Training enquiry",
+      "Staff service"
+    ]
   },
   {
     "id": "anff-nsw-unsw",
@@ -620,7 +877,35 @@
       "address": "Level 3, Newton Building (J12), UNSW Sydney, Kensington NSW 2052",
       "level": "Building",
       "url": "https://anff.org.au/locations/nsw-node/"
-    }
+    },
+    "specs": [
+      {
+        "label": "UNSW cleanrooms",
+        "detail": "ISO 5, 6 and 7 environments in a 600 m² laboratory complex. Total cleanroom area unconfirmed.",
+        "url": "https://www.unsw.edu.au/research/fqt/about-us/nanofabrication-facilities",
+        "reviewed": "2026-12-19",
+        "cleanroom": [
+          "ISO 5",
+          "ISO 6",
+          "ISO 7"
+        ]
+      },
+      {
+        "label": "Electron beam lithography",
+        "detail": "Features below 50 nm routinely reported on Si-MOS and GaAs devices.",
+        "url": "https://www.unsw.edu.au/research/fqt/about-us/nanofabrication-facilities",
+        "reviewed": "2026-12-19",
+        "feature": 50,
+        "material": [
+          "Silicon",
+          "GaAs"
+        ]
+      }
+    ],
+    "accessModes": [
+      "Training enquiry",
+      "Staff service"
+    ]
   },
   {
     "id": "epiblu-foundry",
@@ -650,7 +935,10 @@
       "level": "Street address",
       "url": "https://bluglass.com/app/uploads/BLUGLASS_ANNUAL-REPORT-2025.pdf#page=42",
       "support": "https://bluglass.com/app/uploads/BluGlass-Limited-App-4D-and-Half-Year-Financial-Statements-31-December-2020-signed1.pdf#page=8"
-    }
+    },
+    "accessModes": [
+      "Contract work"
+    ]
   },
   {
     "id": "centre-for-accelerator-science-sirius-and-antares",
@@ -687,7 +975,10 @@
       "address": "ANSTO Sydney campus, New Illawarra Road, Lucas Heights NSW 2234",
       "level": "Campus",
       "url": "https://www.ansto.gov.au/about/locations/visit-our-sydney-facilities"
-    }
+    },
+    "accessModes": [
+      "Proposal required"
+    ]
   },
   {
     "id": "melbourne-centre-for-nanofabrication",
@@ -730,7 +1021,23 @@
       "address": "151 Wellington Road, Clayton VIC 3168",
       "level": "Facility",
       "url": "https://anff.org.au/locations/vic-node/"
-    }
+    },
+    "specs": [
+      {
+        "label": "MCN cleanrooms",
+        "detail": "Separate Class 100 and Class 10,000 spaces.",
+        "url": "https://anff.org.au/locations/vic-node/",
+        "reviewed": "2026-12-19",
+        "cleanroom": [
+          "Class 100",
+          "Class 10,000"
+        ]
+      }
+    ],
+    "accessModes": [
+      "Training enquiry",
+      "Staff service"
+    ]
   },
   {
     "id": "micronano-research-facility",
@@ -781,7 +1088,11 @@
       "level": "Contact only",
       "url": "https://rmit.ilab.agilent.com/service_center/show_external/4492?name=micro-nano-research-facility",
       "support": "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities/micronano-research-facility"
-    }
+    },
+    "accessModes": [
+      "Training enquiry",
+      "Staff service"
+    ]
   },
   {
     "id": "printed-photovoltaics-facility",
@@ -809,7 +1120,10 @@
       "address": "CSIRO Clayton, Research Way, Clayton VIC 3168",
       "level": "Campus",
       "url": "https://www.csiro.au/en/about/locations/state-locations/VIC/Clayton"
-    }
+    },
+    "accessModes": [
+      "Research partnership"
+    ]
   },
   {
     "id": "quantum-diamond-foundry",
@@ -837,7 +1151,10 @@
       "address": "Co-Labs, Unit 2, 2 Acacia Place, Notting Hill VIC 3168",
       "level": "Building",
       "url": "https://www.premier.vic.gov.au/world-first-lab-grown-diamonds-transform-tech"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "amrf-semiconductor-advanced-packaging-facility",
@@ -877,7 +1194,10 @@
       "address": "AMRF Building 2 development site, 215 Badgerys Creek Road, Bradfield NSW",
       "level": "Building",
       "url": "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=PMA-100689712%2120251205T032831.623+GMT#page=6"
-    }
+    },
+    "accessModes": [
+      "Project only"
+    ]
   },
   {
     "id": "qsi-fab-1-sovereign-semiconductor-manufacturing-facility",
@@ -917,7 +1237,10 @@
       "address": "Toowoomba QLD 4350 (proposed)",
       "level": "Area only",
       "url": "https://www.industry.gov.au/sites/default/files/aip/2026-03/sovereign-semiconductor-manufacturing-facility-aipp-summary.pdf"
-    }
+    },
+    "accessModes": [
+      "Project only"
+    ]
   },
   {
     "id": "halocell-perovskite-line-upgrade",
@@ -952,7 +1275,10 @@
       "level": "Contact only",
       "url": "https://www.halocell.energy/contact",
       "support": "https://www.energy.nsw.gov.au/business-and-industry/programs-grants-and-schemes/clean-technology-innovation/about-our-clean"
-    }
+    },
+    "accessModes": [
+      "Project only"
+    ]
   },
   {
     "id": "3d-nanofabrication-facility",
@@ -985,7 +1311,10 @@
     "brand": "ANU",
     "address": {
       "level": "Unconfirmed"
-    }
+    },
+    "accessModes": [
+      "Project only"
+    ]
   },
   {
     "id": "silex-quantum-silicon-production-plant",
@@ -1019,7 +1348,10 @@
       "address": "Lucas Heights Science & Technology Centre, New Illawarra Road, Lucas Heights NSW 2234",
       "level": "Campus",
       "url": "https://announcements.asx.com.au/asxpdf/20260827/pdf/0739cqyqk94kz0.pdf#page=8"
-    }
+    },
+    "accessModes": [
+      "Project only"
+    ]
   },
   {
     "id": "nomad-atomics-sovereign-manufacturing-facility",
@@ -1053,7 +1385,10 @@
       "address": "Richmond, Victoria",
       "level": "Area only",
       "url": "https://dbis.vic.gov.au/news-and-articles/quantum-sensing-company-nomad-atomics-expands-in-victoria"
-    }
+    },
+    "accessModes": [
+      "Project only"
+    ]
   },
   {
     "id": "queensland-photon-detector-characterisation-facility",
@@ -1086,7 +1421,10 @@
       "address": "University of Queensland, Brisbane QLD (specific laboratory unconfirmed)",
       "level": "Area only",
       "url": "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities"
-    }
+    },
+    "accessModes": [
+      "Staff service"
+    ]
   },
   {
     "id": "queensland-advanced-photonics-packaging-centre",
@@ -1118,7 +1456,10 @@
       "address": "CSIRO QCAT, 1 Technology Court, Pullenvale QLD 4069",
       "level": "Campus",
       "url": "https://www.csiro.au/en/about/locations/state-locations/QLD/Pullenvale"
-    }
+    },
+    "accessModes": [
+      "Staff service"
+    ]
   },
   {
     "id": "national-advanced-photonics-facility",
@@ -1152,7 +1493,18 @@
       "level": "Shared facility",
       "url": "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl",
       "support": "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability"
-    }
+    },
+    "specs": [
+      {
+        "label": "Raith EBPG 5150 · shared CMM tool",
+        "detail": "100 kV electron beam lithography. Equipment shared with the CMM cleanroom.",
+        "url": "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability",
+        "reviewed": "2026-12-19"
+      }
+    ],
+    "accessModes": [
+      "Staff service"
+    ]
   },
   {
     "id": "quantum-cryo-lab",
@@ -1183,7 +1535,10 @@
       "address": "UniSQ Springfield, 37 Sinnathamby Boulevard, Springfield Central QLD 4300",
       "level": "Campus",
       "url": "https://www.unisq.edu.au/about-unisq/locations/springfield"
-    }
+    },
+    "accessModes": [
+      "Booking or access enquiry"
+    ]
   },
   {
     "id": "anff-nsw-uts",
@@ -1227,7 +1582,10 @@
       "address": "UTS Science, Building 7, Thomas Street, Ultimo NSW 2007",
       "level": "Building",
       "url": "https://anff.org.au/locations/nsw-node/"
-    }
+    },
+    "accessModes": [
+      "Booking or access enquiry"
+    ]
   },
   {
     "id": "optofab-macquarie",
@@ -1273,7 +1631,10 @@
       "address": "Level 4, Australian Hearing Hub (W1A), 16 University Avenue, Macquarie University, North Ryde NSW 2109",
       "level": "Building",
       "url": "https://anff.org.au/locations/optofab-node/"
-    }
+    },
+    "accessModes": [
+      "Staff service"
+    ]
   },
   {
     "id": "optofab-anu",
@@ -1321,7 +1682,11 @@
       "address": "Level 3, Building 160, Research School of Physics, end of Mills Road, Australian National University, Canberra ACT 2601",
       "level": "Building",
       "url": "https://anff.org.au/locations/optofab-node/"
-    }
+    },
+    "accessModes": [
+      "Training enquiry",
+      "Staff service"
+    ]
   },
   {
     "id": "anff-materials-newcastle",
@@ -1374,7 +1739,10 @@
       "address": "NIER A Block, Newcastle Institute for Energy and Resources, 70 Vale Street, Shortland NSW",
       "level": "Building",
       "url": "https://www.newcastle.edu.au/research/centre/anff/contact"
-    }
+    },
+    "accessModes": [
+      "Booking or access enquiry"
+    ]
   },
   {
     "id": "anff-materials-wollongong",
@@ -1420,7 +1788,11 @@
       "address": "AIIM Facility, Building 231, Innovation Campus, Squires Way, North Wollongong NSW 2500",
       "level": "Building",
       "url": "https://www.anffmaterials.com.au/contact"
-    }
+    },
+    "accessModes": [
+      "Training enquiry",
+      "Booking or access enquiry"
+    ]
   },
   {
     "id": "materials-characterisation-and-fabrication-platform",
@@ -1473,7 +1845,10 @@
       "address": "University of Melbourne, Parkville campus, Parkville VIC 3010",
       "level": "Campus",
       "url": "https://eng.unimelb.edu.au/nanomaterials/access"
-    }
+    },
+    "accessModes": [
+      "Booking or access enquiry"
+    ]
   },
   {
     "id": "institute-for-frontier-materials",
@@ -1517,7 +1892,10 @@
       "address": "Deakin University, 75 Pigdons Road, Waurn Ponds VIC 3216",
       "level": "Campus",
       "url": "https://www.deakin.edu.au/about-deakin/locations/campuses/geelong-waurn-ponds"
-    }
+    },
+    "accessModes": [
+      "Booking or access enquiry"
+    ]
   },
   {
     "id": "centre-for-materials-and-surface-science",
@@ -1557,7 +1935,10 @@
       "address": "La Trobe University, Bundoora VIC 3086",
       "level": "Campus",
       "url": "https://anff.org.au/locations/vic-node/"
-    }
+    },
+    "accessModes": [
+      "Staff service"
+    ]
   },
   {
     "id": "biointerface-engineering-hub-and-nano-lab",
@@ -1601,7 +1982,8 @@
       "https://www.swinburne.edu.au/research/facilities-equipment/nano-lab/",
       "https://www.swinburne.edu.au/research/strengths-achievements/specialist-facilities/anff-vic-biointerface-engineering-hub/",
       "https://anff.org.au/locations/vic-node/",
-      "https://anff.org.au/services/"
+      "https://anff.org.au/services/",
+      "https://www.swinburne.edu.au/research/facilities-equipment/anff-vic-biointerface-engineering-hub/"
     ],
     "reviewed": "2026-12-18",
     "stage": "Existing",
@@ -1617,7 +1999,30 @@
       "address": "Swinburne University of Technology, John Street, Hawthorn VIC 3122",
       "level": "Campus",
       "url": "https://anff.org.au/locations/vic-node/"
-    }
+    },
+    "specs": [
+      {
+        "label": "Raith 150two & IonLiNE",
+        "detail": "Swinburne lists 10 nm resolution for electron beam and Ga⁺ ion beam lithography.",
+        "url": "https://www.swinburne.edu.au/research/facilities-equipment/nano-lab/",
+        "reviewed": "2026-12-19",
+        "feature": 10
+      },
+      {
+        "label": "J.A. Woollam M2000-XI",
+        "detail": "Spectroscopic ellipsometry from 210 to 1,690 nm.",
+        "url": "https://www.swinburne.edu.au/research/facilities-equipment/anff-vic-biointerface-engineering-hub/",
+        "reviewed": "2026-12-19",
+        "range": [
+          210,
+          1690
+        ]
+      }
+    ],
+    "accessModes": [
+      "Staff service",
+      "Research partnership"
+    ]
   },
   {
     "id": "biomedical-materials-translational-facility",
@@ -1667,7 +2072,22 @@
       "address": "CSIRO Clayton Central precinct, Research Way, Clayton VIC 3168",
       "level": "Campus",
       "url": "https://www.csiro.au/en/research/health-medical/biomedical/BMTF"
-    }
+    },
+    "specs": [
+      {
+        "label": "BMTF cleanroom",
+        "detail": "ISO 7 space for materials development and prototyping.",
+        "url": "https://www.csiro.au/en/research/health-medical/biomedical/BMTF",
+        "reviewed": "2026-12-19",
+        "cleanroom": [
+          "ISO 7"
+        ]
+      }
+    ],
+    "accessModes": [
+      "Staff service",
+      "Research partnership"
+    ]
   },
   {
     "id": "monash-centre-for-electron-microscopy",
@@ -1702,7 +2122,10 @@
       "address": "Monash Centre for Electron Microscopy, 10 Innovation Walk, Monash University, Clayton VIC 3800",
       "level": "Facility",
       "url": "https://www.monash.edu/researchinfrastructure/mcem/about-us/contact-us/contact-mcem"
-    }
+    },
+    "accessModes": [
+      "Training enquiry"
+    ]
   },
   {
     "id": "norseld-photonics-thin-film-cleanroom",
@@ -1737,7 +2160,10 @@
       "level": "Contact only",
       "address": "18 Lowe Street, Adelaide SA 5000 (company contact, cleanroom address unconfirmed)",
       "url": "https://norseld.com/norseld-photonics/"
-    }
+    },
+    "accessModes": [
+      "Contract work"
+    ]
   },
   {
     "id": "silanna-picofab",
@@ -1767,7 +2193,10 @@
       "level": "Campus",
       "address": "University of Adelaide, North Terrace campus, Adelaide SA (2019 location, confirm before visiting)",
       "url": "https://www.adelaide.edu.au/ipas/system/files/media/documents/2020-06/IPAS%20Annual%20Report%202019.pdf#page=31"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "psiquantum-asia-pacific-test-validation-lab",
@@ -1795,7 +2224,10 @@
       "address": "Griffith University, Brisbane South campus, 170 Kessels Road, Nathan QLD 4111",
       "level": "Campus",
       "url": "https://news.griffith.edu.au/2026/05/27/cutting-edge-quantum-lab-launches-at-griffith/"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "psiquantum-moreton-bay-central",
@@ -1830,7 +2262,10 @@
       "address": "Moreton Bay Central, City of Moreton Bay QLD",
       "level": "Area only",
       "url": "https://www.psiquantum.com/about/"
-    }
+    },
+    "accessModes": [
+      "Project only"
+    ]
   },
   {
     "id": "sqc-silicon-quantum-chip-manufacturing",
@@ -1858,7 +2293,10 @@
       "address": "UNSW Sydney, Kensington, NSW",
       "level": "Campus",
       "url": "https://www.unsw.edu.au/science/engage-with-us/industry-opportunities/co-location"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "diraq-commercial-quantum-laboratory",
@@ -1886,7 +2324,10 @@
       "address": "UNSW Sydney, Kensington, NSW",
       "level": "Campus",
       "url": "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "sundrive-solar-pilot-production-facility",
@@ -1916,7 +2357,10 @@
       "level": "Contact only",
       "url": "https://files.parliament.nsw.gov.au/fileapi/ParlFiles/GetArtifact/Submission%205%20-%20SunDrive%20Solar.pdf?serverRelativeUrl=%2Fladocs%2Fsubmissions%2F82426%2FSubmission+5+-+SunDrive+Solar.pdf#page=2",
       "support": "https://www.sundrivesolar.com/news-page-posts/today-the-prime-minister-the-hon-anthony-albanese-mp-and-minister-for-climate-change-and-energy-the-hon-chris-bowen-mp-officially-opened-sundrives-solar-manufacturing-pilot-production-and-commercialisation-facility-in-kurnell-nsw-today"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "finisar-australia-wavelength-management",
@@ -1943,7 +2387,10 @@
       "address": "Level 1, 21 Rosebery Avenue, Rosebery NSW 2018",
       "level": "Facility",
       "url": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "syenta-semiconductor-cleanroom",
@@ -1979,7 +2426,10 @@
       "address": "Sydney, NSW",
       "level": "Area only",
       "url": "https://jobs.ashbyhq.com/syenta/da3ddd8d-41fd-4665-a169-488ab403cfef"
-    }
+    },
+    "accessModes": [
+      "Project only"
+    ]
   },
   {
     "id": "schott-minifab-microfluidics",
@@ -2007,7 +2457,10 @@
       "address": "1 Dalmore Drive, Scoresby VIC 3179",
       "level": "Facility",
       "url": "https://www.schott.com/en-ie/about-us/company/regions-and-locations/melbourne"
-    }
+    },
+    "accessModes": [
+      "Contract work"
+    ]
   },
   {
     "id": "quoba-systems-laser-micromachining",
@@ -2032,7 +2485,10 @@
     "brand": "QS",
     "address": {
       "level": "Unconfirmed"
-    }
+    },
+    "accessModes": [
+      "Contract work"
+    ]
   },
   {
     "id": "centre-for-quantum-materials-and-quantum-technologies",
@@ -2070,7 +2526,36 @@
       "level": "Building",
       "url": "https://www.adelaide.edu.au/infrastructure/system/files/media/documents/2025-06/2024-infrastructure-report-a4-landscape-250526.pdf#page=45",
       "support": "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/"
-    }
+    },
+    "specs": [
+      {
+        "label": "Cleanroom infrastructure",
+        "detail": "Class 100, 1,000 and 10,000 environments. Confirm which room hosts each process.",
+        "url": "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/",
+        "reviewed": "2026-12-19",
+        "cleanroom": [
+          "Class 100",
+          "Class 1,000",
+          "Class 10,000"
+        ]
+      },
+      {
+        "label": "Lithography",
+        "detail": "Centre reports 10 nm resolution. Tool and process conditions unconfirmed.",
+        "url": "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/",
+        "reviewed": "2026-12-19",
+        "feature": 10
+      },
+      {
+        "label": "Hall characterisation",
+        "detail": "Temperature-dependent Hall measurements down to 4 K. Confirm sample mounting and magnetic field.",
+        "url": "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/",
+        "reviewed": "2026-12-19"
+      }
+    ],
+    "accessModes": [
+      "Research partnership"
+    ]
   },
   {
     "id": "adelaide-microscopy",
@@ -2108,7 +2593,11 @@
       "level": "Reception",
       "address": "Room NG13, ground floor, Helen Mayo North Building, Adelaide University, Adelaide SA 5005 (multiple sites)",
       "url": "https://adelaide.edu.au/research/adelaide-microscopy/contact-us/"
-    }
+    },
+    "accessModes": [
+      "Training enquiry",
+      "Staff service"
+    ]
   },
   {
     "id": "cmca-fib-nanofabrication",
@@ -2141,7 +2630,19 @@
       "address": "CMCA @ Physics 245, University of Western Australia, 35 Stirling Highway, Crawley WA 6009",
       "level": "Building",
       "url": "https://research-repository.uwa.edu.au/en/equipments/electron-microscopy-fei-helios-fib-sem/"
-    }
+    },
+    "specs": [
+      {
+        "label": "FEI Helios NanoLab G3 CX",
+        "detail": "Dual-beam imaging, site-specific sample preparation and nanofabrication.",
+        "url": "https://research-repository.uwa.edu.au/en/equipments/electron-microscopy-fei-helios-fib-sem/",
+        "reviewed": "2026-12-19"
+      }
+    ],
+    "accessModes": [
+      "Training enquiry",
+      "Research partnership"
+    ]
   },
   {
     "id": "cope-device-fabrication-cleanroom",
@@ -2174,7 +2675,8 @@
     "sources": [
       "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication",
       "https://anff-qld.org.au/access/inductions-and-training/",
-      "https://anff.org.au/locations/qld-node/"
+      "https://anff.org.au/locations/qld-node/",
+      "https://anff-qld.org.au/facilities/device-testing/"
     ],
     "type": "ANFF · University",
     "stage": "Existing",
@@ -2191,7 +2693,41 @@
       "address": "Level 9, Chemistry Building 68, University of Queensland, St Lucia QLD 4072",
       "level": "Facility",
       "url": "https://cope.centre.uq.edu.au/contact"
-    }
+    },
+    "specs": [
+      {
+        "label": "Glovebox fabrication",
+        "detail": "Class 1,000 cleanroom. OLED deposition up to 150 × 150 mm. Photovoltaic or photodiode deposition up to 100 × 100 mm.",
+        "url": "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication",
+        "reviewed": "2026-12-19",
+        "cleanroom": [
+          "Class 1,000"
+        ],
+        "material": [
+          "Perovskites"
+        ]
+      },
+      {
+        "label": "Hamamatsu C9920-12 · OLED EQE",
+        "detail": "PMA-12 analyser covers 200–950 nm with a 3.3-inch integrating sphere.",
+        "url": "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication",
+        "reviewed": "2026-12-19",
+        "range": [
+          200,
+          950
+        ]
+      },
+      {
+        "label": "Semiprobe SA-6 · ANFF-Q shared tool",
+        "detail": "Glovebox DC probe station for single wafers up to 6 inches.",
+        "url": "https://anff-qld.org.au/facilities/device-testing/",
+        "reviewed": "2026-12-19",
+        "diameter": 150
+      }
+    ],
+    "accessModes": [
+      "Booking or access enquiry"
+    ]
   },
   {
     "id": "cmm-electron-beam-lithography-cleanroom",
@@ -2217,7 +2753,8 @@
     ],
     "sources": [
       "https://research.uq.edu.au/facilities/nanofabrication",
-      "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability"
+      "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability",
+      "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl"
     ],
     "type": "University",
     "stage": "Existing",
@@ -2228,7 +2765,36 @@
       "address": "Cleanroom L117, Hawken Building 50, University of Queensland, St Lucia QLD 4072 (EBPG 5150)",
       "level": "Facility",
       "url": "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl"
-    }
+    },
+    "specs": [
+      {
+        "label": "CMM EBL cleanroom",
+        "detail": "100 m² at the Hawken Engineering Building.",
+        "url": "https://research.uq.edu.au/facilities/nanofabrication",
+        "reviewed": "2026-12-19",
+        "cleanroom": [
+          "Class 10,000"
+        ],
+        "area": 100
+      },
+      {
+        "label": "Raith EBPG 5150",
+        "detail": "Full 150 mm writing, 100 kV exposure and 125 MHz pattern generation.",
+        "url": "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl",
+        "reviewed": "2026-12-19",
+        "diameter": 150
+      },
+      {
+        "label": "Raith eLINE Plus",
+        "detail": "30 kV, 20 MHz scanning. Supports 4-inch wafers and small pieces.",
+        "url": "https://research.uq.edu.au/facilities/nanofabrication",
+        "reviewed": "2026-12-19",
+        "diameter": 100
+      }
+    ],
+    "accessModes": [
+      "Staff service"
+    ]
   },
   {
     "id": "electronic-materials-engineering",
@@ -2258,7 +2824,10 @@
       "address": "James Cook University, Townsville QLD 4811",
       "level": "Area only",
       "url": "https://researchonline.jcu.edu.au/82317/1/82317.pdf"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "energy-and-resources-institute-thin-films",
@@ -2295,7 +2864,10 @@
       "address": "Pink 7, Charles Darwin University, Casuarina campus, Darwin, NT",
       "level": "Building",
       "url": "https://www.cdu.edu.au/files/2025-09/CASmap_Blue%208.pdf#page=1"
-    }
+    },
+    "accessModes": [
+      "Contract work"
+    ]
   },
   {
     "id": "across-microfluidic-chip-fabrication",
@@ -2336,7 +2908,10 @@
       "address": "University of Tasmania, Sandy Bay campus, Hobart, TAS",
       "level": "Campus",
       "url": "https://www.utas.edu.au/across/contact"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "opal-silicon-irradiation-service",
@@ -2364,7 +2939,21 @@
       "address": "ANSTO Sydney campus, New Illawarra Road, Lucas Heights NSW 2234",
       "level": "Campus",
       "url": "https://www.ansto.gov.au/about/locations/visit-our-sydney-facilities"
-    }
+    },
+    "specs": [
+      {
+        "label": "OPAL silicon irradiation",
+        "detail": "Neutron transmutation doping of silicon ingots. The 8-inch service specifies diameters of 200–204 mm. These are ingots, not wafers.",
+        "url": "https://www.ansto.gov.au/services/irradiation/silicon-irradiation",
+        "reviewed": "2026-12-19",
+        "material": [
+          "Silicon"
+        ]
+      }
+    ],
+    "accessModes": [
+      "Staff service"
+    ]
   },
   {
     "id": "quantum-device-packaging-laboratory",
@@ -2396,7 +2985,10 @@
       "address": "CSIRO Lindfield, 36 Bradfield Road, Lindfield NSW 2070",
       "level": "Campus",
       "url": "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "thin-film-coating-technologies",
@@ -2426,7 +3018,10 @@
     "brand": "CSIRO",
     "address": {
       "level": "Unconfirmed"
-    }
+    },
+    "accessModes": [
+      "Staff service"
+    ]
   },
   {
     "id": "nanometrology-laboratory",
@@ -2458,7 +3053,11 @@
       "address": "NMI Lindfield laboratory, 36 Bradfield Road, West Lindfield NSW 2070 (room not published)",
       "level": "Facility",
       "url": "https://www.industry.gov.au/national-measurement-institute/about-us/locations"
-    }
+    },
+    "accessModes": [
+      "Staff service",
+      "Research partnership"
+    ]
   },
   {
     "id": "bright-nanoprobe-beamline-nano",
@@ -2495,7 +3094,10 @@
       "address": "Australian Synchrotron, 800 Blackburn Road, Clayton VIC 3168",
       "level": "Facility",
       "url": "https://www.ansto.gov.au/about/locations/visit-australian-synchrotron"
-    }
+    },
+    "accessModes": [
+      "Project only"
+    ]
   },
   {
     "id": "kardinia-energy-printed-solar-pilot",
@@ -2530,7 +3132,10 @@
       "address": "Hunter region, NSW",
       "level": "Area only",
       "url": "https://www.nzea.gov.au/new-manufacturing-facility-coming-hunter"
-    }
+    },
+    "accessModes": [
+      "Project only"
+    ]
   },
   {
     "id": "advanced-prototype-packaging-facility-appf",
@@ -2566,7 +3171,10 @@
       "level": "Planned building",
       "url": "https://www.uts.edu.au/globalassets/sites/default/files/2025-05/uts-annual-report-2024-volume-one.pdf#page=41",
       "support": "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients"
-    }
+    },
+    "accessModes": [
+      "Project only"
+    ]
   },
   {
     "id": "hiaf-space-irradiation-beamline",
@@ -2594,7 +3202,10 @@
       "address": "Heavy Ion Accelerator Facility, 58A Garran Road, Australian National University, Canberra ACT 2600",
       "level": "Facility",
       "url": "https://www.anu.edu.au/maps/heavy-ion-accelerator-facility"
-    }
+    },
+    "accessModes": [
+      "Booking or access enquiry"
+    ]
   },
   {
     "id": "discovery-to-device-d2d",
@@ -2622,7 +3233,10 @@
       "address": "RMIT City campus, Building 14, basement, 414–418 Swanston Street, Melbourne VIC 3000",
       "level": "Building",
       "url": "https://www.rmit.edu.au/content/dam/rmit/au/en/about/our-values/sustainability/rmit-sustainability-annual-report-2023.pdf#page=106"
-    }
+    },
+    "accessModes": [
+      "Research partnership"
+    ]
   },
   {
     "id": "solar-industrial-research-facility-sirf-and-spree-labs",
@@ -2665,7 +3279,21 @@
       "address": "Solar Industrial Research Facility (G23), UNSW Kensington Campus, Kensington NSW 2052",
       "level": "Building",
       "url": "https://www.unsw.edu.au/content/dam/pdfs/estate-management/general/2026-10-kensington-campus.pdf#page=1"
-    }
+    },
+    "specs": [
+      {
+        "label": "SIRF pilot line",
+        "detail": "Industrial silicon solar cells up to 156 mm. Confirm geometry for each process.",
+        "url": "https://www.unsw.edu.au/engineering/our-schools/photovoltaic-and-renewable-energy-engineering/our-research/facilities-spaces",
+        "reviewed": "2026-12-19",
+        "material": [
+          "Silicon"
+        ]
+      }
+    ],
+    "accessModes": [
+      "Research partnership"
+    ]
   },
   {
     "id": "micro-nanomechatronic-systems-lab",
@@ -2702,7 +3330,24 @@
       "address": "UTS Tech Lab, 32–34 Lord Street, Botany NSW 2019",
       "level": "Building",
       "url": "https://techlab.uts.edu.au/contact/"
-    }
+    },
+    "specs": [
+      {
+        "label": "Polytec MSA-100-3D",
+        "detail": "Laser Doppler vibrometry at up to 25 MHz.",
+        "url": "https://techlab.uts.edu.au/lab/micro-nanomechatronic-systems/",
+        "reviewed": "2026-12-19"
+      },
+      {
+        "label": "Zurich Instruments MFIA & HF2LI",
+        "detail": "5 MHz impedance analysis and 50 MHz lock-in amplification.",
+        "url": "https://techlab.uts.edu.au/lab/micro-nanomechatronic-systems/",
+        "reviewed": "2026-12-19"
+      }
+    ],
+    "accessModes": [
+      "Research partnership"
+    ]
   },
   {
     "id": "microstructural-analysis-unit",
@@ -2738,7 +3383,10 @@
       "address": "MAU labs CB04.02.310, UTS Building 4, 745 Harris Street, Ultimo NSW 2007",
       "level": "Facility",
       "url": "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit"
-    }
+    },
+    "accessModes": [
+      "Booking or access enquiry"
+    ]
   },
   {
     "id": "solar-cell-and-mini-module-laboratories",
@@ -2778,7 +3426,10 @@
       "address": "Australian National University, School of Engineering, Acton campus, Canberra ACT 2601",
       "level": "Campus",
       "url": "https://eng.anu.edu.au/about"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "ion-implantation-lab-iilab",
@@ -2809,7 +3460,19 @@
       "address": "Research School of Physics, Building 60, Garran Road, Acton ACT",
       "level": "Building",
       "url": "https://iilab.edu.au/"
-    }
+    },
+    "specs": [
+      {
+        "label": "Ion implantation",
+        "detail": "150 kV and 1.7 MV tandem systems. Available implantation energies span 15 keV–10 MeV depending on ion species.",
+        "url": "https://iilab.edu.au/",
+        "reviewed": "2026-12-19"
+      }
+    ],
+    "accessModes": [
+      "Staff service",
+      "Booking or access enquiry"
+    ]
   },
   {
     "id": "renewable-energy-laboratory",
@@ -2837,7 +3500,10 @@
       "address": "New Horizons, Building 82, 20 Research Way, Monash University, Clayton VIC 3168",
       "level": "Building",
       "url": "https://www.monash.edu/engineering/our-research/facilities/new-horizons/faq"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "3d-laser-fabrication-laboratories",
@@ -2868,7 +3534,22 @@
       "address": "Swinburne Hawthorn, VIC 3122 · 3D Nano-Printing Hub AMDC1002, 463–477 Burwood Road · CUDOS Lab AS115",
       "level": "Building",
       "url": "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/"
-    }
+    },
+    "specs": [
+      {
+        "label": "3D polymer laser writing",
+        "detail": "A 532 nm pulsed source supports features down to 300 nm in photosensitive polymers such as IP-L and SU8.",
+        "url": "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/",
+        "reviewed": "2026-12-19",
+        "material": [
+          "Polymers"
+        ],
+        "feature": 300
+      }
+    ],
+    "accessModes": [
+      "Booking or access enquiry"
+    ]
   },
   {
     "id": "school-of-physics-cleanrooms",
@@ -2904,7 +3585,10 @@
       "level": "Building",
       "url": "https://unimelb.ilab.agilent.com/service_center/show_external/4585?name=school-of-physics-fabrication-and-characterisation-facilities",
       "support": "https://physics.unimelb.edu.au/about/contact-us"
-    }
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
   },
   {
     "id": "centre-for-atomaterials-and-nanomanufacturing",
@@ -2941,6 +3625,9 @@
     "brand": "RMIT",
     "address": {
       "level": "Unconfirmed"
-    }
+    },
+    "accessModes": [
+      "Research partnership"
+    ]
   }
 ]

@@ -433,3 +433,13 @@ td{line-height:1.7}
 .directoryItem a{font-size:17px}
 .directoryItem p{font-size:14px;margin-top:8px}
 .actions a{margin:0;font-weight:600;text-decoration:none}
+.spec{padding:10px 0;font-size:14px}
+.spec+.spec{border-top:1px solid var(--line)}
+.spec .tags{margin:6px 0}
+.spec a{display:inline}
+.specHits{padding:9px 12px;border-left:3px solid var(--teal);background:#effaf7;font-size:13px;margin:6px 0}
+.accessLine{font-size:12px;color:#496771;margin-top:8px}
+#lookup{border:1px solid var(--line);border-radius:8px;padding:12px;width:min(410px,100%)}
+.archive .directoryItem h2{margin:6px 0}
+#technical a{font-weight:600;text-decoration:none}
+#technical[open] summary{color:var(--teal)}

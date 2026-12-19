@@ -1,6 +1,7 @@
 import {$,esc,show,modal,share} from './ui.js'
 import {facilities,marks,hubKeys,summary,isProject} from './data.js'
 import {locationActions,placeOf} from './map.js'
+import {specHTML,metrics} from './catalog.js'
 import {tokens,contains,normalise} from './search.js'
 const icon=(d,n=18)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>',pin=icon('M12 22S4 14 4 9a8 8 0 1116 0c0 5-8 13-8 13M15 9a3 3 0 11-6 0 3 3 0 016 0',16),building=icon('M2 21H22M5 21V4H16V21M16 10H20V21M8 8H9M12 8H13M8 12H9M12 12H13M9 21V16H12V21',25)
 function brandMark(d){
@@ -37,7 +38,7 @@ $('hubs').onclick=()=>{
 export function check(d,s){
   return '<label><input type="checkbox" data-pick="'+d.id+'" '+(s.selected.has(d.id)?'checked':s.selected.size>=4?'disabled':'')+'>Compare</label>'
 }
-export function card({d,hits},s,options){
+export function card({d,hits,specs},s,options){
   const project=isProject(d)
   const words=tokens(s.q)
   const tags=project?[...d.planned]:[...d.fabrication,...d.optical,...d.electrical,...d.equipment]
@@ -53,8 +54,10 @@ export function card({d,hits},s,options){
     <div class="focusName">${d.category}</div>
     ${s.caps.size?'<p class="matchCount">'+hits.length+' of '+s.caps.size+' confirmed</p>':''}
     ${project?'<p class="small">Planned capabilities</p>':''}
+    ${specs?'<div class="specHits">'+specs.map(t=>'<b>'+esc(t.label)+'</b><br>'+esc(metrics(t).join(' · ')||t.detail)).join('<br>')+'</div>':''}
     <div class="tags">${labels}</div>
     ${project?'<p class="milestone">'+esc(d.highlight)+'</p>':''}
+    <div class="accessLine">${esc(d.accessModes.join(' · '))}${d.specs?.length?' · '+d.specs.length+' cited specs':''}</div>
     <div class="row bottom">${check(d,s)}${placeOf(d)&&window.L?'<button class="link locate">Map</button>':''}<button class="link">View details →</button></div>
   </article>`
 }
@@ -64,7 +67,8 @@ export function fields(d,detail=false){
     'Overview':d.overview,'Planned scope':d.planned?.join('<br>')||'—','Milestones':d.milestones?.join('<br>')||'—',
     'Fabrication':d.fabrication.join('<br>'),'Optical characterisation':d.optical.join('<br>'),
     'Electrical characterisation':d.electrical.join('<br>'),'Other equipment':d.equipment.join('<br>'),
-    'External access':d.access,'Source checks':summary(d),
+    'External access':esc(d.accessModes.join(' · '))+'<br>'+esc(d.access||'Unknown'),
+    'Technical specifications':specHTML(d,esc),'Source checks':summary(d),
     'Official sources':d.sources.map(url=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(new URL(url).hostname.replace(/^www\./,'')+' · '+url.split('/').filter(Boolean).pop().replace(/\.html$/,'').replaceAll('-',' '))+'</a>').join('')}
 }
 export function details(d,s){

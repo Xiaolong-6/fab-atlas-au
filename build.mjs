@@ -1,5 +1,6 @@
 // The same source records feed the interactive explorer and the crawlable pages.
 import {mkdirSync,readFileSync,writeFileSync,existsSync} from 'node:fs'
+import {inventory,specHTML} from './catalog.js'
 import {places} from './locations.js'
 import {buildIndex} from './search.js'
 const base='https://xiaolong-6.github.io/fab-atlas-au/'
@@ -51,7 +52,8 @@ for(const {d,keys} of indexed){
     <div class="actions">${link('../../?facility='+d.id,'Open in explorer')}${link('../../?selected='+d.id,'Add to a new comparison')}</div>
     <div class="facts">${block('Overview',esc(d.overview||d.highlight))}${block('Location',address+pin)}
     ${d.planned?block('Planned scope',tags(d.planned))+block('Milestones',d.milestones.map(esc).join('<br>')):block('Fabrication',fab)+['Optical characterisation','Electrical characterisation','Other equipment'].map((t,i)=>{const a=[d.optical,d.electrical,d.equipment][i];return block(t,a.length?tags(a):'')}).join('')}
-    ${block('External access',esc(d.access))}${block('Official sources','<small>Record reviewed '+esc(d.reviewed)+'</small>'+d.sources.map((u,i)=>link(u,(i+1)+' · '+new URL(u).hostname+' ↗')).join(''))}</div>
+    ${block('External access',tags(d.accessModes)+'<p>'+esc(d.access||'Unknown')+'</p>')}
+    ${block('Technical specifications',specHTML(d,esc))}${block('Official sources','<small>Record reviewed '+esc(d.reviewed)+'</small>'+d.sources.map((u,i)=>link(u,(i+1)+' · '+new URL(u).hostname+' ↗')).join(''))}</div>
     <p class="hint">Unknown means the available documentation did not confirm this capability. Confirm availability and visitor access with the operator.</p>`)
 }
 function collection(path,title,items,query){
@@ -63,6 +65,13 @@ for(const city of new Set(records.map(d=>d.city))){
 for(const [k,o] of options){
   if(o.field==='fabrication')collection('techniques/'+slug(k.slice(12))+'/',o.label+' in Australia',indexed.filter(r=>r.keys.has(k)).map(r=>r.d),'cap='+encodeURIComponent(k))
 }
+const items=inventory(records)
+write('equipment.json',JSON.stringify(items,null,2))
+page('equipment/','Equipment and specifications','Browse equipment records and linked specifications in Australia.',
+  '<h1>Equipment and specifications</h1><p>Inventory entries link to facility records. Specifications have direct sources. Shared equipment and related entries can appear more than once.</p>'+
+  '<div class="actions"><input id="lookup" type="search" placeholder="Search equipment, facility or city" aria-label="Search equipment"><small id="inventoryCount">'+items.length+' entries</small>'+link('../equipment.json','JSON ↓')+'</div>'+
+  items.sort((a,b)=>a.instrument.localeCompare(b.instrument)).map(t=>'<div class="box directoryItem"><small>'+esc(t.category)+' · '+esc(t.city)+' · '+esc(t.reviewed)+'</small><h2>'+esc(t.instrument)+'</h2><p>'+esc(t.description)+'</p>'+link('../facilities/'+t.facilityId+'/',t.facility)+(t.evidence==='Direct source'?link(t.sources[0],'Specification source ↗'):'')+'</div>').join('')+
+  '<script type="module" src="../inventory.js"></script>')
 const title='Australian Semiconductor Cleanrooms & Micro/Nanofabrication Facilities'
 const description='Explore Australian fabrication, optical and electrical characterisation, external access and planned projects.'
 write('index.html',html.replace('<body>',meta('',title,description)+'<body>').replace('<div id=cards></div>','<div id=cards>'+list(records,'')+'</div>').replace('<noscript>','<noscript><style>.toolbar,#stages,#filterSlot,#mapPanel,.bar,#share,nav button{display:none!important}#workspace{display:block}</style>'))
