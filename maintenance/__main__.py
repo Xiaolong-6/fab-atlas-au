@@ -1,0 +1,22 @@
+import argparse,json,os
+from pathlib import Path
+from .state import STATE,POLICY,build,stamp,blocked_hosts
+from .discovery import Crawler
+from .verify import verify
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--offline',action='store_true',help='Only compute review queues; no network or Issue changes')
+    args=parser.parse_args()
+    audit=json.loads(Path('audit.json').read_text()); facilities=json.loads(Path('facilities.json').read_text())
+    old=json.loads(STATE.read_text()) if STATE.exists() else {}
+    now=stamp()
+    crawler=None if args.offline else Crawler(POLICY,blocked_hosts(audit,now,old))
+    report=build(audit,facilities,old,now,crawler)
+    verify(report,audit,facilities)
+    tmp=STATE.with_suffix('.tmp');tmp.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n');tmp.replace(STATE)
+    print('Maintenance:',report['summary'],flush=True)
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:print('\n### Maintenance queue\n\n'+str(report['summary']),file=f)
+
+if __name__=='__main__':main()

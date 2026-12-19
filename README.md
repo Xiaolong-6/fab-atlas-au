@@ -4,6 +4,10 @@ Find Australian semiconductor cleanrooms, micro/nanofabrication facilities, char
 
 **[Explore the directory](https://xiaolong-6.github.io/fab-atlas-au/)** · [User guide](https://xiaolong-6.github.io/fab-atlas-au/guide/) · [Equipment](https://xiaolong-6.github.io/fab-atlas-au/equipment/) · [Downloads](https://xiaolong-6.github.io/fab-atlas-au/?panel=data&tab=Downloads)
 
+## V2.5.3
+
+[Automated maintenance dashboard](https://xiaolong-6.github.io/fab-atlas-au/maintenance/) · [Bot methodology](maintenance/README.md) · [Release dossier](research/v2.5.3/README.md). Every incomplete primary URL and facility evidence gap has a persistent, prioritised repair queue. Bounded robots-aware link/sitemap discovery produces reviewable proposals, not automatic evidence promotions. An isolated GitHub Actions job synchronises one bot-owned tracking issue after validated deployment. No GPT API or paid AI credentials are required.
+
 ## V2.5.2
 
 [Automated facility monitoring](https://xiaolong-6.github.io/fab-atlas-au/monitor/) · [Monitoring methodology](monitoring/README.md) · [Release dossier](research/v2.5.2/README.md). All 89 records have 182 explicit source evidence rules; the verified release matched public evidence for 86/89 (52 facility, 11 project, 23 documentary-only; 3 unverified). Primary URL readings: 165/223; supplementary: 28/42. Current facility evidence, project evidence, documentary-only and unverified records are reported separately. Weekly checks track source failures, changes and review tasks without automatically modifying the census.

@@ -1,0 +1,82 @@
+"""Synchronise one bot-owned tracking Issue. Dry-run is default; no PRs or data edits."""
+import argparse,json,os,subprocess
+from pathlib import Path
+from .state import STATE
+from .verify import verify
+
+TITLE='Fab Atlas · automated maintenance queue'
+MARKER='<!-- fab-atlas-maintenance-bot:v1 -->'
+BOT='github-actions[bot]'
+DASH='https://xiaolong-6.github.io/fab-atlas-au/maintenance/'
+
+def clean(value):
+    # All strings are from vetted records or status enums, never web body/title.
+    return str(value).replace('\n',' ').replace('|','/').replace('<','&lt;').replace('>','&gt;').replace('@','＠')
+
+def body(report):
+    s=report['summary']
+    lines=[MARKER,'## Monitoring and repair queue','This issue is maintained by GitHub Actions. Use comments for discussion; review/approval lives in the repository. No discovered link is automatically counted as facility evidence.',
+           '',f"- {s['facilityTasks']} facility tasks ({s['coverageTasks']} evidence gaps; {s['countedCoverageTasks']} counted Fab evidence gaps)",f"- {s['sourceTasks']} unresolved primary endpoints",
+           f"- {s['proposals']} anchor-matched proposals (not approved)",f"- {s['pendingReview']} persistent evidence review alerts",
+           f"- {s['newFabLeads']} unreviewed headline leads",'',f'[Full maintenance dashboard]({DASH}) · [Monitor](https://xiaolong-6.github.io/fab-atlas-au/monitor/)','',
+           '### Facility priorities','| Priority | Record | Evidence status | Last discovery disposition |','|---:|---|---|---|']
+    for t in sorted(report['tasks'],key=lambda t:(t['priority'],t['facilityId'])):
+        lines.append(f"| {t['priority']} | [{clean(t['name'])}]({DASH}#{t['facilityId']}) | {clean(t['effectiveStatus']+' · '+t['reason'])} | {clean(t.get('lastAction') or 'not yet attempted')} |")
+    lines+=['','### Primary-source failures']
+    for result,n in sorted(s['sourceResultCounts'].items()):lines.append(f'- {clean(result)}: {n}')
+    lines+=['','### Anchor-matched proposals requiring explicit review']
+    for c in sorted(report['candidates'],key=lambda c:c['id']):
+        if c['matchedContracts']:lines.append(f"- `{c['facilityId']}`: {clean(c['url'])} ({clean(c['method'])})")
+    lines+=['','See the dashboard for individual endpoints, source dates, original evidence rules and unreviewed discovery leads. This is not a finding of closure or operation.']
+    return '\n'.join(lines)+'\n'
+
+def plan(report,issues):
+    own=[i for i in issues if 'pull_request' not in i and i.get('user',{}).get('login')==BOT and MARKER in (i.get('body') or '') and i.get('title')==TITLE]
+    if len(own)>1:raise RuntimeError('Multiple bot-owned maintenance issues; human review required')
+    existing=own[0] if own else None
+    s=report['summary'];active=any(s[x] for x in ('facilityTasks','sourceTasks','proposals','pendingReview','newFabLeads'))
+    desired=body(report)
+    if not existing:return ('create',None,desired) if active else ('noop',None,desired)
+    if existing['state']=='closed':
+        # Human closing an unchanged issue is honoured. Reopen only upon substantive change.
+        return ('reopen',existing['number'],desired) if active and existing['body'].rstrip()!=desired.rstrip() else ('noop',existing['number'],desired)
+    if not active:return ('close',existing['number'],desired)
+    if existing['body'].rstrip()!=desired.rstrip():return ('update',existing['number'],desired)
+    return ('noop',existing['number'],desired)
+
+def gh(path,method='GET',payload=None):
+    cmd=['gh','api','--method',method,path]
+    if payload is not None:cmd+=['--input','-']
+    out=subprocess.run(cmd,input=json.dumps(payload) if payload is not None else None,text=True,capture_output=True,check=True)
+    return json.loads(out.stdout)
+
+def sync(report,repo):
+    if repo.lower()!='xiaolong-6/fab-atlas-au':raise RuntimeError('Unexpected repository')
+    # Creator filter returns all state and no unrelated user issues; pagination is bounded.
+    found=[]
+    for page in range(1,11):
+        batch=gh(f'repos/{repo}/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100&page={page}')
+        if not isinstance(batch,list):raise RuntimeError('Unexpected issue response')
+        found.extend(batch)
+        if len(batch)<100:break
+    else:raise RuntimeError('Issue listing budget exceeded; refusing duplicate creation')
+    action,number,text=plan(report,found)
+    if action=='create':
+        result=gh(f'repos/{repo}/issues','POST',{'title':TITLE,'body':text});number=result['number']
+    elif action in ('update','reopen','close'):
+        payload={'body':text}
+        if action in ('reopen','close'):payload['state']='open' if action=='reopen' else 'closed'
+        gh(f'repos/{repo}/issues/{number}','PATCH',payload)
+    print(f'Issue sync: {action}'+(f' https://github.com/{repo}/issues/{number}' if number else ''))
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--apply',action='store_true',help='Only production GitHub Actions job has issues:write')
+    args=parser.parse_args()
+    state=json.loads(STATE.read_text()); verify(state,json.loads(Path('audit.json').read_text()),json.loads(Path('facilities.json').read_text()))
+    if args.apply:
+        if os.environ.get('GITHUB_REF')!='refs/heads/main' or os.environ.get('GITHUB_ACTIONS')!='true' or not os.environ.get('GH_TOKEN'):
+            raise RuntimeError('Issue writing is only permitted in production Actions')
+        sync(state,os.environ['GITHUB_REPOSITORY'])
+    else:print(body(state))
+if __name__=='__main__':main()

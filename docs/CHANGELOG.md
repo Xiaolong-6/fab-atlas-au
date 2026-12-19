@@ -2,6 +2,13 @@
 
 Released versions and candidate checkpoints. Counts describe directory rows unless explicitly qualified as fab groups.
 
+## V2.5.3 — 19 December 2026
+
+- Prioritised facility and per-primary-URL maintenance ledger, rotating discovery, bounded public HTML/sitemap checks and official news leads.
+- Same-origin candidate evidence checks, source migration proposals, persistent host holds and one idempotent bot-owned review issue.
+- Additional independently reviewed named-facility and documentary source rules; no curated record, group count, equipment or logo edits.
+- [Release dossier](../research/v2.5.3/README.md) and [maintenance method](../maintenance/README.md).
+
 ## V2.5.2 — 19 December 2026
 
 - 182 evidence contracts for all 89 records: 52 facility-specific, 11 project-specific, 23 documentary-only, 3 unverified. 165/223 primary and 28/42 supplementary URLs readable.

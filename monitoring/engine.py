@@ -165,7 +165,7 @@ def report(facilities, readings, previous, stamp, events):
     census=json.loads((ROOT.parent/'research/v2.5/census-review.json').read_text())
     counted={r['facilityId'] for r in census if r['countsTowardDocumentedFab']}
     fab_coverage=Counter(r['status'] for r in rows if r['facilityId'] in counted)
-    return dict(version='2.5.2',at=stamp,summary=dict(records=len(rows),coverage=dict(Counter(r['status'] for r in rows)),documentedFabGroups=len(counted),fabGroupCoverage=dict(fab_coverage),
+    return dict(version='2.5.3',at=stamp,summary=dict(records=len(rows),coverage=dict(Counter(r['status'] for r in rows)),documentedFabGroups=len(counted),fabGroupCoverage=dict(fab_coverage),
       primaryTotal=len(primary),primaryRead=sum(readings[u]['result']=='ok' for u in primary),recordsWithReadablePrimary=sum(r['primaryRead']>0 for r in rows),recordsWithNoReadablePrimaryAndMatchedAlternative=sum(r['primaryRead']==0 and r['alternativeMatches']>0 for r in rows),
       supplementaryTotal=len(set(readings)-primary),supplementaryRead=sum(readings[u]['result']=='ok' for u in set(readings)-primary),
       deferred=sum(r['result']=='deferred' for r in readings.values()),hostRateLimited=sum(r['result']=='host rate limited' for r in readings.values()),hostBudgetSkipped=sum(r['result']=='host time budget' for r in readings.values()),recentCoverage=dict(Counter(r['recentStatus'] for r in rows)),alerts=len(alerts),pendingReview=len(queue)),facilities=rows,alerts=alerts,reviewQueue=queue)

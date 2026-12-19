@@ -161,3 +161,7 @@ ANFF Queensland instrument archives and subject pages require dedicated validati
 ### Brand review
 
 Use stable `brand` keys, matching `brands.json`. When adding a record for an existing operator, reuse its mark. For a new host, register its official homepage and collect only the new keys with `python3 refresh_marks.py --only KEY1 KEY2`. This preserves previously verified marks; failed downloads leave the existing mark untouched. Review images visually against the operator's official website; reject generic or unrelated favicons. A mark may reflect a documented parent institution (e.g. Coherent), not a dedicated facility logo. If no reliable mark is available, retain the text fallback. Do not invent artwork for an institution.
+
+## V2.5.3 auto-maintenance
+
+See [bot policy and commands](../maintenance/README.md). The weekly production job writes a verified maintenance ledger alongside audit.json and deploys a dashboard; the isolated Issue job follows successful deployment. Review candidate links and exact evidence scope before editing source rules or the census.

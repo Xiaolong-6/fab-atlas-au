@@ -2,12 +2,12 @@ name: Fab census candidate
 on:
   workflow_dispatch:
   push:
-    branches: ['v2.5-national-fab-census', 'v2.5.1-source-repair', 'v2.5.2-monitoring']
+    branches: ['v2.5-national-fab-census', 'v2.5.1-source-repair', 'v2.5.2-monitoring', 'v2.5.3-maintenance']
 permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[audit]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[audit]') || contains(github.event.head_commit.message, '[maintenance]')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -20,12 +20,15 @@ jobs:
           node --test explorer.test.mjs
       - name: Read official sources without publishing
         env:
+          FAB_MAINTENANCE_RELEASE: ${{ contains(github.event.head_commit.message, '[maintenance]') }}
           FAB_CANDIDATE_REFINE: ${{ contains(github.event.head_commit.message, '[refine]') }}
         run: |
           (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
           python3 -m venv "$RUNNER_TEMP/monitor"
           "$RUNNER_TEMP/monitor/bin/pip" install --quiet playwright==1.56.0
-          if [ "$FAB_CANDIDATE_REFINE" = true ]; then
+          if [ "$FAB_MAINTENANCE_RELEASE" = true ]; then
+            "$RUNNER_TEMP/monitor/bin/python" -m maintenance.release_probe
+          elif [ "$FAB_CANDIDATE_REFINE" = true ]; then
             "$RUNNER_TEMP/monitor/bin/python" -m monitoring.refine research/v2.5.2/verification/initial-contracts.json
           else
             "$RUNNER_TEMP/monitor/bin/python" check.py
@@ -38,10 +41,32 @@ jobs:
           path: refinement-readings.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Preserve new source readings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-readings
+          path: release-readings.json
+          if-no-files-found: ignore
+      - name: Preserve generated release audit
+        if: contains(github.event.head_commit.message, '[maintenance]')
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-audit-checkpoint
+          path: audit.json
+      - name: Discover alternatives without publishing
+        run: if [ -f maintenance/state.json ]; then python3 -B -m maintenance; fi
+      - name: Preserve maintenance snapshot
+        if: contains(github.event.head_commit.message, '[maintenance]')
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-maintenance
+          path: maintenance/state.json
       - name: Validate generated report and site
         run: |
           python3 -B -m unittest
           python3 -B -m monitoring.verify
+          if [ -f maintenance/state.json ]; then python3 -B -m maintenance.verify && python3 -B -m maintenance.issues > maintenance-issue-preview.md; fi
           node build.mjs
           cp index.html exports.js insights.js catalog.js inventory.js atlas.css search.js ui.js state.js records.js map.js locations.js app.js data.js facilities.json audit.json marks.json independent.json public/
           cp -r assets public/

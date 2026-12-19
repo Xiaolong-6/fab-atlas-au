@@ -1,0 +1,146 @@
+[
+  {
+    "contractId": "norseld-photonics-thin-film-cleanroom:253-1",
+    "facilityId": "norseld-photonics-thin-film-cleanroom",
+    "url": "https://defencesa.com/industry/industry-directory/norseld-photonics/",
+    "scope": "facility",
+    "reason": "South Australian Government live supplier catalogue, named coating service at recorded address; does not itself specify cleanroom classification.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "norseld-photonics-thin-film-cleanroom:253-2",
+    "facilityId": "norseld-photonics-thin-film-cleanroom",
+    "url": "https://defencesa.com/wp-content/uploads/2024/07/Quadchart-Norseld-Photonics-2023.pdf#page=1",
+    "scope": "documentary",
+    "reason": "Government-hosted company capability sheet; dated and not evidence of present operation.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "silanna-picofab:253-3",
+    "facilityId": "silanna-picofab",
+    "url": "https://www.rsc.org/suppdata/d3/nr/d3nr00149k/d3nr00149k1.pdf#page=1",
+    "scope": "documentary",
+    "reason": "2023 journal author affiliation explicitly names the site. Does not resolve overlapping MBE laboratory identity or current operation.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "silanna-picofab:253-4",
+    "facilityId": "silanna-picofab",
+    "url": "https://ad-aspi.s3.ap-southeast-2.amazonaws.com/2022-09/Australia%27s%20semiconductor%20national%20moonshot.pdf?VersionId=3tHi7nMmC7W8wGrznkrzONMkdT4JTjxn#page=16",
+    "scope": "documentary",
+    "reason": "ASPI published report at its public document-storage URL. Historical only.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "monash-applied-microfluidics-bioengineering-lab:253-5",
+    "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+    "url": "https://www.arch-india.org/researchers/reza-nosrati",
+    "scope": "documentary",
+    "reason": "Research collaboration directory confirms named AMB Lab and research scope, not the dedicated physical room or availability.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "sqc-silicon-quantum-chip-manufacturing:253-6",
+    "facilityId": "sqc-silicon-quantum-chip-manufacturing",
+    "url": "https://www.directory.gov.au/portfolios/industry-science-and-resources/department-industry-science-and-resources/silicon-quantum-computing-pty-ltd",
+    "scope": "facility",
+    "reason": "Australian Government live organisation directory confirms named manufacturing facility and product.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "sqc-silicon-quantum-chip-manufacturing:253-7",
+    "facilityId": "sqc-silicon-quantum-chip-manufacturing",
+    "url": "https://sqc.com/news/silicon-quantum-computing-and-australian-defence-partner-up-to-deliver-quantum-enhanced-machine-learning",
+    "scope": "facility",
+    "reason": "Operator describes its existing Sydney plant and products made there in present-tense material accompanying contract announcement. Not uptime confirmation.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "sqc-silicon-quantum-chip-manufacturing:253-8",
+    "facilityId": "sqc-silicon-quantum-chip-manufacturing",
+    "url": "https://sqc.com/news/sqc-appoints-chief-manufacturing-officer",
+    "scope": "documentary",
+    "reason": "2026 operator announcement confirms in-house chip fabrication scope, but not a specific site.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "quantum-diamond-foundry:253-9",
+    "facilityId": "quantum-diamond-foundry",
+    "url": "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
+    "scope": "facility",
+    "reason": "Recent operator account explicitly describes ongoing site activities; emphasis shifting toward supplier qualification, not proof of owned or operating diamond growth line. Census boundary requires review.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "quantum-diamond-foundry:253-10",
+    "facilityId": "quantum-diamond-foundry",
+    "url": "https://quantumbrilliance.com/blog/diamond-is-to-quantum-what-silicon-was-to-microelectronics/",
+    "scope": "facility",
+    "reason": "Recent operator description of existing Melbourne foundry activities and partner scope, not output or onsite diamond growth.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "sundrive-solar-pilot-production-facility:253-11",
+    "facilityId": "sundrive-solar-pilot-production-facility",
+    "url": "https://arena.gov.au/knowledge-bank/sundrive-solar-20mw-pilot-facility-knowledge-sharing-report/",
+    "scope": "documentary",
+    "reason": "Government agency published commissioning report. Does not establish ongoing operations.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "sundrive-solar-pilot-production-facility:253-12",
+    "facilityId": "sundrive-solar-pilot-production-facility",
+    "url": "https://arena.gov.au/assets/2025/06/SunDrive-20MW-Pilot-Facility-Knowledge-Sharing-Report.pdf#page=12",
+    "scope": "documentary",
+    "reason": "Government-hosted historical technical report, page-specific.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "sundrive-solar-pilot-production-facility:253-13",
+    "facilityId": "sundrive-solar-pilot-production-facility",
+    "url": "https://www.cefc.com.au/media/media-release/sundrive-solar-kickstarts-solar-efficiency-opens-sydney-pilot-plant/",
+    "scope": "documentary",
+    "reason": "Government-owned investor historical opening announcement.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "sundrive-solar-pilot-production-facility:253-14",
+    "facilityId": "sundrive-solar-pilot-production-facility",
+    "url": "https://jobs.lever.co/sundrivesolar/c2e7a85e-9f0d-4048-8772-40624711f609",
+    "scope": "facility",
+    "reason": "Employer-hosted recruitment page specifically describes current named site and equipment; short-lived, never evidence of guaranteed uptime. Exact URL derived from the verified apply URL and public employer job listing; automated read required.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "halocell-perovskite-manufacturing:253-15",
+    "facilityId": "halocell-perovskite-manufacturing",
+    "url": "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant",
+    "scope": "documentary",
+    "reason": "Operator announcement confirms existing named facility and planned upgrade; not current manufacturing volume.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "halocell-perovskite-manufacturing:253-16",
+    "facilityId": "halocell-perovskite-manufacturing",
+    "url": "https://www.halocell.energy/news-posts/infinity-pv-explains-how-halocell-is-using-r2r-technology",
+    "scope": "documentary",
+    "reason": "Operator describes lab-scale coating, production pathway and Wagga operations; location of specific coater not stated.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "epiblu-foundry:253-17",
+    "facilityId": "epiblu-foundry",
+    "url": "https://www.semiconductor-today.com/news_items/2018/apr/bluglass_060418.shtml",
+    "scope": "documentary",
+    "reason": "2018 industry publication confirms facility and historical capabilities.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  },
+  {
+    "contractId": "printed-photovoltaics-facility:253-18",
+    "facilityId": "printed-photovoltaics-facility",
+    "url": "https://ia.acs.org.au/article/2024/csiro-opens-new--cutting-edge--flexible-solar-plant.html",
+    "scope": "documentary",
+    "reason": "Australian Computer Society dated coverage of opening, not operational assurance.",
+    "sourceDiscovery": "Manually inspected search-indexed source; hosted HTTP validation pending"
+  }
+]

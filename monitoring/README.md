@@ -43,3 +43,7 @@ PDF text extraction is bounded to 64 MB. Explicit #page fragments use the design
 Public outputs: `monitor/`, `monitor.json`, `monitor.csv` (one row per evidence contract), `monitor-alerts.json`. The output is generated, not committed. `audit.json` is the canonical snapshot: `sources` primary records, `supplementarySources` separately registered alternate endpoints, `monitor` current facility status and review queue, `runs` historical primary status and monitor summaries.
 
 Run `python3 -B -m unittest`, `python3 -B -m monitoring.verify`, `node --test explorer.test.mjs`, `node build.mjs`. Real-network candidate checks are non-publishing; production validates and builds before writing/deploying the snapshot.
+
+## V2.5.3 maintenance integration
+
+The separately versioned [maintenance bot](../maintenance/README.md) derives tasks from a validated audit, discovers only allowed public links and records independent review proposals. It cannot change current or rolling evidence coverage; only manually approved independent contracts in this directory participate in the monitor.

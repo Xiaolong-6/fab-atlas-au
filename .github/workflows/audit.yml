@@ -13,9 +13,11 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     permissions:
       contents: write
+    outputs:
+      snapshot: ${{ steps.save.outputs.snapshot }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -39,6 +41,11 @@ jobs:
           git add marks.json
       - name: Verify monitoring report
         run: python3 -B -m monitoring.verify
+      - name: Discover and prioritise source repairs
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[audit]')
+        run: python3 -B -m maintenance
+      - name: Verify maintenance ledger
+        run: python3 -B -m maintenance.verify && python3 -B -m maintenance.issues > maintenance-issue-preview.md
       - name: Verify permanent IDs, professional search and shareable filters
         run: node --test explorer.test.mjs
       - name: Prepare public site
@@ -58,14 +65,16 @@ jobs:
           trap 'kill $!' EXIT
           NODE_PATH="$RUNNER_TEMP/map/node_modules" node map_smoke.cjs
       - name: Save audit history
+        id: save
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add audit.json
+          git add audit.json maintenance/state.json
           if ! git diff --cached --quiet; then
             git commit -m "Update generated directory assets"
             git push origin HEAD:main
           fi
+          echo "snapshot=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
@@ -82,3 +91,21 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+
+  maintenance-issue:
+    needs: [audit, deploy]
+    if: ${{ !cancelled() && needs.audit.result == 'success' && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.audit.outputs.snapshot }}
+          persist-credentials: false
+      - name: Update the single bot-owned maintenance issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B -m maintenance.issues --apply
