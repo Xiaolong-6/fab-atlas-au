@@ -6,7 +6,9 @@
     "evidence": [
       "https://www.ansto.gov.au/media/9687/download?inline=#page=14"
     ],
-    "note": "2026 national roadmap map footnote reports cessation in late 2024."
+    "note": "2026 national roadmap map footnote reports cessation in late 2024.",
+    "batch": "01",
+    "reviewed": "2026-12-19"
   },
   {
     "lead": "Hendon historical wafer fabrication",
@@ -16,66 +18,87 @@
       "https://www.hendonsemiconductors.com.au/about-us",
       "https://www.hendonsemiconductors.com.au/solutions/electronic-manufacturing-services"
     ],
-    "note": "Service description does not identify a current onshore wafer process line. Ask for equipment/room evidence before counting as a fab."
+    "note": "Service description does not identify a current onshore wafer process line. Ask for equipment/room evidence before counting as a fab.",
+    "batch": "01",
+    "reviewed": "2026-12-19"
   },
   {
     "lead": "CSIRO Clayton Micro and Nano Devices Laboratory",
     "jurisdiction": "VIC",
-    "decision": "Potential additional physical facility",
+    "decision": "Potential additional physical facility; no separate group yet",
     "evidence": [
       "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
       "https://www.csiro.au/en/research/production/materials/microfluidics"
     ],
-    "note": "Partner inventory identifies the lab; clarify active room and overlap with biomedical facility, printed PV and MCN."
+    "note": "CSIRO microfluidics page describes chip fabrication without tying a process room to Clayton; MCN partner listing names the laboratory. Distinct present operation versus BMTF, printed PV and MCN remains unresolved.",
+    "reviewed": "2026-12-19",
+    "batch": "02"
   },
   {
     "lead": "CSIRO Lindfield superconducting cleanroom",
     "jurisdiction": "NSW",
-    "decision": "Listed but current cleanroom operation unresolved",
+    "decision": "Added, provisionally counted",
     "evidence": [
       "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
       "https://people.csiro.au/r/c/cosmic-raj",
-      "https://people.csiro.au/b/a/avi-bendavid"
+      "https://people.csiro.au/b/a/avi-bendavid",
+      "https://pubmed.ncbi.nlm.nih.gov/42660191/",
+      "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/",
+      "https://www.csiro.au/en/about/locations/state-locations/NSW",
+      "https://www.csiro.au/-/media/About/AnnualReport/Files/2025-26/26-00132_CORP_REPORT_AnnualReport2025-26_WEB_261015.pdf#page=112"
     ],
-    "note": "Current researchers corroborate capability but current cleanroom inventory is unverified."
+    "note": "Named partner cleanroom plus recent Lindfield-affiliated device fabrication paper and active project/site evidence support a local group. Site transferred to DISR; exact room, access and continuing inventory remain unverified.",
+    "reviewed": "2026-12-19",
+    "batch": "02"
   },
   {
     "lead": "QUT Organic and Printed Electronics Device Fabrication and Testing lab",
     "jurisdiction": "QLD",
-    "decision": "Potential additional lab",
+    "decision": "Group within CARF; not separately counted",
     "evidence": [
-      "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant"
+      "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant",
+      "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admt.202301786",
+      "https://eprints.qut.edu.au/254409/"
     ],
-    "note": "Professor profile names established facility; current lab address, equipment and CARF relationship require confirmation."
+    "note": "2024 QUT paper explicitly attributes fabrication/testing of organic transistor chips to CARF. Reclassify CARF, do not add a separate lab without site or tool evidence.",
+    "reviewed": "2026-12-19",
+    "batch": "02"
   },
   {
     "lead": "Newcastle Micro-Energy Systems Laboratory",
     "jurisdiction": "NSW",
-    "decision": "Potential additional lab; older source",
+    "decision": "Historical listing; current status unresolved",
     "evidence": [
       "https://www.newcastle.edu.au/__data/assets/pdf_file/0011/20009/micro-energy-systems-lab.pdf#page=1",
       "https://www.newcastle.edu.au/research/centre/energy/research/transportation-fuels-and-energy-conversion"
     ],
-    "note": "Formerly documented microfabrication cleanroom; prove still operating and independent from ANFF Newcastle."
+    "note": "No newer site-specific operational evidence found. Existing webpage references legacy subprogramme and old PDF. Do not count as separate from ANFF Newcastle.",
+    "reviewed": "2026-12-19",
+    "batch": "02"
   },
   {
     "lead": "Trajan Ringwood",
     "jurisdiction": "VIC",
-    "decision": "Potential specialised microfabrication; scope unconfirmed",
+    "decision": "Local precision manufacturing confirmed; device chip fabrication unconfirmed",
     "evidence": [
       "https://www.trajanscimed.com/pages/facilities",
       "https://www.manmonthly.com.au/where-precision-manufacturing-meets-healthcare/"
     ],
-    "note": "Company confirms local glass processing/cleanroom consumable manufacturing; media reports microfluidic devices. Need operator evidence for device chip processing and specific cleanroom."
+    "note": "Operator identifies Ringwood glass/tubing fabrication and clean manufacture but no direct local microfluidic chip fabrication process. No additional fab counted.",
+    "reviewed": "2026-12-19",
+    "batch": "02"
   },
   {
     "lead": "Micro-X Tonsley",
     "jurisdiction": "SA",
-    "decision": "Potential specialised emitter fabrication",
+    "decision": "Tube production confirmed; emitter fabrication unconfirmed",
     "evidence": [
-      "https://announcements.asx.com.au/asxpdf/20260603/pdf/0708flmhwhvsh5.pdf#page=3"
+      "https://announcements.asx.com.au/asxpdf/20260603/pdf/0708flmhwhvsh5.pdf#page=3",
+      "https://www.asx.com.au/asxpdf/20191024/pdf/449v2yy5vmjt8z.pdf#page=3"
     ],
-    "note": "Vertically integrated Adelaide production confirmed. Local CNT emitter device fabrication rather than tube assembly needs process-level proof."
+    "note": "ASX statement confirms in-house CNT tube production, not local manufacture of the CNT cathode microstructure itself.",
+    "reviewed": "2026-12-19",
+    "batch": "02"
   },
   {
     "lead": "DST scientific engineering microfabrication",
@@ -84,7 +107,9 @@
     "evidence": [
       "https://www.dst.defence.gov.au/sites/default/files/publications/documents/DSC%202038%20SES%20Fact%20Sheet%20PRO.pdf#page=1"
     ],
-    "note": "Public 2018 factsheet mentions microfabrication, no operating location or tool list inferred."
+    "note": "Public 2018 factsheet mentions microfabrication, no operating location or tool list inferred.",
+    "batch": "01",
+    "reviewed": "2026-12-19"
   },
   {
     "lead": "Umech cleanroom",
@@ -93,7 +118,9 @@
     "evidence": [
       "https://cleanroomtechnology.com/umech-adds-iso-class-5-semiconductor-grade-cleanroom"
     ],
-    "note": "Semiconductor-grade clean fabrication of purity components, no semiconductor device processing shown."
+    "note": "Semiconductor-grade clean fabrication of purity components, no semiconductor device processing shown.",
+    "batch": "01",
+    "reviewed": "2026-12-19"
   },
   {
     "lead": "Tindo Solar",
@@ -102,7 +129,9 @@
     "evidence": [
       "https://iea-pvps.org/wp-content/uploads/2025/11/IEA-PVPS-Task-1-NSR-Australia-2024.pdf#page=37"
     ],
-    "note": "Separate module manufacturing from solar cell fab."
+    "note": "Separate module manufacturing from solar cell fab.",
+    "batch": "01",
+    "reviewed": "2026-12-19"
   },
   {
     "lead": "Dynamic Micro Devices Laboratory",
@@ -111,7 +140,9 @@
     "evidence": [
       "https://www.dynamicmicrodevices.com/collaboration"
     ],
-    "note": "The lab says devices are fabricated at MCN."
+    "note": "The lab says devices are fabricated at MCN.",
+    "batch": "01",
+    "reviewed": "2026-12-19"
   },
   {
     "lead": "Victoria University ANFF affiliation",
@@ -120,7 +151,9 @@
     "evidence": [
       "https://content.vu.edu.au/sites/default/files/isilc-newsletter-may-2021.pdf#page=14"
     ],
-    "note": "Access membership does not establish a local processing cleanroom."
+    "note": "Access membership does not establish a local processing cleanroom.",
+    "batch": "01",
+    "reviewed": "2026-12-19"
   },
   {
     "lead": "Flinders Bedford Park vs Tonsley",
@@ -130,7 +163,9 @@
       "https://www.anff-sa.com/location",
       "https://www.flinders.edu.au/campus/tonsley"
     ],
-    "note": "Separate the class 1000 Tonsley cleanroom from analytical and research rooms at Bedford Park."
+    "note": "Separate the class 1000 Tonsley cleanroom from analytical and research rooms at Bedford Park.",
+    "batch": "01",
+    "reviewed": "2026-12-19"
   },
   {
     "lead": "BioFabriX",
@@ -140,17 +175,23 @@
       "https://biofabrix.com.au/",
       "https://biofabrix.com.au/technology.html"
     ],
-    "note": "Company describes an in-house workflow in a university cleanroom, with University of Sydney affiliation. Do not count as another physical fab before room/provider evidence."
+    "note": "Company describes an in-house workflow in a university cleanroom, with University of Sydney affiliation. Do not count as another physical fab before room/provider evidence.",
+    "batch": "01",
+    "reviewed": "2026-12-19"
   },
   {
     "lead": "La Trobe Atom-scale Laboratory",
     "jurisdiction": "VIC",
-    "decision": "Potential local specialised device processing lab",
+    "decision": "Added, provisionally counted",
     "evidence": [
       "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities",
-      "https://scholars.latrobe.edu.au/cpakes/about"
+      "https://scholars.latrobe.edu.au/cpakes/about",
+      "https://scholars.latrobe.edu.au/cpakes/grants",
+      "https://www.latrobe.edu.au/research/researcher-support/contact"
     ],
-    "note": "University names a laboratory for diamond surface engineering and device fabrication. Determine whether lithography is performed locally or at MCN and whether this duplicates the existing CMSS listing."
+    "note": "University facility list confirms UHV MBE, microwave hydrogen plasma and diamond device fabrication, separately from CMSS. Room and lithography scope remain open.",
+    "reviewed": "2026-12-19",
+    "batch": "02"
   },
   {
     "lead": "UNSW Mechanical and Manufacturing Microfluidics Laboratory",
@@ -159,6 +200,92 @@
     "evidence": [
       "https://www.unsw.edu.au/engineering/our-schools/mechanical-and-manufacturing-engineering/our-research/facilities/microfluids"
     ],
-    "note": "School explicitly describes making chips in ANFF cleanrooms; do not add another physical fab."
+    "note": "School explicitly describes making chips in ANFF cleanrooms; do not add another physical fab.",
+    "batch": "01",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "lead": "Archer Materials Sydney Cicada Innovations",
+    "jurisdiction": "NSW",
+    "decision": "Unresolved partial semiconductor processing; do not count as independent fab",
+    "evidence": [
+      "https://archerx.com.au/wp-content/uploads/2024/02/20240216_Appendix-4D-and-Half-Year-Financial-Report-ASX-Release.pdf#page=10",
+      "https://archerx.com.au/wp-content/uploads/2024/08/Appendix-4E-and-2024-Annual-Report.pdf#page=22",
+      "https://archerx.com.au/wp-content/uploads/2025/08/ARCHER-2024-25-ANNUAL-REPORT.pdf#page=19"
+    ],
+    "note": "2023 disclosure describes final fabrication in Australia on overseas-foundry chips. 2024 report identifies new Sydney R&D lab for hardware testing/materials engineering, not equipment for that final fabrication. 2025 report describes overseas foundry and OSAT partners. Need current process list and physical location.",
+    "reviewed": "2026-12-19",
+    "batch": "02"
+  },
+  {
+    "lead": "Vaxxas Biomedical Facility Hamilton",
+    "jurisdiction": "QLD",
+    "decision": "Adjacent microstructured medical production; microstructure formation location unresolved",
+    "evidence": [
+      "https://vaxxas.com/",
+      "https://www.vaxxas.com/news/articles/tri-and-vaxxas-celebrate-major-manufacturing-milestone/",
+      "https://journals.plos.org/plosmedicine/article/file?id=10.1371%2Fjournal.pmed.1003024&type=printable#page=8"
+    ],
+    "note": "Company confirms TGA-licensed microarray patch manufacturing in Brisbane and move from TRI to Hamilton in 2024. Clinical literature describes polymer injection moulding and targeted coating, but current Hamilton onsite forming of the microprojections is not demonstrated. Keep outside fab count until site-specific process proof.",
+    "reviewed": "2026-12-19",
+    "batch": "02"
+  },
+  {
+    "lead": "Reid Print Technologies Clontarf",
+    "jurisdiction": "QLD",
+    "decision": "Adjacent printed sensor manufacturing; feature scale unresolved",
+    "evidence": [
+      "https://reidprinttechnologies.com.au/",
+      "https://reidprinttechnologies.com.au/printed-electronics/force-sensing-resistors/"
+    ],
+    "note": "Operator confirms in-house printed carbon-based force sensors and flexible printed electronics. No micro/nanoscale device patterning or semiconductor processing demonstrated. Keep in lead register; do not count generic flexible circuit printing.",
+    "reviewed": "2026-12-19",
+    "batch": "02"
+  },
+  {
+    "lead": "McMahon Micro Tonsley",
+    "jurisdiction": "SA",
+    "decision": "Precision machining and assembly; lithography location unresolved",
+    "evidence": [
+      "https://sasic.sa.gov.au/space-ecosystem/industry-directory/mcmahon-micro-machining/"
+    ],
+    "note": "SASIC directory mentions photolithography services alongside local machining and assembly and university affiliation; physical lithography room not identified.",
+    "reviewed": "2026-12-19",
+    "batch": "02"
+  },
+  {
+    "lead": "Discovery to Device · D2D",
+    "jurisdiction": "VIC",
+    "decision": "Existing record remains unresolved for microfabrication",
+    "evidence": [
+      "https://www.rmit.edu.au/news/all-news/2026/apr/d2d-facility",
+      "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/medtech-hub/facilities"
+    ],
+    "note": "RMIT confirms April 2026 opening and biosensor/medical device prototyping, but lists MNRF as a separate cleanroom platform. No D2D installed micro/nanofabrication tools confirmed.",
+    "reviewed": "2026-12-19",
+    "batch": "02"
+  },
+  {
+    "lead": "Syenta Sydney cleanroom",
+    "jurisdiction": "NSW",
+    "decision": "Existing project status retained",
+    "evidence": [
+      "https://jobs.ashbyhq.com/syenta/da3ddd8d-41fd-4665-a169-488ab403cfef"
+    ],
+    "note": "Latest recruitment listing describes cleanroom operations, but does not confirm commissioning or installed processing equipment beyond the setup. Remains a project.",
+    "reviewed": "2026-12-19",
+    "batch": "02"
+  },
+  {
+    "lead": "Finisar Rosebery LCOS",
+    "jurisdiction": "NSW",
+    "decision": "Existing record remains unresolved for front-end fabrication",
+    "evidence": [
+      "https://buy.nsw.gov.au/supplier/profile/12462134",
+      "https://modernslaveryregister.gov.au/statements/grIKSkQx5Bgmesi/pdf/#page=3"
+    ],
+    "note": "July 2026 NSW supplier profile confirms local wavelength selective switch manufacture and calibration. Silicon backplane fabrication/process site is not stated.",
+    "reviewed": "2026-12-19",
+    "batch": "02"
   }
 ]

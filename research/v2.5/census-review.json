@@ -121,15 +121,18 @@
     "name": "Central Analytical Research Facility",
     "city": "Brisbane",
     "stage": "Existing",
-    "classification": "Process service",
-    "countGroup": null,
-    "countsTowardDocumentedFab": false,
-    "rationale": "EBL/FIB patterning provided within analytical infrastructure; dedicated device fab scope unconfirmed.",
+    "classification": "Specialised device fab",
+    "countGroup": "central-analytical-research-facility",
+    "countsTowardDocumentedFab": true,
+    "rationale": "A 2024 organic transistor chip publication explicitly attributes fabrication and testing to CARF; QUT also describes an organic and printed electronics fabrication facility. Count one CARF operation provisionally, rather than a separate group lab; specific current process rooms are unresolved.",
     "evidenceUrls": [
-      "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility"
+      "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility",
+      "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admt.202301786",
+      "https://eprints.qut.edu.au/254409/",
+      "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant"
     ],
     "reviewed": "2026-12-19",
-    "basis": "V2.4 evidence and scope review"
+    "basis": "V2.5 batch 02 evidence review"
   },
   {
     "facilityId": "silanna-uv-led-facility",
@@ -1289,10 +1292,11 @@
     "evidenceUrls": [
       "https://www.halocell.energy/news-posts/infinity-pv-explains-how-halocell-is-using-r2r-technology",
       "https://www.pv-magazine.com/2026/06/08/halocell-energy-secures-grant-for-perovskite-pv-scale-up/",
-      "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant"
+      "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant",
+      "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy"
     ],
     "reviewed": "2026-12-19",
-    "basis": "New V2.5 source review"
+    "basis": "V2.5 batch 01 + batch 02 supplier corroboration"
   },
   {
     "facilityId": "monash-applied-microfluidics-bioengineering-lab",
@@ -1344,5 +1348,41 @@
     ],
     "reviewed": "2026-12-19",
     "basis": "New V2.5 source review"
+  },
+  {
+    "facilityId": "csiro-lindfield-superconducting-microfabrication",
+    "name": "CSIRO Lindfield · Superconducting microfabrication",
+    "city": "Sydney",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "csiro-lindfield-superconducting-microfabrication",
+    "countsTowardDocumentedFab": true,
+    "rationale": "Named local superconducting microfabrication cleanroom, recent device fabrication publication and current CSIRO research-site evidence corroborate one local operation. Current room, inventory and property/operating arrangements require confirmation.",
+    "evidenceUrls": [
+      "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+      "https://pubmed.ncbi.nlm.nih.gov/42660191/",
+      "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/",
+      "https://www.csiro.au/en/about/locations/state-locations/NSW",
+      "https://www.csiro.au/-/media/About/AnnualReport/Files/2025-26/26-00132_CORP_REPORT_AnnualReport2025-26_WEB_261015.pdf#page=112"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.5 batch 02 evidence review"
+  },
+  {
+    "facilityId": "la-trobe-atom-scale-laboratory",
+    "name": "La Trobe · Atom-Scale Laboratory",
+    "city": "Melbourne",
+    "stage": "Existing",
+    "classification": "Semiconductor/general fab",
+    "countGroup": "la-trobe-atom-scale-laboratory",
+    "countsTowardDocumentedFab": true,
+    "rationale": "University explicitly identifies local diamond device fabrication and installed growth/surface-processing systems in Atom-Scale Laboratory, separately from CMSS. No standalone lithography line inferred.",
+    "evidenceUrls": [
+      "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities",
+      "https://scholars.latrobe.edu.au/cpakes/grants",
+      "https://www.latrobe.edu.au/research/researcher-support/contact"
+    ],
+    "reviewed": "2026-12-19",
+    "basis": "V2.5 batch 02 evidence review"
   }
 ]

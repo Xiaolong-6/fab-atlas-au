@@ -1,0 +1,23 @@
+# Changelog
+
+Released versions and candidate checkpoints. Counts describe directory rows unless explicitly qualified as fab groups.
+
+## V2.5 — candidate, 19 December 2026
+
+Working branch: `v2.5-national-fab-census`. Not yet deployed.
+
+- Batch 01: review of 78 V2.4 rows; six new directory entries; 84 total rows and 38 provisionally documented fab groups; first-pass 38-university roster.
+- Batch 02: CSIRO Lindfield and La Trobe Atom-Scale Laboratory added; QUT CARF reclassified on device-fabrication evidence, with no second QUT lab counted. 86 directory entries and 41 provisional fab groups. Halocell supplier evidence added. Additional candidate/exclusion cases recorded.
+- New census page and exports, permanent ID-based classification, conservative duplicate handling and a generated summary.
+- Documentation separated into durable methodology, version-indexed research evidence, batch narratives and pinned verification. No redesign or broader supply-chain inventory.
+
+See [the candidate dossier](../research/v2.5/README.md) and [live generated count input](../research/v2.5/summary.json). The census is incomplete; the group count is not Australia's total operating fabs.
+
+## V2.4 — released, 19 December 2026
+
+Release baseline commit `c5950840d6e3ad7e5d1a6b63d76538b1dae0820d`.
+
+- 78 directory rows (67 existing, 11 project); 22 ANFF institutional memberships.
+- 279 equipment inventory entries, 111 individually cited technical specifications across 51 existing records.
+- Evidence ledger, source checks, reconciled project states and map scrolling: Ctrl/⌘ + wheel in normal view, wheel alone in expanded view.
+- [Release research archive](../research/v2.4/README.md); comparison to V2.3 in its change summary.

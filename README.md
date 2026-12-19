@@ -26,6 +26,9 @@ Use **Ctrl + scroll** or **⌘ + scroll** on the overview or street map. Expand 
 ## Documentation
 
 - [Using Fab Atlas](https://xiaolong-6.github.io/fab-atlas-au/guide/) covers search, map precision, access routes, comparison and sharing.
+- [Census methodology](docs/CENSUS.md) covers physical operations, group counting, exclusions and evidence quality.
+- [Research archive](research/README.md) indexes versioned evidence, decisions and verification.
+- [Changelog](docs/CHANGELOG.md) tracks releases and candidate checkpoints.
 - [Data dictionary and methodology](docs/DATA.md) covers field names, units, evidence, coverage and export joins.
 - [Maintenance and deployment](docs/MAINTENANCE.md) covers the architecture, a reproducible local build, data changes, automated source checks, tests and rollback.
 - [Report an error or suggest a facility](https://xiaolong-6.github.io/fab-atlas-au/?panel=data&tab=Contribute) opens a draft for review. Submit only public information with a verifiable source.

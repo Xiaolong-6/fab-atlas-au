@@ -2,6 +2,10 @@
 
 [Directory](https://xiaolong-6.github.io/fab-atlas-au/) · [Data dictionary](DATA.md) · [Workflow](../.github/workflows/audit.yml) · [Run history](https://github.com/Xiaolong-6/fab-atlas-au/actions/workflows/audit.yml)
 
+## Repository layout
+
+Keep the lightweight static site modules and build entry points at the repository root to preserve existing import paths and deployment. Use `docs/` for durable end-user/developer methodology and changelog, `research/<version>/` for dated decisions, coverage and checks, `assets/` for static assets, `.github/workflows/` for CI, and generated `public/` for build output only. The [research index](../research/README.md) explains the versioned structure. Do not commit generated site output, scratch files, or downloaded source archives.
+
 ## Architecture
 
 The explorer and the generated pages consume the same curated records. The weekly checker has a separate output so that a page edit cannot silently rewrite technical claims.
@@ -9,6 +13,7 @@ The explorer and the generated pages consume the same curated records. The weekl
 | Task | Source of truth or entry point |
 | --- | --- |
 | Change a facility, project, access note, technical parameter or citation | `facilities.json` |
+| Change a census classification or duplicate grouping | `research/v2.5/census-review.json`; follow [the census rules](CENSUS.md), then regenerate `summary.json`. New records require an ID in the additions manifest. |
 | Change a pin or city overview | `locations.js` for coordinate evidence, `map.js` for the schematic and Leaflet, `data.js` for state codes |
 | Change a process alias or matching rule | `search.js` for keywords and capabilities, `catalog.js` for specification filters and inventory |
 | Change the UI or a shared URL | `index.html`, `atlas.css`, `app.js`, `state.js`, `ui.js` and `records.js` |
@@ -65,7 +70,8 @@ The test uses 1366 px and 390 px viewports. It blocks third-party map tiles whil
 4. Record the review date for the evidence actually checked. Keep each specification’s date and source separate. Add each specification URL to the facility’s `sources` array so the checker can see it. Resolve redirects to an official page that still supports the claim.
 5. For a project, maintain `planned`, `highlight` and `milestones`. Keep `fabrication`, `optical`, `electrical` and `equipment` empty. Do not add operational parameters for planned instruments. On documented commissioning, update stage and access, move only confirmed capabilities into operational fields, and remove obsolete planning fields. The static renderer checks for `planned` when choosing its layout.
 6. Update `locations.js` only with supporting location evidence. Use the same ID as the record. Check the pin source, address and site qualifier separately. Omit an unsupported point. For a new city also update `loc` in `data.js`, `cityPoints` in `map.js` and any count-based checks.
-7. Run tests and inspect the generated full page, card, map, comparison and exports. Review the diff before committing. A legitimate change to node memberships or coverage may require updating an explicit survey invariant in the tests or About panel.
+7. In the V2.5 candidate, update the corresponding census decision, additions manifest when applicable, follow-up and batch evidence. Regenerate `python3 research/v2.5/summarise.py`. Keep past version files immutable.
+8. Run tests and inspect the generated full page, card, map, comparison and exports. Review the diff before committing. A legitimate change to node memberships or coverage may require updating an explicit survey invariant in the tests or About panel.
 
 ### Example of a single specification
 
@@ -81,6 +87,10 @@ This example illustrates the existing Griffith reactor entry. Keep the equipment
   "material": ["Silicon", "SiC", "AlN"]
 }
 ```
+
+## Candidate verification
+
+On `v2.5-national-fab-census`, [census-audit.yml](../.github/workflows/census-audit.yml) runs browser checks at 1440, 1366, 1120, 768, 390 and 360 px, builds the full static site, and verifies the generated summary matches Git. A push with `[audit]` also collects external sources and uploads a read-only candidate audit artifact; no Pages or production audit write. A completed workflow can contain incomplete source reads, so inspect the artifact and retain a compact pinned result under `research/v2.5/verification/`. This is separate from the production audit.
 
 ## Source monitoring
 

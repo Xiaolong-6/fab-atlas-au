@@ -23,7 +23,7 @@ Source roster: [Universities Australia member list](https://universitiesaustrali
 | CQUniversity Australia | QLD | No separate fab identified in initial site query |
 | Griffith University | QLD | QMF fab; PsiQuantum test lab separate; project tracked |
 | James Cook University | QLD | Electronic materials capability; independent fabrication site unresolved |
-| Queensland University of Technology | QLD | CARF; printed electronics research lab newly identified as lead |
+| Queensland University of Technology | QLD | CARF reclassified as specialised device fab on 2024 paper explicitly attributing transistor chip fabrication to CARF; no separate printed electronics group added |
 | University of Queensland | QLD | AIBN, Long Pocket, COPE and CMM; NAPF shared; packaging and testing separate |
 | University of Southern Queensland | QLD | Cryo Lab testing; no device fab identified in initial site query |
 | University of Sunshine Coast | QLD | Relevant researcher expertise; dedicated local fabrication site unresolved |
@@ -32,7 +32,7 @@ Source roster: [Universities Australia member list](https://universitiesaustrali
 | University of Tasmania | TAS | ACROSS polymer microchip fabrication; CODES chemical sample cleanroom is not counted |
 | Deakin University | VIC | IFM nanofibre materials; no separate device fab identified so far |
 | Federation University Australia | VIC | No separate fab identified in initial site query |
-| La Trobe University | VIC | CMSS characterisation; atom-scale diamond lab newly identified, local processing vs MCN unresolved |
+| La Trobe University | VIC | CMSS characterisation; Atom-Scale Laboratory added as separate named diamond device lab (MBE and hydrogen plasma confirmed; room/patterning unknown) |
 | Monash University | VIC | MCN, PV lab, new AMB microfabrication lab; FIB support separately |
 | RMIT University | VIC | MNRF; D2D and CAN commissioning/processing scope unresolved |
 | Swinburne University of Technology | VIC | Nano Lab, Biointerface hub and 3D laser labs; room/tool identities to refine |

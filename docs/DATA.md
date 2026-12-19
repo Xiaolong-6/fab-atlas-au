@@ -10,6 +10,8 @@ The national review of 18 December 2026 identified 22 ANFF institutional members
 
 The starting references were the [ANFF Casebook](https://anff.org.au/wp-content/uploads/2026/10/ANFF-2026-Casebook.pdf#page=4), [ANFF network](https://anff.org.au/location/) and [national semiconductor infrastructure map](https://www.ansto.gov.au/media/9687/download#page=14). Use each record’s current official sources and review dates for decisions. The **About the data** panel lists institutions screened in the survey.
 
+V2.5 introduces a separate physical-operation census. The classification and group-counting rules are in [CENSUS.md](CENSUS.md), with the active candidate review in [research/v2.5](../research/v2.5/README.md). Directory row counts, ANFF memberships and fab group counts are distinct. Neither the core nor specialised group total claims an exhaustive national survey.
+
 ## Which file should I use?
 
 | Resource | Unit of observation | Key and purpose |
@@ -19,6 +21,7 @@ The starting references were the [ANFF Casebook](https://anff.org.au/wp-content/
 | [facilities.csv](https://xiaolong-6.github.io/fab-atlas-au/facilities.csv) | One record | Includes coordinates and pin qualifiers from the location lookup. Repeated values use a space-padded vertical bar as the separator. |
 | [equipment.json](https://xiaolong-6.github.io/fab-atlas-au/equipment.json) and [CSV](https://xiaolong-6.github.io/fab-atlas-au/equipment.csv) | One inventory entry or one cited specification | Join `facilityId` to `facilities.id`. A single tool may have several entries. |
 | [history.json](https://xiaolong-6.github.io/fab-atlas-au/history.json) | One Git revision containing record edits | `sha`, `at`, `subject` and `edits[]` with record ID, name, action and changed field names. |
+| [census-review.json](../research/v2.5/census-review.json) | One census decision per facility ID | Candidate classification, count group, count flag, rationale and cited evidence. Generated census CSV/JSON are derived from this and summary.json. |
 | [audit.json](../audit.json) | Source readings and recent runs | URL keys. A reading can apply to several records. |
 
 The full facility JSON keeps the curated fields. The explorer’s filtered JSON also adds a derived state or territory code in `region`. Download the facility CSV if you need coordinates without importing the JavaScript lookup. CSV files are UTF-8 with a byte order mark. Treat blanks, absent optional fields and empty capability arrays as unconfirmed or inapplicable. They do not establish that a capability is unavailable.
@@ -54,7 +57,7 @@ for item in read("equipment.json"):
 | `fabrication[]` | Documented process names used by capability filters and technique pages. |
 | `optical[]`, `electrical[]`, `equipment[]` | Optical and electrical characterisation and other tools. A colon separates the instrument category from model or description. Use the record’s sources to check attribution. |
 | `accessModes[]`, `access` | Filter labels and detailed instructions. The note governs eligibility, contact, training and any limits to access. |
-| `sources[]`, `reviewed` | Official HTTPS links monitored by the audit and date of manual review in YYYY-MM-DD format. |
+| `sources[]`, `reviewed` | Public HTTPS evidence links (operator/official sources preferred) monitored by the audit and date of manual review in YYYY-MM-DD format. |
 | `address` | `level` plus optional address text in `address`, evidence URL in `url` and secondary link in `support`. |
 | `specs[]` | Optional list of individually sourced technical statements. Each row describes one tool, operation, room or explicitly identified instrument suite. |
 

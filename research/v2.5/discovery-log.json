@@ -883,5 +883,162 @@
     ],
     "reviewed": "2026-12-19",
     "kind": "Follow-up discovery; decisions in census-review and follow-up."
+  },
+  {
+    "query": "CSIRO Clayton Micro and Nano Devices Laboratory — current physical location, device processing, and duplicate identity follow-up",
+    "resultUrls": [
+      "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+      "https://www.csiro.au/en/research/production/materials/microfluidics"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 targeted review; see current decision in follow-up.json",
+    "batch": "02"
+  },
+  {
+    "query": "CSIRO Lindfield superconducting cleanroom — current physical location, device processing, and duplicate identity follow-up",
+    "resultUrls": [
+      "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+      "https://people.csiro.au/r/c/cosmic-raj",
+      "https://people.csiro.au/b/a/avi-bendavid",
+      "https://pubmed.ncbi.nlm.nih.gov/42660191/",
+      "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/",
+      "https://www.csiro.au/en/about/locations/state-locations/NSW",
+      "https://www.csiro.au/-/media/About/AnnualReport/Files/2025-26/26-00132_CORP_REPORT_AnnualReport2025-26_WEB_261015.pdf#page=112"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 targeted review; see current decision in follow-up.json",
+    "batch": "02"
+  },
+  {
+    "query": "QUT Organic and Printed Electronics Device Fabrication and Testing lab — current physical location, device processing, and duplicate identity follow-up",
+    "resultUrls": [
+      "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant",
+      "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admt.202301786",
+      "https://eprints.qut.edu.au/254409/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 targeted review; see current decision in follow-up.json",
+    "batch": "02"
+  },
+  {
+    "query": "Newcastle Micro-Energy Systems Laboratory — current physical location, device processing, and duplicate identity follow-up",
+    "resultUrls": [
+      "https://www.newcastle.edu.au/__data/assets/pdf_file/0011/20009/micro-energy-systems-lab.pdf#page=1",
+      "https://www.newcastle.edu.au/research/centre/energy/research/transportation-fuels-and-energy-conversion"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 targeted review; see current decision in follow-up.json",
+    "batch": "02"
+  },
+  {
+    "query": "Trajan Ringwood — current physical location, device processing, and duplicate identity follow-up",
+    "resultUrls": [
+      "https://www.trajanscimed.com/pages/facilities",
+      "https://www.manmonthly.com.au/where-precision-manufacturing-meets-healthcare/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 targeted review; see current decision in follow-up.json",
+    "batch": "02"
+  },
+  {
+    "query": "Micro-X Tonsley — current physical location, device processing, and duplicate identity follow-up",
+    "resultUrls": [
+      "https://announcements.asx.com.au/asxpdf/20260603/pdf/0708flmhwhvsh5.pdf#page=3",
+      "https://www.asx.com.au/asxpdf/20191024/pdf/449v2yy5vmjt8z.pdf#page=3"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 targeted review; see current decision in follow-up.json",
+    "batch": "02"
+  },
+  {
+    "query": "La Trobe Atom-scale Laboratory — current physical location, device processing, and duplicate identity follow-up",
+    "resultUrls": [
+      "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities",
+      "https://scholars.latrobe.edu.au/cpakes/about",
+      "https://scholars.latrobe.edu.au/cpakes/grants",
+      "https://www.latrobe.edu.au/research/researcher-support/contact"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 targeted review; see current decision in follow-up.json",
+    "batch": "02"
+  },
+  {
+    "query": "Archer Materials Sydney Cicada Innovations — current physical location, device processing, and duplicate identity follow-up",
+    "resultUrls": [
+      "https://archerx.com.au/wp-content/uploads/2024/02/20240216_Appendix-4D-and-Half-Year-Financial-Report-ASX-Release.pdf#page=10",
+      "https://archerx.com.au/wp-content/uploads/2024/08/Appendix-4E-and-2024-Annual-Report.pdf#page=22",
+      "https://archerx.com.au/wp-content/uploads/2025/08/ARCHER-2024-25-ANNUAL-REPORT.pdf#page=19"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 targeted review; see current decision in follow-up.json",
+    "batch": "02"
+  },
+  {
+    "query": "Vaxxas Biomedical Facility Hamilton — current physical location, device processing, and duplicate identity follow-up",
+    "resultUrls": [
+      "https://vaxxas.com/",
+      "https://www.vaxxas.com/news/articles/tri-and-vaxxas-celebrate-major-manufacturing-milestone/",
+      "https://journals.plos.org/plosmedicine/article/file?id=10.1371%2Fjournal.pmed.1003024&type=printable#page=8"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 targeted review; see current decision in follow-up.json",
+    "batch": "02"
+  },
+  {
+    "query": "Reid Print Technologies Clontarf — current physical location, device processing, and duplicate identity follow-up",
+    "resultUrls": [
+      "https://reidprinttechnologies.com.au/",
+      "https://reidprinttechnologies.com.au/printed-electronics/force-sensing-resistors/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 targeted review; see current decision in follow-up.json",
+    "batch": "02"
+  },
+  {
+    "query": "McMahon Micro Tonsley — current physical location, device processing, and duplicate identity follow-up",
+    "resultUrls": [
+      "https://sasic.sa.gov.au/space-ecosystem/industry-directory/mcmahon-micro-machining/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 targeted review; see current decision in follow-up.json",
+    "batch": "02"
+  },
+  {
+    "query": "Discovery to Device · D2D — current physical location, device processing, and duplicate identity follow-up",
+    "resultUrls": [
+      "https://www.rmit.edu.au/news/all-news/2026/apr/d2d-facility",
+      "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/medtech-hub/facilities"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 targeted review; see current decision in follow-up.json",
+    "batch": "02"
+  },
+  {
+    "query": "Syenta Sydney cleanroom — current physical location, device processing, and duplicate identity follow-up",
+    "resultUrls": [
+      "https://jobs.ashbyhq.com/syenta/da3ddd8d-41fd-4665-a169-488ab403cfef"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 targeted review; see current decision in follow-up.json",
+    "batch": "02"
+  },
+  {
+    "query": "Finisar Rosebery LCOS — current physical location, device processing, and duplicate identity follow-up",
+    "resultUrls": [
+      "https://buy.nsw.gov.au/supplier/profile/12462134",
+      "https://modernslaveryregister.gov.au/statements/grIKSkQx5Bgmesi/pdf/#page=3"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 targeted review; see current decision in follow-up.json",
+    "batch": "02"
+  },
+  {
+    "query": "Halocell infinityPV laboratory roll-to-roll case study corroboration",
+    "resultUrls": [
+      "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Batch 02 alternate evidence after possible 404 audit reading",
+    "batch": "02"
   }
 ]

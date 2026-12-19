@@ -821,7 +821,8 @@
     "fabrication": [
       "Electron beam lithography (EBL)",
       "Ion beam lithography",
-      "Focused ion beam (FIB)"
+      "Focused ion beam (FIB)",
+      "Solution-processed organic transistor fabrication"
     ],
     "optical": [
       "Raman microscope: Renishaw Qontor",
@@ -834,9 +835,12 @@
       "FIB-SEM: TESCAN S8000x"
     ],
     "access": "External researchers and businesses can request training or staff services at carf@qut.edu.au.",
-    "overview": "Multi-campus facility based at Gardens Point. He/Ne lithography and xenon plasma FIB.",
+    "overview": "Multi-campus facility based at Gardens Point. He/Ne lithography and xenon plasma FIB. A 2024 QUT publication explicitly identifies CARF as the site of organic transistor chip fabrication and testing; the exact laboratories and current process tooling are not separately established.",
     "sources": [
-      "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility"
+      "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility",
+      "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admt.202301786",
+      "https://eprints.qut.edu.au/254409/",
+      "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -4627,7 +4631,8 @@
     "sources": [
       "https://www.halocell.energy/news-posts/infinity-pv-explains-how-halocell-is-using-r2r-technology",
       "https://www.pv-magazine.com/2026/06/08/halocell-energy-secures-grant-for-perovskite-pv-scale-up/",
-      "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant"
+      "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant",
+      "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -4645,8 +4650,8 @@
       {
         "id": "halocell-perovskite-manufacturing-spec-01",
         "label": "Roll-to-roll perovskite film printing",
-        "detail": "Operator interview describes laboratory coating, functional modules and production transfer.",
-        "url": "https://www.halocell.energy/news-posts/infinity-pv-explains-how-halocell-is-using-r2r-technology",
+        "detail": "Equipment supplier case study describes a compact roll-to-roll lab coater used to produce functional perovskite modules and optimise settings for production. The operator’s May 2026 announcement separately identifies Wagga Wagga site upgrade.",
+        "url": "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy",
         "reviewed": "2026-12-19",
         "evidenceLevel": "A"
       }
@@ -4768,6 +4773,99 @@
         "label": "Microfluidic heated press",
         "detail": "School lists automated heated pressing for moulding and bonding plastic microfluidic devices; machine model and process limits unconfirmed.",
         "url": "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities/advanced-manufacturing--electronics-and-medical-device-prototypi",
+        "reviewed": "2026-12-19",
+        "evidenceLevel": "A"
+      }
+    ]
+  },
+  {
+    "id": "csiro-lindfield-superconducting-microfabrication",
+    "name": "CSIRO Lindfield · Superconducting microfabrication",
+    "city": "Sydney",
+    "host": "CSIRO · Lindfield",
+    "type": "Government",
+    "fabrication": [
+      "Superconducting thin-film device fabrication",
+      "Thermal scanning probe lithography"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "access": "Research facility; external access not established.",
+    "overview": "MCN partner lists a Lindfield microfabrication cleanroom for high-temperature superconductors. A September 2026 CSIRO Lindfield paper reports YBCO nanobridge fabrication using a thermal scanning probe. A December 2026 CSIRO project identifies Lindfield as an active research location. The exact present cleanroom inventory, access and operator arrangements remain unconfirmed; site ownership transferred to DISR in July 2025.",
+    "sources": [
+      "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+      "https://pubmed.ncbi.nlm.nih.gov/42660191/",
+      "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/",
+      "https://www.csiro.au/en/about/locations/state-locations/NSW",
+      "https://www.csiro.au/-/media/About/AnnualReport/Files/2025-26/26-00132_CORP_REPORT_AnnualReport2025-26_WEB_261015.pdf#page=112"
+    ],
+    "reviewed": "2026-12-19",
+    "stage": "Existing",
+    "category": "Semiconductor fabrication",
+    "brand": "CSIRO",
+    "address": {
+      "address": "CSIRO Lindfield campus, 36 Bradfield Road, Lindfield NSW 2070 (room unconfirmed)",
+      "level": "Campus",
+      "url": "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/"
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ]
+  },
+  {
+    "id": "la-trobe-atom-scale-laboratory",
+    "name": "La Trobe · Atom-Scale Laboratory",
+    "city": "Melbourne",
+    "host": "La Trobe University · Diamond Research Group",
+    "type": "University",
+    "fabrication": [
+      "Molecular beam epitaxy (MBE)",
+      "Diamond surface functionalisation",
+      "Microwave hydrogen plasma passivation",
+      "Diamond device fabrication"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [
+      "UHV molecular beam epitaxy (metal and oxide)",
+      "Microwave hydrogen plasma system",
+      "Createc low-temperature UHV STM/qPlus AFM",
+      "SPECS Aarhus UHV STM"
+    ],
+    "access": "Research facility; external access not established.",
+    "overview": "University lists a dedicated diamond surface engineering and device fabrication laboratory with metal/oxide UHV MBE and a microwave hydrogen plasma system. The separate surface analysis facility remains a characterisation record. Patterning tools and room identity are unconfirmed.",
+    "sources": [
+      "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities",
+      "https://scholars.latrobe.edu.au/cpakes/grants",
+      "https://www.latrobe.edu.au/research/researcher-support/contact"
+    ],
+    "reviewed": "2026-12-19",
+    "stage": "Existing",
+    "category": "Semiconductor fabrication",
+    "brand": "LTU",
+    "address": {
+      "address": "La Trobe University, Bundoora VIC 3086 (laboratory room unconfirmed)",
+      "level": "Campus",
+      "url": "https://scholars.latrobe.edu.au/cpakes/grants"
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ],
+    "specs": [
+      {
+        "id": "la-trobe-atom-scale-laboratory-spec-01",
+        "label": "Metal/oxide molecular beam epitaxy",
+        "detail": "University lists UHV molecular beam epitaxy for metals and oxides; substrate and chamber specifications unpublished.",
+        "url": "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities",
+        "reviewed": "2026-12-19",
+        "evidenceLevel": "A"
+      },
+      {
+        "id": "la-trobe-atom-scale-laboratory-spec-02",
+        "label": "Microwave hydrogen plasma",
+        "detail": "University lists microwave hydrogen plasma for diamond surface passivation; power and process dimensions unpublished.",
+        "url": "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities",
         "reviewed": "2026-12-19",
         "evidenceLevel": "A"
       }
