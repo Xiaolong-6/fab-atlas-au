@@ -32,9 +32,10 @@
       "https://anff.org.au/locations/act-node/",
       "https://anff-act.anu.edu.au/HTML/Contact_us.html",
       "https://anff.org.au/locations/optofab-node/",
-      "https://anff.org.au/equipment/optical-profilometry/"
+      "https://anff.org.au/equipment/optical-profilometry/",
+      "https://optofab-act.org.au/anff_optofab_about_us.htm"
     ],
-    "note": "Same university building and ANFF network; room identity unresolved.",
+    "note": "OptoFab ACT operator explicitly describes the same ANFF ACT building and shared ballroom cleanroom context; precise separate process-tool allocation still needs operator confirmation.",
     "reviewed": "2026-12-19"
   },
   {

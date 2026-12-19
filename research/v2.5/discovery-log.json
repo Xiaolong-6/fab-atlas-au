@@ -1353,5 +1353,138 @@
     "reviewed": "2026-12-19",
     "kind": "Cross-check rosters; not lists of operating fab sites",
     "batch": "03"
+  },
+  {
+    "query": "Velfab Engineers Perth local production and scope",
+    "resultUrls": [
+      "https://www.velfab.com.au/semiconductor/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Supplemental state/territory screening",
+    "batch": "03"
+  },
+  {
+    "query": "Sefar WA office local production and scope",
+    "resultUrls": [
+      "https://sefar.com.au/solutions/markets/medical"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Supplemental state/territory screening",
+    "batch": "03"
+  },
+  {
+    "query": "Forge Photonics Canberra local production and scope",
+    "resultUrls": [
+      "https://forgephotonics.com/about-us/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Supplemental state/territory screening",
+    "batch": "03"
+  },
+  {
+    "query": "UNSW Canberra Space cleanroom local production and scope",
+    "resultUrls": [
+      "https://www.unsw.edu.au/canberra/our-research/our-facilities/cleanroom"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Supplemental state/territory screening",
+    "batch": "03"
+  },
+  {
+    "query": "Perth WA photonic device fabrication optical coatings industrial microfluidic cleanroom",
+    "resultUrls": [
+      "https://www.velfab.com.au/semiconductor/",
+      "https://sefar.com.au/solutions/markets/medical"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Supplemental targeted jurisdiction screen; no additional independent fab established; empty material results not evidence of absence",
+    "batch": "03"
+  },
+  {
+    "query": "Tasmania Hobart Launceston device fabrication industrial microfluidic and photonics fab",
+    "resultUrls": [
+      "https://www.utas.edu.au/across/resources"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Supplemental targeted jurisdiction screen; no additional independent fab established; empty material results not evidence of absence",
+    "batch": "03"
+  },
+  {
+    "query": "Darwin NT semiconductor microfabrication thin film company or government lab",
+    "resultUrls": [],
+    "reviewed": "2026-12-19",
+    "kind": "Supplemental targeted jurisdiction screen; no additional independent fab established; empty material results not evidence of absence",
+    "batch": "03"
+  },
+  {
+    "query": "Canberra ACT photonics microfabrication cleanroom company vs ANFF ACT",
+    "resultUrls": [
+      "https://optofab-act.org.au/anff_optofab_about_us.htm",
+      "https://anff-act.anu.edu.au/",
+      "https://tmos.org.au/research/laboratories/",
+      "https://forgephotonics.com/about-us/",
+      "https://www.unsw.edu.au/canberra/our-research/our-facilities/cleanroom"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "Supplemental targeted jurisdiction screen; no additional independent fab established; empty material results not evidence of absence",
+    "batch": "03"
+  },
+  {
+    "query": "AMD Australia fab identity and local scope",
+    "resultUrls": [
+      "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000191/amd-20260926.htm"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "S3B named roster candidate screening",
+    "batch": "03"
+  },
+  {
+    "query": "ASTC / IQonIC Works fab identity and local scope",
+    "resultUrls": [
+      "https://astc-design.com/corporate/",
+      "https://iqonicworks.com/careers/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "S3B named roster candidate screening",
+    "batch": "03"
+  },
+  {
+    "query": "BrisbaneSilicon fab identity and local scope",
+    "resultUrls": [
+      "https://brisbanesilicon.com.au/",
+      "https://brisbanesilicon.com.au/consulting/"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "S3B named roster candidate screening",
+    "batch": "03"
+  },
+  {
+    "query": "Blackmagic Design fab identity and local scope",
+    "resultUrls": [
+      "https://www.workforceaustralia.gov.au/businesses/business-profile/view?Id=CfDJ8Nn8cBBigUhPiuiVER7neZq7yH4EaSlFw5rBG7GCkzVANgI32uB1EpNVM66gdKxv0Q64dYLwC0Ah7MohvTQFGLfErmaajRCiLf6SXoRTEFTlyCdCyjZEBDpBNZn-IYBAYg"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "S3B named roster candidate screening",
+    "batch": "03"
+  },
+  {
+    "query": "CEA Technologies fab identity and local scope",
+    "resultUrls": [
+      "https://www.cea.com.au/who-we-are/",
+      "https://www.defence.gov.au/sites/default/files/aic/2025-04/AICP-LAND8113PH2-MMPAR.pdf#page=8"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "S3B named roster candidate screening",
+    "batch": "03"
+  },
+  {
+    "query": "Perceptia Devices fab identity and local scope",
+    "resultUrls": [
+      "https://dolphin-semiconductor.com/perceptia-devices-and-dolphin-semiconductor-partner-for-best-in-class-ip/",
+      "https://www.minalogic.com/wp-content/uploads/2026/04/20260420-pr-dolphin-semiconductor-perceptia-partnership-1.pdf#page=2"
+    ],
+    "reviewed": "2026-12-19",
+    "kind": "S3B named roster candidate screening",
+    "batch": "03"
   }
 ]

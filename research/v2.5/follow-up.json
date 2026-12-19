@@ -564,5 +564,119 @@
     "note": "Historical corporate manufacturing report alone does not establish onshore chip fabrication.",
     "reviewed": "2026-12-19",
     "batch": "03"
+  },
+  {
+    "lead": "Velfab Engineers Perth",
+    "jurisdiction": "WA",
+    "decision": "Equipment/components supplier; not a fab",
+    "evidence": [
+      "https://www.velfab.com.au/semiconductor/"
+    ],
+    "note": "Perth contact and supplier description concern vacuum chambers, wafer-handling and gas fittings, not local device fabrication.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Sefar WA office",
+    "jurisdiction": "WA",
+    "decision": "Sales office; no device fab shown",
+    "evidence": [
+      "https://sefar.com.au/solutions/markets/medical"
+    ],
+    "note": "Operator lists WA sales office and NSW manufacturing; not chip fabrication.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Forge Photonics Canberra",
+    "jurisdiction": "ACT",
+    "decision": "Component-based optical systems; no device fab shown",
+    "evidence": [
+      "https://forgephotonics.com/about-us/"
+    ],
+    "note": "Operator describes integration of standard telecom components; no local semiconductor or microstructured optical device fabrication site established.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "UNSW Canberra Space cleanroom",
+    "jurisdiction": "ACT",
+    "decision": "Satellite assembly and integration; not a fab",
+    "evidence": [
+      "https://www.unsw.edu.au/canberra/our-research/our-facilities/cleanroom"
+    ],
+    "note": "Official listing specifies satellite integration and test; not device microfabrication.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "AMD Australia",
+    "jurisdiction": "Australia",
+    "decision": "Fabless; outsourced wafer manufacturing",
+    "evidence": [
+      "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000191/amd-20260926.htm"
+    ],
+    "note": "November 2026 quarterly filing explicitly describes third-party foundry usage for all products.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "ASTC / IQonIC Works",
+    "jurisdiction": "SA",
+    "decision": "Semiconductor design services; independent fab unproven",
+    "evidence": [
+      "https://astc-design.com/corporate/",
+      "https://iqonicworks.com/careers/"
+    ],
+    "note": "Adelaide headquarters and ASIC/IP design, no physical wafer fab shown.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "BrisbaneSilicon",
+    "jurisdiction": "QLD",
+    "decision": "Engineering services and FPGA IP; no fab shown",
+    "evidence": [
+      "https://brisbanesilicon.com.au/",
+      "https://brisbanesilicon.com.au/consulting/"
+    ],
+    "note": "Operator describes engineering consulting and development boards, not device fabrication.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Blackmagic Design",
+    "jurisdiction": "VIC",
+    "decision": "Broadcast and cinema hardware manufacturing; no wafer fab shown",
+    "evidence": [
+      "https://www.workforceaustralia.gov.au/businesses/business-profile/view?Id=CfDJ8Nn8cBBigUhPiuiVER7neZq7yH4EaSlFw5rBG7GCkzVANgI32uB1EpNVM66gdKxv0Q64dYLwC0Ah7MohvTQFGLfErmaajRCiLf6SXoRTEFTlyCdCyjZEBDpBNZn-IYBAYg"
+    ],
+    "note": "Government workforce profile confirms hardware/software business, not semiconductor manufacture.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "CEA Technologies",
+    "jurisdiction": "ACT / SA / VIC",
+    "decision": "Local systems manufacturing; advanced semiconductor components sourced overseas",
+    "evidence": [
+      "https://www.cea.com.au/who-we-are/",
+      "https://www.defence.gov.au/sites/default/files/aic/2025-04/AICP-LAND8113PH2-MMPAR.pdf#page=8"
+    ],
+    "note": "Public company description and 2025 government industry plan distinguish local systems assembly from sourced semiconductor components; no operating fab proved.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
+  },
+  {
+    "lead": "Perceptia Devices",
+    "jurisdiction": "NSW",
+    "decision": "Semiconductor IP/design services; no independent fab proved",
+    "evidence": [
+      "https://dolphin-semiconductor.com/perceptia-devices-and-dolphin-semiconductor-partner-for-best-in-class-ip/",
+      "https://www.minalogic.com/wp-content/uploads/2026/04/20260420-pr-dolphin-semiconductor-perceptia-partnership-1.pdf#page=2"
+    ],
+    "note": "April 2026 collaboration describes Sydney-based IP and design services, not local device fabrication.",
+    "reviewed": "2026-12-19",
+    "batch": "03"
   }
 ]

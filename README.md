@@ -4,9 +4,9 @@ Find Australian semiconductor cleanrooms, micro/nanofabrication facilities, char
 
 **[Explore the directory](https://xiaolong-6.github.io/fab-atlas-au/)** · [User guide](https://xiaolong-6.github.io/fab-atlas-au/guide/) · [Equipment](https://xiaolong-6.github.io/fab-atlas-au/equipment/) · [Downloads](https://xiaolong-6.github.io/fab-atlas-au/?panel=data&tab=Downloads)
 
-## V2.5 candidate
+## V2.5
 
-The [national fab census](research/v2.5/README.md) classifies every directory row by physical fabrication scope, documents shared or unresolved sites and tracks newly discovered facilities. Candidate data is under review.
+The [national fab census](research/v2.5/README.md) classifies every directory row by physical fabrication scope, documents shared or unresolved sites and tracks newly discovered facilities. The release contains 89 directory rows and 44 provisionally documented fab groups (19 semiconductor/general, 25 specialised). Use the [census page](https://xiaolong-6.github.io/fab-atlas-au/census/) to distinguish counted physical operations from shared facilities, services and projects. The tally is not a claim of exhaustive national coverage.
 
 ## V2.4
 
@@ -40,6 +40,7 @@ The national survey spans all six states and both mainland territories. It inclu
 | Dataset | Spreadsheet | Structured data |
 | --- | --- | --- |
 | Facilities and projects | [CSV](https://xiaolong-6.github.io/fab-atlas-au/facilities.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/facilities.json) |
+| Fab census decisions and groups | [CSV](https://xiaolong-6.github.io/fab-atlas-au/census.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/census.json) |
 | Equipment and specifications | [CSV](https://xiaolong-6.github.io/fab-atlas-au/equipment.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/equipment.json) |
 
 [Published record changes](https://xiaolong-6.github.io/fab-atlas-au/?panel=data&tab=History) come from Git. **Source updates** in the explorer reports automated readings of external pages. The [weekly workflow](https://github.com/Xiaolong-6/fab-atlas-au/actions/workflows/audit.yml) flags changes for review. A person reviews evidence before adding a facility or changing a capability or project stage.

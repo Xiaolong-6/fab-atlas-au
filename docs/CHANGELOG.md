@@ -2,17 +2,18 @@
 
 Released versions and candidate checkpoints. Counts describe directory rows unless explicitly qualified as fab groups.
 
-## V2.5 — candidate, 19 December 2026
+## V2.5 — 19 December 2026
 
-Working branch: `v2.5-national-fab-census`. Not yet deployed.
+Release developed on `v2.5-national-fab-census`; the [verification directory](../research/v2.5/verification/) pins candidate checks and audit evidence.
 
 - Batch 01: review of 78 V2.4 rows; six new directory entries; 84 total rows and 38 provisionally documented fab groups; first-pass 38-university roster.
 - Batch 02: CSIRO Lindfield and La Trobe Atom-Scale Laboratory added; QUT CARF reclassified on device-fabrication evidence, with no second QUT lab counted. 86 directory entries and 41 provisional fab groups. Halocell supplier evidence added. Additional candidate/exclusion cases recorded.
-- Batch 03: add Neo-Bionica, Innofocus and Adelaide LPPDL; record 16 identity checks and eight-jurisdiction industry/government coverage. 89 directory rows, 44 provisional fab groups; 47 follow-up decisions.
+- Batch 03: add Neo-Bionica, Innofocus and Adelaide LPPDL; record 16 identity checks and eight-jurisdiction industry/government coverage. 89 directory rows, 44 provisional fab groups (10 commercial, 2 government, 32 university-related); 57 follow-up decisions.
+- Pin references for all eleven additions, with site/campus/contact/area precision kept separate from address precision.
 - New census page and exports, permanent ID-based classification, conservative duplicate handling and a generated summary.
 - Documentation separated into durable methodology, version-indexed research evidence, batch narratives and pinned verification. No redesign or broader supply-chain inventory.
 
-See [the candidate dossier](../research/v2.5/README.md) and [live generated count input](../research/v2.5/summary.json). The census is incomplete; the group count is not Australia's total operating fabs.
+See [the release dossier](../research/v2.5/README.md) and [live generated count input](../research/v2.5/summary.json). The census is incomplete; the group count is not Australia's total operating fabs.
 
 ## V2.4 — released, 19 December 2026
 

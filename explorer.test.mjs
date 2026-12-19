@@ -16,6 +16,18 @@ test('permanent IDs and coordinates',()=>{
     assert(p.coords[0]<-9&&p.coords[0]>-45&&p.coords[1]>110&&p.coords[1]<155)
   }
 })
+test('V2.5 additions have sourced map positions with precision labels',()=>{
+  const additions=JSON.parse(readFileSync('research/v2.5/new-records.json'))
+  for (const {facilityId} of additions) {
+    const p=places[facilityId]
+    assert(p, facilityId)
+    assert(['site','campus','contact','area'].includes(p.kind))
+    assert(p.level && p.source.startsWith('https://'))
+  }
+  assert.equal(places['innofocus-nano-manufacturing-plant'].kind,'area')
+  assert.equal(places['neo-bionica-microfabrication'].kind,'campus')
+  assert.equal(places['modular-photonics-glass-chip-manufacturing'].kind,'contact')
+})
 test('process synonyms do not mix evaporation and lithography',()=>{
   const ebl=facilities.filter(d=>d.fabrication.includes('Electron beam lithography (EBL)')).map(d=>d.id)
   for(const q of ['EBL','electron beam lithography','E-beam lithography','电子束曝光'])assert.deepEqual(run(q),ebl)

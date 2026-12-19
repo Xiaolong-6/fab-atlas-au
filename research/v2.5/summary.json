@@ -30,5 +30,11 @@
     "Wagga Wagga": 1,
     "Wollongong": 1
   },
+  "byOperatorType": {
+    "ANFF \u00b7 University": 18,
+    "Commercial": 10,
+    "Government": 2,
+    "University": 14
+  },
   "state": "Preliminary documentary review; no claim of exhaustive coverage or physical cleanroom count"
 }

@@ -758,5 +758,126 @@ export const places={
       144.96387
     ],
     "source": "https://www.openstreetmap.org/#map=19/-37.79698/144.96387"
+  },
+  "wearoptimo-advanced-manufacturing-facility": {
+    "kind": "area",
+    "level": "Suburb only · production room unconfirmed",
+    "zoom": 13,
+    "coords": [
+      -27.48213,
+      153.02235
+    ],
+    "source": "https://mapcarta.com/16760196",
+    "query": "South Brisbane, QLD, Australia"
+  },
+  "modular-photonics-glass-chip-manufacturing": {
+    "kind": "contact",
+    "level": "Shared contact building · independent fab unconfirmed",
+    "zoom": 17,
+    "coords": [
+      -33.7765,
+      151.11182
+    ],
+    "source": "https://mapcarta.com/W271661421",
+    "query": "16 University Avenue, Macquarie University NSW, Australia"
+  },
+  "halocell-perovskite-manufacturing": {
+    "kind": "area",
+    "level": "City only · production room unconfirmed",
+    "zoom": 12,
+    "coords": [
+      -35.115,
+      147.3678
+    ],
+    "source": "https://mapcarta.com/Wagga_Wagga",
+    "query": "Wagga Wagga, NSW, Australia"
+  },
+  "monash-applied-microfluidics-bioengineering-lab": {
+    "kind": "site",
+    "level": "New Horizons building · different lab room",
+    "zoom": 18,
+    "coords": [
+      -37.908285,
+      145.132675
+    ],
+    "source": "https://www.openstreetmap.org/way/830557318",
+    "query": "New Horizons Building, 20 Research Way, Monash University, Clayton VIC, Australia"
+  },
+  "hendon-semiconductors-hybrid-packaging": {
+    "kind": "area",
+    "level": "Suburb pin · operator street address listed",
+    "zoom": 13,
+    "coords": [
+      -34.87445,
+      138.51517
+    ],
+    "source": "https://mapcarta.com/16485452",
+    "query": "1 Butler Drive, Hendon SA 5014, Australia"
+  },
+  "unsw-biomedical-engineering-device-prototyping": {
+    "kind": "campus",
+    "level": "Campus only · tool room unconfirmed",
+    "zoom": 16,
+    "coords": [
+      -33.91751,
+      151.23103
+    ],
+    "source": "https://mapcarta.com/W173530296",
+    "query": "UNSW Kensington campus, NSW, Australia"
+  },
+  "csiro-lindfield-superconducting-microfabrication": {
+    "kind": "campus",
+    "level": "Campus only · laboratory room unconfirmed",
+    "zoom": 16,
+    "coords": [
+      -33.7830654,
+      151.1504471
+    ],
+    "source": "https://australia247.info/explore/new_south_wales/ku_ring_gai_council/west_lindfield/csiro-lindfield-site-02-9413-7000.html",
+    "query": "CSIRO Lindfield, 36 Bradfield Road, Lindfield NSW, Australia"
+  },
+  "la-trobe-atom-scale-laboratory": {
+    "kind": "campus",
+    "level": "Campus only · laboratory room unconfirmed",
+    "zoom": 16,
+    "coords": [
+      -37.720854,
+      145.047572
+    ],
+    "source": "https://www.openstreetmap.org/way/27877532",
+    "query": "La Trobe University, Bundoora VIC 3086, Australia"
+  },
+  "neo-bionica-microfabrication": {
+    "kind": "campus",
+    "level": "Hospital campus only · room unconfirmed",
+    "zoom": 16,
+    "coords": [
+      -37.80683,
+      144.97473
+    ],
+    "source": "https://mapcarta.com/39438710",
+    "query": "St Vincent’s Hospital Melbourne, Fitzroy VIC, Australia"
+  },
+  "innofocus-nano-manufacturing-plant": {
+    "kind": "area",
+    "level": "Suburb pin · operator street address listed",
+    "zoom": 13,
+    "coords": [
+      -37.73824,
+      145.04339
+    ],
+    "source": "https://mapcarta.com/16672984",
+    "query": "Unit 10, 17 Helen Street, Heidelberg West VIC 3081, Australia"
+  },
+  "laser-physics-photonics-devices-labs": {
+    "kind": "campus",
+    "level": "Historical Building Q · current room unconfirmed",
+    "zoom": 16,
+    "coords": [
+      -34.809925,
+      138.618889
+    ],
+    "source": "https://www.openstreetmap.org/way/69758345",
+    "query": "Adelaide University, Mawson Lakes campus, SA, Australia"
   }
 }

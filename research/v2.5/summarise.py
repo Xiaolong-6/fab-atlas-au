@@ -50,6 +50,7 @@ def census():
         elif not r['countsTowardDocumentedFab']:
             assert r['countGroup'] is None
     by_city = Counter(r['city'] for r in counted.values())
+    host_types = Counter(ids[i]['type'] for i in counted)
     classes = Counter(r['classification'] for r in reviews)
     stages = Counter(r['stage'] for r in records)
     return dict(baselineCommit=BASELINE_COMMIT,
@@ -61,6 +62,7 @@ def census():
                 classes=dict(sorted(classes.items())),
                 documentedFabGroups=len(counted),
                 byCity=dict(sorted(by_city.items())),
+                byOperatorType=dict(sorted(host_types.items())),
                 state='Preliminary documentary review; no claim of exhaustive coverage or physical cleanroom count')
 
 if __name__ == '__main__':

@@ -70,7 +70,7 @@ The test uses 1366 px and 390 px viewports. It blocks third-party map tiles whil
 4. Record the review date for the evidence actually checked. Keep each specification’s date and source separate. Add each specification URL to the facility’s `sources` array so the checker can see it. Resolve redirects to an official page that still supports the claim.
 5. For a project, maintain `planned`, `highlight` and `milestones`. Keep `fabrication`, `optical`, `electrical` and `equipment` empty. Do not add operational parameters for planned instruments. On documented commissioning, update stage and access, move only confirmed capabilities into operational fields, and remove obsolete planning fields. The static renderer checks for `planned` when choosing its layout.
 6. Update `locations.js` only with supporting location evidence. Use the same ID as the record. Check the pin source, address and site qualifier separately. Omit an unsupported point. For a new city also update `loc` in `data.js`, `cityPoints` in `map.js` and any count-based checks.
-7. In the V2.5 candidate, update the corresponding census decision, additions manifest when applicable, follow-up and batch evidence. Regenerate `python3 research/v2.5/summarise.py`. Keep past version files immutable.
+7. For V2.5 census changes, update the corresponding census decision, additions manifest when applicable, follow-up and batch evidence. Regenerate `python3 research/v2.5/summarise.py`. Keep past version files immutable.
 8. Run tests and inspect the generated full page, card, map, comparison and exports. Review the diff before committing. A legitimate change to node memberships or coverage may require updating an explicit survey invariant in the tests or About panel.
 
 ### Example of a single specification
@@ -139,13 +139,13 @@ The [Actions workflow](https://github.com/Xiaolong-6/fab-atlas-au/actions/workfl
 - **Incorrect published change** — Review the offending diff, then revert the specific commit on a branch with `git revert <commit-sha>`. Review tests and merge the correction into `main`. Keep subsequent unrelated changes and verify the new deployment.
 - **Hosting path changes** — Update the canonical base in `build.mjs`, the correction URLs in `exports.js`, links in the guide, documentation and any hard-coded repository references. GitHub Pages serves this project beneath `/fab-atlas-au/`.
 
-## V2.4 release checks
+## V2.5 and earlier release checks
 
-The [candidate workflow](../.github/workflows/research-audit.yml) runs browser tests at 360, 390, 768, 1120, 1366 and 1440 pixels. Use `FAB_WIDTHS=1366,390` or `FAB_CHROME=/path/to/chrome` for local checks. The production workflow checks desktop and mobile before deployment. Check the live assets separately after a release.
+The [V2.5 candidate workflow](../.github/workflows/census-audit.yml) and [earlier V2.4 workflow](../.github/workflows/research-audit.yml) run browser tests at 360, 390, 768, 1120, 1366 and 1440 pixels. Use `FAB_WIDTHS=1366,390` or `FAB_CHROME=/path/to/chrome` for local checks. The production workflow checks desktop and mobile before deployment. Check the live assets separately after a release.
 
 Push a commit containing `[audit]` to the research branch or dispatch the candidate workflow for a full read-only check. It checks out the selected revision, has no write permission and uploads an audit artifact. The production workflow explicitly checks out main and can publish. Keep these operations separate.
 
-1. Review shared instruments, site attribution and conflicting values. Preserve existing specification IDs.
+1. Review shared instruments, site attribution and conflicting values. Preserve existing specification IDs. For census work also review `research/v2.5/duplicate-review.json` and regenerate the summary.
 2. Run `python3 research/v2.4/generate-baseline.py --verify-baseline` with the original Git objects and tag. Run without the flag to refresh the current registers offline.
 3. Check the ZIP against its Actions digest. Confirm the URL set exactly equals the directory sources and inspect errors and unexpected content before importing the audit. Keep manual observations independent and tie them to the matching run timestamp.
 4. Run unit tests, build, browser matrix and inspect the source diff. The weekly workflow continues to refresh only the live audit. Research tables are dated release snapshots.

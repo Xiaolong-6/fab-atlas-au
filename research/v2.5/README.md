@@ -1,4 +1,4 @@
-# Australian Fab census — V2.5 candidate
+# Australian Fab census — V2.5
 
 As of 19 December 2026. V2.4 is pinned at commit `c5950840d6e3ad7e5d1a6b63d76538b1dae0820d`. This is a first documentary census pass, not an assertion of exhaustive coverage. The purpose is to inventory physical semiconductor and micro/nanodevice fabrication infrastructure in Australia, including non-ANFF, privately operated and specialised facilities. No operator was contacted.
 
@@ -23,9 +23,9 @@ The [2026 National Semiconductor Roadmap](https://www.ansto.gov.au/media/9687/do
 | [verification/01-hosted-audit.json](verification/01-hosted-audit.json) | Pinned checkpoint 01 hosted audit: source-level results for the first six additions and actual browser checks. |
 | [summary.json](summary.json) | Derived totals; regenerate with `python3 research/v2.5/summarise.py`. |
 
-## Current checkpoint
+## Release census
 
-See the [generated summary](summary.json) for the authoritative counts. Current candidate totals: 89 directory records, 78 existing records and 11 project records. 44 provisionally counted fab groups (19 semiconductor/general and 25 specialised), 11 process services, 4 shared/possible duplicate records, and 7 unresolved. Eleven additions relative to V2.4; 47 lead/decision rows and 16 duplicate identity cases. These counts do not estimate all operating fabs in Australia or the number of cleanrooms. No operator was contacted.
+See the [generated summary](summary.json) for the authoritative counts. Release totals: 89 directory records, 78 existing records and 11 project records. 44 provisionally counted fab groups (19 semiconductor/general and 25 specialised), 11 process services, 4 shared/possible duplicate records, and 7 unresolved. By directory operator type: 18 ANFF/university, 14 university, 10 commercial and 2 government groups. Eleven additions relative to V2.4; 57 lead/decision rows and 16 duplicate identity cases. These counts do not estimate all operating fabs in Australia or the number of cleanrooms. No operator was contacted.
 
 The 86-record hosted source audit completed with 149/199 readable URLs. The 50 incomplete readings are not all invalid URLs, and the audit result does not by itself validate a facility claim. Browser checks passed all six viewport widths. See the pinned verification record. Batch 03 completes the bounded commercial and government screening; candidate audit 03 is pending.
 
@@ -34,4 +34,4 @@ The 86-record hosted source audit completed with 149/199 readable URLs. The 50 i
 - Resolve campus/room/equipment identity in provisional groups and review the current operational status of historical leads.
 - Extend corporate and public-agency rosters and unresolved site-level evidence beyond the completed targeted coverage pass. No positive or negative search alone establishes saturation.
 - Verify current evidence for projects before changing operating counts; bounded source failures and uncertainties must be documented before release.
-- Run tests and the candidate workflow. The production branch remains V2.4 until candidate review and release verification are complete.
+- Run tests and the candidate workflow for future revisions. Release verification is recorded separately from data decisions. Future updates require the same review gate.
