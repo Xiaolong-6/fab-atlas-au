@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
 from urllib.error import HTTPError
-from urllib.parse import urlsplit, urldefrag
+from urllib.parse import urlsplit, urldefrag, urlunsplit
 from monitoring import engine
 
 terms = ['RFI','RFP','construction','commissioning','operator','funding','procurement','packaging','pilot production','ICP-RIE','DRIE','RIE','ALD','LPCVD','PECVD','MOCVD','EBL','SEM','TEM',
@@ -38,6 +38,8 @@ def parse(html):
     if re.search('verify (you are|you are a|that you are) human|just a moment[.]{3}|checking your browser|access denied|enable javascript and cookies|please verify you are a human|request rejected|security check required|human verification|blocked request|checking if the site connection is secure',body[:500]):
         return {'result':'access check'}
     if len(body)<120:
+        if re.search(r'cf-chl-|challenge-platform|captcha-delivery|captcha-form|well-known/captcha',html[:500000],re.I):
+            return {'result':'access check'}
         return {'result':'unreadable'}
     if re.search('page not found|404 not found|page could not be found',body[:240]):
         return {'result':'possible 404'}
@@ -104,6 +106,13 @@ def evidence(url, body):
                 support_matches.append(original)
     return dict(contractMatches=engine.observe(url, body),supportMatches=support_matches)
 
+def challenge_url(url):
+    return bool(re.search(r'(?:^|/)(?:captcha|challenge|challenge-platform)(?:/|$)',urlsplit(url).path,re.I))
+
+def safe_final(url,original):
+    p,old=urlsplit(url),urlsplit(original)
+    return urlunsplit((p.scheme,p.netloc,p.path,p.query if p.query==old.query else '',p.fragment if p.fragment==old.fragment else ''))
+
 def render_page(url):
     # A disposable browser for public scripted pages. No login, challenges or credentials.
     chrome=shutil.which('google-chrome') or shutil.which('chromium')
@@ -144,7 +153,9 @@ def render_group(urls):
                 try:
                     response=page.goto(url,wait_until='commit',timeout=32000)
                     status=response.status if response else None
-                    if status and status>=400:
+                    if challenge_url(page.url):
+                        result={'result':'access check','http':status,'finalUrl':safe_final(page.url,url)}
+                    elif status and status>=400:
                         result={'result':f'HTTP {status}','http':status,'retryAfter':response.headers.get('retry-after')}
                     else:
                         end=min(deadline,time.monotonic()+(28 if urlsplit(url).hostname=='anff-qld.org.au' else 12 if urlsplit(url).hostname=='anff.org.au' else 15))
@@ -152,6 +163,9 @@ def render_group(urls):
                         while time.monotonic()<end:
                             page.wait_for_timeout(1000)
                             try:
+                                if challenge_url(page.url):
+                                    result={'result':'access check'}
+                                    break
                                 if urlsplit(page.url).hostname!=urlsplit(url).hostname:
                                     result={'result':'other host'}
                                     break
@@ -169,14 +183,12 @@ def render_group(urls):
                                     break
                                 stable=result['digest']
                         result['http']=status
-                        result['finalUrl']=page.url
+                        result['finalUrl']=safe_final(page.url,url)
                 except Exception as exc:
                     reason=re.search(r'net::(ERR_[A-Z0-9_]+)',str(exc))
-                    result={'result':reason[1] if reason else 'browser '+type(exc).__name__}
+                    result={'result':'access check','finalUrl':safe_final(page.url,url)} if challenge_url(page.url) else {'result':reason[1] if reason else 'browser '+type(exc).__name__}
                 finally:
                     page.close()
-                if result['result']=='unreadable' and result.get('http')==200:
-                    result={**render_page(url),'http':200}
                 print('Browser',url,result['result'],flush=True)
                 yield url,result
                 if result.get('http')==429:
@@ -251,6 +263,10 @@ def transport_retry(url,previous):
             if not code.isdigit():
                 return previous
             if code!='200':
+                if code in ('301','302','303','307','308') and head.exists():
+                    location=re.search(r'^Location:\s*(.+)$',head.read_text(errors='replace'),re.I|re.M)
+                    if location and challenge_url(location[1].strip()):
+                        return {'result':'access check','http':int(code),'finalUrl':safe_final(location[1].strip(),url)}
                 retry=re.search(r'^Retry-After:\s*(.+)$',head.read_text(errors='replace'),re.I|re.M) if head.exists() else None
                 return {'result':'HTTP '+code,'http':int(code),'retryAfter':retry[1].strip() if retry else None}
             if dest.stat().st_size>limit:
@@ -267,9 +283,14 @@ def transport_retry(url,previous):
         return {**previous,'retry':type(exc).__name__}
 
 
+class AccessInterstitial(Exception):
+    pass
+
 class PublicRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         old,new=urlsplit(req.full_url),urlsplit(newurl)
+        if challenge_url(newurl):
+            raise AccessInterstitial(safe_final(newurl,req.full_url))
         if new.scheme!='https' or new.hostname is None or new.hostname.removeprefix('www.')!=old.hostname.removeprefix('www.') or new.username or new.password:
             raise HTTPError(req.full_url,code,'Unverified redirect',headers,fp)
         return super().redirect_request(req,fp,code,msg,headers,newurl)
@@ -280,6 +301,9 @@ def fetch(url):
         pdf=urlsplit(url).path.lower().endswith(('.pdf','/download'))
         with build_opener(PublicRedirect()).open(req, timeout=50 if pdf else 24) as res:
             final=res.geturl()
+            if challenge_url(final):
+                return {'result':'access check','http':res.status,'finalUrl':safe_final(final,url)}
+            final=safe_final(final,url)
             if urlsplit(final).scheme!='https' or urlsplit(final).hostname.removeprefix('www.')!=urlsplit(url).hostname.removeprefix('www.'):
                 return {'result':'other host','http':res.status,'finalUrl':final}
             if pdf or res.headers.get_content_type()=='application/pdf':
@@ -293,9 +317,11 @@ def fetch(url):
                 return {'result':'oversize'}
             result=validate(url,raw.decode(res.headers.get_content_charset() or 'utf8','replace'))
             return {**result,'http':res.status,'finalUrl':final}
+    except AccessInterstitial as err:
+        return {'result':'access check','finalUrl':str(err)}
     except HTTPError as err:
         if err.code in (301,302,303,307,308):
-            return {'result':'redirect unverified','http':err.code,'finalUrl':err.headers.get('Location') if err.headers else None}
+            return {'result':'redirect unverified','http':err.code,'finalUrl':safe_final(err.headers.get('Location') or url,url) if err.headers else None}
         return {'result':'HTTP '+str(err.code),'http':err.code,'retryAfter':err.headers.get('Retry-After') if err.headers else None}
     except Exception as err:
         return {'result':type(err).__name__}
@@ -303,6 +329,7 @@ def fetch(url):
 def audit(group):
     output={}
     browser_urls=[]
+    http_started=set()
     rate_limit=None
     deadline=time.monotonic()+540
     for url in group:
@@ -317,6 +344,7 @@ def audit(group):
             continue
         if output:
             time.sleep(1)
+        http_started.add(url)
         result=fetch(url)
         if engine.transient(result):
             time.sleep(2)
@@ -341,9 +369,12 @@ def audit(group):
         for url in browser_urls:
             if url not in output:
                 output[url]={'result':'host rate limited','http':429,'retryAfter':limit.get('retryAfter')} if limit else fetch(url)
-            elif not limit and engine.transient(output[url]):
-                time.sleep(2)
-                output[url]=transport_retry(url,output[url])
+            elif not limit and url not in http_started and not engine.denied(output[url]) and (engine.transient(output[url]) or output[url]['result']=='unreadable'):
+                time.sleep(1)
+                direct=fetch(url)
+                output[url]=transport_retry(url,direct) if engine.transient(direct) else direct
+                if output[url].get('http')==429:
+                    limit=output[url]
     return output
 
 def compare(old,new,stamp):

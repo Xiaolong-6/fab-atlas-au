@@ -296,15 +296,16 @@
       "scope": "facility",
       "anchors": [
         [
-          "focused ion beam"
+          "focused ion beam facility"
         ],
         [
-          "facility"
+          "nanofabrication",
+          "nanofabrication of sub 100 nm structures"
         ],
         [
-          "microscope",
-          "milling",
-          "fabrication"
+          "tescan lyra3",
+          "tescan lyra 3",
+          "fib sem"
         ]
       ]
     },
@@ -1058,15 +1059,14 @@
       "scope": "facility",
       "anchors": [
         [
-          "norseld"
+          "electron beam evaporation"
         ],
         [
-          "thin film",
-          "coating"
+          "ion beam sputtering"
         ],
         [
-          "cleanroom",
-          "clean room"
+          "clean room environment",
+          "cleanroom environment"
         ]
       ]
     },
@@ -1808,11 +1808,16 @@
       "scope": "facility",
       "anchors": [
         [
+          "mau",
           "microstructural analysis unit"
         ],
         [
-          "microscopy",
-          "microscope"
+          "electron microscopy"
+        ],
+        [
+          "helios g4",
+          "zeiss supra 55vp",
+          "jeol jem f200"
         ]
       ]
     },
@@ -1823,14 +1828,16 @@
       "scope": "facility",
       "anchors": [
         [
+          "solar cells",
           "solar cell"
         ],
         [
+          "mini modules",
           "mini module"
         ],
         [
-          "laboratory",
-          "laboratories"
+          "fabricating",
+          "fabrication"
         ]
       ]
     },
@@ -2209,10 +2216,11 @@
       "scope": "documentary",
       "anchors": [
         [
-          "atom scale"
+          "an atom scale fabrication technique for diamond quantum microprocessors"
         ],
         [
-          "laboratory"
+          "chris pakes",
+          "la trobe university"
         ]
       ]
     },
@@ -2570,6 +2578,305 @@
         [
           "manufactures award winning glass microchip devices",
           "manufactures award winning glass micro chip devices"
+        ]
+      ]
+    },
+    {
+      "id": "queensland-microtechnology-facility:3",
+      "facilityId": "queensland-microtechnology-facility",
+      "url": "https://researchinfrastructureportal.griffith.edu.au/l/425695",
+      "scope": "facility",
+      "anchors": [
+        [
+          "queensland microtechnology facility"
+        ],
+        [
+          "epiflx",
+          "epi flx"
+        ],
+        [
+          "spt microtechnologies"
+        ]
+      ]
+    },
+    {
+      "id": "queensland-microtechnology-facility:4",
+      "facilityId": "queensland-microtechnology-facility",
+      "url": "https://researchinfrastructureportal.griffith.edu.au/en-US/l/612512",
+      "scope": "facility",
+      "anchors": [
+        [
+          "queensland microtechnology facility"
+        ],
+        [
+          "primaxx"
+        ],
+        [
+          "etching",
+          "etch"
+        ]
+      ]
+    },
+    {
+      "id": "anff-queensland-long-pocket:3",
+      "facilityId": "anff-queensland-long-pocket",
+      "url": "https://anff.org.au/locations/qld-node/",
+      "scope": "facility",
+      "anchors": [
+        [
+          "university of queensland long pocket"
+        ],
+        [
+          "pandanus building 1022",
+          "pandanus building"
+        ],
+        [
+          "anff queensland"
+        ]
+      ]
+    },
+    {
+      "id": "anff-queensland-long-pocket:4",
+      "facilityId": "anff-queensland-long-pocket",
+      "url": "https://anff-qld.org.au/about-us/locations/",
+      "scope": "facility",
+      "anchors": [
+        [
+          "long pocket campus",
+          "long pocket"
+        ],
+        [
+          "soft lithography",
+          "cleanroom",
+          "clean room"
+        ]
+      ]
+    },
+    {
+      "id": "silanna-uv-led-facility:3",
+      "facilityId": "silanna-uv-led-facility",
+      "url": "https://silannauv.com/",
+      "scope": "facility",
+      "anchors": [
+        [
+          "silanna uv"
+        ],
+        [
+          "uvc led manufacturing"
+        ],
+        [
+          "brisbane"
+        ]
+      ]
+    },
+    {
+      "id": "silanna-uv-led-facility:4",
+      "facilityId": "silanna-uv-led-facility",
+      "url": "https://www.ansto.gov.au/media/9686/download?inline=#page=18",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "silanna"
+        ],
+        [
+          "brisbane"
+        ],
+        [
+          "epitaxial wafer manufacturing facility"
+        ]
+      ]
+    },
+    {
+      "id": "nomad-atomics-sovereign-manufacturing-facility:3",
+      "facilityId": "nomad-atomics-sovereign-manufacturing-facility",
+      "url": "https://www.defenceconnect.com.au/industry/19031-nomad-atomics-to-expand-domestic-manufacturing-in-victoria",
+      "scope": "project",
+      "anchors": [
+        [
+          "nomad atomics"
+        ],
+        [
+          "sovereign manufacturing facility"
+        ],
+        [
+          "richmond"
+        ]
+      ]
+    },
+    {
+      "id": "nomad-atomics-sovereign-manufacturing-facility:4",
+      "facilityId": "nomad-atomics-sovereign-manufacturing-facility",
+      "url": "https://www.manmonthly.com.au/quantum-sensing-expansion-to-create-51-jobs/",
+      "scope": "project",
+      "anchors": [
+        [
+          "nomad atomics"
+        ],
+        [
+          "sovereign manufacturing facility"
+        ],
+        [
+          "richmond"
+        ]
+      ]
+    },
+    {
+      "id": "queensland-photon-detector-characterisation-facility:3",
+      "facilityId": "queensland-photon-detector-characterisation-facility",
+      "url": "https://scmb.uq.edu.au/node/1260",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "queensland photon detector characterisation facility"
+        ],
+        [
+          "quantum and advanced technologies commercialisation infrastructure program"
+        ]
+      ]
+    },
+    {
+      "id": "queensland-photon-detector-characterisation-facility:4",
+      "facilityId": "queensland-photon-detector-characterisation-facility",
+      "url": "https://news.uq.edu.au/2024-10-04-uq-lead-quantum-evolution-29m-10-new-projects",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "queensland photon detector characterisation facility"
+        ],
+        [
+          "ebinazar namdas"
+        ]
+      ]
+    },
+    {
+      "id": "biomedical-materials-translational-facility:2",
+      "facilityId": "biomedical-materials-translational-facility",
+      "url": "https://www.csiro.au/en/research/health-medical/biomedical/BMTF",
+      "scope": "facility",
+      "anchors": [
+        [
+          "biomedical materials translational facility"
+        ],
+        [
+          "iso 7 cleanroom",
+          "iso 7 clean room"
+        ],
+        [
+          "device fabrication"
+        ]
+      ]
+    },
+    {
+      "id": "biomedical-materials-translational-facility:3",
+      "facilityId": "biomedical-materials-translational-facility",
+      "url": "https://announcements.asx.com.au/asxpdf/20260831/pdf/073hn1fvbtk7wz.pdf#page=11",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "biomedical materials translational facility"
+        ],
+        [
+          "csiro"
+        ],
+        [
+          "synertec"
+        ]
+      ]
+    },
+    {
+      "id": "silanna-picofab:2",
+      "facilityId": "silanna-picofab",
+      "url": "https://www.ansto.gov.au/media/9686/download?inline=#page=14",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "silanna picofab",
+          "silanna pico fab"
+        ]
+      ]
+    },
+    {
+      "id": "silanna-picofab:3",
+      "facilityId": "silanna-picofab",
+      "url": "https://www.adelaide.edu.au/ipas/ua/media/816/IPAS%20Annual%20Report%202020_resized.pdf#page=30",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "picofab",
+          "pico fab"
+        ],
+        [
+          "silanna"
+        ]
+      ]
+    },
+    {
+      "id": "solar-cell-and-mini-module-laboratories:2",
+      "facilityId": "solar-cell-and-mini-module-laboratories",
+      "url": "https://iceds.anu.edu.au/solar-photovoltaics",
+      "scope": "facility",
+      "anchors": [
+        [
+          "solar laboratories"
+        ],
+        [
+          "fabrication and characterisation"
+        ],
+        [
+          "silicon and perovskite solar cells"
+        ]
+      ]
+    },
+    {
+      "id": "innofocus-nano-manufacturing-plant:3",
+      "facilityId": "innofocus-nano-manufacturing-plant",
+      "url": "https://innofocus.com.cn/new-plant/",
+      "scope": "facility",
+      "anchors": [
+        [
+          "innofocus"
+        ],
+        [
+          "nano manufacturing plant"
+        ],
+        [
+          "heidelberg",
+          "melbourne"
+        ]
+      ]
+    },
+    {
+      "id": "innofocus-nano-manufacturing-plant:4",
+      "facilityId": "innofocus-nano-manufacturing-plant",
+      "url": "https://www.innovationaus.com/the-electricity-free-cooling-tech-reducing-food-waste/",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "innofocus"
+        ],
+        [
+          "nano manufacturing plant"
+        ],
+        [
+          "heidelberg west"
+        ]
+      ]
+    },
+    {
+      "id": "norseld-photonics-thin-film-cleanroom:2",
+      "facilityId": "norseld-photonics-thin-film-cleanroom",
+      "url": "https://sasic.sa.gov.au/wp-content/uploads/2021/03/Norseld-Quadchart-2025.pdf#page=1",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "norseld photonics"
+        ],
+        [
+          "optical thin films"
+        ],
+        [
+          "coating capabilities",
+          "coatings"
         ]
       ]
     }

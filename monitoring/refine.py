@@ -1,16 +1,19 @@
 """One-time candidate refinement of a same-day real-network run.
 
-Never re-attempt failed/blocked URLs; only collect newly registered public URLs
-and successful URLs whose evidence rules changed. Keep real per-URL timestamps.
+Never re-attempt explicit denials/challenges. Collect newly registered public URLs,
+successful URLs whose evidence rules changed, and one standard direct read for
+unreadable/temporary failures (no client switching after that read). Keep original per-URL run dates.
 Not part of scheduled monitoring.
 """
 from collections import defaultdict
 import datetime
+import concurrent.futures
+import time
 import json
 import sys
 from urllib.parse import urlsplit
 from pathlib import Path
-from check import collect, compare, SUPPORT, RELATED, supporting_sources
+from check import collect, compare, fetch, challenge_url, SUPPORT, RELATED, supporting_sources
 from . import engine
 from .verify import verify
 
@@ -18,6 +21,26 @@ def grouped(contracts):
     out=defaultdict(list)
     for c in contracts: out[c['url']].append(c)
     return {u:sorted(cs,key=lambda c:c['id']) for u,cs in out.items()}
+
+def direct_recheck(urls):
+    groups=defaultdict(list)
+    for u in urls: groups[urlsplit(u).hostname].append(u)
+    def group(group_urls):
+        results={}
+        limited=None
+        for u in sorted(group_urls,key=lambda x:(x not in engine.by_url(),x)):
+            if limited is not None:
+                results[u]={'result':'host rate limited','http':429,'retryAfter':limited}
+                continue
+            if results: time.sleep(1)
+            r=fetch(u); results[u]=r
+            print('Targeted direct read',u,r['result'],flush=True)
+            if r.get('http')==429: limited=r.get('retryAfter') or ''
+        return results
+    out={}
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        for batch in pool.map(group,groups.values()): out.update(batch)
+    return out
 
 def main(baseline_contract_path):
     p=Path('audit.json')
@@ -35,10 +58,14 @@ def main(baseline_contract_path):
     original={**data['sources'],**data.get('supplementarySources',{})}
     # Reuse actual successful observations only for identical evidence rules.
     targets={u for u in urls if u not in original or (old.get(u,[])!=current.get(u,[]) and original[u]['result']=='ok')}
+    direct={u for u in urls&set(original) if not engine.denied(original[u]) and not challenge_url(original[u].get('finalUrl') or u) and (original[u]['result']=='unreadable' or engine.transient(original[u]))}
+    targets |= direct
     limited={urlsplit(u).hostname:r for u,r in original.items() if r.get('http')==429}
     blocked={u for u in targets if urlsplit(u).hostname in limited}
     print('Targeted candidate rechecks:',len(targets-blocked),'host-limited:',len(blocked),flush=True)
-    fetched=collect(targets-blocked)
+    fetched=direct_recheck(direct-blocked)
+    # Do not retry failed direct readings with an alternate client.
+    fetched.update(collect(targets-blocked-direct))
     for u in blocked:
         fetched[u]={'result':'host rate limited','http':429,'retryAfter':limited[urlsplit(u).hostname].get('retryAfter')}
     records={u:original[u] for u in urls-targets}
@@ -57,7 +84,7 @@ def main(baseline_contract_path):
             for k in ('added','removed'):
                 records[u][k]=original[u].get(k,[])
     monitor=engine.report(facilities,records,{},stamp,events)
-    monitor['refinement']={'initialAt':previous['at'],'refinedAt':stamp,'rechecked':sorted(targets-blocked),'hostLimited':sorted(blocked),
+    monitor['refinement']={'initialAt':previous['at'],'refinedAt':stamp,'rechecked':sorted(targets-blocked),'directRetries':sorted(direct-blocked),'hostLimited':sorted(blocked),
         'retainedObservations':len(urls-targets)}
     run=dict(at=stamp,read=sum(records[u]['result']=='ok' for u in primary),total=len(primary),
              events={u:events[u] for u in sorted(primary)},results={u:records[u]['result'] for u in sorted(primary)},

@@ -19,6 +19,12 @@ class MonitorTests(TestCase):
         self.assertTrue(any(x.startswith('anff-queensland-st-lucia:') for x in ids))
         self.assertFalse(any(x.startswith('anff-queensland-long-pocket:') for x in ids))
         self.assertFalse(any(x.startswith('queensland-microtechnology-facility:') for x in ids))
+    def test_challenge_detection_and_redaction(self):
+        from check import challenge_url,safe_final,parse
+        url='https://example.org/.well-known/captcha/?secret=abc'
+        self.assertTrue(challenge_url(url))
+        self.assertEqual(safe_final(url,'https://example.org/fab'),'https://example.org/.well-known/captcha/')
+        self.assertEqual(parse('<script src="/challenge-platform/x"></script>')['result'],'access check')
     def test_denial_no_browser_or_retry(self):
         for result in ('HTTP 403','HTTP 401','HTTP 429','access check'):
             with patch('check.fetch',return_value={'result':result}) as fetch, patch('check.render_group') as render, patch('check.transport_retry') as retry:
@@ -91,3 +97,45 @@ class MonitorTests(TestCase):
             result=parse_pdf('https://example.org/map.pdf#page=2',b'%PDF-1.6',200)
         self.assertEqual(result['method'],'pdf-ocr-page')
         self.assertEqual(result['result'],'ok')
+
+    def test_end_to_end_candidate_schedule(self):
+        import contextlib
+        import hashlib
+        import io
+        import os
+        import tempfile
+        from check import main, SUPPORT, RELATED
+        from monitoring.verify import verify
+        cwd=Path.cwd()
+        facilities=json.loads((cwd/'facilities.json').read_text())
+        primary={u for f in facilities for u in f['sources']}
+        urls=primary|set(engine.by_url())|{v[0] for v in (SUPPORT|RELATED).values()}
+        deny=sorted(primary)[0]
+        def mocked(only):
+            assert set(only)==urls
+            return {u:({'result':'HTTP 403','http':403} if u==deny else {'result':'ok','http':200,
+                'digest':hashlib.sha256(u.encode()).hexdigest(),'terms':[],'method':'html',
+                'contractMatches':[c['id'] for c in engine.by_url().get(u,[])],'supportMatches':[]})
+                for u in only}
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+                Path('facilities.json').write_text(json.dumps(facilities))
+                Path('audit.json').write_text(json.dumps({'sources':{},'runs':[]}))
+                Path('research/v2.5').mkdir(parents=True)
+                Path('research/v2.5/census-review.json').write_bytes((cwd/'research/v2.5/census-review.json').read_bytes())
+                with patch('check.collect',side_effect=mocked),contextlib.redirect_stdout(io.StringIO()),patch.dict(os.environ,{},clear=True):
+                    main()
+                snapshot=Path('audit.json').read_text()
+                data=json.loads(snapshot)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    verify(data,facilities)
+                self.assertEqual(data['sources'][deny]['failuresConsecutive'],1)
+                self.assertEqual(data['runs'][0]['read'],222)
+                self.assertEqual(len(data['monitor']['facilities']),89)
+                with patch('check.collect',return_value={}) as collect,contextlib.redirect_stdout(io.StringIO()),patch.dict(os.environ,{},clear=True):
+                    main()
+                collect.assert_called_once_with(set())
+                self.assertEqual(Path('audit.json').read_text(),snapshot)
+            finally:
+                os.chdir(cwd)
