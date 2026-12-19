@@ -95,7 +95,7 @@ def render_page(url):
         return {'result':'unreadable'}
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         try:
-            proc=subprocess.run([chrome,'--headless','--disable-gpu','--no-sandbox','--disable-background-networking',
+            proc=subprocess.run([chrome,'--headless','--disable-gpu','--disable-background-networking',
                          '--user-data-dir='+profile,'--virtual-time-budget=9000','--timeout=15000','--dump-dom',url],
                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,timeout=45,
                          env={key:os.environ[key] for key in ('HOME','PATH','LANG') if key in os.environ})
@@ -111,12 +111,7 @@ def render_group(urls):
     # One fresh, nonpersistent browser session per host. Do not interact with interstitials.
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(
-            channel='chrome',
-            headless=True,
-            chromium_sandbox=False,
-            args=['--no-sandbox','--disable-setuid-sandbox'],
-        )
+        browser=pw.chromium.launch(channel='chrome',headless=True,chromium_sandbox=True)
         try:
             ctx=browser.new_context(accept_downloads=False)
             for url in urls:

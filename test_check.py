@@ -2,11 +2,11 @@ import unittest
 from check import parse,compare
 
 class AuditTest(unittest.TestCase):
-    def test_chromium_container_launch_is_configured(self):
+    def test_chromium_sandbox(self):
         from pathlib import Path
         source=Path('check.py').read_text()
-        self.assertIn("chromium_sandbox=False",source)
-        self.assertIn("'--no-sandbox'",source)
+        self.assertIn("chromium_sandbox=True",source)
+        self.assertNotIn("'--no-sandbox'",source)
     def test_changes(self):
         sample='<main>'+'Optical instruments for research. '*8
         a=parse(sample+'Raman</main>')
