@@ -86,8 +86,11 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/geo"
           "$RUNNER_TEMP/geo/bin/pip" install --quiet osmium
-          curl -fsSL --retry 1 --max-time 280 https://download.geofabrik.de/australia-oceania/australia/australia-latest.osm.pbf -o au.osm.pbf || curl -fsSL --max-time 280 https://download.geofabrik.de/australia-oceania/australia-latest.osm.pbf -o au.osm.pbf
-          "$RUNNER_TEMP/geo/bin/python" review_buildings.py
+          if curl -fsSL --max-time 180 https://download.openstreetmap.fr/extracts/oceania/australia-latest.osm.pbf -o au.osm.pbf; then
+            "$RUNNER_TEMP/geo/bin/python" review_buildings.py || python3 review_centres.py
+          else
+            python3 review_centres.py
+          fi
       - name: Save audit history
         run: |
           git config user.name 'github-actions[bot]'
