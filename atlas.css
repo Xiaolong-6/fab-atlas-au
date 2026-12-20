@@ -509,3 +509,5 @@ td{line-height:1.7}
  #wheelHint kbd{font:600 12px system-ui;border:1px solid #becfd8;border-radius:4px;padding:0 4px;background:#f6fafb}
  .expanded #wheelHint span{display:none}
 }
+
+#stages{flex-wrap:wrap} #stages button{flex:1 1 auto;min-width:0} .scopeRow{flex-wrap:wrap}

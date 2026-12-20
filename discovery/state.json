@@ -1,0 +1,42 @@
+{
+  "version": "2.6.0",
+  "at": "2026-12-20T02:17:32+00:00",
+  "mode": "offline",
+  "monitorAt": "2026-12-19T15:03:06+00:00",
+  "summary": {
+    "registeredSources": 45,
+    "registeredBySector": {
+      "government": 9,
+      "network": 4,
+      "university": 20,
+      "commercial": 12
+    },
+    "registeredByRegion": {
+      "National": 9,
+      "QLD": 6,
+      "NSW": 11,
+      "VIC": 9,
+      "SA": 4,
+      "ACT": 1,
+      "WA": 3,
+      "TAS": 1,
+      "NT": 1
+    },
+    "checked": 0,
+    "readable": 0,
+    "checkedBySector": {},
+    "sourcesEverChecked": 0,
+    "sourcesEverReadable": 0,
+    "pendingLeads": 0,
+    "bodySupported": 0,
+    "possibleDuplicates": 0,
+    "requests": 0,
+    "newOrRefreshed": 0,
+    "omittedLeadHistory": 0
+  },
+  "checks": [],
+  "sourceHistory": {},
+  "leads": [],
+  "holds": {},
+  "requests": []
+}

@@ -1,5 +1,15 @@
 # Changelog
 
+## V2.6.0 — 20 December 2026
+
+- Dedicated physical Fab registry, stable group IDs, per-record evidence decisions and group-level exports/pages.
+- Fab-first default explorer with explicit Other, Projects and All scopes; legacy shared filter URLs remain usable.
+- Independent, bounded official-source discovery with a persistent queue, site/sector coverage, duplicate hints, access holds and no automatic promotion.
+- Single GitHub bot issue integrates the discovery queue; existing monitoring and maintenance evidence retained.
+- Freeze prior census/source repair artifacts; regression tests permit growth without rewriting history.
+
+
+
 Released versions and candidate checkpoints. Counts describe directory rows unless explicitly qualified as fab groups.
 
 ## V2.5.3 — licensing notice (20 December 2026)

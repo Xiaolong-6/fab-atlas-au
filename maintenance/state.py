@@ -16,7 +16,7 @@ def key(*parts):return hashlib.sha256('\x1f'.join(parts).encode()).hexdigest()[:
 def utc(s):return datetime.fromisoformat(s)
 def recent(s,now,days):return bool(s and utc(s)>utc(now)-timedelta(days=days))
 def canonical(url):return urldefrag(url)[0].rstrip('/')
-def counted_ids():return {r['facilityId'] for r in json.loads((ROOT.parent/'research/v2.5/census-review.json').read_text()) if r['countsTowardDocumentedFab']}
+from census import counted_ids
 def problem(r):return r.get('lastFailure') if r['result']=='deferred' else None if r['result']=='ok' else r['result']
 
 def queues(data,facilities,old,now):
@@ -106,7 +106,7 @@ def build(data,facilities,old,now,crawler=None):
     feed_history=dict(old.get('feedHistory',{}))
     for r in old.get('feedChecks',[]):feed_history.setdefault(r['feed'],old.get('at'))
     if crawler:
-        for feed in POLICY['feeds']:
+        for feed in POLICY.get('legacyFeeds',[]):
             if crawler.exhausted:break
             if recent(feed_history.get(feed),now,POLICY['retryDays']):continue
             feed_history[feed]=now
@@ -181,6 +181,6 @@ def build(data,facilities,old,now,crawler=None):
         requests=sum(crawler.counts.values()) if crawler else 0,discoveryTasks=len(attempts),feedChecks=len(feed_runs),omittedCandidateHistory=omitted)
     holds={h:v for h,v in old.get('discoveryHolds',{}).items() if utc(v['until'])>utc(now)}
     if crawler:holds.update(crawler.holds)
-    return dict(version='2.5.3',monitorAt=data['monitor']['at'],at=now,mode='live' if crawler else 'offline triage',
+    return dict(version='2.6.0',monitorAt=data['monitor']['at'],at=now,mode='live' if crawler else 'offline triage',
                 summary=summary,tasks=tasks,sourceQueue=sources,candidates=items,proposedContracts=patches,feedCandidates=feeds,discoveryAttempts=attempts,feedChecks=feed_runs,feedHistory=feed_history,
                 requests=crawler.log if crawler else [],discoveryHolds=holds,heldHosts=dict(sorted(crawler.blocked.items())) if crawler else blocked_hosts(data,now,old))

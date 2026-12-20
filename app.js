@@ -1,6 +1,6 @@
 import {$,esc,modal,share} from './ui.js'
-import {facilities,loadRecords,isProject,hubKeys,loc} from './data.js'
-import {groups,buildIndex,results,tokens,contains,normalise} from './search.js'
+import {facilities,censusInfo,loadRecords,isProject,hubKeys,loc} from './data.js'
+import {groups,buildIndex,results,inScope,tokens,contains,normalise} from './search.js'
 import {filterKeys,readURL,syncURL} from './state.js'
 import {facets,filterTitles,technical} from './catalog.js'
 import {dataPanel} from './insights.js'
@@ -29,7 +29,7 @@ function init(){
     $(key).onchange=e=>filter(key,e.target.value)
   }
   const projects=facilities.filter(isProject).length
-  $('scope').textContent=(facilities.length-projects)+' existing facilities and services · '+projects+' projects · '+allowed.city.length+' cities and regions'
+  $('scope').textContent=censusInfo.summary.documentedFabGroups+' documented Fab groups · '+censusInfo.summary.otherRecords+' other records · '+projects+' projects'
   $('hubs').textContent='ANFF hubs · '+new Set(facilities.flatMap(hubKeys)).size
   initReference()
   initAtlas(facilities,{city:v=>filter('city',v),mode:map=>change({map}),details:openDetails})
@@ -67,10 +67,10 @@ function change(patch={},replace=false){
   render()
 }
 function reset(){
-  const {selected,view,map}=s
+  const {selected,view,map,stage}=s
   $('findCap').value=''
   drawOptions()
-  change({...read(''),selected,view,map})
+  change({...read(''),selected,view,map,stage})
   $('fit').click()
 }
 function drawOptions(){
@@ -108,21 +108,21 @@ function render(){
   $('sort').value=s.sort
   for(const b of $('stages').children){
     const v=b.dataset.stage
-    b.setAttribute('aria-pressed',String(v===s.stage))
-    b.title=v==='Existing'?'Documented facilities and services. Confirm availability with the operator.':v==='Projects'?'Planned or developing capacity, including upgrades.':'All records in the national directory'
-    const count=facilities.filter(d=>!v||(v==='Projects'?isProject(d):!isProject(d))).length
+    b.setAttribute('aria-pressed',String(v===s.stage||(s.stage==='Existing'&&v==='All')))
+    b.title=v==='Fabs'?'One representative per documented physical Fab group.':v==='Other'?'Services, shared records and unresolved facilities.':v==='Projects'?'Planned or developing capacity, including upgrades.':'All records in the national directory'
+    const count=facilities.filter(d=>inScope(d,v)).length
     b.innerHTML=(v||'All')+' <b>'+count+'</b>'
   }
   for(const el of $('logic').children)el.setAttribute('aria-pressed',String(el.dataset.match===s.match))
   for(const id of ['capList','findCap','logic'])$(id).hidden=projects
-  $('stageNote').textContent=projects?'Search planned capabilities by keyword. Select All or Existing for verified equipment filters.':'Counts cover the full directory. Capability filters apply to existing facilities. Unknown means the source did not confirm a match.'
+  $('stageNote').textContent=projects?'Search planned capabilities by keyword. Select Fabs or All for verified equipment filters.':'Fabs counts one representative per physical group. Other includes shared services and unresolved records. Unknown means the source did not confirm a match.'
   for(const el of document.querySelectorAll('[data-cap]'))el.checked=s.caps.has(el.dataset.cap)
-  const chips=[...filterKeys,'q','stage'].filter(k=>s[k]).map(k=>'<button data-clear="'+k+'">'+esc((technical.includes(k)?titles[k]+' · ':'')+s[k])+' ×</button>')
+  const chips=[...filterKeys,'q','stage'].filter(k=>s[k]&&(k!=='stage'||s.stage!=='Fabs')).map(k=>'<button data-clear="'+k+'">'+esc((technical.includes(k)?titles[k]+' · ':'')+s[k])+' ×</button>')
   for(const k of s.caps)chips.push('<button data-drop="'+esc(k)+'">'+esc(options.get(k).label)+' ×</button>')
   $('chips').innerHTML=chips.join('')
   $('drawer').textContent='Filters'+(chips.length?' · '+chips.length:'')
   matches=results(indexed,s)
-  $('count').textContent=matches.length+(matches.length===1?' result':' results')
+  $('count').textContent=matches.length+(s.stage==='Fabs'?(matches.length===1?' Fab group':' Fab groups'):(matches.length===1?' result':' results'))
   $('done').textContent='Show results · '+matches.length
   $('cards').innerHTML=matches.map(row=>card(row,s,options)).join('')||'<div class="box empty">No verified matches. Try fewer filters.<br><br><button class="link" id="emptyReset">Reset filters</button></div>'
   if($('emptyReset'))$('emptyReset').onclick=reset
@@ -169,7 +169,7 @@ function clearPicks(){
 }
 function showOnMap(id){
   if(modal.open)modal.close()
-  if(!matches.some(m=>m.d.id===id))reset()
+  if(!matches.some(m=>m.d.id===id)){reset();if(!matches.some(m=>m.d.id===id))change({stage:'All'})}
   change({facility:'',map:'street',view:mobile.matches?'map':s.view==='map'?'map':'split'})
   requestAnimationFrame(()=>locate(id))
 }
@@ -225,13 +225,13 @@ document.addEventListener('click',e=>{
   if(p.breakdown){
     modal.close()
     Object.assign(s,{panel:'',tab:''})
-    if(p.breakdown==='stage'&&p.value!=='Existing')filter('phase',p.value)
+    if(p.breakdown==='stage'&&p.value!=='Existing'&&!['Fabs','Other','All','Projects'].includes(p.value))filter('phase',p.value)
     else filter(p.breakdown,p.value)
   }
   if(p.stage!==undefined)filter('stage',p.stage)
   if(p.view)change({view:p.view})
   if(p.match)change({match:p.match})
-  if(p.clear)filter(p.clear,'')
+  if(p.clear)filter(p.clear,p.clear==='stage'?'Fabs':'')
   if(p.drop){s.caps.delete(p.drop);change()}
   if(p.remove)toggle(p.remove,false)
   if(p.record)openDetails(p.record)

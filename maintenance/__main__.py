@@ -11,7 +11,10 @@ def main():
     audit=json.loads(Path('audit.json').read_text()); facilities=json.loads(Path('facilities.json').read_text())
     old=json.loads(STATE.read_text()) if STATE.exists() else {}
     now=stamp()
-    crawler=None if args.offline else Crawler(POLICY,blocked_hosts(audit,now,old))
+    discovery=Path('discovery/state.json')
+    inherited=json.loads(discovery.read_text()).get('holds',{}) if discovery.exists() else {}
+    hold=blocked_hosts(audit,now,old);hold.update(blocked_hosts(audit,now,{'discoveryHolds':inherited}))
+    crawler=None if args.offline else Crawler(POLICY,hold)
     report=build(audit,facilities,old,now,crawler)
     verify(report,audit,facilities)
     tmp=STATE.with_suffix('.tmp');tmp.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n');tmp.replace(STATE)

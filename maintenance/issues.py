@@ -13,12 +13,12 @@ def clean(value):
     # All strings are from vetted records or status enums, never web body/title.
     return str(value).replace('\n',' ').replace('|','/').replace('<','&lt;').replace('>','&gt;').replace('@','＠')
 
-def body(report):
+def body(report,discovery=None):
     s=report['summary']
     lines=[MARKER,'## Monitoring and repair queue','This issue is maintained by GitHub Actions. Use comments for discussion; review/approval lives in the repository. No discovered link is automatically counted as facility evidence.',
            '',f"- {s['facilityTasks']} facility tasks ({s['coverageTasks']} evidence gaps; {s['countedCoverageTasks']} counted Fab evidence gaps)",f"- {s['sourceTasks']} unresolved primary endpoints",
            f"- {s['proposals']} anchor-matched proposals (not approved)",f"- {s['pendingReview']} persistent evidence review alerts",
-           f"- {s['newFabLeads']} unreviewed headline leads",'',f'[Full maintenance dashboard]({DASH}) · [Monitor](https://xiaolong-6.github.io/fab-atlas-au/monitor/)','',
+           f"- {discovery['summary']['pendingLeads'] if discovery else s['newFabLeads']} unreviewed Fab discovery leads · [Discovery dashboard](https://xiaolong-6.github.io/fab-atlas-au/discovery/)",'',f'[Full maintenance dashboard]({DASH}) · [Monitor](https://xiaolong-6.github.io/fab-atlas-au/monitor/)','',
            '### Facility priorities','| Priority | Record | Evidence status | Last discovery disposition |','|---:|---|---|---|']
     for t in sorted(report['tasks'],key=lambda t:(t['priority'],t['facilityId'])):
         lines.append(f"| {t['priority']} | [{clean(t['name'])}]({DASH}#{t['facilityId']}) | {clean(t['effectiveStatus']+' · '+t['reason'])} | {clean(t.get('lastAction') or 'not yet attempted')} |")
@@ -30,12 +30,13 @@ def body(report):
     lines+=['','See the dashboard for individual endpoints, source dates, original evidence rules and unreviewed discovery leads. This is not a finding of closure or operation.']
     return '\n'.join(lines)+'\n'
 
-def plan(report,issues):
+def plan(report,issues,discovery=None):
     own=[i for i in issues if 'pull_request' not in i and i.get('user',{}).get('login')==BOT and MARKER in (i.get('body') or '') and i.get('title')==TITLE]
     if len(own)>1:raise RuntimeError('Multiple bot-owned maintenance issues; human review required')
     existing=own[0] if own else None
     s=report['summary'];active=any(s[x] for x in ('facilityTasks','sourceTasks','proposals','pendingReview','newFabLeads'))
-    desired=body(report)
+    active=active or bool(discovery and discovery["summary"]["pendingLeads"])
+    desired=body(report,discovery)
     if not existing:return ('create',None,desired) if active else ('noop',None,desired)
     if existing['state']=='closed':
         # Human closing an unchanged issue is honoured. Reopen only upon substantive change.
@@ -50,7 +51,7 @@ def gh(path,method='GET',payload=None):
     out=subprocess.run(cmd,input=json.dumps(payload) if payload is not None else None,text=True,capture_output=True,check=True)
     return json.loads(out.stdout)
 
-def sync(report,repo):
+def sync(report,repo,discovery=None):
     if repo.lower()!='xiaolong-6/fab-atlas-au':raise RuntimeError('Unexpected repository')
     # Creator filter returns all state and no unrelated user issues; pagination is bounded.
     found=[]
@@ -60,7 +61,7 @@ def sync(report,repo):
         found.extend(batch)
         if len(batch)<100:break
     else:raise RuntimeError('Issue listing budget exceeded; refusing duplicate creation')
-    action,number,text=plan(report,found)
+    action,number,text=plan(report,found,discovery)
     if action=='create':
         result=gh(f'repos/{repo}/issues','POST',{'title':TITLE,'body':text});number=result['number']
     elif action in ('update','reopen','close'):
@@ -74,9 +75,10 @@ def main():
     parser.add_argument('--apply',action='store_true',help='Only production GitHub Actions job has issues:write')
     args=parser.parse_args()
     state=json.loads(STATE.read_text()); verify(state,json.loads(Path('audit.json').read_text()),json.loads(Path('facilities.json').read_text()))
+    discovery=json.loads(Path('discovery/state.json').read_text())
     if args.apply:
         if os.environ.get('GITHUB_REF')!='refs/heads/main' or os.environ.get('GITHUB_ACTIONS')!='true' or not os.environ.get('GH_TOKEN'):
             raise RuntimeError('Issue writing is only permitted in production Actions')
-        sync(state,os.environ['GITHUB_REPOSITORY'])
-    else:print(body(state))
+        sync(state,os.environ['GITHUB_REPOSITORY'],discovery)
+    else:print(body(state,discovery))
 if __name__=='__main__':main()

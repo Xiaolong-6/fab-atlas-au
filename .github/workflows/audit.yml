@@ -43,9 +43,9 @@ jobs:
         run: python3 -B -m monitoring.verify
       - name: Discover and prioritise source repairs
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[audit]')
-        run: python3 -B -m maintenance
+        run: python3 -B -m maintenance && python3 -B -m discovery
       - name: Verify maintenance ledger
-        run: python3 -B -m maintenance.verify && python3 -B -m maintenance.issues > maintenance-issue-preview.md
+        run: python3 -B -m census && python3 -B -m maintenance.verify && python3 -B -m discovery.verify && python3 -B -m maintenance.issues > maintenance-issue-preview.md
       - name: Verify permanent IDs, professional search and shareable filters
         run: node --test explorer.test.mjs
       - name: Prepare public site
@@ -69,7 +69,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add audit.json maintenance/state.json
+          git add audit.json maintenance/state.json discovery/state.json
           if ! git diff --cached --quiet; then
             git commit -m "Update generated directory assets"
             git push origin HEAD:main

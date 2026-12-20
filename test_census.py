@@ -10,17 +10,16 @@ mod=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 class CensusTest(unittest.TestCase):
     def test_summary_is_reproducible(self):
-        self.assertEqual(mod.census(),json.loads((RESEARCH/'summary.json').read_text()))
+        import hashlib
+        frozen=json.loads(Path('research/v2.6.0/baseline.json').read_text())
+        for path,digest in frozen['archiveHashes'].items():
+            self.assertEqual(hashlib.sha256(Path(path).read_bytes()).hexdigest(),digest,path)
     def test_new_records(self):
-        d={r['id']:r for r in json.loads(Path('facilities.json').read_text())}
         new=json.loads((RESEARCH/'new-records.json').read_text())
+        frozen=json.loads(Path('research/v2.6.0/baseline.json').read_text())
         baseline={r['facilityId'] for r in json.loads(Path('research/v2.4/facility-review.json').read_text())}
-        self.assertEqual({r['facilityId'] for r in new},set(d)-baseline)
+        self.assertEqual({r['facilityId'] for r in new},set(frozen['recordIds'])-baseline)
         self.assertEqual(len(new),len({r['facilityId'] for r in new}))
-        for item in new:
-            r=d[item['facilityId']]
-            self.assertEqual(r['stage'],'Existing')
-            self.assertTrue(len(r['sources'])>=2)
     def test_documentation_links(self):
         for name in ('README.md','docs/CENSUS.md','docs/CHANGELOG.md',
                      'docs/DATA.md','docs/MAINTENANCE.md','research/README.md',

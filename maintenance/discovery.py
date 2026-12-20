@@ -101,9 +101,9 @@ def public_dns(host):
     except (OSError,ValueError):return False
 
 class Crawler:
-    def __init__(self,policy,blocked,request=None,clock=time.monotonic,sleep=time.sleep):
+    def __init__(self,policy,blocked,request=None,clock=time.monotonic,sleep=time.sleep,prior_counts=None):
         self.policy=policy;self.blocked=dict(blocked);self.clock=clock;self.sleep=sleep
-        self.request=request or self._request;self.start=clock();self.counts=Counter();self.cache={};self.robots={};self.log=[];self.last={};self.holds={}
+        self.request=request or self._request;self.start=clock();self.counts=Counter();self.prior_counts=Counter(prior_counts or {});self.cache={};self.robots={};self.log=[];self.last={};self.holds={}
     @property
     def exhausted(self):
         return sum(self.counts.values())>=self.policy['maxRequests'] or self.clock()-self.start>=self.policy['maxSeconds']
@@ -124,7 +124,7 @@ class Crawler:
         # A newly encountered denial takes precedence over cache.
         if host in self.blocked:return Reply('host held: '+self.blocked[host])
         if url in self.cache:return self.cache[url]
-        if self.exhausted or self.counts[host]>=self.policy['maxHostRequests']:return Reply('request budget')
+        if self.exhausted or self.counts[host]+self.prior_counts[host]>=self.policy['maxHostRequests']:return Reply('request budget')
         if host in self.last:
             self.sleep(max(0,1-(self.clock()-self.last[host])))
         if self.exhausted:return Reply('request budget')

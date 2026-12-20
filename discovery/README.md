@@ -1,0 +1,14 @@
+# Automatic Fab discovery
+
+Separate from monitoring known facilities. The versioned source registry covers public federal/state, ANFF/network, university and commercial operator sources. It includes both recurring directories/news and specific grant/announcement pages; not all are continuous feeds. Registration is not successful retrieval or evidence that all sites are covered.
+
+Each weekly run rotates oldest eligible sources by sector, checking at most 18 seeds, two detail links per seed, two grant text fragments per listing, 72 requests, six per origin (including maintenance's actual requests), and 160 seconds. News is normally eligible after seven days; other sources after 21 days. Robots restrictions, timeouts, origin boundaries and shared access holds are respected. It does not crawl the general web, bypass access restrictions, run paid search APIs, or automatically add records. See `policy.json` for operative parameters.
+
+- `registry.json`: reviewed seed URLs, organisations, sector, region and scheduling.
+- `engine.py`: candidate extraction from public links and short grant fragments, lexical scope checks, possible duplicate hints. A readable body with Australian, fabrication and site terms is a candidate, not verification of local independent device fabrication.
+- `state.json`: last run, source history, bounded candidate history, request and hold evidence.
+- `dispositions.json`: explicit human decisions with lead ID, reviewedAt, rationale and groupId for duplicate/acceptance. A separate curated edit is required to add or change a Fab.
+- `verify.py`: validation, constraints and no implicit promotion.
+- `page.mjs`: public dashboard and exported queue.
+
+Run `python3 -B -m discovery` for a live scan and `python3 -B -m discovery.verify` to validate it. Offline mode is for tests only; it is labelled and never claims live reads. Unreadable/uncrawled sources remain visible. Review new sources and stale source results periodically; add evidence-linked seed sources via a registry commit. The bot links the queue in its single maintenance issue. See [census review](../census/README.md).

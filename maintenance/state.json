@@ -1,8 +1,8 @@
 {
-  "version": "2.5.3",
+  "version": "2.6.0",
   "monitorAt": "2026-12-19T15:03:06+00:00",
-  "at": "2026-12-19T15:03:09+00:00",
-  "mode": "live",
+  "at": "2026-12-20T02:17:32+00:00",
+  "mode": "offline triage",
   "summary": {
     "facilityTasks": 49,
     "countedTasks": 22,
@@ -20,8 +20,8 @@
     "candidates": 18,
     "newFabLeads": 0,
     "pendingReview": 50,
-    "requests": 38,
-    "discoveryTasks": 18,
+    "requests": 0,
+    "discoveryTasks": 0,
     "feedChecks": 0,
     "omittedCandidateHistory": 0
   },
@@ -1617,7 +1617,7 @@
       "discoveredFrom": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3",
       "method": "page/query-scoped redirect review",
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastChecked": "2026-12-19T15:03:09+00:00",
+      "lastChecked": "2026-12-20T02:17:32+00:00",
       "result": "manual migration review",
       "matchedContracts": [],
       "requiredOriginalUrl": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3"
@@ -1913,320 +1913,14 @@
     }
   ],
   "feedCandidates": [],
-  "discoveryAttempts": [
-    {
-      "facilityId": "quantum-device-packaging-laboratory",
-      "seed": "https://dtb.solutions/news/announcement/trailblazer-boosts-defence-industry-manufacturing-capability-through-csiro-partnership/",
-      "result": "robots unavailable or disallowed",
-      "inspected": 0,
-      "matched": 0
-    },
-    {
-      "facilityId": "queensland-advanced-photonics-packaging-centre",
-      "seed": "https://statements.qld.gov.au/statements/101515",
-      "result": "no matched proposal",
-      "inspected": 0,
-      "matched": 0
-    },
-    {
-      "facilityId": "queensland-photon-detector-characterisation-facility",
-      "seed": "https://amio.net.au/news/queensland-photon-detector-characterisation-facility/",
-      "result": "robots unavailable or disallowed",
-      "inspected": 0,
-      "matched": 0
-    },
-    {
-      "facilityId": "silanna-picofab",
-      "result": "no eligible readable seed; manual alternate source"
-    },
-    {
-      "facilityId": "thin-film-coating-technologies",
-      "seed": "https://people.csiro.au/b/a/avi-bendavid",
-      "result": "robots unavailable or disallowed",
-      "inspected": 0,
-      "matched": 0
-    },
-    {
-      "facilityId": "anff-act",
-      "result": "no eligible readable seed; manual alternate source"
-    },
-    {
-      "facilityId": "anff-materials-wollongong",
-      "result": "no eligible readable seed; manual alternate source"
-    },
-    {
-      "facilityId": "anff-queensland-long-pocket",
-      "seed": "https://anff-qld.org.au/about-us/locations/",
-      "result": "robots unavailable or disallowed",
-      "inspected": 0,
-      "matched": 0
-    },
-    {
-      "facilityId": "anff-queensland-st-lucia",
-      "seed": "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication",
-      "result": "no matched proposal",
-      "inspected": 1,
-      "matched": 0
-    },
-    {
-      "facilityId": "csiro-lindfield-superconducting-microfabrication",
-      "seed": "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
-      "result": "no matched proposal",
-      "inspected": 0,
-      "matched": 0
-    },
-    {
-      "facilityId": "melbourne-centre-for-nanofabrication",
-      "seed": "https://nanomelbourne.com/services/lithography/",
-      "result": "no matched proposal",
-      "inspected": 0,
-      "matched": 0
-    },
-    {
-      "facilityId": "neo-bionica-microfabrication",
-      "seed": "https://neo-bionica.com/about-us",
-      "result": "no matched proposal",
-      "inspected": 0,
-      "matched": 0
-    },
-    {
-      "facilityId": "optofab-adelaide",
-      "seed": "https://adelaide.edu.au/research/optofab-adelaide/",
-      "result": "matched proposal",
-      "inspected": 3,
-      "matched": 3
-    },
-    {
-      "facilityId": "optofab-macquarie",
-      "result": "no eligible readable seed; manual alternate source"
-    },
-    {
-      "facilityId": "quantum-diamond-foundry",
-      "seed": "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
-      "result": "no matched proposal",
-      "inspected": 2,
-      "matched": 0
-    },
-    {
-      "facilityId": "queensland-microtechnology-facility",
-      "seed": "https://anff-qld.org.au/access/inductions-and-training/",
-      "result": "robots unavailable or disallowed",
-      "inspected": 0,
-      "matched": 0
-    },
-    {
-      "facilityId": "school-of-physics-cleanrooms",
-      "seed": "https://www.cqc2t.org/university-of-melbourne/",
-      "result": "robots unavailable or disallowed",
-      "inspected": 0,
-      "matched": 0
-    },
-    {
-      "facilityId": "sqc-silicon-quantum-chip-manufacturing",
-      "seed": "https://sqc.com/news/silicon-quantum-computing-and-australian-defence-partner-up-to-deliver-quantum-enhanced-machine-learning",
-      "result": "matched proposal",
-      "inspected": 3,
-      "matched": 2
-    }
-  ],
+  "discoveryAttempts": [],
   "feedChecks": [],
   "feedHistory": {
     "https://anff.org.au/news-events/": "2026-12-19T14:58:09+00:00",
     "https://anff.org.au/news-category/announcements/": "2026-12-19T14:58:09+00:00",
     "https://arena.gov.au/news/": "2026-12-19T14:58:09+00:00"
   },
-  "requests": [
-    {
-      "url": "https://dtb.solutions/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://statements.qld.gov.au/robots.txt",
-      "result": "HTTP 404",
-      "http": 404
-    },
-    {
-      "url": "https://statements.qld.gov.au/statements/101515",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://statements.qld.gov.au/sitemap.xml",
-      "result": "HTTP 404",
-      "http": 404
-    },
-    {
-      "url": "https://amio.net.au/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://people.csiro.au/robots.txt",
-      "result": "HTTP 302",
-      "http": 302
-    },
-    {
-      "url": "https://anff-qld.org.au/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://cope.centre.uq.edu.au/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://cope.centre.uq.edu.au/sitemap.xml",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://cope.centre.uq.edu.au/lab-facilities/cope-and-anff-q-analytical-facilities",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://nanomelbourne.com/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://nanomelbourne.com/sitemap_index.xml",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://nanomelbourne.com/page-sitemap.xml",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://nanomelbourne.com/services/lithography/",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://neo-bionica.com/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://neo-bionica.com/about-us",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://neo-bionica.com/sitemap.xml",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://adelaide.edu.au/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://adelaide.edu.au/research/optofab-adelaide/",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://adelaide.edu.au/sitemap.xml",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://adelaide.edu.au/research/optofab-adelaide/about-optofab-adelaide/",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://adelaide.edu.au/research/optofab-adelaide/contact-us/",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://adelaide.edu.au/research/optofab-adelaide/our-capabilities/",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://quantumbrilliance.com/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://quantumbrilliance.com/sitemap_index.xml",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://quantumbrilliance.com/page-sitemap.xml",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://quantumbrilliance.com/quantum-computing/",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://quantumbrilliance.com/quantum-sensing/",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://www.cqc2t.org/robots.txt",
-      "result": "ok",
-      "http": 202
-    },
-    {
-      "url": "https://sqc.com/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://sqc.com/news/silicon-quantum-computing-and-australian-defence-partner-up-to-deliver-quantum-enhanced-machine-learning",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://sqc.com/sitemap.xml",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://sqc.com/news/harnessing-the-power-of-spin-orbit-coupling-in-silicon-scaling-up-quantum-computation",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://sqc.com/news/silicon-quantum-computing-announces-simon-segars-former-arm-ceo-as-its-new-chair-and-welcomes-fiona-pak-poy-as-a-new-director",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://sqc.com/news/silicon-quantum-computing-announces-the-worlds-first-integrated-circuit-manufactured-at-the-atomic-scale",
-      "result": "ok",
-      "http": 200
-    }
-  ],
+  "requests": [],
   "discoveryHolds": {},
   "heldHosts": {
     "advanced.onlinelibrary.wiley.com": "HTTP 403",
@@ -2242,22 +1936,22 @@
     "pubmed.ncbi.nlm.nih.gov": "access check",
     "research-repository.uwa.edu.au": "HTTP 403",
     "research.csiro.au": "HTTP 403",
-    "researchers.mq.edu.au": "HTTP 403",
     "researchportalplus.anu.edu.au": "HTTP 403",
     "sasic.sa.gov.au": "HTTP 403",
     "science.qld.gov.au": "HTTP 403",
     "www.chiefscientist.nsw.gov.au": "HTTP 403",
     "www.csiro.au": "HTTP 403",
     "www.deakin.edu.au": "HTTP 403",
-    "www.innovationaus.com": "HTTP 403",
     "www.jcu.edu.au": "HTTP 403",
     "www.latrobe.edu.au": "HTTP 403",
-    "www.manmonthly.com.au": "HTTP 403",
     "www.modularphotonics.com": "HTTP 403",
     "www.monash.edu": "HTTP 403",
     "www.mq.edu.au": "HTTP 403",
     "www.qut.edu.au": "HTTP 403",
     "www.statedevelopment.qld.gov.au": "HTTP 403",
-    "www.utas.edu.au": "HTTP 403"
+    "www.utas.edu.au": "HTTP 403",
+    "researchers.mq.edu.au": "HTTP 403",
+    "www.innovationaus.com": "HTTP 403",
+    "www.manmonthly.com.au": "HTTP 403"
   }
 }

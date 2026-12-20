@@ -1,5 +1,6 @@
 import {$,show} from './ui.js'
 export const facilities=[]
+export let censusInfo=null
 export const loc={"Perth":"WA","Adelaide":"SA","Toowoomba":"QLD","Brisbane":"QLD","Townsville":"QLD","Darwin":"NT","Sydney":"NSW","Newcastle":"NSW","Wollongong":"NSW","Wagga Wagga":"NSW","Canberra":"ACT","Melbourne":"VIC","Geelong":"VIC","Hobart":"TAS"}
 export const hubKeys=d=>(d.hubs||[]).map(h=>h.node+' / '+h.host)
 export const isProject=d=>d.stage!=='Existing'
@@ -13,8 +14,11 @@ async function loadJSON(file){
 }
 export async function loadRecords(onReady){
   const extras=Promise.all(['audit','marks','independent'].map(k=>loadJSON(k+'.json').catch(()=>null)))
-  const records=await loadJSON('facilities.json')
-  facilities.push(...records.map(d=>({...d,region:loc[d.city]})))
+  const [records,census]=await Promise.all([loadJSON('facilities.json'),loadJSON('census.json')])
+  censusInfo=census
+  const decisions=new Map(census.records.map(r=>[r.facilityId,r]))
+  if(decisions.size!==records.length||records.some(r=>!decisions.has(r.id)))throw Error('Census mismatch')
+  facilities.push(...records.map(d=>({...d,region:loc[d.city],census:decisions.get(d.id)})))
   onReady()
   const [report,icons,review]=await extras
   independent=review
@@ -243,7 +247,7 @@ function independentSummary(run){
 }
 function reportView(){
   const runs=audit.runs
-  const intro='<p><a href="maintenance/">V2.5.3: automated source maintenance →</a></p><p><a href="monitor/">Automated facility monitoring and review queue →</a></p><p><a href="sources/">V2.5.1: source-by-source review and repaired links →</a></p><p>Weekly checks compare official webpage text. Dated review notes and supporting documents are separate from the automatic totals. Indexed sources may reflect older versions. Changes in wording or equipment terms need human review. Access errors do not establish that a facility or instrument is unavailable.</p>'
+  const intro='<p><a href="discovery/">Fab discovery and review queue →</a></p><p><a href="maintenance/">Automated source maintenance →</a></p><p><a href="monitor/">Automated facility monitoring and review queue →</a></p><p><a href="sources/">V2.5.1: source-by-source review and repaired links →</a></p><p>Weekly checks compare official webpage text. Dated review notes and supporting documents are separate from the automatic totals. Indexed sources may reflect older versions. Changes in wording or equipment terms need human review. Access errors do not establish that a facility or instrument is unavailable.</p>'
   const panels=runs.map((run,i)=>{
     const entries=Object.entries(run.events)
     const supported=entries.filter(([url,state])=>['missing','unconfirmed'].includes(state)&&run.support?.[url]?.digest).length

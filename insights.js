@@ -15,10 +15,11 @@ function chart(title,values,filter){
 function stats(ds){
  if(!ds.length)return '<p>No matching records. Adjust the filters to see a breakdown.</p>'
  const existing=ds.filter(d=>!isProject(d)).length
- const counts=[[existing,'Existing'],[ds.length-existing,'Projects'],[ds.filter(d=>places[d.id]?.kind==='site').length,'Site-level pins'],[ds.filter(d=>d.specs?.length).length,'With cited specs']]
+ const groups=ds.filter(d=>d.census?.countsTowardDocumentedFab).length
+ const counts=[[groups,'Fab groups'],[existing-groups,'Other records'],[ds.length-existing,'Projects'],[ds.length,'Records']]
  return '<div class="totals">'+counts.map(([n,t])=>'<div><b>'+n+'</b>'+t+'</div>').join('')+'</div>'+
   '<p><a href="census/">Australian fab census and counting method →</a> · <a href="sources/">Source verification →</a></p>'+
-  '<p class="hint">Select a row to filter the explorer. Totals count directory records. Shared sites, tools and overlapping access routes may appear more than once.</p>'+
+  '<p class="hint">Select a row to filter the explorer. Fab totals count representative records only. Shared sites are not counted twice.</p>'+
   '<div class="charts">'+chart('City or region',ds.map(d=>d.city),'city')+
   '<div>'+chart('Project stage',ds.map(d=>d.stage),'stage')+chart('External access',ds.flatMap(d=>d.accessModes),'access')+'</div></div>'
 }
@@ -27,7 +28,7 @@ function downloads(ds){
  return '<p>Download your current selection in list order or choose the full directory below. CSV uses UTF-8. JSON retains nested evidence and source URLs.</p>'+
   [['facilities',ds.length,'Facility records'],['equipment',tools.length,'Equipment & specifications']].map(([key,n,label])=>
   '<div class="row downloadRow"><b>'+label+' · '+n+'</b>'+['csv','json'].map(format=>'<button class="outline" data-export="'+key+'" data-format="'+format+'" '+(n?'':'disabled')+'>'+format.toUpperCase()+' ↓</button>').join('')+'</div>').join('')+
-  '<h3>Complete datasets</h3><div class="actions">'+['facilities.csv','facilities.json','equipment.csv','equipment.json','history.json'].map(file=>'<a download href="'+file+'">'+file+' ↓</a>').join('')+'</div>'+
+  '<h3>Complete datasets</h3><div class="actions">'+['fab-groups.csv','fab-groups.json','census.csv','census.json','discovery.csv','discovery.json','facilities.csv','facilities.json','equipment.csv','equipment.json','history.json'].map(file=>'<a download href="'+file+'">'+file+' ↓</a>').join('')+'</div>'+
   '<p class="hint">Equipment rows describe inventory entries and source-linked specifications. They are not counts of unique instruments. Empty fields indicate missing evidence. Coordinates derived from OpenStreetMap contributors (ODbL), Mapcarta and cited plans. Respect the original sources and attribution requirements.</p>'
 }
 async function revisions(ds){

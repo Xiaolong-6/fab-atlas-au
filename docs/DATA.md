@@ -1,3 +1,7 @@
+# Active Fab-first data model (V2.6)
+
+The physical counting unit is [census/registry.json](../census/registry.json), not a directory record. Use [group schema and review workflow](../census/README.md) and [discovery schema](../discovery/README.md). Historical V2.5/V2.5.1 tables below are archival descriptions. The public group-level exports are `fab-groups.csv/json`; the decision-level exports are `census.csv/json`.
+
 # Data dictionary and methodology
 
 [Explorer](https://xiaolong-6.github.io/fab-atlas-au/) · [User guide](https://xiaolong-6.github.io/fab-atlas-au/guide/) · [Maintenance](MAINTENANCE.md)

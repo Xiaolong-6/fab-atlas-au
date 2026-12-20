@@ -46,8 +46,9 @@ def verify(data,facilities):
     assert monitor['summary']['recordsWithReadablePrimary']==sum(r['primaryRead']>0 for r in monitor['facilities'])
     assert monitor['summary']['recordsWithNoReadablePrimaryAndMatchedAlternative']==sum(r['primaryRead']==0 and r['alternativeMatches']>0 for r in monitor['facilities'])
     from collections import Counter
-    census=json.loads(Path('research/v2.5/census-review.json').read_text())
-    counted={r['facilityId'] for r in census if r['countsTowardDocumentedFab']}
+    from census import validate,counted_ids
+    validate(facilities)
+    counted=counted_ids()
     assert monitor['summary']['documentedFabGroups']==len(counted)
     assert monitor['summary']['fabGroupCoverage']==dict(Counter(r['status'] for r in monitor['facilities'] if r['facilityId'] in counted))
     assert monitor['summary']['recentCoverage']==dict(Counter(r['recentStatus'] for r in monitor['facilities']))

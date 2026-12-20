@@ -165,3 +165,9 @@ Use stable `brand` keys, matching `brands.json`. When adding a record for an exi
 ## V2.5.3 auto-maintenance
 
 See [bot policy and commands](../maintenance/README.md). The weekly production job writes a verified maintenance ledger alongside audit.json and deploys a dashboard; the isolated Issue job follows successful deployment. Review candidate links and exact evidence scope before editing source rules or the census.
+
+
+## V2.6 Fab-first release gate
+
+Validate the active registry (`python3 -B -m census`), discovery state (`python3 -B -m discovery.verify`), monitoring and maintenance ledgers, all unit and browser tests. The candidate branch `v2.6-fab-first` runs the responsive explorer matrix; a commit with `[discovery]` additionally runs a live non-publishing discovery scan. Its artifact is a separate dated snapshot. Production weekly/manual runs perform known-site checks, maintenance and discovery, verify all ledgers, test the site, then publish. Source and candidate counts are independent. Do not edit the pre-V2.6 research archive to add live facilities. The single bot issue includes the discovery queue.
+

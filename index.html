@@ -5,7 +5,7 @@
 <header><nav><svg width="37" height="38" viewBox="0 0 40 40"><path fill="#123d50" d="M1 27L20 17 39 27 20 38Z"/><path fill="#008779" stroke="white" stroke-width="2" d="M0 20L20 9 40 20 20 31Z"/><path fill="#24b8a4" stroke="white" stroke-width="2" d="M0 12L20 1 40 12 20 23Z"/></svg><strong>Fab Atlas</strong><span>Australia</span><button class="push link" id=hubs>ANFF hubs</button><button class=link id=updates disabled>Source updates</button><button class="link" id="dataCenter">Data &amp; stats</button><button id=compare></button></nav></header>
 
 <main>
-<div class="intro row"><div><h1>Australian Semiconductor Cleanrooms &amp; Micro/Nanofabrication Facilities</h1><div class="scopeRow"><p id="scope">Explore facilities, specialist services and projects across Australia.</p><a id="guideLink" href="guide/">User guide</a></div></div>
+<div class="intro row"><div><h1>Australian Semiconductor Cleanrooms &amp; Micro/Nanofabrication Facilities</h1><div class="scopeRow"><p id="scope">Documented Fab groups, other records and projects across Australia.</p><a href="census/">Fab census</a> · <a href="discovery/">Discovery</a> · <a id="guideLink" href="guide/">User guide</a></div></div>
 <button id="share" class="outline"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>Copy link</button></div>
 <div class="toolbar">
 <div class=search><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#647987" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id=query type=search placeholder="Search facilities, processes or equipment…" aria-label="Search facilities"></div>
@@ -30,7 +30,7 @@
 <p class="hint" id="stageNote"></p></details>
 </div></div>
 <div id="directory">
-<div id="stages" aria-label="Facility stage"><button data-stage="">All</button><button data-stage="Existing">Existing</button><button data-stage="Projects">Projects</button></div>
+<div id="stages" aria-label="Directory scope"><button data-stage="Fabs" aria-pressed="true">Fabs</button><button data-stage="Other">Other</button><button data-stage="Projects">Projects</button><button data-stage="All">All</button></div>
 <select id=phase aria-label="Project stage"></select>
 <div class="row bar"><h2 id=count aria-live=polite></h2><select aria-label="Sort facilities" id=sort><option value="">Best match</option><option value="name">Name A–Z</option><option value="city">City A–Z</option></select></div>
 <div id=cards></div></div>
@@ -52,5 +52,5 @@
 <dialog id="drawerModal"><div id="drawerContent"></div><button id="done">Show results</button></dialog>
 <dialog id="modal"></dialog>
 <div id="tray" hidden><div id="picks"></div><button id="clearPicks">Clear</button><button id="openCompare"></button></div>
-<noscript>JavaScript is required for interactive filtering. <a href="facilities.json">Open the complete facility data</a></noscript>
+<noscript>Showing one representative per documented Fab group. JavaScript enables all directory views. <a href="facilities.json">Open the complete facility data</a></noscript>
 <script src="assets/leaflet/leaflet.js"></script><script type="module" src="app.js"></script></body></html>

@@ -6,8 +6,14 @@ import {places} from './locations.js'
 import {buildIndex} from './search.js'
 import {buildMonitor} from './monitoring/page.mjs'
 import {buildMaintenance} from './maintenance/page.mjs'
+import {census} from './census/build.mjs'
+import {buildDiscovery} from './discovery/page.mjs'
 const base='https://xiaolong-6.github.io/fab-atlas-au/'
 const records=JSON.parse(readFileSync('facilities.json'))
+const censusData=census(records)
+const censusRows=censusData.records,censusSummary=censusData.summary
+const censusById=new Map(censusRows.map(r=>[r.facilityId,r]))
+const recordById=new Map(records.map(r=>[r.id,r]))
 const rawAudit=JSON.parse(readFileSync('audit.json'))
 const monitorByFacility=new Map((rawAudit.monitor?.facilities||[]).map(r=>[r.facilityId,r]))
 const html=readFileSync('index.html','utf8')
@@ -47,7 +53,7 @@ const tags=items=>'<div class="tags">'+items.map(t=>'<span>'+esc(t)+'</span>').j
 const {options,indexed}=buildIndex(records)
 for(const {d,keys} of indexed){
   const p=places[d.id],addr=d.address
-  const monitor=monitorByFacility.get(d.id)
+  const monitor=monitorByFacility.get(d.id),decision=censusById.get(d.id)
   const monitoring=monitor?'Latest check: '+esc(rawAudit.monitor.at)+'<br><strong>'+esc({facility:'Facility-specific evidence',project:'Project-specific evidence',documentary:'Documentary only',unverified:'Unverified this run'}[monitor.status])+'</strong><br>'+link('../../monitor/#'+d.id,'View source evidence and check status →'):link('../../monitor/','Automated monitoring →')
   const address=addr?.address?esc(addr.address)+'<br><small>'+esc(addr.level)+'</small>'+link(addr.url,'Address source ↗')+(addr.support?link(addr.support,'Context ↗'):''):'Site address unconfirmed'
   const pin=p?'<small>'+esc(p.level)+'</small>'+link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.query||p.coords.join(',')),'Google Maps ↗')+link(p.source,'Pin source ↗'):''
@@ -57,7 +63,7 @@ for(const {d,keys} of indexed){
     <div class="actions">${link('../../cities/'+slug(d.city)+'/',d.city)}<span class="pill">${esc(d.stage)}</span><small>${esc(d.type)}</small></div>
     <h1>${esc(d.name)}</h1><p>${esc(d.host)} · ${esc(d.category)}</p>
     <div class="actions">${link('../../?facility='+d.id,'Open in explorer')}${link('../../?selected='+d.id,'Add to a new comparison')}${link(correction(d),'Report error ↗')}</div>
-    <div class="facts">${block('Overview',esc(d.overview||d.highlight))}${block('Location',address+pin)}
+    <div class="facts">${block('Census classification',esc(decision.classification)+'<p>'+esc(decision.rationale)+'</p>'+(decision.countGroup?link('../../fabs/'+decision.countGroup+'/', 'Physical Fab group →'):''))}${block('Overview',esc(d.overview||d.highlight))}${block('Location',address+pin)}
     ${d.planned?block('Planned scope',tags(d.planned))+block('Milestones',d.milestones.map(esc).join('<br>')):block('Fabrication',fab)+['Optical characterisation','Electrical characterisation','Other equipment'].map((t,i)=>{const a=[d.optical,d.electrical,d.equipment][i];return block(t,a.length?tags(a):'')}).join('')}
     ${block('External access',tags(d.accessModes)+'<p>'+esc(d.access||'Unknown')+'</p>')}
     ${block('Technical specifications',specHTML(d,esc))}${block('Automated source monitoring',monitoring)}${block('Official sources','<small>Record reviewed '+esc(d.reviewed)+'</small>'+d.sources.map((u,i)=>link(u,(i+1)+' · '+new URL(u).hostname+' ↗')).join(''))}</div>
@@ -92,36 +98,33 @@ page('equipment/','Equipment and specifications','Browse equipment records and l
 const repairRoot='research/v2.5.1/'
 const sourceReview=JSON.parse(readFileSync(repairRoot+'source-review.json'))
 const repairSummary=JSON.parse(readFileSync(repairRoot+'summary.json'))
-const migrations=JSON.parse(readFileSync(repairRoot+'source-migrations.json'))
-const overlay=JSON.parse(readFileSync(repairRoot+'census-overlay.json'))
-const censusRows=JSON.parse(readFileSync('research/v2.5/census-review.json')).map(r=>{
-  const patch=overlay[r.facilityId]||{}
-  return {...r,rationale:patch.rationale||r.rationale,
-    evidenceUrls:[...new Set([...r.evidenceUrls.flatMap(u=>migrations[u]||[u]),...(patch.addEvidence||[])])]}
+const countedGroups=censusData.groups
+const groupRows=countedGroups.map(g=>{
+ const r=recordById.get(g.representativeId),m=monitorByFacility.get(r.id)
+ return {...g,name:r.name,city:r.city,host:r.host,monitorStatus:m?.status||'unverified',monitorAt:rawAudit.monitor?.at}
 })
-const censusSummary=JSON.parse(readFileSync('research/v2.5/summary.json'))
-const censusGroups=new Map()
-for(const r of censusRows){
-  const k=r.classification
-  if(!censusGroups.has(k))censusGroups.set(k,[])
-  censusGroups.get(k).push(r)
-}
-const countedGroups=censusRows.filter(r=>r.countsTowardDocumentedFab)
-if(countedGroups.length!==censusSummary.documentedFabGroups||censusRows.length!==records.length)throw Error('Census summary out of sync')
-write('census.json',JSON.stringify({version:'2.5.1',summary:censusSummary,sourceReview:repairSummary,records:censusRows},null,2))
+write('census.json',JSON.stringify(censusData,null,2))
 write('census.csv',csv(censusRows.map(r=>({...r,evidenceUrls:r.evidenceUrls.join(' | ')}))))
-page('census/','Australian fab census','Documentary census of Australian fabrication facility groups, including the counting method, evidence and unresolved identities.',
-  '<h1>Australian fab census</h1><p class="hint">V2.5.1 · 19 December 2026 · Preliminary documentary review. Counts represent documented facility groups. The census is incomplete and is not a count of physical cleanrooms or all Australian fabs.</p>'+
-  '<div class="totals"><div><b>'+censusSummary.documentedFabGroups+'</b>Documented fab groups</div><div><b>'+censusSummary.classes['Semiconductor/general fab']+'</b>Semiconductor / general</div><div><b>'+censusSummary.classes['Specialised device fab']+'</b>Specialised device</div><div><b>'+censusSummary.classes.Project+'</b>Projects</div></div>'+
-  '<p>Shared or potentially overlapping records count once pending room or equipment evidence. Process services, packaging, testing, materials and unresolved records are listed separately. One facility group may contain multiple cleanrooms.</p>'+
-  '<div class="actions">'+link('../census.csv','Census CSV ↓')+link('../census.json','Census JSON ↓')+link('../monitor/','Automated monitoring →')+link('../sources/','Source repair review →')+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/research/v2.5','Review and method ↗')+'</div>'+
-  '<h2>Documented groups by operator type</h2><div class="tags">'+Object.entries(censusSummary.byOperatorType).map(([type,n])=>'<span>'+esc(type)+' · '+n+'</span>').join('')+'</div>'+
-  '<h2>Documented groups by city</h2><div class="tags">'+Object.entries(censusSummary.byCity).map(([city,n])=>'<span>'+esc(city)+' · '+n+'</span>').join('')+'</div>'+
-  [...censusGroups].sort(([a],[b])=>a.localeCompare(b)).map(([label,rows])=>'<details class="box directoryItem" '+(rows[0].countsTowardDocumentedFab?'open':'')+'><summary><b>'+esc(label)+'</b> · '+rows.length+'</summary>'+rows.map(r=>'<div class="directoryItem"><a href="../facilities/'+esc(r.facilityId)+'/">'+esc(r.name)+'</a><small>'+esc(r.city)+'</small><p>'+esc(r.rationale)+'</p><div class="actions">'+(r.countGroup&&r.countGroup!==r.facilityId?link('../facilities/'+r.countGroup+'/','Related facility group'):'')+r.evidenceUrls.map((u,i)=>link(u,'Source '+(i+1)+' ↗')).join('')+'</div></div>').join('')+'</details>').join('')
-)
+write('fab-groups.json',JSON.stringify({version:censusData.version,reviewedAt:censusData.reviewedAt,groups:groupRows},null,2))
+write('fab-groups.csv',csv(groupRows.map(g=>({...g,memberIds:g.memberIds.join(' | ')}))))
+for(const g of groupRows){
+ const members=g.memberIds.map(id=>recordById.get(id))
+ page('fabs/'+g.id+'/',g.name+' · Fab group','Documented physical fabrication group: '+g.name,
+ '<h1>'+esc(g.name)+'</h1><p>'+esc(g.city)+' · '+esc(g.classification)+'</p><p class="hint">Group '+esc(g.id)+' · One provisional physical fabrication group, not a confirmed count of cleanrooms or operating status.</p>'+
+ '<div class="actions">'+link('../../census/','Fab census')+link('../../monitor/#'+g.representativeId,'Latest evidence: '+g.monitorStatus)+'</div><h2>Member records</h2>'+list(members,'../../')+
+ '<h2>Counting evidence</h2>'+g.memberIds.map(id=>{const r=censusById.get(id);return block(r.name,esc(r.rationale)+'<div class="actions">'+r.evidenceUrls.map((u,i)=>link(u,'Source '+(i+1)+' ↗')).join('')+'</div>')}).join(''))
+}
+page('census/','Australian fab census','Documentary census of Australian fabrication groups and separately classified directory records.',
+ '<h1>Australian fab census</h1><p class="hint">V2.6.0 · Classification reviewed '+esc(censusData.reviewedAt)+' · Preliminary, not a count of all operating fabs or individual cleanrooms.</p>'+
+ '<div class="totals"><div><b>'+censusSummary.documentedFabGroups+'</b>Fab groups</div><div><b>'+censusSummary.classes['Semiconductor/general fab']+'</b>Semiconductor / general</div><div><b>'+censusSummary.classes['Specialised device fab']+'</b>Specialised</div><div><b>'+censusSummary.projectRecords+'</b>Projects</div></div>'+
+ '<p>'+censusSummary.otherRecords+' other records (including shared facilities) are excluded from the Fab count. Each provisional physical group has a stable ID and one representative.</p>'+
+ '<div class="actions">'+link('../fab-groups.csv','Fab groups CSV ↓')+link('../fab-groups.json','Fab groups JSON ↓')+link('../census.csv','All decisions CSV ↓')+link('../census.json','Census JSON ↓')+link('../monitor/','Monitoring →')+link('../discovery/','Discovery →')+'</div>'+
+ '<h2>Physical Fab groups</h2>'+groupRows.map(g=>'<div class="box directoryItem"><a href="../fabs/'+esc(g.id)+'/">'+esc(g.name)+'</a><small>'+esc(g.city)+' · '+esc(g.classification)+' · '+g.memberIds.length+' record(s)</small></div>').join('')+
+ '<h2>Other records and projects</h2>'+Object.entries(censusSummary.classes).filter(([c])=>!['Semiconductor/general fab','Specialised device fab'].includes(c)).map(([c,n])=>'<details class="box directoryItem"><summary>'+esc(c)+' · '+n+'</summary>'+censusRows.filter(r=>r.classification===c).map(r=>'<div class="directoryItem">'+link('../facilities/'+r.facilityId+'/',r.name)+'<p>'+esc(r.rationale)+'</p>'+(r.countGroup?link('../fabs/'+r.countGroup+'/','Related physical group'):'')+'</div>').join('')+'</details>').join(''))
 const latestAudit=rawAudit.runs[0]
 buildMonitor({monitor:rawAudit.monitor,write,page,esc,link,csv})
 buildMaintenance({state:existsSync('maintenance/state.json')?JSON.parse(readFileSync('maintenance/state.json')):null,write,page,esc,link,csv})
+buildDiscovery({state:JSON.parse(readFileSync('discovery/state.json')),registry:JSON.parse(readFileSync('discovery/registry.json')),write,page,esc,link,csv})
 const sourceById=new Map(records.map(d=>[d.id,d]))
 write('source-review.json',JSON.stringify({summary:repairSummary,records:sourceReview},null,2))
 write('source-review.csv',csv(sourceReview.map(r=>({...r,affectedFacilityIds:r.affectedFacilityIds.join(' | '),relatedFacilityIds:(r.relatedFacilityIds||[]).join(' | '),alternatives:r.alternatives.map(a=>a.url+' ['+a.mode+'] '+a.scope).join(' | '),activeReplacementUrls:r.activeReplacementUrls.join(' | ')}))))
@@ -144,11 +147,11 @@ write('LICENSE.txt',readFileSync('LICENSE','utf8'))
 write('THIRD_PARTY_NOTICES.txt',readFileSync('THIRD_PARTY_NOTICES.md','utf8'))
 const title='Australian Semiconductor Cleanrooms & Micro/Nanofabrication Facilities'
 const description='Explore Australian fabrication, optical and electrical characterisation, external access and planned projects.'
-write('index.html',html.replace('<body>',meta('',title,description)+'<body>').replace('<div id=cards></div>','<div id=cards>'+list(records,'')+'</div>').replace('<noscript>','<noscript><style>.toolbar,#stages,#filterSlot,#mapPanel,.bar,#share,nav button{display:none!important}#workspace{display:block}</style>'))
+write('index.html',html.replace('<body>',meta('',title,description)+'<body>').replace('<div id=cards></div>','<div id=cards>'+list(groupRows.map(g=>recordById.get(g.representativeId)),'')+'</div>').replace('<noscript>','<noscript><style>.toolbar,#stages,#filterSlot,#mapPanel,.bar,#share,nav button{display:none!important}#workspace{display:block}</style>'))
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'</urlset>')
 write('robots.txt','User-agent: ClaudeBot\nUser-agent: Claude-Web\nUser-agent: Claude-User\nUser-agent: Claude-SearchBot\nUser-agent: anthropic-ai\nDisallow: /fab-atlas-au/\n\nUser-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
 for(const d of records)if(!existsSync('public/facilities/'+d.id+'/index.html'))throw Error(d.id)
 console.log('Built',records.length,'profiles and',urls.length,'sitemap URLs')
 const mark=html.match(/<nav>(<svg.*?<\/svg>)/)[1]
 const map=html.match(/<svg id=overview[\s\S]*?<\/svg>/)[0]
-write('social.html',`<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#103846;color:white;display:flex;align-items:center;font:600 36px Arial;height:630px}div{padding-left:67px;width:580px}h1{font-size:57px;line-height:1.13;letter-spacing:-2px}small{color:#55dfc2}#overview{width:530px}svg{vertical-align:middle}</style><div>${mark} Fab Atlas <small>Australia</small><h1>Semiconductor cleanrooms &amp; micro/nanofabrication</h1><small>${records.length} facilities, services &amp; projects</small></div>${map}`)
+write('social.html',`<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#103846;color:white;display:flex;align-items:center;font:600 36px Arial;height:630px}div{padding-left:67px;width:580px}h1{font-size:57px;line-height:1.13;letter-spacing:-2px}small{color:#55dfc2}#overview{width:530px}svg{vertical-align:middle}</style><div>${mark} Fab Atlas <small>Australia</small><h1>Semiconductor cleanrooms &amp; micro/nanofabrication</h1><small>${censusSummary.documentedFabGroups} documented Fab groups</small></div>${map}`)

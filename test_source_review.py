@@ -29,11 +29,8 @@ class SourceRepairTest(unittest.TestCase):
         migrations=read(R/'source-migrations.json')
         self.assertEqual(migrations,{r['originalUrl']:r['activeReplacementUrls'] for r in reviews if r['activeReplacementUrls']})
         self.assertEqual(len(migrations),9)
-        d=read('facilities.json')
-        for x in d:
-            for old in migrations:
-                self.assertNotIn(old,json.dumps(x),x['id'])
-        active={u for x in d for u in x['sources']}
+        active=set(read('research/v2.6.0/baseline.json')['primarySourceUrls'])
+        self.assertFalse(set(migrations)&active)
         for old,new in migrations.items():
             self.assertTrue(set(new)<=active,(old,new))
     def test_count_and_group_invariance(self):
@@ -59,7 +56,7 @@ class SourceRepairTest(unittest.TestCase):
         self.assertEqual(s['decisions'],dict(Counter(x['decision'] for x in r)))
         self.assertEqual(s['replacementOriginalUrls'],sum(bool(x['activeReplacementUrls']) for x in r))
         self.assertEqual(s['baselineAffectedFacilityRecords'],len({i for x in r for i in x['affectedFacilityIds']}))
-        active={u for d in read('facilities.json') for u in d['sources']}
+        active=set(read('research/v2.6.0/baseline.json')['primarySourceUrls'])
         base=set(read(R/'baseline.json')['results'])
         self.assertEqual(s['activeSourceUrls'],len(active))
         self.assertEqual(s['newSourceUrls'],len(active-base))

@@ -101,3 +101,20 @@ test('all specification IDs are unique and additional citations are tracked',()=
  assert(!ids.get('anff-queensland-st-lucia').specs.some(t=>t.label.includes('EBPG')))
  assert.match(ids.get('focused-ion-beam-facility').specs[0].label,/LYRA3 GM/)
 })
+import {census} from './census/build.mjs'
+test('Fab-first scope and stable group exports',()=>{
+ const c=census(facilities)
+ const rows=new Map(c.records.map(r=>[r.facilityId,r]))
+ const fs=facilities.map(d=>({...d,census:rows.get(d.id)}))
+ const {indexed,options}=buildIndex(fs),ids=new Map(fs.map(d=>[d.id,d]))
+ const parse=q=>readURL(q,{city:['Brisbane']},ids,options)
+ const counts=stage=>results(indexed,{q:'',caps:[],stage}).length
+ assert.equal(counts('Fabs'),c.summary.documentedFabGroups)
+ assert.equal(counts('Other'),c.summary.otherRecords)
+ assert.equal(counts('Projects'),c.summary.projectRecords)
+ assert.equal(counts('All'),fs.length)
+ assert.equal(parse('').stage,'Fabs')
+ assert.equal(parse('?city=Brisbane').stage,'All')
+ const s=parse('?stage=Fabs&city=Brisbane')
+ assert.equal(parse(encode(s)).stage,'Fabs')
+})

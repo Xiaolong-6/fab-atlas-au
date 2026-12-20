@@ -47,6 +47,13 @@ export function buildIndex(records) {
   })
   return {options,indexed}
 }
+export function inScope(d,stage){
+  if(stage==='Fabs')return !!d.census?.countsTowardDocumentedFab
+  if(stage==='Other')return d.stage==='Existing'&&!d.census?.countsTowardDocumentedFab
+  if(stage==='Projects')return d.stage!=='Existing'
+  if(stage==='Existing')return d.stage==='Existing'
+  return true
+}
 export function results(index,s) {
   const words=tokens(s.q)
   const selected=[...s.caps]
@@ -55,7 +62,7 @@ export function results(index,s) {
     if(s.region && d.region!==s.region || s.city && d.city!==s.city ||
        s.type && !d.type.split(' · ').includes(s.type) || s.category && d.category!==s.category ||
        s.node && !d.hubs?.some(h=>h.node===s.node) ||
-       s.stage && (s.stage==='Projects'?d.stage==='Existing':d.stage!==s.stage) ||
+       !inScope(d,s.stage) ||
        s.phase && d.stage!==s.phase || !words.every(w=>contains(text,w))) continue
     if(s.access&&!d.accessModes?.includes(s.access))continue
     const specs=matchingSpecs(d,s)

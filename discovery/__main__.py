@@ -1,0 +1,19 @@
+import argparse,json
+from pathlib import Path
+from collections import Counter
+from maintenance.discovery import Crawler,origin
+from maintenance.state import stamp,blocked_hosts
+from .engine import STATE,POLICY,build
+from .verify import verify
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--offline',action='store_true');args=p.parse_args()
+    audit=json.loads(Path('audit.json').read_text());facilities=json.loads(Path('facilities.json').read_text())
+    old=json.loads(STATE.read_text()) if STATE.exists() else {}
+    maint=json.loads(Path('maintenance/state.json').read_text());now=stamp()
+    hold=blocked_hosts(audit,now,maint)
+    hold.update(blocked_hosts(audit,now,{'discoveryHolds':old.get('holds',{})}))
+    crawler=None if args.offline else Crawler(POLICY,hold,prior_counts=Counter(origin(x['url']) for x in maint.get('requests',[])))
+    state=build(facilities,audit,old,now,crawler)
+    verify(state,audit,facilities);tmp=STATE.with_suffix('.tmp');tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n');tmp.replace(STATE)
+if __name__=='__main__':main()
