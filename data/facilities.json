@@ -2778,7 +2778,8 @@
     "accessModes": [
       "Staff service",
       "Research partnership"
-    ]
+    ],
+    "reviewNote": "V2.9.2 official BMTF research-site and equipment pages corroborate prototype/coating capability; local microdevice structure formation and independent site identity remain unresolved. Alternate sources are in the revalidation watch."
   },
   {
     "id": "monash-centre-for-electron-microscopy",
@@ -3128,7 +3129,7 @@
     "electrical": [],
     "equipment": [],
     "access": "Commercial supplier. External tool access unknown.",
-    "overview": "Related photonics manufacturing site for wavelength selective switches and wavelength management instruments. In-house semiconductor fabrication and cleanroom grade are unconfirmed.",
+    "overview": "Rosebery optical switch module integration, electronics/software and calibration. Optical subassemblies are scaled overseas according to the manufacturing interview; local LCoS chip fabrication remains unconfirmed.",
     "sources": [
       "https://buy.nsw.gov.au/supplier/profile/12462134",
       "https://modernslaveryregister.gov.au/statements/zVftZQ6d9qMhoKp/pdf/#page=3",
@@ -3146,7 +3147,7 @@
     "accessModes": [
       "Access unconfirmed"
     ],
-    "reviewNote": "The indexed NSW supplier profile and 2022 company filing identify WSS and wavelength management manufacture at Rosebery; no local front-end device processing or instrument list established."
+    "reviewNote": "V2.9.2 process-location review: retain as related packaging/assembly, not a counted Fab. See census evidence and revalidation watch for alternate sources."
   },
   {
     "id": "syenta-semiconductor-cleanroom",

@@ -18,7 +18,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 from census import counted_ids, registry
-from discovery import funding,events,free_models
+from discovery import funding,events,free_models,revalidation
 from discovery.engine import signals, duplicate_hints, clip, words
 from monitoring.engine import normalise,registry as contract_registry,matches
 
@@ -155,7 +155,15 @@ def plan(facilities,audit,old,now,limit=MAX_DAY,only_index=False):
     qs=[q for q in query_catalog(facilities) if due(q) and (only_index not in (True,'index') or q['kind']=='index fallback')]
     national=sorted((q for q in qs if q['facilityId'] is None),key=rank)[:min(6,max(1,n//3),n)]
     local=sorted((q for q in qs if q['facilityId'] is not None),key=rank)
-    chosen=(national+local)[:max(0,n)]
+    # Four rotating revalidation searches fit inside the same 36-request
+    # free budget. Preserve short/mixed smoke plans and avoid funding starvation.
+    review=[]
+    if not only_index and n>=12:
+        rq=[q for q in revalidation.index_queries(facilities) if revalidation.due(history.get(q['id'],{}).get('lastAttempt'),now,q['intervalDays'])]
+        high=sorted((q for q in rq if q['priority']==0),key=rank)[:2]
+        rest=sorted((q for q in rq if q not in high),key=rank)
+        review=(high+rest)[:4]
+    chosen=(national+review+local)[:max(0,n)]
     if only_index=='mixed':
         chosen=[]
         for kind in ('index fallback','funding','facility'):
@@ -311,7 +319,9 @@ def run(facilities,audit,old,now,key,router_key=None,limit=MAX_DAY,transport=pos
     b=budget(old,now);history=dict(old.get('queryHistory',{}));known=known_sources(audit,other_leads);closed=dispositions()
     candidates={x['id']:x for x in old.get('candidates',[]) if (x['kind']=='funding lead' or x['urlKey'] not in known) and not closed_candidate(x,closed)}
     # Bound query ID history to current catalog. Historical candidates remain reviewable.
-    allowed={q['id'] for q in query_catalog(facilities)}
+    watch_targets=revalidation.catalog(facilities)
+    watch=old.get('reviewWatch') or revalidation.empty()
+    allowed={q['id'] for q in query_catalog(facilities)+revalidation.index_queries(facilities)}
     history={k:v for k,v in history.items() if k in allowed}
     fallbacks={x['id']:x for x in old.get('indexedFallbacks',[])}
     attempts=[];batch={};halt=None
@@ -320,7 +330,7 @@ def run(facilities,audit,old,now,key,router_key=None,limit=MAX_DAY,transport=pos
     def snapshot():
         kept=sorted(candidates.values(),key=lambda x:(x['lastSeen'],x['id']),reverse=True)
         return dict(schemaVersion=1,queryHistory=history,candidates=kept,budget=b,mode='search index only',routerHealth=router_health,**({'routerProbe':old['routerProbe']} if 'routerProbe' in old else {}),
-                    indexedFallbacks=sorted(fallbacks.values(),key=lambda x:x['id']),omittedCandidates=max(0,len(candidates)-len(kept)),lastRun=dict(at=now,attempts=attempts,halt=halt,triageCalls=len(router.attempts) if router else 0))
+                    indexedFallbacks=sorted(fallbacks.values(),key=lambda x:x['id']),omittedCandidates=max(0,len(candidates)-len(kept)),reviewWatch=watch,lastRun=dict(at=now,attempts=attempts,halt=halt,triageCalls=len(router.attempts) if router else 0))
     for q in queries:
         b['monthAttempts']+=1;b['dayAttempts']+=1
         attempt=dict(queryId=q['id'],result='reserved before API request',results=0)
@@ -330,7 +340,12 @@ def run(facilities,audit,old,now,key,router_key=None,limit=MAX_DAY,transport=pos
         try:
             results=search(key,q,transport)
             attempt.update(result='ok',results=len(results))
+            if q['kind']=='revalidation':
+                attempt['reviewMatches']=sum(revalidation.index_observation(watch,watch_targets[q['watchId']],r,now) for r in results)
+                target=revalidation.observations(watch,q['watchId'])
+                target['lastConsidered']=now
             for result in results:
+                if q['kind']=='revalidation':continue
                 fallback=indexed_fallback(result,q,audit,now)
                 if fallback:fallbacks[fallback['id']]=fallback
                 if q['kind']=='index fallback':continue
@@ -357,6 +372,7 @@ def run(facilities,audit,old,now,key,router_key=None,limit=MAX_DAY,transport=pos
                 candidates[ident].update(aiTriage=label,aiModel=router.successful_models[ident],aiClassifiedAt=now_stamp())
             if checkpoint:checkpoint(snapshot())
             if router.stop or not router.remaining or router.clock()>=router.deadline:break
+    watch['lastRun']={'at':now,'attempts':[x for x in attempts if x['queryId'].startswith('review:')]} if any(x['queryId'].startswith('review:') for x in attempts) else watch.get('lastRun')
     state=migrate(snapshot(),audit,now)
     state['lastRun']['triageClassified']=len(new_labels)
     state['lastRun']['triageStatus']='not configured' if not router_key else 'no candidates' if not batch else 'classified' if len(new_labels)==len(batch) else 'partial classification' if new_labels else router.status
@@ -369,6 +385,7 @@ def run(facilities,audit,old,now,key,router_key=None,limit=MAX_DAY,transport=pos
 def verify(state,facilities):
     assert state['schemaVersion']==1
     if 'routerHealth' in state:free_models.verify_health(state['routerHealth'])
+    if 'reviewWatch' in state:revalidation.verify(state['reviewWatch'],revalidation.catalog(facilities),'index')
     b=state['budget'];assert 0<=b['dayAttempts']<=MAX_DAY and 0<=b['monthAttempts']<=MAX_MONTH
     ids={f['id'] for f in facilities};groups={g['id'] for g in registry()['groups']}
     candidates=state['candidates']

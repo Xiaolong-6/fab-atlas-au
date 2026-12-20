@@ -32,3 +32,5 @@ The stable data source is [facilities.json](../data/facilities.json). Project-wi
 - [V2.6.6 verified failover](v2.6.6/README.md): frozen review of all 49 HTTP 403 endpoints, eight Fab coverage gaps and fallback evidence.
 
 - [V2.8 core review and index fallback evidence](v2.8/README.md)
+
+- [V2.9.2 exclusion and uncertainty review](v2.9.2/README.md)

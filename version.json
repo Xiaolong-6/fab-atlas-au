@@ -1,7 +1,7 @@
 {
-  "version": "2.9.1",
+  "version": "2.9.2",
   "date": "2026-12-20",
-  "summary": "Strict zero-price OpenRouter discovery, health-ranked failover and live classification gate",
+  "summary": "Revalidation of excluded and unresolved facilities, source failover and scoped review",
   "schemas": {
     "census": 1,
     "discovery": 1,

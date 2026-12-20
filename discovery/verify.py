@@ -12,6 +12,9 @@ from census import registry as census_registry
 def verify(state,audit,facilities):
     reg={r['id']:r for r in load_registry()};s=state['summary']
     verify_schema(state, 'discovery')
+    if 'reviewWatch' in state:
+        from . import revalidation
+        revalidation.verify(state['reviewWatch'],revalidation.catalog(facilities),'direct')
     assert state['monitorAt']==audit['monitor']['at']
     assert s['registeredSources']==len(reg) and s['registeredBySector']==dict(Counter(r['sector'] for r in reg.values()))
     assert s['registeredByRegion']==dict(Counter(r['region'] for r in reg.values()))

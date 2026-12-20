@@ -3,6 +3,9 @@ from pathlib import Path
 from .state import STATE,POLICY,build,stamp,blocked_hosts
 from .discovery import Crawler
 from .verify import verify
+from collections import Counter
+from .discovery import origin
+from discovery.revalidation import inherited_holds,shared_reports
 
 def main():
     parser=argparse.ArgumentParser()
@@ -12,9 +15,10 @@ def main():
     old=json.loads(STATE.read_text()) if STATE.exists() else {}
     now=stamp()
     discovery=Path('discovery/state.json')
-    inherited=json.loads(discovery.read_text()).get('holds',{}) if discovery.exists() else {}
+    direct=json.loads(discovery.read_text()) if discovery.exists() else {}
+    inherited=inherited_holds(direct)
     hold=blocked_hosts(audit,now,old);hold.update(blocked_hosts(audit,now,{'discoveryHolds':inherited}))
-    crawler=None if args.offline else Crawler(POLICY,hold)
+    crawler=None if args.offline else Crawler(POLICY,hold,prior_counts=Counter(origin(x['url']) for s in shared_reports(direct) if s.get('at','')[:10]==now[:10] for x in s.get('requests',[])))
     report=build(audit,facilities,old,now,crawler)
     verify(report,audit,facilities)
     tmp=STATE.with_suffix('.tmp');tmp.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n');tmp.replace(STATE)

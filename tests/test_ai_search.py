@@ -21,17 +21,21 @@ class AiSearchTests(TestCase):
         self.assertEqual(len({q['id'] for q in queries}),len(queries))
         self.assertTrue({'capital','debt','procurement','grant-federal'}<={q['id'] for q in queries})
         self.assertEqual(len(a.plan(self.facilities,self.audit,a.empty(),NOW)),36)
-    def test_three_rotations_cover_catalog(self):
+    def test_four_rotations_cover_core_catalog_with_review_budget(self):
         state=a.empty()
-        seen=set()
-        for d in (0,2,4):
+        core={q['id'] for q in a.query_catalog(self.facilities)}
+        seen=set();review_seen=set()
+        for d in (0,2,4,6):
             stamp=(datetime.fromisoformat(NOW)+timedelta(days=d)).isoformat()
             chosen=a.plan(self.facilities,self.audit,state,stamp)
-            self.assertFalse(seen & {q['id'] for q in chosen})
+            self.assertLessEqual(len(chosen),36)
+            self.assertLessEqual(sum(q['kind']=='revalidation' for q in chosen),4)
             for q in chosen:
                 state['queryHistory'][q['id']]={'lastAttempt':stamp}
-                seen.add(q['id'])
-        self.assertEqual(len(seen),103)
+                if q['id'] in core:seen.add(q['id'])
+                else:review_seen.add(q['id'])
+        self.assertEqual(seen,core)
+        self.assertGreaterEqual(len(review_seen),12)
     def test_urls_tracking_dedup_and_reject_secret_unsafe(self):
         self.assertEqual(a.canonical('https://www.example.org/release/?utm_source=x&award=GA12345#p'),a.canonical('https://example.org/release?award=GA12345'))
         for url in ('http://example.org/x','https://user:pass@example.org/','https://10.0.0.1/x','https://abc.local/x','https://example.org/x?token=abc','https://example.org:8080/x','javascript:alert(1)'):
