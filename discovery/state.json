@@ -1,7 +1,7 @@
 {
   "version": "2.6.0",
-  "at": "2026-12-20T02:17:32+00:00",
-  "mode": "offline",
+  "at": "2026-12-20T02:20:44+00:00",
+  "mode": "live",
   "monitorAt": "2026-12-19T15:03:06+00:00",
   "summary": {
     "registeredSources": 45,
@@ -22,21 +22,404 @@
       "TAS": 1,
       "NT": 1
     },
-    "checked": 0,
-    "readable": 0,
-    "checkedBySector": {},
-    "sourcesEverChecked": 0,
-    "sourcesEverReadable": 0,
+    "checked": 18,
+    "readable": 9,
+    "checkedBySector": {
+      "government": 5,
+      "university": 5,
+      "commercial": 4,
+      "network": 4
+    },
+    "sourcesEverChecked": 18,
+    "sourcesEverReadable": 9,
     "pendingLeads": 0,
     "bodySupported": 0,
     "possibleDuplicates": 0,
-    "requests": 0,
+    "requests": 20,
     "newOrRefreshed": 0,
     "omittedLeadHistory": 0
   },
-  "checks": [],
-  "sourceHistory": {},
+  "checks": [
+    {
+      "sourceId": "arc",
+      "url": "https://www.arc.gov.au/news-and-publications",
+      "sector": "government",
+      "region": "National",
+      "result": "robots unavailable or disallowed",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "adelaide",
+      "url": "https://adelaide.edu.au/research/research-facilities/",
+      "sector": "university",
+      "region": "SA",
+      "result": "ok",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "bluglass",
+      "url": "https://bluglass.com/category/company-news/",
+      "sector": "commercial",
+      "region": "NSW",
+      "result": "robots unavailable or disallowed",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "anff-news",
+      "url": "https://anff.org.au/news-events/",
+      "sector": "network",
+      "region": "National",
+      "result": "robots unavailable or disallowed",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "csiro",
+      "url": "https://www.csiro.au/en/news/All",
+      "sector": "government",
+      "region": "National",
+      "result": "robots unavailable or disallowed",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "anu",
+      "url": "https://research.anu.edu.au/research-infrastructure",
+      "sector": "university",
+      "region": "ACT",
+      "result": "ok",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "halocell",
+      "url": "https://www.halocell.energy/news",
+      "sector": "commercial",
+      "region": "NSW",
+      "result": "ok",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "anff-nodes",
+      "url": "https://anff.org.au/location/",
+      "sector": "network",
+      "region": "National",
+      "result": "robots unavailable or disallowed",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "igp",
+      "url": "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
+      "sector": "government",
+      "region": "National",
+      "result": "ok",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "cdu",
+      "url": "https://www.cdu.edu.au/science-technology/engineering",
+      "sector": "university",
+      "region": "NT",
+      "result": "ok",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "sundrive",
+      "url": "https://www.sundrivesolar.com/news",
+      "sector": "commercial",
+      "region": "NSW",
+      "result": "ok",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "arena",
+      "url": "https://arena.gov.au/news/",
+      "sector": "network",
+      "region": "National",
+      "result": "ok",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "nsw-infra",
+      "url": "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients",
+      "sector": "government",
+      "region": "NSW",
+      "result": "robots unavailable or disallowed",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "monash",
+      "url": "https://research.monash.edu/en/equipments/index/",
+      "sector": "university",
+      "region": "VIC",
+      "result": "robots unavailable or disallowed",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "syenta",
+      "url": "https://www.syenta.com/news",
+      "sector": "commercial",
+      "region": "NSW",
+      "result": "ok",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "anff-announcements",
+      "url": "https://anff.org.au/news-category/announcements/",
+      "sector": "network",
+      "region": "National",
+      "result": "robots unavailable or disallowed",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "qld-capability",
+      "url": "https://science.qld.gov.au/research/capability-directory",
+      "sector": "government",
+      "region": "QLD",
+      "result": "robots unavailable or disallowed",
+      "leads": 0,
+      "detailAttempts": 0
+    },
+    {
+      "sourceId": "rmit",
+      "url": "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities",
+      "sector": "university",
+      "region": "VIC",
+      "result": "ok",
+      "leads": 0,
+      "detailAttempts": 0
+    }
+  ],
+  "sourceHistory": {
+    "arc": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "robots unavailable or disallowed",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "adelaide": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:20:44+00:00"
+    },
+    "bluglass": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "robots unavailable or disallowed",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "anff-news": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "robots unavailable or disallowed",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "csiro": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "robots unavailable or disallowed",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "anu": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:20:44+00:00"
+    },
+    "halocell": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:20:44+00:00"
+    },
+    "anff-nodes": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "robots unavailable or disallowed",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "igp": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:20:44+00:00"
+    },
+    "cdu": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:20:44+00:00"
+    },
+    "sundrive": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:20:44+00:00"
+    },
+    "arena": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:20:44+00:00"
+    },
+    "nsw-infra": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "robots unavailable or disallowed",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "monash": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "robots unavailable or disallowed",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "syenta": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:20:44+00:00"
+    },
+    "anff-announcements": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "robots unavailable or disallowed",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "qld-capability": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "robots unavailable or disallowed",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "rmit": {
+      "lastAttempt": "2026-12-20T02:20:44+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:20:44+00:00"
+    }
+  },
   "leads": [],
-  "holds": {},
-  "requests": []
+  "holds": {
+    "research.monash.edu": {
+      "reason": "HTTP 403",
+      "until": "2027-01-03T02:21:20+00:00"
+    }
+  },
+  "requests": [
+    {
+      "url": "https://www.arc.gov.au/robots.txt",
+      "result": "TimeoutError",
+      "http": 0
+    },
+    {
+      "url": "https://adelaide.edu.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://adelaide.edu.au/research/research-facilities/",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://research.anu.edu.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://research.anu.edu.au/research-infrastructure",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.halocell.energy/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.halocell.energy/news",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://business.gov.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.cdu.edu.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.cdu.edu.au/science-technology/engineering",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.sundrivesolar.com/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.sundrivesolar.com/news",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://arena.gov.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://arena.gov.au/news/",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://research.monash.edu/robots.txt",
+      "result": "HTTP 403",
+      "http": 403
+    },
+    {
+      "url": "https://www.syenta.com/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.syenta.com/news",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.rmit.edu.au/robots.txt",
+      "result": "ok",
+      "http": 200
+    },
+    {
+      "url": "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities",
+      "result": "ok",
+      "http": 200
+    }
+  ]
 }

@@ -5,7 +5,7 @@ Separate from monitoring known facilities. The versioned source registry covers 
 Each weekly run rotates oldest eligible sources by sector, checking at most 18 seeds, two detail links per seed, two grant text fragments per listing, 72 requests, six per origin (including maintenance's actual requests), and 160 seconds. News is normally eligible after seven days; other sources after 21 days. Robots restrictions, timeouts, origin boundaries and shared access holds are respected. It does not crawl the general web, bypass access restrictions, run paid search APIs, or automatically add records. See `policy.json` for operative parameters.
 
 - `registry.json`: reviewed seed URLs, organisations, sector, region and scheduling.
-- `engine.py`: candidate extraction from public links and short grant fragments, lexical scope checks, possible duplicate hints. A readable body with Australian, fabrication and site terms is a candidate, not verification of local independent device fabrication.
+- `engine.py`: candidate extraction from public links and short grant fragments, lexical scope checks, broader headline cues for micro/nano research and semiconductor infrastructure, possible duplicate hints. A readable body with Australian, fabrication and site terms is a candidate, not verification of local independent device fabrication.
 - `state.json`: last run, source history, bounded candidate history, request and hold evidence.
 - `dispositions.json`: explicit human decisions with lead ID, reviewedAt, rationale and groupId for duplicate/acceptance. A separate curated edit is required to add or change a Fab.
 - `verify.py`: validation, constraints and no implicit promotion.

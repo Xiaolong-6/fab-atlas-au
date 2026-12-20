@@ -2,7 +2,7 @@
 
 ## Purpose and scope
 
-The monitor covers every permanent record ID, not just URLs. This is a risk-based evidence check, **not** a remote determination of cleanroom operations. V2.5.2 does not change the curated national fab census, deduplication decisions, facility stages, equipment inventory or logos.
+The monitor covers every permanent record ID, not just URLs. This is a risk-based evidence check, **not** a remote determination of cleanroom operations. The monitor never changes curated group identity, stage, equipment or logos. V2.6 obtains representative IDs from the active physical group registry.
 
 | File | Role |
 |---|---|
@@ -25,7 +25,7 @@ Scopes:
 - `project`: specific funding, planning, construction or commissioning documentation. No stage progression is inferred.
 - `documentary`: dated announcements, historical publications or narrow supporting records, including accreditation. These cannot establish present operating status.
 
-The 44 provisional physical fab groups also receive a separate coverage count, using only the already-counted representative ID from the census; related rows cannot inflate this metric. A facility summary ranks fresh matched facility/project evidence above documentary-only evidence. If nothing matches, it is unverified this run. Anchor absence can reflect a redesign, changed terminology, partial extraction or real change; manual verification is required. Review the report before editing technical records.
+The provisional physical fab groups also receive a separate coverage count, using only the already-counted representative ID from the census; related rows cannot inflate this metric. A facility summary ranks fresh matched facility/project evidence above documentary-only evidence. If nothing matches, it is unverified this run. Anchor absence can reflect a redesign, changed terminology, partial extraction or real change; manual verification is required. Review the report before editing technical records.
 
 ## Weekly execution
 

@@ -9,7 +9,7 @@ class MonitorTests(TestCase):
     def test_registry(self):
         facilities=json.loads(Path('facilities.json').read_text())
         engine.validate_registry(facilities)
-        self.assertEqual(len(facilities),89)
+        self.assertEqual({c["facilityId"] for c in engine.registry()},{f["id"] for f in facilities})
     def test_shared_contracts_are_independent(self):
         url='https://anff-qld.org.au/instrument/'
         text='Instrument list and contacts make and model campus St Lucia NT1100. Make and model campus St Lucia. '
@@ -67,7 +67,7 @@ class MonitorTests(TestCase):
         readings={c['url']:{'result':'deferred','contractMatches':[c['id']],'read':'2026-12-12T00:00:00+00:00','lastFailure':'HTTP 403'} for c in engine.registry()}
         readings.update({u:readings.get(u,{'result':'deferred'}) for r in f for u in r['sources']})
         report=engine.report(f,readings,{},'2026-12-19T00:00:00+00:00',{u:'deferred' for u in readings})
-        self.assertEqual(report['summary']['coverage'],{'unverified':89})
+        self.assertEqual(report['summary']['coverage'],{'unverified':len(f)})
     def test_systemic_outage_guard(self):
         urls={str(n) for n in range(50)}
         prior={u:{'result':'ok'} for u in urls}
@@ -122,8 +122,6 @@ class MonitorTests(TestCase):
                 os.chdir(tmp)
                 Path('facilities.json').write_text(json.dumps(facilities))
                 Path('audit.json').write_text(json.dumps({'sources':{},'runs':[]}))
-                Path('research/v2.5').mkdir(parents=True)
-                Path('research/v2.5/census-review.json').write_bytes((cwd/'research/v2.5/census-review.json').read_bytes())
                 with patch('check.collect',side_effect=mocked),contextlib.redirect_stdout(io.StringIO()),patch.dict(os.environ,{},clear=True):
                     main()
                 snapshot=Path('audit.json').read_text()
@@ -131,8 +129,8 @@ class MonitorTests(TestCase):
                 with contextlib.redirect_stdout(io.StringIO()):
                     verify(data,facilities)
                 self.assertEqual(data['sources'][deny]['failuresConsecutive'],1)
-                self.assertEqual(data['runs'][0]['read'],222)
-                self.assertEqual(len(data['monitor']['facilities']),89)
+                self.assertEqual(data['runs'][0]['read'],len(primary)-1)
+                self.assertEqual(len(data['monitor']['facilities']),len(facilities))
                 with patch('check.collect',return_value={}) as collect,contextlib.redirect_stdout(io.StringIO()),patch.dict(os.environ,{},clear=True):
                     main()
                 collect.assert_called_once_with(set())

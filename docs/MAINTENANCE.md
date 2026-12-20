@@ -13,7 +13,7 @@ The explorer and the generated pages consume the same curated records. The weekl
 | Task | Source of truth or entry point |
 | --- | --- |
 | Change a facility, project, access note, technical parameter or citation | `facilities.json` |
-| Change a census classification or duplicate grouping | `research/v2.5/census-review.json`; follow [the census rules](CENSUS.md), then regenerate `summary.json`. New records require an ID in the additions manifest. V2.5.1 amends evidence only through the [source review overlay](../research/v2.5.1/README.md); historical decisions remain immutable. |
+| Change a census classification or duplicate grouping | `census/registry.json`; follow [the census rules](CENSUS.md), validate with `python3 -B -m census`. Record additions must have a permanent ID, explicit decision and, if counted, a physical group. Document changed evidence; historical decisions remain immutable. |
 | Change a pin or city overview | `locations.js` for coordinate evidence, `map.js` for the schematic and Leaflet, `data.js` for state codes |
 | Change a process alias or matching rule | `search.js` for keywords and capabilities, `catalog.js` for specification filters and inventory |
 | Change the UI or a shared URL | `index.html`, `atlas.css`, `app.js`, `state.js`, `ui.js` and `records.js` |
@@ -71,7 +71,7 @@ The test uses 1366 px and 390 px viewports. It blocks third-party map tiles whil
 4. Record the review date for the evidence actually checked. Keep each specification’s date and source separate. Add each specification URL to the facility’s `sources` array so the checker can see it. Resolve redirects to an official page that still supports the claim.
 5. For a project, maintain `planned`, `highlight` and `milestones`. Keep `fabrication`, `optical`, `electrical` and `equipment` empty. Do not add operational parameters for planned instruments. On documented commissioning, update stage and access, move only confirmed capabilities into operational fields, and remove obsolete planning fields. The static renderer checks for `planned` when choosing its layout.
 6. Update `locations.js` only with supporting location evidence. Use the same ID as the record. Check the pin source, address and site qualifier separately. Omit an unsupported point. For a new city also update `loc` in `data.js`, `cityPoints` in `map.js` and any count-based checks.
-7. For V2.5 census changes, update the corresponding census decision, additions manifest when applicable, follow-up and batch evidence. Regenerate `python3 research/v2.5/summarise.py`. Keep past version files immutable.
+7. For census changes, update the active registry, corresponding facility records and monitoring contracts; document the evidence in a dated research batch. Run `python3 -B -m census`. Keep past versions immutable.
 8. Register independently reviewed evidence contracts for every added or changed facility ID in `monitoring/contracts.json`. Validate scope and anchors. Run tests and inspect the generated full page, card, map, comparison and exports. Review the diff before committing. A legitimate change to node memberships or coverage may require updating an explicit survey invariant in the tests or About panel.
 
 ### Example of a single specification

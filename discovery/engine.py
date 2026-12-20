@@ -15,6 +15,9 @@ STATE=ROOT/'state.json'
 POLICY=json.loads((ROOT/'policy.json').read_text())
 SECTORS=('government','university','commercial','network')
 FAB=re.compile(r'\b(?:clean\s*room|micro\s*fabrication|nano\s*fabrication|nanomanufactur\w*|foundry|fabs?|wafer\s*(?:fabrication|manufactur\w*|processing)|semiconductor\s*(?:fabrication|manufactur\w*|production)|chip\s*(?:fabrication|manufactur\w*|production)|microfluidic\s*(?:chip|device|fabrication)|(?:solar|photovoltaic|perovskite)\s*(?:cell|module|device)\s*(?:fabrication|manufactur\w*|production)|quantum\s*(?:chip|device)\s*(?:fabrication|manufactur\w*))\b',re.I)
+# Headlines use a broader discovery cue so named micro/nano research facilities
+# and semiconductor infrastructure are not silently missed; body evidence remains strict.
+CUE=re.compile(r'\b(?:micro\s*nano(?:technology)?(?:\s*research)?|nano\s*technology|semiconductor|microelectronics|photonics|quantum\s*technology|national\s*fabrication)\b',re.I)
 SITE=re.compile(r'\b(?:facility|facilities|lab(?:oratory|oratories)?|plant|line|pilot|centre|center|campus|site|factory|foundry|clean\s*room|fab)\b',re.I)
 CHANGE=re.compile(r'\b(?:new|open\w*|commission\w*|launch\w*|fund\w*|establish\w*|upgrade\w*|expand\w*|invest\w*|construct\w*|build\w*|grant\w*)\b',re.I)
 AU=re.compile(r'\b(?:australia\w*|nsw|queensland|victoria|tasmania|adelaide|brisbane|sydney|melbourne|perth|darwin|canberra|hobart|wollongong|newcastle|wagga wagga|flinders|geelong|clayton|toowoomba|tonsley|mawson lakes)\b',re.I)
@@ -38,10 +41,10 @@ def signals(s):
     return [k for k,p in [('fabrication',FAB),('facility',SITE),('change',CHANGE),('australian context',AU)] if p.search(s)]
 def score(s,kind):
     t=signals(s)
-    if 'fabrication' not in t:return 0
+    if 'fabrication' not in t and not (CUE.search(normalise(s)) and 'facility' in t):return 0
     if 'facility' not in t and kind!='directory':return 0
     if kind=='news' and 'change' not in t:return 0
-    return 2+('facility' in t)+('change' in t)+('australian context' in t)
+    return (2 if 'fabrication' in t else 1)+('facility' in t)+('change' in t)+('australian context' in t)
 
 class Blocks(HTMLParser):
     """Short text fragments only, e.g. grant-table rows with no unique detail link."""

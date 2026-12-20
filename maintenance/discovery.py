@@ -157,8 +157,12 @@ class Crawler:
     def get(self,url):
         host=origin(url)
         if not host:return Reply('unsafe URL')
+        if host in self.blocked:return Reply('host held: '+self.blocked[host])
         rules=self.rules(host)
-        if not rules or not rules.can_fetch(UA,url):return Reply('robots unavailable or disallowed')
+        if not rules:
+            if self.exhausted or self.counts[host]+self.prior_counts[host]>=self.policy['maxHostRequests']:return Reply('request budget')
+            return Reply('robots unavailable or disallowed')
+        if not rules.can_fetch(UA,url):return Reply('robots unavailable or disallowed')
         return self._get(url)
     def sitemap(self,host):
         rules=self.rules(host)
