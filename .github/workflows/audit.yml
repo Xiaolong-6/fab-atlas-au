@@ -15,7 +15,7 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     permissions:
       contents: write
     outputs:
@@ -31,16 +31,29 @@ jobs:
       - name: Restore checksummed audit snapshot
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -B -m scripts.audit_store restore
+        run: python3 -B -m scripts.audit_store restore && python3 -B -m scripts.ops_store restore
+      - name: Start monitoring heartbeat
+        run: python3 -B -m automation.health begin
       - name: Test change detection
         run: python3 -B -m unittest && node --check src/app.js && node --check src/data.js && node --check src/locations.js && node --check src/map.js
+      - name: Search indexed public information for Fab and funding leads
+        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ai-search-release]'))
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAB_AI_SEARCH_ENABLED: ${{ vars.FAB_AI_SEARCH_ENABLED }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 -B -m automation.health run index python3 -B -m discovery.ai_search --live --shared-budget
       - name: Check official sources
         if: (github.event_name != 'push' && github.event.schedule != '17 22 * * 3' && github.event.schedule != '17 22 * * 5') || contains(github.event.head_commit.message, '[audit]')
         run: |
-          (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
-          python3 -m venv "$RUNNER_TEMP/monitor"
-          "$RUNNER_TEMP/monitor/bin/pip" install --quiet playwright==1.56.0
-          "$RUNNER_TEMP/monitor/bin/python" -m monitoring.reader
+          python3 -B -m automation.health run audit bash -ec '
+            (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
+            python3 -m venv "$RUNNER_TEMP/monitor"
+            "$RUNNER_TEMP/monitor/bin/pip" install --quiet playwright==1.56.0
+            "$RUNNER_TEMP/monitor/bin/python" -m monitoring.reader
+            python3 -B -m monitoring.verify
+          '
       - name: Collect institution icons for review
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[marks]')
         run: |
@@ -52,39 +65,40 @@ jobs:
         run: python3 -B -m monitoring.verify
       - name: Discover and prioritise source repairs
         if: (github.event_name != 'push' && github.event.schedule != '17 22 * * 3' && github.event.schedule != '17 22 * * 5') || contains(github.event.head_commit.message, '[audit]')
-        run: python3 -B -m maintenance && python3 -B -m discovery
+        run: |
+          python3 -B -m automation.health run maintenance bash -ec "python3 -B -m maintenance && python3 -B -m maintenance.verify"
+          python3 -B -m automation.health run discovery bash -ec "python3 -B -m discovery && python3 -B -m discovery.verify"
       - name: Recover pending and temporarily failed sources
         if: (github.event_name == 'schedule' && (github.event.schedule == '17 22 * * 3' || github.event.schedule == '17 22 * * 5')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[source-recovery]'))
         run: |
-          (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
-          python3 -B -m monitoring.refresh
-          python3 -B -m monitoring.verify
+          python3 -B -m automation.health run recovery bash -ec '
+            (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
+            python3 -B -m monitoring.refresh && python3 -B -m monitoring.verify
+          '
           python3 -B -m maintenance --offline
           python3 -B -m discovery --offline
       - name: Rotate discovery sources without full audit
         if: (github.event_name == 'schedule' && (github.event.schedule == '17 22 * * 3' || github.event.schedule == '17 22 * * 5')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[funding-release]'))
-        run: python3 -B -m discovery
-      - name: Search indexed public information for Fab and funding leads
-        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ai-search-release]')) && vars.FAB_AI_SEARCH_ENABLED != 'false'
-        env:
-          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python3 -B -m discovery.ai_search --live
+        run: python3 -B -m automation.health run discovery bash -ec "python3 -B -m discovery && python3 -B -m discovery.verify"
       - name: Reconcile indexed candidate dispositions and financing ledger
         run: |
           python3 -B -m discovery.ai_search --reconcile
           python3 -B -m discovery.events
           python3 -B -m scripts.release_meta --check
-      - name: Persist validated search reservations
+      - name: Verify discovered backup sources
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[ai-search-release]')
+        run: python3 -B -m automation.health run repair python3 -B -m maintenance.ai_repair --live
+      - name: Reconcile state after isolated failures
         run: |
-          python3 -B -m discovery.ai_search --verify
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add discovery/ai-state.json
-          if ! git diff --cached --quiet -- discovery/ai-state.json; then
-            git commit -m "Update indexed discovery state and API budget" -- discovery/ai-state.json
-            git push origin HEAD:main
-          fi
+          python3 -B - <<'PYCODE'
+          import json,subprocess
+          at=json.load(open('data/audit.json'))['monitor']['at']
+          for name in ('maintenance','discovery'):
+              if json.load(open(name+'/state.json'))['monitorAt']!=at:
+                  subprocess.run(['python3','-B','-m',name,'--offline'],check=True)
+          PYCODE
+          python3 -B -m maintenance.ai_repair --verify
+          python3 -B -m automation.health finish
       - name: Verify maintenance ledger
         run: python3 -B -m census && python3 -B -m maintenance.verify && python3 -B -m discovery.verify && python3 -B -m discovery.ai_search --verify && python3 -B -m maintenance.issues > maintenance-issue-preview.md
       - name: Verify permanent IDs, professional search and shareable filters
@@ -109,13 +123,14 @@ jobs:
         run: |
           cmp data/audit.json public/audit.json
           python3 -B -m scripts.audit_store archive
+          python3 -B -m scripts.ops_store archive
       - name: Save audit manifest and generated state
         id: save
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           test -z "$(git ls-files data/audit.json)"
-          git add data/audit-manifest.json maintenance/state.json discovery/state.json discovery/ai-state.json
+          git add data/audit-manifest.json data/ops-manifest.json
           if ! git diff --cached --quiet; then
             git commit -m "Update generated directory assets"
             git push origin HEAD:main
@@ -157,7 +172,7 @@ jobs:
       - name: Restore published monitoring snapshot
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -B -m scripts.audit_store restore && python3 -B -m monitoring.verify
+        run: python3 -B -m scripts.audit_store restore && python3 -B -m scripts.ops_store restore && python3 -B -m monitoring.verify
       - name: Update the single bot-owned maintenance issue
         env:
           GH_TOKEN: ${{ github.token }}
@@ -165,7 +180,7 @@ jobs:
 
   release:
     needs: [audit, deploy, maintenance-issue]
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-v2.8]') && needs.deploy.result == 'success' && needs.maintenance-issue.result == 'success'
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-v2.9]') && needs.deploy.result == 'success' && needs.maintenance-issue.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write

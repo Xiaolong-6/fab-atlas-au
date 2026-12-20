@@ -123,19 +123,21 @@ def build(facilities,audit,old,now,crawler=None,sources=None):
         leads[ident]=lead;found_ids.add(ident)
     def keep_funding(seed,url,hint,method,status,sig,digest=None):
         hint=clip(hint)
-        identity=funding.lead_identity(url,hint,method,seed['url'])
+        identity=funding.lead_identity(url,hint,method,seed['url'],2)
+        legacy=stamp_key('funding',funding.lead_identity(url,hint,method,seed['url']))
+        if legacy in leads and normalise(leads[legacy]['headline'])==normalise(hint):identity=leads[legacy]['fundingIdentity']
         ident=stamp_key('funding',identity)
         prev=leads.get(ident,{})
         ref=dict(sourceId=seed['id'],url=url,method=method,headline=hint,lastSeen=now)
         if digest:ref['digest']=digest
         refs={(x['sourceId'],x['url'],x['method']):x for x in prev.get('sourceRefs',[])}
         refs[(seed['id'],url,method)]=ref
-        refs=list(refs.values())[-12:]
+        refs=list(refs.values())
         hints=duplicate_hints(hint,url,facilities,group_ids)+funding.aliases(hint,url,facilities,group_ids)
         unique={x['facilityId']:x for x in prev.get('possibleDuplicates',[])+hints}
         lead=dict(id=ident,sourceId=seed['id'],url=url,method=method,headline=hint,firstSeen=prev.get('firstSeen',now),lastSeen=now,
                   status=status,signals=sig,possibleDuplicates=list(unique.values())[:10],reviewRequired=True,
-                  fundingIdentity=identity,sourceRefs=refs)
+                  fundingIdentity=identity,identityVersion=1 if ident==legacy else 2,sourceRefs=refs)
         if digest:lead['digest']=digest
         leads[ident]=lead;found_ids.add(ident)
 
@@ -176,7 +178,7 @@ def build(facilities,audit,old,now,crawler=None,sources=None):
                     if not current_ref or datetime.fromisoformat(current_ref['lastSeen'])<=datetime.fromisoformat(now)-timedelta(days=POLICY['candidateRetryDays']):
                         fragments.append((-(2*('fabrication' in sig)+('facility' in sig)),oldlead.get('lastSeen',''),page,hint,sig,hashlib.sha256(block.encode()).hexdigest()))
             for url,label in discover_links(page,reply.body,{origin(u)}):
-                if canonical(url) in known or canonical(url)==canonical(u):continue
+                if canonical(url)==canonical(u):continue
                 title=clip(label or unquote(urlsplit(url).path).replace('-',' '))
                 value=title+' '+unquote(urlsplit(url).path).replace('-',' ')
                 rank=(4 if funding.relevant(value) else 0)+(2 if funding.indicative(value) else 0)
@@ -201,6 +203,8 @@ def build(facilities,audit,old,now,crawler=None,sources=None):
                 parser=Text();parser.feed(reply.body);body=' '.join(parser.parts)
                 if not funding.relevant(body):continue
                 sig=signals(body);digest=hashlib.sha256(body.encode()).hexdigest()
+                aid=funding.award_id(body)
+                if aid and aid not in hint:hint=clip(aid+' '+hint)
                 status='funding evidence lead — fabrication site and use of proceeds unverified'
             else:
                 if not funding.relevant(title+' '+unquote(urlsplit(url).path)):continue
@@ -286,7 +290,7 @@ def build(facilities,audit,old,now,crawler=None,sources=None):
         if i in decisions:r['review']=decisions[i]
         else:r.pop('review',None)
     items=sorted(leads.values(),key=lambda x:(x['reviewRequired'],x['lastSeen'],x['id']),reverse=True)
-    overflow=max(0,len(items)-POLICY['maxLeads']);items=items[:POLICY['maxLeads']]
+    overflow=0  # pending and reviewed observations are retained
     holds={h:v for h,v in old.get('holds',{}).items() if datetime.fromisoformat(v['until'])>datetime.fromisoformat(now)}
     if crawler:holds.update(crawler.holds)
     detail_history=dict(sorted(detail_history.items(),key=lambda x:x[1]['lastAttempt'],reverse=True)[:POLICY['maxFundingDetailHistory']])

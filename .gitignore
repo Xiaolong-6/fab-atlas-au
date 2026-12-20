@@ -9,3 +9,10 @@ __pycache__/
 
 # Materialised monitoring snapshot; the manifest is the tracked pointer.
 /data/audit.json
+
+# Materialised operational ledgers, restored using data/ops-manifest.json.
+/discovery/ai-state.json
+/discovery/state.json
+/maintenance/state.json
+/maintenance/ai-repair-state.json
+/automation/health-state.json

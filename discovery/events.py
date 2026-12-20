@@ -64,8 +64,9 @@ def reconcile(direct,ai,events=None):
                   sourceRefs=x.get('sourceRefs',[]),matchBasis='event-specific term hint (unverified)'),aid,hint(x['headline'],events) if events else None)
     for x in ai.get('candidates',[]):
         if x['kind']!='funding lead':continue
-        keep(dict(channel='index',id=x['id'],title=x['title'],url=x['url'],lastSeen=x['lastSeen'],matchBasis='reviewed source association' if x['id'] in reviewed_links else 'event-specific term hint (unverified)'),
-             x.get('awardId'),reviewed_links.get(x['id']) or x.get('eventHint'))
+        association=next((reviewed_links[i] for i in [x['id']]+x.get('legacyIds',[]) if i in reviewed_links),None)
+        keep(dict(channel='index',id=x['id'],title=x['title'],url=x['url'],lastSeen=x['lastSeen'],matchBasis='reviewed source association' if association else 'event-specific term hint (unverified)'),
+             x.get('awardId'),association or x.get('eventHint'))
     # Multiple listing rows on the same government URL remain separate.
     # An explicit common award ID can merge direct and indexed records without
     # guaranteeing that the identifier was accurately extracted.

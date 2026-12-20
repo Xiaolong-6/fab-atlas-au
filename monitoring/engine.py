@@ -168,7 +168,8 @@ def report(facilities, readings, previous, stamp, events):
     from census import counted_ids
     counted=counted_ids()
     fab_coverage=Counter(r['status'] for r in rows if r['facilityId'] in counted)
-    return dict(version='2.6.6',at=stamp,summary=dict(records=len(rows),coverage=dict(Counter(r['status'] for r in rows)),documentedFabGroups=len(counted),fabGroupCoverage=dict(fab_coverage),failover=failover.summary(rows,counted),
+    from scripts.versioning import META
+    return dict(version=META['version'],schemaVersion=1,at=stamp,summary=dict(records=len(rows),coverage=dict(Counter(r['status'] for r in rows)),documentedFabGroups=len(counted),fabGroupCoverage=dict(fab_coverage),failover=failover.summary(rows,counted),
       http403=dict(primary=sum(readings[u]['result']=='HTTP 403' or readings[u].get('http')==403 for u in primary),supplementary=sum(readings[u]['result']=='HTTP 403' or readings[u].get('http')==403 for u in set(readings)-primary)),
       primaryTotal=len(primary),primaryRead=sum(readings[u]['result']=='ok' for u in primary),recordsWithReadablePrimary=sum(r['primaryRead']>0 for r in rows),recordsWithNoReadablePrimaryAndMatchedAlternative=sum(r['primaryRead']==0 and r['alternativeMatches']>0 for r in rows),
       supplementaryTotal=len(set(readings)-primary),supplementaryRead=sum(readings[u]['result']=='ok' for u in set(readings)-primary),

@@ -80,7 +80,7 @@ def verify(data,facilities):
     validate(facilities)
     counted=counted_ids()
     assert monitor['summary']['documentedFabGroups']==len(counted)
-    if monitor['version']=='2.6.6':
+    if 'failover' in monitor['summary']:
         assert monitor['summary']['failover']==failover.summary(monitor['facilities'],counted)
         assert sum(monitor['summary']['failover']['groupScopes'].values())==len(counted)
         assert monitor['summary']['http403']=={k:sum(r['result']=='HTTP 403' or r.get('http')==403 for r in data[key].values()) for k,key in [('primary','sources'),('supplementary','supplementarySources')]}
