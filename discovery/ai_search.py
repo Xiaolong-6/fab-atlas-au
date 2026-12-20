@@ -160,7 +160,8 @@ def plan(facilities,audit,old,now,limit=MAX_DAY,only_index=False):
         chosen=[]
         for kind in ('index fallback','funding','facility'):
             choices=sorted((q for q in qs if q['kind']==kind),key=rank)
-            if choices:chosen.append(choices[0])
+            preferred={'index fallback':'index:monash-applied-microfluidics-bioengineering-lab','funding':'funding:halocell-perovskite-manufacturing','facility':'facility:epiblu-foundry'}
+            if choices:chosen.append(next((q for q in choices if q['id']==preferred[kind]),choices[0]))
         chosen=chosen[:max(0,n)]
     for q in chosen:
         if q['kind']=='facility' and q['facilityId'] in gaps:

@@ -30,8 +30,9 @@ def build(facilities,audit,index,old,now,crawler=None,limit=8):
             if not eligible:continue
             domains={origin(c['url']) for c in eligible}
             scope=current.get(fid,{}).get('failover',{}).get('scope')
-            targets.append((scope=='facility',host in domains,prior.get('lastChecked',''),ident,fid,u,x,eligible))
-    for _,_,_,ident,fid,url,x,eligible in sorted(targets,key=lambda t:t[:4])[:limit] if crawler else []:
+            held=bool(crawler and (host in crawler.blocked or crawler.prior_counts[host]>=crawler.policy['maxHostRequests']))
+            targets.append((held,scope=='facility',host in domains,prior.get('lastChecked',''),ident,fid,u,x,eligible))
+    for _,_,_,_,ident,fid,url,x,eligible in sorted(targets,key=lambda t:t[:5])[:limit] if crawler else []:
         if crawler.exhausted:break
         r=crawler.get(url)
         if r.status=='request budget':continue
