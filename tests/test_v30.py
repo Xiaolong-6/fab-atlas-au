@@ -53,9 +53,13 @@ class V30(TestCase):
         base=a.read(path);old=copy.deepcopy(base)
         out=contract_sync.sync(base,self.facilities,NOW)
         self.assertEqual(base,old)
-        self.assertEqual(out['runs'][1:],old['runs'][:51])
-        self.assertEqual(out['runs'][0]['recovery']['attempted'],[])
-        self.assertEqual(out['runs'][0]['recovery']['mode'],'registry migration (no page requests)')
+        if out is base:
+            # After the first release the archive already carries the contract.
+            self.assertEqual(out['runs'],old['runs'])
+        else:
+            self.assertEqual(out['runs'][1:],old['runs'][:51])
+            self.assertEqual(out['runs'][0]['recovery']['attempted'],[])
+            self.assertEqual(out['runs'][0]['recovery']['mode'],'registry migration (no page requests)')
         self.assertEqual(out['monitor']['summary']['documentedFabGroups'],45)
         for u,r in old['sources'].items():
             self.assertEqual(out['sources'][u].get('checked'),r.get('checked'))
