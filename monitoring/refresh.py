@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 import json
 import time
 
-import check
+from monitoring import reader as check
 from maintenance.discovery import Crawler, UA, origin
 from maintenance.state import blocked_hosts
 from monitoring import engine, failover
@@ -134,8 +134,8 @@ def routes_changed(before,after):
     return routes(before)!=routes(after)
 
 def main():
-    path=Path('audit.json'); data=load(path); now=stamp()
-    facilities=load('facilities.json')
+    path=Path('data/audit.json'); data=load(path); now=stamp()
+    facilities=load('data/facilities.json')
     selected=plan(data,now)
     if not selected:
         output=merge(data,facilities,{},now)

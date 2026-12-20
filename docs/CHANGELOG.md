@@ -1,10 +1,17 @@
 # Changelog
 
+## V2.8.0 — 20 December 2026
+
+- Consolidate source, data, scripts and tests; preserve public paths and stable records.
+- Add reviewed funding event ledger, cross-channel award-ID grouping and separate index-only fallback evidence.
+- Validate schema, share escaping, lazy-load audit detail and add independent CI, release metadata and citation.
+- See [release notes](RELEASE.md) and [maintenance guide](MAINTENANCE.md).
+
 ## V2.7.0 — 20 December 2026
 
 - Add optional Tavily index-first discovery, rotating all 45 existing Fab representatives and national financing/infrastructure searches; cap provider requests to the free-tier budget.
 - Optional OpenRouter free-model classification, validate exact source IDs and snippet excerpts; indexed results remain unverified candidate metadata, never direct source reads or census additions.
-- Separate candidate cache, normalized URL deduplication, explicit review dispositions, dry-run and live-smoke gates. See [policy and setup](../discovery/README.md#v27-candidate-index-first-ai-search).
+- Separate candidate cache, normalized URL deduplication, explicit review dispositions, dry-run and live-smoke gates. See [policy and setup](../discovery/README.md#v27-index-first-ai-search).
 
 ## V2.6.6 — 20 December 2026
 

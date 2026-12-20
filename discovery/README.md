@@ -27,7 +27,7 @@ The funding source kind has a narrower device/semiconductor/photonics topic gate
 
 See [funding review](../research/v2.6.4/README.md). Wednesday and Friday run discovery alone; Sunday remains the weekly facility monitor plus discovery. Actual coverage depends on the crawl limits and source permissions.
 
-## V2.7 candidate: index-first AI search
+## V2.7 index-first AI search
 
 `ai_search.py` adds a **separate, unverified search-candidate queue** to the
 existing discovery page. It uses Tavily's documented search endpoint to
@@ -40,7 +40,7 @@ validated funding event or substitute for a blocked evidence contract.
   covers regions, federal/state awards, private capital, debt and procurement.
   Oldest eligible queries first, prioritising existing facility evidence gaps
   among equal-age queries. Gap-specific searches exclude domains with denied primary endpoints, seeking independent sources rather than cached duplicates. Targeted results must contain facility/operator identity, and funding leads must have nearby financing-event and physical device-sector signals; generic quantum software, investor conferences and video/social posts are omitted. At three scheduled runs per week, 36 queries per run
-  covers the 100-query catalog during ordinary weeks, subject to API failures
+  covers the 103-query catalog during ordinary weeks, subject to API failures
   and quota.
 - Only basic searches, at most 36 attempts per UTC day and 800 per month.
   An attempted request reserves credit before sending; errors stop the pass,
@@ -75,9 +75,9 @@ validated funding event or substitute for a blocked evidence contract.
    add repository secret `TAVILY_API_KEY`. Optional:
    https://openrouter.ai/keys → `OPENROUTER_API_KEY` (free models only).
    Never paste keys in commits, public issues, console logs or chats.
-3. Candidate branch `v2.7-ai-discovery`: test-only actions run on every push.
+3. Candidate branch `v2.8-core`: test-only actions run on every push.
    An explicitly marked `[ai-search-live]` push runs a read-only smoke job
-   (at most three credits, one national and two facility queries), preserves
+   (at most three credits, three known-gap index queries), preserves
    the separate candidate artifact and fails if real requests fail. It does
    not deploy pages, alter published data, or write the audit.
 4. Only after a successful live smoke test, review the actual candidates and
@@ -91,8 +91,16 @@ Local commands: `python3 -B -m discovery.ai_search --max-queries 3` (dry run,
 no request), `python3 -B -m discovery.ai_search --verify` (state validation),
 `python3 -B -m unittest` (offline transport/limits/dedup/triage tests).
 Real API requests require explicit `--live` and credentials in the
-environment. The current candidate is not a claim that live API calls work.
+environment. Live API run results are recorded separately from direct observations.
 
 Official docs: https://docs.tavily.com/documentation/api-reference/endpoint/search,
 https://docs.tavily.com/documentation/api-credits,
 https://openrouter.ai/collections/free-models.
+
+## V2.8 funding reconciliation and fallback
+
+`reviewed-events.json` extends the immutable V2.6.4 reviewed event ledger. The public funding-events.json projection merges these records with direct and index source observations. A printed unique official award ID groups pending source observations across channels; valid reviewed event-specific associations link sources to an existing event. Unknown identity stays unresolved. No recipient-only, headline-similarity, portfolio-URL or amount-only event merge. Multiple awards, included investor contributions, and project total vs grant remain distinct. A model hint is not a reviewed association.
+
+The three known monitoring gaps receive an additional index lookup aimed at already registered, inaccessible sources. Each indexed observation must match existing contract anchor groups and records its actual index discovery timestamp and digest. Indexed fallback is explicitly separate from direct monitoring and is never counted as a readable URL, current direct evidence or a new Fab. Independent domain discovery remains in the normal rotation.
+
+Use `python3 -B -m discovery.events` to validate/reconcile and `python3 -B -m discovery.ai_search --reconcile` to apply dispositions without credits. The current review also rejects seven noisy V2.7 links; original review IDs remain in the disposition ledger.

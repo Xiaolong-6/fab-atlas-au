@@ -8,19 +8,19 @@ from datetime import datetime,timezone,timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 import json,time,sys
-import check
+from monitoring import reader as check
 from monitoring import engine
 from monitoring.verify import verify
 from .state import blocked_hosts
 
 def main(continuation=False):
-    file=Path('audit.json'); prev=json.loads(file.read_text())
+    file=Path('data/audit.json'); prev=json.loads(file.read_text())
     baseline=json.loads(Path('research/v2.5.3/baseline.json').read_text())
     prior=prev['monitor'].get('releaseProbe') if continuation else None
     assert (prior and prior['retainedAt']==baseline['at']) if continuation else prev['monitor']['at']==baseline['at'], 'Release probe baseline mismatch'
     now=datetime.now(timezone.utc)
     assert now-datetime.fromisoformat(prev['monitor']['at'])<timedelta(hours=24)
-    facilities=json.loads(Path('facilities.json').read_text());engine.validate_registry(facilities)
+    facilities=json.loads(Path('data/facilities.json').read_text());engine.validate_registry(facilities)
     primary={u for f in facilities for u in f['sources']}
     old={**prev['sources'],**prev['supplementarySources']}
     new_contracts=[c for c in engine.registry() if c['id'] not in baseline['contractIds']]

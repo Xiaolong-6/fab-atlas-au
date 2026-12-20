@@ -13,7 +13,7 @@ import json
 import sys
 from urllib.parse import urlsplit
 from pathlib import Path
-from check import collect, compare, fetch, challenge_url, SUPPORT, RELATED, supporting_sources
+from monitoring.reader import collect, compare, fetch, challenge_url, SUPPORT, RELATED, supporting_sources
 from . import engine
 from .verify import verify
 
@@ -43,7 +43,7 @@ def direct_recheck(urls):
     return out
 
 def main(baseline_contract_path):
-    p=Path('audit.json')
+    p=Path('data/audit.json')
     data=json.loads(p.read_text())
     previous=data['runs'][0]
     now=datetime.datetime.now(datetime.timezone.utc)
@@ -51,7 +51,7 @@ def main(baseline_contract_path):
     assert now-datetime.datetime.fromisoformat(previous['at'])<datetime.timedelta(hours=24), 'Candidate baseline older than 24h'
     old=grouped(json.loads(Path(baseline_contract_path).read_text())['contracts'])
     current=grouped(engine.registry())
-    facilities=json.loads(Path('facilities.json').read_text())
+    facilities=json.loads(Path('data/facilities.json').read_text())
     engine.validate_registry(facilities)
     primary={u for f in facilities for u in f['sources']}
     urls=primary|set(current)|{v[0] for v in {**SUPPORT,**RELATED}.values()}

@@ -4,7 +4,17 @@
 
 ## Repository layout
 
-Keep the lightweight static site modules and build entry points at the repository root to preserve existing import paths and deployment. Use `docs/` for durable end-user/developer methodology and changelog, `research/<version>/` for dated decisions, coverage and checks, `assets/` for static assets, `.github/workflows/` for CI, `monitoring/` for the evidence contract registry, monitoring policy, report verification and rendering, and generated `public/` for build output only. The [research index](../research/README.md) explains the versioned structure. Do not commit generated site output, scratch files, or downloaded source archives.
+| Directory | Purpose |
+| --- | --- |
+| `src/` | Browser modules, CSS and HTML; no large curated data literals. |
+| `data/` | Authoritative facility records, geography and monitoring snapshots; third-party assets remain separately licensed. |
+| `census/` | Physical group registry, stable IDs and classification model. |
+| `monitoring/`, `maintenance/`, `discovery/` | Direct evidence, repair queue, indexed and finance discovery; each owns its policy and state. |
+| `scripts/`, `tests/` | Build, metadata generation, history, tests and browser smoke. |
+| `docs/`, `research/` | Current methodology versus immutable historical evidence. Historical scripts use the checkout of their original version. |
+| `public/` | Generated output only, not committed. Legacy hosted URL paths unchanged. |
+
+`version.json` is the release metadata source. Run `python3 -B -m scripts.release_meta` after updating it or census counts; CI rejects stale README and citation content.
 
 ## Architecture
 
@@ -12,16 +22,16 @@ The explorer and the generated pages consume the same curated records. The weekl
 
 | Task | Source of truth or entry point |
 | --- | --- |
-| Change a facility, project, access note, technical parameter or citation | `facilities.json` |
+| Change a facility, project, access note, technical parameter or citation | `data/facilities.json` |
 | Change a census classification or duplicate grouping | `census/registry.json`; follow [the census rules](CENSUS.md), validate with `python3 -B -m census`. Record additions must have a permanent ID, explicit decision and, if counted, a physical group. Document changed evidence; historical decisions remain immutable. |
-| Change a pin or city overview | `locations.js` for coordinate evidence, `map.js` for the schematic and Leaflet, `data.js` for state codes |
-| Change a process alias or matching rule | `search.js` for keywords and capabilities, `catalog.js` for specification filters and inventory |
-| Change the UI or a shared URL | `index.html`, `atlas.css`, `app.js`, `state.js`, `ui.js` and `records.js` |
-| Change statistics, exports or correction links | `insights.js`, `exports.js` and `inventory.js` |
-| Change crawlable pages or documentation | `build.mjs`, `docs/guide.html` and `atlas.css` |
-| Change source monitoring | `check.py`, [monitoring/](../monitoring/README.md), `test_check.py` and `test_monitoring.py`. The explorer reads `audit.json` and optional dated evidence from `independent.json` in `data.js`. |
-| Inspect published data edits | `history.mjs` compares successive Git snapshots of `facilities.json` with permanent IDs. |
-| Update institution icons | `brands.json`, `refresh_marks.py`, `marks.json` and the exceptions in `records.js`; reuse existing brand keys across records. |
+| Change a pin or city overview | `src/locations.js` for coordinate evidence, `src/map.js` for the schematic and Leaflet, `src/data.js` for state codes |
+| Change a process alias or matching rule | `src/search.js` for keywords and capabilities, `src/catalog.js` for specification filters and inventory |
+| Change the UI or a shared URL | `src/index.html`, `src/atlas.css`, `src/app.js`, `src/state.js`, `src/ui.js` and `src/records.js` |
+| Change statistics, exports or correction links | `src/insights.js`, `src/exports.js` and `src/inventory.js` |
+| Change crawlable pages or documentation | `scripts/build.mjs`, `docs/guide.html` and `src/atlas.css` |
+| Change source monitoring | `monitoring/reader.py`, [monitoring/](../monitoring/README.md), `test_check.py` and `test_monitoring.py`. The explorer reads `data/audit.json` and optional dated evidence from `data/independent.json` in `src/data.js`. |
+| Inspect published data edits | `scripts/history.mjs` compares successive Git snapshots of `data/facilities.json` with permanent IDs. |
+| Update institution icons | `data/brands.json`, `scripts/refresh_marks.py`, `data/marks.json` and the exceptions in `src/records.js`; reuse existing brand keys across records. |
 | Repair incomplete citations | Versioned [source-review ledger](../research/v2.5.1/README.md), migrations and census overlay. Preserve original audit outcomes separately. |
 
 ## Build and preview
@@ -32,24 +42,18 @@ Use a full Git checkout, Node.js 24 and Python 3. Run commands from the reposito
 git clone https://github.com/Xiaolong-6/fab-atlas-au.git
 cd fab-atlas-au
 python3 -B -m unittest
-node --test explorer.test.mjs
+node --test tests/explorer.test.mjs
 ```
 
-Build into a fresh output directory so that old generated profiles cannot survive a rename. The following subshell stops if a previous build already occupies `public/`. Move an old build aside before rerunning.
+Node 24 (see `.nvmrc`) and Python 3.12 are pinned in CI. The build recreates the generated `public/` directory, copies static assets and writes the content-addressed modules and public JSON. Never store manually edited files there.
 
 ```sh
-(
-  set -eu
-  mkdir public
-  cp index.html exports.js insights.js catalog.js inventory.js atlas.css search.js ui.js state.js records.js map.js locations.js app.js data.js facilities.json audit.json marks.json independent.json public/
-  cp -r assets public/
-  node build.mjs
-  node history.mjs
-)
+npm run build
+npm run history
 python3 -m http.server 8760 --bind 127.0.0.1 --directory public
 ```
 
-Open [the local explorer](http://127.0.0.1:8760/) and [guide](http://127.0.0.1:8760/guide/). The local build leaves `public/social.html` as a preview. The hosted workflow renders it to a 1200 × 630 PNG and removes the temporary HTML. Do not commit `public/`. When adding a browser module, add it to the workflow copy list and update the command above.
+Open [the local explorer](http://127.0.0.1:8760/) and [guide](http://127.0.0.1:8760/guide/). The local build leaves `public/social.html` as a preview. The hosted workflow renders it to a 1200 × 630 PNG and removes the temporary HTML. Do not commit `public/`. When adding a browser module, register it in scripts/build.mjs; the build is the only copy list.
 
 ### Browser regression checks
 
@@ -58,7 +62,7 @@ Keep the server running. In another terminal at the repository root, use a tempo
 ```sh
 deps=$(mktemp -d)
 npm install --prefix "$deps" --no-save --ignore-scripts playwright@1.56.0
-NODE_PATH="$deps/node_modules" node map_smoke.cjs
+NODE_PATH="$deps/node_modules" node tests/map_smoke.cjs
 ```
 
 The test uses 1366 px and 390 px viewports. It blocks third-party map tiles while checking controls and marker behaviour. Check live tile rendering separately after a map change. Test the narrowest card, a project, an unmapped record, a filtered download and a permanent record link. Verify supported filters survive reload and obsolete comparison parameters are discarded. No comparison controls should render.
@@ -70,7 +74,7 @@ The test uses 1366 px and 390 px viewports. It blocks third-party map tiles whil
 3. Populate the fields in the [data dictionary](DATA.md). Use plain text and trusted public HTTPS links. Review any submitted content before inclusion. Keep all four capability arrays present even when empty. Use an existing `accessModes` label and explain eligibility in `access`.
 4. Record the review date for the evidence actually checked. Keep each specification’s date and source separate. Add each specification URL to the facility’s `sources` array so the checker can see it. Resolve redirects to an official page that still supports the claim.
 5. For a project, maintain `planned`, `highlight` and `milestones`. Keep `fabrication`, `optical`, `electrical` and `equipment` empty. Do not add operational parameters for planned instruments. On documented commissioning, update stage and access, move only confirmed capabilities into operational fields, and remove obsolete planning fields. The static renderer checks for `planned` when choosing its layout.
-6. Update `locations.js` only with supporting location evidence. Use the same ID as the record. Check the pin source, address and site qualifier separately. Omit an unsupported point. For a new city also update `loc` in `data.js`, `cityPoints` in `map.js` and any count-based checks.
+6. Update `src/locations.js` only with supporting location evidence. Use the same ID as the record. Check the pin source, address and site qualifier separately. Omit an unsupported point. For a new city also update `loc` in `src/data.js`, `cityPoints` in `src/map.js` and any count-based checks.
 7. For census changes, update the active registry, corresponding facility records and monitoring contracts; document the evidence in a dated research batch. Run `python3 -B -m census`. Keep past versions immutable.
 8. Register independently reviewed evidence contracts for every added or changed facility ID in `monitoring/contracts.json`. Validate scope and anchors. Run tests and inspect the generated full page, card, map and exports. Review the diff before committing. A legitimate change to node memberships or coverage may require updating an explicit survey invariant in the tests or About panel.
 
@@ -107,12 +111,12 @@ The schedule in [audit.yml](../.github/workflows/audit.yml) is Sunday at **22:17
 
 The checker deduplicates URLs from `sources`, groups by hostname and uses HTML retrieval, selected Chrome rendering and PDF text extraction. The contract registry and legacy supporting URLs are also monitored, separately from primary counts. Standalone address and map links are outside this list unless explicitly included. A separate supporting document can provide context while the primary source remains unreadable.
 
-For a local network audit use a disposable checkout, Chrome, curl, Poppler (`pdftotext`, `pdftoppm`) and Tesseract. This command can update the checkout’s `audit.json`.
+For a local network audit use a disposable checkout, Chrome, curl, Poppler (`pdftotext`, `pdftoppm`) and Tesseract. This command can update the checkout’s `data/audit.json`.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install playwright==1.56.0
-.venv/bin/python check.py
+.venv/bin/python -m monitoring.reader
 python3 -B -m monitoring.verify
 git diff --stat -- audit.json
 ```
@@ -132,7 +136,7 @@ See [the monitoring method](../monitoring/README.md) for anchors, independent ev
 | `missing` | HTTP 404 or 410. Look for an official replacement and check whether it supports the same claim. |
 | `unconfirmed` | A timeout, inaccessible document, content mismatch or another unsuccessful check. Keep the last evidence and investigate. |
 
-If no source is readable the checker raises an error and keeps the previous audit. Partial success can still publish. `audit.json` retains up to 52 runs and successful fingerprints. **History** uses up to 100 revisions of `facilities.json` with a stable-ID baseline. Code-only changes, standalone pin edits and source observations are separate. Use the Git log for the full repository history.
+If no source is readable the checker raises an error and keeps the previous audit. Partial success can still publish. `data/audit.json` retains up to 52 runs and successful fingerprints. **History** uses up to 100 revisions of `data/facilities.json` with a stable-ID baseline. Code-only changes, standalone pin edits and source observations are separate. Use the Git log for the full repository history.
 
 ## Deployment and recovery
 
@@ -143,11 +147,11 @@ The [Actions workflow](https://github.com/Xiaolong-6/fab-atlas-au/actions/workfl
 - **Broken shared links** — Restore the original ID, verify the pin key, rebuild, and check the direct profile and query URL.
 - **Failed build or browser test** — Inspect the failing step and reproduce it locally. A failed audit job skips deployment. Build and browser validation precede the generated audit commit; deployment failure can still leave the branch ahead of the published site, so compare the deployed SHA with the branch head.
 - **Incorrect published change** — Review the offending diff, then revert the specific commit on a branch with `git revert <commit-sha>`. Review tests and merge the correction into `main`. Keep subsequent unrelated changes and verify the new deployment.
-- **Hosting path changes** — Update the canonical base in `build.mjs`, the correction URLs in `exports.js`, links in the guide, documentation and any hard-coded repository references. GitHub Pages serves this project beneath `/fab-atlas-au/`.
+- **Hosting path changes** — Update the canonical base in `scripts/build.mjs`, the correction URLs in `src/exports.js`, links in the guide, documentation and any hard-coded repository references. GitHub Pages serves this project beneath `/fab-atlas-au/`.
 
 ## V2.5 and earlier release checks
 
-The [V2.5 candidate workflow](../.github/workflows/census-audit.yml) and [earlier V2.4 workflow](../.github/workflows/research-audit.yml) run browser tests at 360, 390, 768, 1120, 1366 and 1440 pixels. Use `FAB_WIDTHS=1366,390` or `FAB_CHROME=/path/to/chrome` for local checks. The production workflow checks desktop and mobile before deployment. Check the live assets separately after a release.
+The [Browser matrix workflow](../.github/workflows/census-audit.yml) and [Core PR CI](../.github/workflows/ci.yml) run browser tests at 360, 390, 768, 1120, 1366 and 1440 pixels. Use `FAB_WIDTHS=1366,390` or `FAB_CHROME=/path/to/chrome` for local checks. The production workflow checks desktop and mobile before deployment. Check the live assets separately after a release.
 
 Push a commit containing `[audit]` to the research branch or dispatch the candidate workflow for a full read-only check. It checks out the selected revision, has no write permission and uploads an audit artifact. The production workflow explicitly checks out main and can publish. Keep these operations separate.
 
@@ -156,11 +160,11 @@ Push a commit containing `[audit]` to the research branch or dispatch the candid
 3. Check the ZIP against its Actions digest. Confirm the URL set exactly equals the directory sources and inspect errors and unexpected content before importing the audit. Keep manual observations independent and tie them to the matching run timestamp.
 4. Run unit tests, build, browser matrix and inspect the source diff. The weekly workflow continues to refresh only the live audit. Research tables are dated release snapshots.
 
-ANFF Queensland instrument archives and subject pages require dedicated validation signals in `check.py`. Add a negative menu-only test and a positive instrument-content test before enabling a new path. Keep the Chromium sandbox enabled for external content.
+ANFF Queensland instrument archives and subject pages require dedicated validation signals in `monitoring/reader.py`. Add a negative menu-only test and a positive instrument-content test before enabling a new path. Keep the Chromium sandbox enabled for external content.
 
 ### Brand review
 
-Use stable `brand` keys, matching `brands.json`. When adding a record for an existing operator, reuse its mark. For a new host, register its official homepage and collect only the new keys with `python3 refresh_marks.py --only KEY1 KEY2`. This preserves previously verified marks; failed downloads leave the existing mark untouched. Review images visually against the operator's official website; reject generic or unrelated favicons. A mark may reflect a documented parent institution (e.g. Coherent), not a dedicated facility logo. If no reliable mark is available, retain the text fallback. Do not invent artwork for an institution.
+Use stable `brand` keys, matching `data/brands.json`. When adding a record for an existing operator, reuse its mark. For a new host, register its official homepage and collect only the new keys with `python3 -m scripts.refresh_marks --only KEY1 KEY2`. This preserves previously verified marks; failed downloads leave the existing mark untouched. Review images visually against the operator's official website; reject generic or unrelated favicons. A mark may reflect a documented parent institution (e.g. Coherent), not a dedicated facility logo. If no reliable mark is available, retain the text fallback. Do not invent artwork for an institution.
 
 ## V2.5.3 auto-maintenance
 
@@ -182,6 +186,16 @@ V2.6.5: Wednesday and Friday source-recovery scans prioritise pending and due no
 
 See [monitoring policy](../monitoring/README.md#v266-automatic-failover) and [49-endpoint review](../research/v2.6.6/README.md). Active source selection and coverage-gap tasks depend on fresh exact matches, not stale readable counts. Supplementary sources retain their own HTTP results; unapproved suggestions remain in the discovery/review queue.
 
-### V2.7 candidate · optional AI search
+### V2.8 · optional AI search
 
 See [index-first discovery and setup](../discovery/README.md#v27-candidate-index-first-ai-search). The candidate workflow validates offline; a real API smoke test and explicit secret configuration are required before production activation. AI hits remain unverified leads and do not alter the 45-Fab census.
+
+## V2.8 operating limits
+
+Production checks are independent of PR CI. Candidate branches cannot write the Pages site or bot issue. API state is validated and persisted before website rendering, so a failed frontend build does not lose completed quota reservations. A runner forcibly terminated before the persistence step can still lose its local checkpoint; provider-side usage limits remain authoritative. The daily/monthly caps are 36/800. Index-only fallback evidence never changes direct coverage or census.
+
+The full audit is loaded only when Source updates is opened; a small status projection is used at startup. Marks are loaded after the first render. Git retains prior snapshots for auditability and the report keeps a bounded 52-run rolling history; do not rewrite historical Git objects or migrate to an external store without first evaluating retention requirements.
+
+GitHub Pages project paths cannot provide a host-root robots.txt. Project-level file is a voluntary signal only; the custom source-available license remains unchanged. Do not claim that crawler exclusion is enforced. Submit the full sitemap URL through your verified search-console property if desired. The existing OSM attribution and modest interactive use remain; if traffic grows, evaluate tile-provider policy and costs before deploying an API-key-backed provider.
+
+A marked release push triggers the release job only after production deployment and the bot-owned queue update succeed. It tags the exact deployed snapshot with the version in version.json. Existing tags/releases are not overwritten.

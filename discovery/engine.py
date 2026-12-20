@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 from maintenance.discovery import Crawler,origin,safe_link,discover_links
 from maintenance.state import canonical
 from monitoring.engine import normalise
-from check import Text
+from monitoring.reader import Text
 from census import registry as census_registry
 from . import funding
 ROOT=Path(__file__).resolve().parent

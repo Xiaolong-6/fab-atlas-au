@@ -95,4 +95,4 @@ def verify(data,facilities):
     print('Monitoring report verified:',monitor['summary'])
 
 if __name__=='__main__':
-    verify(json.loads(Path('audit.json').read_text()),json.loads(Path('facilities.json').read_text()))
+    verify(json.loads(Path('data/audit.json').read_text()),json.loads(Path('data/facilities.json').read_text()))

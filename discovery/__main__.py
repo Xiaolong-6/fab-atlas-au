@@ -8,7 +8,7 @@ from .verify import verify
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--offline',action='store_true');args=p.parse_args()
-    audit=json.loads(Path('audit.json').read_text());facilities=json.loads(Path('facilities.json').read_text())
+    audit=json.loads(Path('data/audit.json').read_text());facilities=json.loads(Path('data/facilities.json').read_text())
     old=json.loads(STATE.read_text()) if STATE.exists() else {}
     maint=json.loads(Path('maintenance/state.json').read_text());now=stamp()
     hold=blocked_hosts(audit,now,maint)

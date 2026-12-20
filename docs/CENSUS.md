@@ -34,7 +34,7 @@ Use dated, traceable public URLs and concise paraphrases. No operator was contac
 
 ## Data flow
 
-- [facilities.json](../facilities.json): permanent directory record IDs and technical/source data.
+- [facilities.json](../data/facilities.json): permanent directory record IDs and technical/source data.
 - [census/registry.json](../census/registry.json): active physical groups and one decision per record; group IDs are independent of representative IDs.
 - [discovery/](../discovery/README.md): independent official-source discovery and reviewed dispositions.
 - Generated `fab-groups.json/csv` is the group-level dataset; `census.json/csv` is the decision-level dataset. The explorer defaults to representative Fabs; other records and projects are separate.

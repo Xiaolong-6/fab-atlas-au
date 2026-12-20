@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "eventId": "halocell-crcp-round19-lead-free-2026",
+      "recipient": "Halocell Energy Limited",
+      "announced": "2026-11-20",
+      "fundingType": "grant",
+      "program": "CRC-P Round 19",
+      "projectTitle": "Lead-free perovskite solar module manufacturing",
+      "amountAUD": 2928698,
+      "projectTotalAUD": 7636589,
+      "amountBasis": "Government grant; project total includes other contributions and is not additional funding",
+      "facilityIds": [
+        "halocell-perovskite-manufacturing"
+      ],
+      "decision": "Existing group; project funding does not create an additional physical Fab or certify current operations.",
+      "officialSources": [
+        "https://business.gov.au/grants-and-programs/cooperative-research-centres-projects-crcp-grants/crc-projects-selection-round-outcomes"
+      ],
+      "reviewed": "2026-12-20",
+      "reviewedCandidateIds": [
+        "bdd6da5969f5160c27ffd087",
+        "aeddd1303d666b7d89536834"
+      ],
+      "matchTerms": [
+        "halocell",
+        "lead free",
+        "perovskite",
+        "crc p",
+        "round 19"
+      ]
+    },
+    {
+      "eventId": "halocell-industry-growth-program-2026-05",
+      "recipient": "Halocell Energy Limited",
+      "announced": "2026-05-22",
+      "fundingType": "grant",
+      "program": "Industry Growth Program",
+      "projectTitle": "Scaling next-generation indoor perovskite photovoltaics",
+      "amountAUD": 606680,
+      "amountBasis": "Government grant for equipment and production scale-up; distinct from CRC-P Round 19",
+      "facilityIds": [
+        "halocell-perovskite-manufacturing"
+      ],
+      "decision": "Existing Wagga Wagga group; upgrade and projected production, not a second Fab.",
+      "officialSources": [
+        "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
+        "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant"
+      ],
+      "reviewed": "2026-12-20",
+      "reviewedCandidateIds": [
+        "1364f22fa851b888b8381817"
+      ],
+      "matchTerms": [
+        "halocell",
+        "industry growth program",
+        "perovskite",
+        "wagga wagga"
+      ]
+    }
+  ]
+}
