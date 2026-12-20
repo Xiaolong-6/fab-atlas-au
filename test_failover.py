@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 from monitoring import failover, engine
-from monitoring.refresh import plan
+from monitoring.refresh import plan, routes_changed
 from census import counted_ids
 
 NOW='2026-12-20T08:00:00+00:00'
@@ -69,6 +69,12 @@ class FailoverTest(TestCase):
             self.assertEqual(plan(d,NOW),{'partner.org':[B]})
             d['supplementarySources'][B]['nextAttempt']='2026-12-22T08:00:00+00:00'
             self.assertEqual(plan(d,NOW),{})
+    def test_equal_aggregate_route_switch_persists(self):
+        before=dict(facilities=[dict(facilityId='rep',failover=choose(self.es,self.rs))])
+        self.rs[P].update(result='HTTP 403',http=403)
+        after=dict(facilities=[dict(facilityId='rep',failover=choose(self.es,self.rs))])
+        self.assertTrue(routes_changed(before,after))
+        self.assertFalse(routes_changed(before,before))
     def test_baseline_review_covers_all_denials_and_preserves_groups(self):
         ledger=json.loads(Path('research/v2.6.6/403-review.json').read_text())
         self.assertEqual(len({r['url'] for r in ledger['items']}),49)

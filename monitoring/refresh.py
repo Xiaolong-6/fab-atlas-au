@@ -126,13 +126,20 @@ def merge(data, facilities, observations, now):
     verify(output,facilities)
     return output
 
+def routes_changed(before,after):
+    # A switch between two equally ranked URLs must persist even if group totals
+    # did not change; also cover non-representative records.
+    def routes(m):
+        return {r['facilityId']:r.get('failover') for r in m['facilities']}
+    return routes(before)!=routes(after)
+
 def main():
     path=Path('audit.json'); data=load(path); now=stamp()
     facilities=load('facilities.json')
     selected=plan(data,now)
     if not selected:
         output=merge(data,facilities,{},now)
-        if output['monitor']['summary']['failover']!=data['monitor']['summary'].get('failover'):
+        if routes_changed(data['monitor'],output['monitor']):
             tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(output,indent=2,ensure_ascii=False)+'\n');tmp.replace(path)
         print('No eligible recovery endpoints; freshness recalculated without page requests.')
         return
