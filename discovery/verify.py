@@ -37,6 +37,7 @@ def verify(state,audit,facilities):
         assert (x['method']=='listing fragment')==(x['url']==seed['url'])
         assert len(x['headline'])<=180 and x['disposition']==dispositions.get(x['id'],{}).get('decision','pending')
         assert x['reviewRequired']==(x['disposition']=='pending')
+        assert x.get('review')==dispositions.get(x['id'])
         assert all(m['facilityId'] in ids and (m['groupId'] is None or m['groupId'] in groupids) for m in x['possibleDuplicates'])
         if x['status'].startswith('body-supported'):assert {'fabrication','facility','australian context'}<=set(x['signals']) and re.fullmatch('[a-f0-9]{64}',x['digest'])
     assert s['pendingLeads']==sum(x['reviewRequired'] for x in leads)

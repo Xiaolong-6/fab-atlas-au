@@ -540,6 +540,138 @@
       "intervalDays": 21,
       "registered": "2026-12-20",
       "provenance": "Official page found in public search or existing reviewed operator/government evidence; runtime access not assumed"
+    },
+    {
+      "id": "latrobe",
+      "sector": "university",
+      "region": "VIC",
+      "organisation": "La Trobe University",
+      "url": "https://www.latrobe.edu.au/research-infrastructure/facilities",
+      "kind": "directory",
+      "priority": 2,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "Official public facility directory, national infrastructure page or public news page identified in web evidence on 2026-12-20; direct automated retrieval pending"
+    },
+    {
+      "id": "uow",
+      "sector": "university",
+      "region": "NSW",
+      "organisation": "University of Wollongong",
+      "url": "https://www.uow.edu.au/research/facilities-and-infrastructure/",
+      "kind": "directory",
+      "priority": 2,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "Official public facility directory, national infrastructure page or public news page identified in web evidence on 2026-12-20; direct automated retrieval pending"
+    },
+    {
+      "id": "newcastle",
+      "sector": "university",
+      "region": "NSW",
+      "organisation": "University of Newcastle",
+      "url": "https://www.newcastle.edu.au/research/facilities",
+      "kind": "directory",
+      "priority": 2,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "Official public facility directory, national infrastructure page or public news page identified in web evidence on 2026-12-20; direct automated retrieval pending"
+    },
+    {
+      "id": "jcu",
+      "sector": "university",
+      "region": "QLD",
+      "organisation": "James Cook University",
+      "url": "https://www.jcu.edu.au/research-division/research-infrastructure",
+      "kind": "directory",
+      "priority": 2,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "Official public facility directory, national infrastructure page or public news page identified in web evidence on 2026-12-20; direct automated retrieval pending"
+    },
+    {
+      "id": "unisq",
+      "sector": "university",
+      "region": "QLD",
+      "organisation": "University of Southern Queensland",
+      "url": "https://www.unisq.edu.au/research/facilities-infrastructure",
+      "kind": "directory",
+      "priority": 2,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "Official public facility directory, national infrastructure page or public news page identified in web evidence on 2026-12-20; direct automated retrieval pending"
+    },
+    {
+      "id": "scu",
+      "sector": "university",
+      "region": "NSW",
+      "organisation": "Southern Cross University",
+      "url": "https://www.scu.edu.au/research/research-infrastructure/",
+      "kind": "directory",
+      "priority": 2,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "Official public facility directory, national infrastructure page or public news page identified in web evidence on 2026-12-20; direct automated retrieval pending"
+    },
+    {
+      "id": "murdoch",
+      "sector": "university",
+      "region": "WA",
+      "organisation": "Murdoch University",
+      "url": "https://www.murdoch.edu.au/research/industry-and-partnerships/capabilities-and-facilities",
+      "kind": "directory",
+      "priority": 2,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "Official public facility directory, national infrastructure page or public news page identified in web evidence on 2026-12-20; direct automated retrieval pending"
+    },
+    {
+      "id": "ncris",
+      "sector": "government",
+      "region": "National",
+      "organisation": "National Research Infrastructure / NCRIS",
+      "url": "https://www.education.gov.au/national-research-infrastructure",
+      "kind": "directory",
+      "priority": 2,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "Official public facility directory, national infrastructure page or public news page identified in web evidence on 2026-12-20; direct automated retrieval pending"
+    },
+    {
+      "id": "ric",
+      "sector": "network",
+      "region": "National",
+      "organisation": "Research Infrastructure Connected",
+      "url": "https://riconnected.org.au/",
+      "kind": "directory",
+      "priority": 2,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "Official public facility directory, national infrastructure page or public news page identified in web evidence on 2026-12-20; direct automated retrieval pending"
+    },
+    {
+      "id": "sa-ncris",
+      "sector": "government",
+      "region": "SA",
+      "organisation": "South Australia NCRIS facilities",
+      "url": "https://statedevelopment.sa.gov.au/science-and-research-excellence/ncris-facilities",
+      "kind": "directory",
+      "priority": 2,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "Official public facility directory, national infrastructure page or public news page identified in web evidence on 2026-12-20; direct automated retrieval pending"
+    },
+    {
+      "id": "defence-news",
+      "sector": "government",
+      "region": "National",
+      "organisation": "Defence public news",
+      "url": "https://www.defence.gov.au/news-events/news",
+      "kind": "news",
+      "priority": 2,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "Official public facility directory, national infrastructure page or public news page identified in web evidence on 2026-12-20; direct automated retrieval pending"
     }
   ]
 }

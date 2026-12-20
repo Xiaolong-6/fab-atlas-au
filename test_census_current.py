@@ -37,6 +37,8 @@ class Discovery(unittest.TestCase):
         self.assertFalse(score('Semiconductor packaging assembly plant','news'))
         self.assertTrue(score('Micro Nano Research Facility','directory'))
         self.assertNotIn('fabrication',signals('Micro Nano Research Facility'))
+        self.assertNotIn('fabrication',signals('RNA innovation foundry provides RNA synthesis in Australia'))
+        self.assertIn('fabrication',signals('RNA microfluidic device fabrication facility in Australia'))
     def test_no_promotion(self):
         facilities=json.loads(Path('facilities.json').read_text());audit=json.loads(Path('audit.json').read_text())
         before=copy.deepcopy(facilities);seed=next(r for r in load_registry() if r['id']=='arc')

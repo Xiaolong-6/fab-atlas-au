@@ -1,6 +1,6 @@
 # Automatic Fab discovery
 
-Separate from monitoring known facilities. The versioned source registry covers public federal/state, ANFF/network, university and commercial operator sources. It includes both recurring directories/news and specific grant/announcement pages; not all are continuous feeds. Registration is not successful retrieval or evidence that all sites are covered.
+Separate from monitoring known facilities. The versioned source registry covers public federal/state, ANFF/network, university and commercial operator sources. It includes both recurring directories/news and specific grant/announcement pages; not all are continuous feeds. Registration is not successful retrieval or evidence that all sites are covered. An eligible source considered under a host or robots hold may have no actual page request; the dashboard distinguishes readable sources, considered sources and the HTTP request count.
 
 Each weekly run rotates oldest eligible sources by sector, checking at most 18 seeds, two detail links per seed, two grant text fragments per listing, 72 requests, six per origin (including maintenance's actual requests), and 160 seconds. News is normally eligible after seven days; other sources after 21 days. Robots restrictions, timeouts, origin boundaries and shared access holds are respected. It does not crawl the general web, bypass access restrictions, run paid search APIs, or automatically add records. See `policy.json` for operative parameters.
 
