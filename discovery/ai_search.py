@@ -18,7 +18,8 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 from census import counted_ids, registry
 from discovery import funding
-from discovery.engine import signals, duplicate_hints, clip
+from discovery.engine import signals, duplicate_hints, clip, words
+from monitoring.engine import normalise
 
 ROOT=Path(__file__).resolve().parent
 STATE=ROOT/'ai-state.json'
@@ -38,11 +39,21 @@ NATIONAL={
     'fab-west':'Australia Western Australia Perth Tasmania Hobart ACT Canberra NT Darwin microfabrication photonics semiconductor device fabrication facility',
     'grant-federal':'Australia semiconductor photonics quantum device fabrication research infrastructure government grant award ARC LIEF CRC-P Industry Growth Program ARENA',
     'grant-state':'Australia state investment government grant semiconductor photonics microfabrication manufacturing facility Queensland Victoria NSW South Australia',
-    'capital':'Australia semiconductor photonics microelectronics quantum hardware perovskite manufacturing company investment venture capital seed series capital raising ASX',
+    'capital':'Australian semiconductor photonics quantum hardware manufacturing startups raised capital secured funding investment round',
     'debt':'Australia semiconductor photonics advanced manufacturing facility debt funding loan Export Finance Australia National Reconstruction Fund investment',
     'procurement':'Australia semiconductor photonics cleanroom microfabrication facility equipment tender procurement contract award fabrication infrastructure',
 }
 MONEY=re.compile(r'\b(?:grant\w*|fund\w*|invest\w*|equity|capital raising|venture capital|seed round|series [a-e]|loan\w*|debt|procurement|tender|contract award|financ\w*)\b',re.I)
+# Generic investor conferences, corporate profiles and "interested in investing" are not financing events.
+FINANCE_EVENT=re.compile(r'\b(?:raised|raises|received|receives|secured|secures|awarded|awards|granted|funded|invested|invests|backs|backed|selected for funding|funding round|capital raising|seed funding|series [a-e] round|grant recipient|grant recipients|financing agreement|loan agreement|contract award|tender awarded|grant funding|investment commitment|funding package)\b',re.I)
+FINANCE_AMOUNT=re.compile(r'(?:A\$|AU\$|\$|AUD\s*)\s*\d',re.I)
+NON_SOURCE_DOMAINS={'youtube.com','youtu.be','linkedin.com','facebook.com','instagram.com','tiktok.com','x.com','twitter.com','reddit.com'}
+# Explicit reviewed search names for the remaining three documentary-level groups.
+TARGETS={
+ 'across-microfluidic-chip-fabrication':('Australian Centre for Research on Separation Science University of Tasmania microchip fabrication facility equipment Hobart',('australian centre for research on separation science','across'),('university of tasmania','utas','hobart')),
+ 'monash-applied-microfluidics-bioengineering-lab':('Applied Microfluidics and Bioengineering Monash microfabrication laboratory Nosrati',('applied microfluidics and bioengineering','amb lab'),('monash',)),
+ 'printed-photovoltaics-facility':('CSIRO Clayton Printed Photovoltaics Facility PPVF pilot production roll to roll',('printed photovoltaics facility','ppvf'),('csiro',)),
+}
 LABELS={'facility evidence candidate','funding lead','project or announcement','irrelevant or uncertain'}
 TRACKING={'fbclid','gclid','mc_cid','mc_eid','ref','referrer'}
 SENSITIVE={'token','key','auth','signature','access_token','api_key','password','credential','sig','expires'}
@@ -84,8 +95,9 @@ def query_catalog(facilities):
     for fid in sorted(counted_ids()):
         r=rows[fid]
         who=f"{r['name']} {r['host']} {r['city']} Australia"
-        out.extend([dict(id=f'facility:{fid}',kind='facility',facilityId=fid,query=who+' fabrication equipment facility current operation services'),
-                    dict(id=f'funding:{fid}',kind='funding',facilityId=fid,query=who+' funding grant investment capital expansion procurement latest')])
+        facility_query=TARGETS[fid][0] if fid in TARGETS else who+' fabrication equipment facility'
+        out.extend([dict(id=f'facility:{fid}',kind='facility',facilityId=fid,query=facility_query),
+                    dict(id=f'funding:{fid}',kind='funding',facilityId=fid,query=who+' announced awarded grant investment funding procurement')])
     for key,q in NATIONAL.items():
         out.append(dict(id=key,kind='funding' if not key.startswith('fab-') else 'discovery',facilityId=None,query=q))
     return out
@@ -93,7 +105,8 @@ def query_catalog(facilities):
 def plan(facilities,audit,old,now,limit=MAX_DAY):
     b=budget(old,now);n=min(MAX_DAY-b['dayAttempts'],MAX_MONTH-b['monthAttempts'],max(0,limit))
     history=old.get('queryHistory',{})
-    gaps={r['facilityId'] for r in audit['monitor']['facilities'] if r.get('failover',{}).get('scope',r['recentStatus'])!='facility'}
+    rows={r['facilityId']:r for r in audit['monitor']['facilities']}
+    gaps={fid for fid,r in rows.items() if r.get('failover',{}).get('scope',r['recentStatus'])!='facility'}
     def due(q):
         last=history.get(q['id'],{}).get('lastAttempt')
         return not last or datetime.fromisoformat(last)<=datetime.fromisoformat(now)-timedelta(days=6)
@@ -104,7 +117,13 @@ def plan(facilities,audit,old,now,limit=MAX_DAY):
     qs=[q for q in query_catalog(facilities) if due(q)]
     national=sorted((q for q in qs if q['facilityId'] is None),key=rank)[:min(6,max(1,n//3),n)]
     local=sorted((q for q in qs if q['facilityId'] is not None),key=rank)
-    return (national+local)[:max(0,n)]
+    chosen=(national+local)[:max(0,n)]
+    for q in chosen:
+        if q['kind']=='facility' and q['facilityId'] in gaps:
+            blocked=rows[q['facilityId']].get('failover',{}).get('blockedPrimary',[])
+            domains=sorted({urlsplit(u).hostname.removeprefix('www.') for u in blocked if urlsplit(u).hostname})
+            if domains:q['excludeDomains']=domains[:10]
+    return chosen
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):return None
@@ -131,6 +150,7 @@ def search(key,q,transport=post):
     payload=dict(query=q['query'],search_depth='basic',auto_parameters=False,
         max_results=5,topic='general',include_answer=False,include_raw_content=False,include_images=False)
     if q['kind']=='funding' or q['kind']=='discovery':payload['time_range']='month'
+    if q.get('excludeDomains'):payload['exclude_domains']=q['excludeDomains']
     result=transport(TAVILY,key,payload)
     if not isinstance(result.get('results'),list):raise ProviderFailure('invalid search response')
     return result['results'][:5]
@@ -146,21 +166,41 @@ def dispositions():
     assert all(re.fullmatch('[a-f0-9]{24}',k) and v.get('decision') in ('rejected','duplicate','reviewed evidence') and v.get('reviewedAt') and v.get('rationale') for k,v in reviewed.items())
     return reviewed
 
+def match_target(body,q,facilities):
+    fid=q['facilityId']
+    if not fid:return True
+    f=next((x for x in facilities if x['id']==fid),None)
+    if not f:return False
+    value=' '+normalise(body)+' '
+    def contains(s):return bool(s and (' '+normalise(s)+' ') in value)
+    if fid in TARGETS:
+        _,names,hosts=TARGETS[fid]
+        return any(contains(n) for n in names) and any(contains(h) for h in hosts)
+    if contains(f['name']):return True
+    # Commercial financing can refer to the operating company rather than a lab name.
+    host=f['host'].split(' · ')[0]
+    if q['kind']=='funding' and f['type']=='Commercial' and contains(host):return True
+    target=words(f['name']);overlap=target & words(body)
+    return bool(target and len(overlap)>=min(2,len(target)) and len(overlap)/len(target)>=.66 and (contains(host) or contains(f['city'])))
+
 def candidate(result,q,facilities,known,now):
     if not isinstance(result,dict):return None
     original=result.get('url');url=canonical(original)
     if not url or url in known:return None
+    host=urlsplit(url).hostname
+    if any(host==d or host.endswith('.'+d) for d in NON_SOURCE_DOMAINS):return None
     title=result.get('title');content=result.get('content')
     if not isinstance(title,str) or not isinstance(content,str):return None
     title=clip(title,140)
     if not title:return None
     # Search excerpts are untrusted index text; no site download or attempted 403 bypass.
     body=clip(title+' '+content,1200);sig=signals(body)
-    isfund=funding.relevant(body) and bool(MONEY.search(body))
+    isfund=funding.relevant(body) and bool(MONEY.search(body)) and bool(FINANCE_EVENT.search(body) or (FINANCE_AMOUNT.search(body) and re.search(r'\b(?:funding|investment|grant|capital|loan)\b',body,re.I)))
     country='australian context' in sig or urlsplit(url).hostname.endswith('.au')
-    if not country:return None
+    if not country or not match_target(body,q,facilities):return None
     if not isfund and not {'fabrication','facility'}<=set(sig):return None
     if q['kind']=='funding' and not isfund:return None
+    if q['kind']=='facility' and not {'fabrication','facility'}<=set(sig):return None
     group_ids={fid:d['groupId'] for fid,d in registry()['decisions'].items()}
     # Record overlap as a hint only; query target itself is never proof of a match.
     hints=duplicate_hints(body,original,facilities,group_ids)

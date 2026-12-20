@@ -40,7 +40,7 @@ class AiSearchTests(TestCase):
         state=a.empty();calls=[]
         def mock(endpoint,key,payload):
             calls.append((endpoint,payload))
-            return {'results':[{'url':'https://example.org/fab?utm_source=a','title':'Australian photonics fabrication facility','content':'New Australian photonics fabrication facility receives government grant and investment.'},{'url':'https://www.example.org/fab','title':'Australian photonics fabrication facility','content':'New Australian photonics fabrication facility receives government grant and investment.'}]}
+            return {'results':[{'url':'https://example.org/fab?utm_source=a','title':'Australian photonics fabrication facility','content':'New Australian photonics microfabrication facility receives government grant and investment. Australian Centre for Research on Separation Science ACROSS University of Tasmania and Monash Applied Microfluidics and Bioengineering Lab have microfabrication facilities.'},{'url':'https://www.example.org/fab','title':'Australian photonics fabrication facility','content':'New Australian photonics microfabrication facility receives government grant and investment. Australian Centre for Research on Separation Science ACROSS University of Tasmania and Monash Applied Microfluidics and Bioengineering Lab have microfabrication facilities.'}]}
         result=a.run(self.facilities,self.audit,state,NOW,'fake',limit=3,transport=mock)
         self.assertEqual(result['budget']['monthAttempts'],3)
         self.assertEqual(len(result['candidates']),1)
@@ -71,6 +71,21 @@ class AiSearchTests(TestCase):
         q=dict(id='arbitrary',facilityId=None,kind='discovery')
         r=dict(url='https://example.org/news',title='Australian finance funding facility',content='Revolving credit facility for a restaurant.')
         self.assertIsNone(a.candidate(r,q,self.facilities,set(),NOW))
+    def test_gap_search_avoids_blocked_primary_domains(self):
+        queries=a.plan(self.facilities,self.audit,a.empty(),NOW,3)
+        byid={q['id']:q for q in queries}
+        self.assertIn('utas.edu.au',byid['facility:across-microfluidic-chip-fabrication']['excludeDomains'])
+        self.assertIn('monash.edu',byid['facility:monash-applied-microfluidics-bioengineering-lab']['excludeDomains'])
+    def test_facility_and_finance_noise_rejected(self):
+        nat=dict(id='capital',facilityId=None,kind='funding')
+        unknown=dict(url='https://example.org/conference',title='Global investors to explore Australian quantum industry',content='Investors may attend a conference on Australian quantum technology and venture capital.')
+        self.assertIsNone(a.candidate(unknown,nat,self.facilities,set(),NOW))
+        self.assertIsNone(a.candidate(dict(url='https://youtube.com/watch?v=123',title='Australian photonics startup raises funding',content='Australian photonics startup raised a grant'),nat,self.facilities,set(),NOW))
+        monash=dict(id='facility:monash-applied-microfluidics-bioengineering-lab',facilityId='monash-applied-microfluidics-bioengineering-lab',kind='facility')
+        unrelated=dict(url='https://example.org/monash',title='Monash Australian microfabrication facility',content='A different Monash nanofabrication facility.')
+        self.assertIsNone(a.candidate(unrelated,monash,self.facilities,set(),NOW))
+        verified_query_hit=dict(url='https://example.org/amb',title='Applied Microfluidics and Bioengineering Monash Australia',content='Monash AMB lab microfabrication facility equipment.')
+        self.assertIsNotNone(a.candidate(verified_query_hit,monash,self.facilities,set(),NOW))
     def test_model_only_returns_valid_exact_quotes(self):
         items=[({'id':'one'},'Australian semiconductor fabrication facility.')]
         def mock(endpoint,key,payload):
