@@ -1,5 +1,12 @@
 # Changelog
 
+## V2.6.2 — 20 December 2026
+
+- Remove facility comparison, including the card controls, selections, modal/table, difference filter, dedicated CSV, URL state and unused styles. Old comparison URLs discard obsolete parameters while retaining supported filters and record links.
+- Remove redundant standalone copy-link controls and repeated hub shortcut in record dialogs. Search URLs and permanent facility pages remain shareable via the browser. Resources remains the sole auxiliary navigation.
+- Retain Fab census, maps, filter-based exports and all source evidence, discovery/monitoring data and bot behaviour. No census or source data changes.
+- Replace comparison tests with legacy URL, control removal, record navigation and responsive-menu regressions.
+
 ## V2.6.1 — 20 December 2026
 
 - Targeted census and monitoring coverage review; one additional specialised, shared-instrument printing operation counted once. Preserve all original failed URLs.

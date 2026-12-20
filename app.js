@@ -1,10 +1,10 @@
-import {$,esc,modal,share} from './ui.js'
+import {$,esc,modal} from './ui.js'
 import {facilities,censusInfo,loadRecords,isProject,hubKeys,loc} from './data.js'
 import {groups,buildIndex,results,inScope,tokens,contains,normalise} from './search.js'
 import {filterKeys,readURL,syncURL} from './state.js'
 import {facets,filterTitles,technical} from './catalog.js'
 import {dataPanel} from './insights.js'
-import {card,initReference,details,comparison} from './records.js'
+import {card,initReference,details} from './records.js'
 import {initAtlas,renderMap,locate,highlightMap,resizeMap} from './map.js'
 
 let s,byId,options,indexed,allowed,matches=[],typing=false
@@ -12,7 +12,6 @@ const mobile=matchMedia('(max-width:800px)')
 const titles={...filterTitles,region:'State or territory',city:'All cities',category:'Specialisation',type:'Facility type',node:'ANFF node',phase:'Project stage'}
 const unique=a=>[...new Set(a)].sort()
 const read=(query=location.search)=>readURL(query,allowed,byId,options)
-const selected=()=>[...s.selected].map(id=>byId.get(id))
 function init(){
   byId=new Map(facilities.map(d=>[d.id,d]))
   ;({options,indexed}=buildIndex(facilities))
@@ -67,10 +66,10 @@ function change(patch={},replace=false){
   render()
 }
 function reset(){
-  const {selected,view,map,stage}=s
+  const {view,map,stage}=s
   $('findCap').value=''
   drawOptions()
-  change({...read(''),selected,view,map,stage})
+  change({...read(''),view,map,stage})
   $('fit').click()
 }
 function drawOptions(){
@@ -126,46 +125,17 @@ function render(){
   $('done').textContent='Show results · '+matches.length
   $('cards').innerHTML=matches.map(row=>card(row,s,options)).join('')||'<div class="box empty">No verified matches. Try fewer filters.<br><br><button class="link" id="emptyReset">Reset filters</button></div>'
   if($('emptyReset'))$('emptyReset').onclick=reset
-  renderSelection()
   renderMap(matches.map(m=>m.d),s.map)
 }
-function renderSelection(){
-  const n=s.selected.size
-  $('tray').hidden=!n
-  $('compare').innerHTML='Compare <b>'+n+'</b>'
-  $('picks').innerHTML=selected().map(d=>'<button data-remove="'+d.id+'" aria-label="Remove '+esc(d.name)+'" title="'+esc(d.name)+'"><span>'+esc(d.name)+'</span> ×</button>').join('')
-  $('openCompare').textContent='Compare '+n+'/4'
-  for(const el of document.querySelectorAll('[data-pick]')){
-    el.checked=s.selected.has(el.dataset.pick)
-    el.disabled=!el.checked&&n>=4
-    el.parentElement.title=el.disabled?'Remove a selection to compare a different facility':''
-  }
-}
 function panel(){
-  if(s.facility)details(byId.get(s.facility),s)
+  if(s.facility)details(byId.get(s.facility))
   else if(s.panel==='data')dataPanel(s.tab,matches.map(m=>m.d))
-  else if(s.panel==='compare')comparison(selected(),s)
   else if(modal.open)modal.close()
 }
 function openDetails(id){
-  Object.assign(s,{facility:id,panel:'',diff:''})
+  Object.assign(s,{facility:id,panel:'',tab:''})
   syncURL(s)
   panel()
-}
-function toggle(id,enabled){
-  if(enabled&&s.selected.size<4)s.selected.add(id)
-  if(!enabled)s.selected.delete(id)
-  if(s.selected.size<2)s.diff=''
-  syncURL(s,true)
-  renderSelection()
-  if(s.panel==='compare')panel()
-}
-function clearPicks(){
-  s.selected.clear()
-  s.diff=''
-  syncURL(s,true)
-  renderSelection()
-  if(modal.open)modal.close()
 }
 function showOnMap(id){
   if(modal.open)modal.close()
@@ -175,7 +145,7 @@ function showOnMap(id){
 }
 modal.onclose=()=>{
   if(modal.open)return
-  Object.assign(s,{panel:'',tab:'',facility:'',diff:''})
+  Object.assign(s,{panel:'',tab:'',facility:''})
   syncURL(s,true)
 }
 $('query').oninput=e=>{
@@ -191,30 +161,17 @@ $('dataCenter').onclick=()=>{
   syncURL(s)
   panel()
 }
-$('share').onclick=e=>share(e.currentTarget)
 $('drawer').onclick=()=>{
   $('drawerContent').append($('filters'))
   $('drawerModal').showModal()
 }
 $('done').onclick=()=>$('drawerModal').close()
 $('drawerModal').onclose=()=>$('filterSlot').append($('filters'))
-$('clearPicks').onclick=clearPicks
-$('openCompare').onclick=$('compare').onclick=()=>{
-  s.panel='compare'
-  syncURL(s)
-  panel()
-}
 document.addEventListener('change',({target:t})=>{
-  if(t.dataset.pick)toggle(t.dataset.pick,t.checked)
   if(t.dataset.cap){
     if(t.checked)s.caps.add(t.dataset.cap)
     else s.caps.delete(t.dataset.cap)
     change()
-  }
-  if(t.id==='diff'){
-    s.diff=t.checked?'1':''
-    syncURL(s,true)
-    panel()
   }
 })
 document.addEventListener('click',e=>{
@@ -235,13 +192,10 @@ document.addEventListener('click',e=>{
   if(p.match)change({match:p.match})
   if(p.clear)filter(p.clear,p.clear==='stage'?'Fabs':'')
   if(p.drop){s.caps.delete(p.drop);change()}
-  if(p.remove)toggle(p.remove,false)
   if(p.record)openDetails(p.record)
   if(p.locate)showOnMap(p.locate)
-  if(b.id==='clearAll')clearPicks()
 })
 $('cards').onclick=e=>{
-  if(e.target.closest('label'))return
   const article=e.target.closest('article')
   if(article)(e.target.closest('.locate')?showOnMap:openDetails)(article.dataset.id)
 }

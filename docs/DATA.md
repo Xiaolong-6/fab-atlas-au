@@ -52,7 +52,7 @@ for item in read("equipment.json"):
 
 | Field | Meaning |
 | --- | --- |
-| `id` | Unique lowercase, hyphen-separated permanent key. Used for page paths, comparison selections, pins and joins. Keep it unchanged when the name changes. |
+| `id` | Unique lowercase, hyphen-separated permanent key. Used for page paths, record links, pins and joins. Keep it unchanged when the name changes. |
 | `name`, `host`, `city` | Display name, operator or campus, and city or region grouping. Consult the address for the suburb. |
 | `type`, `category`, `brand` | Institutional labels, technical specialisation and icon lookup key. Multiple type labels use the literal separator ` · `. |
 | `hubs[]` | Optional ANFF links with `node` and `host`. |

@@ -61,7 +61,7 @@ npm install --prefix "$deps" --no-save --ignore-scripts playwright@1.56.0
 NODE_PATH="$deps/node_modules" node map_smoke.cjs
 ```
 
-The test uses 1366 px and 390 px viewports. It blocks third-party map tiles while checking controls and marker behaviour. Check live tile rendering separately after a map change. Test the narrowest card, a project, an unmapped record, a filtered download, and a comparison across different cities. Verify that a copied URL restores the selection after reload.
+The test uses 1366 px and 390 px viewports. It blocks third-party map tiles while checking controls and marker behaviour. Check live tile rendering separately after a map change. Test the narrowest card, a project, an unmapped record, a filtered download and a permanent record link. Verify supported filters survive reload and obsolete comparison parameters are discarded. No comparison controls should render.
 
 ## Edit a record
 
@@ -72,7 +72,7 @@ The test uses 1366 px and 390 px viewports. It blocks third-party map tiles whil
 5. For a project, maintain `planned`, `highlight` and `milestones`. Keep `fabrication`, `optical`, `electrical` and `equipment` empty. Do not add operational parameters for planned instruments. On documented commissioning, update stage and access, move only confirmed capabilities into operational fields, and remove obsolete planning fields. The static renderer checks for `planned` when choosing its layout.
 6. Update `locations.js` only with supporting location evidence. Use the same ID as the record. Check the pin source, address and site qualifier separately. Omit an unsupported point. For a new city also update `loc` in `data.js`, `cityPoints` in `map.js` and any count-based checks.
 7. For census changes, update the active registry, corresponding facility records and monitoring contracts; document the evidence in a dated research batch. Run `python3 -B -m census`. Keep past versions immutable.
-8. Register independently reviewed evidence contracts for every added or changed facility ID in `monitoring/contracts.json`. Validate scope and anchors. Run tests and inspect the generated full page, card, map, comparison and exports. Review the diff before committing. A legitimate change to node memberships or coverage may require updating an explicit survey invariant in the tests or About panel.
+8. Register independently reviewed evidence contracts for every added or changed facility ID in `monitoring/contracts.json`. Validate scope and anchors. Run tests and inspect the generated full page, card, map and exports. Review the diff before committing. A legitimate change to node memberships or coverage may require updating an explicit survey invariant in the tests or About panel.
 
 ### Example of a single specification
 
@@ -91,11 +91,11 @@ This example illustrates the existing Griffith reactor entry. Keep the equipment
 
 ## Candidate verification
 
-On `v2.5.2-monitoring`, `v2.5-national-fab-census` or `v2.5.1-source-repair`, [census-audit.yml](../.github/workflows/census-audit.yml) runs browser checks at 1440, 1366, 1120, 768, 390 and 360 px, builds the full static site, and verifies the generated summary matches Git. A push with `[audit]` also collects external sources and uploads a read-only candidate audit artifact; no Pages or production audit write. A completed workflow can contain incomplete source reads, so inspect the artifact and retain a compact pinned result under `research/v2.5/verification/`. This is separate from the production audit.
+On `v2.6.2-simplify` and the earlier named release branches, [census-audit.yml](../.github/workflows/census-audit.yml) runs browser checks at 1440, 1366, 1120, 768, 390 and 360 px, builds the full static site, and verifies the generated summary matches Git. A push with `[audit]` also collects external sources and uploads a read-only candidate audit artifact; no Pages or production audit write. A completed workflow can contain incomplete source reads, so inspect the artifact and retain a compact pinned result under `research/v2.5/verification/`. This is separate from the production audit.
 
 ## Source monitoring
 
-The schedule in [audit.yml](../.github/workflows/audit.yml) is Sunday at **22:17 UTC**. To trigger a check, choose **Actions → Fab Atlas updates → Run workflow → main**. A manual run also builds and publishes the site on success.
+The schedule in [audit.yml](../.github/workflows/audit.yml) is Sunday at **22:17 UTC** for source monitoring and discovery, and Wednesday at **22:17 UTC** for discovery only. To trigger a check, choose **Actions → Fab Atlas updates → Run workflow → main**. A manual run also builds and publishes the site on success.
 
 | Event | Behaviour |
 | --- | --- |

@@ -8,11 +8,3 @@ export function show(title,html,wide=false){
   if(!modal.open)modal.showModal()
   modal.scrollTop=0
 }
-export async function share(button,url=location.href){
-  try{
-    await navigator.clipboard.writeText(url)
-    const old=button.innerHTML
-    button.textContent='Copied!'
-    setTimeout(()=>button.innerHTML=old,1400)
-  }catch{window.prompt('Copy this link',url)}
-}

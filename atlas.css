@@ -13,8 +13,6 @@ button{background:none;border:none;padding:0;font-weight:600;font-size:14px}
 button:hover,a:hover,.name:hover{color:#007968}
 svg{flex:none;vertical-align:middle}
 .push{margin-left:auto}
-#compare{background:#103846;color:white;border-radius:9px;padding:10px 15px}
-#compare b{background:#ffffff24;min-width:22px;border-radius:5px}
 h1{font-size:clamp(30px,3vw,44px);line-height:1.16;letter-spacing:-1.6px;margin:36px 0 8px}
 p{margin:0;color:#586b79}
 .search,select,.box{background:white;border:1px solid #d9e1e6;border-radius:10px}
@@ -45,7 +43,6 @@ article:hover{border-color:#88b7b2;box-shadow:0 3px 12px #164c5810}
 .tags span{font-size:13px;background:#f1f4f7;color:#364f5e;border-radius:6px;padding:5px 9px}
 .bottom{border-top:1px solid #e8edef;margin-top:16px;padding-top:13px}
 input[type=checkbox]{accent-color:#00796e;width:17px;height:17px;margin:0}
-article:has(:checked){border-color:teal}
 aside{position:sticky;top:15px;overflow:hidden}
 .maphead{padding:15px 19px}
 .map{background:#dfedf4;position:relative;overflow:hidden;touch-action:pan-y}
@@ -57,10 +54,6 @@ dialog::backdrop{background:#0d243566}
 .body{padding:22px;overflow:auto}
 h3{font-size:15px;margin:18px 0 4px}
 a{display:block;overflow-wrap:anywhere;margin:6px 0;font-size:14px}
-table{border-collapse:collapse;width:100%}
-td,th{padding:12px;min-width:225px;text-align:left;vertical-align:top;border:1px solid #dfe8eb}
-th{background:#f2f7f8}
-th:first-child{min-width:120px;position:sticky;left:0}
 footer{margin:15px 0 30px}
 .unknown{color:#687682;font-style:italic}
 .empty{padding:30px}
@@ -78,11 +71,8 @@ nav{height:63px}
 .legend{font-size:13px}
 h1{margin-top:24px}
 strong{font-size:20px}
-#compare{padding:9px}
 .maphead small{display:block}
 .body{padding:14px}
-th:first-child{min-width:85px;font-size:13px}
-td,th{padding:8px;min-width:180px}
 }
 
 details{margin-top:16px;border:1px solid #dfe8eb;border-radius:10px;padding:12px}
@@ -90,8 +80,6 @@ summary{cursor:pointer;font-size:14px;font-weight:bold}
 .source{border-top:1px solid #dfe8eb;margin-top:12px;padding-top:12px;font-size:14px}
 
 @media(max-width:700px){nav{height:auto;flex-wrap:wrap;padding:10px 0}
-#updates{order:3;width:100%;justify-content:center}
-#compare{margin-left:auto}
 }
 
 #stages{display:flex;gap:7px;flex-wrap:wrap;margin-top:-8px}
@@ -119,17 +107,12 @@ article{padding:16px 18px}
 .hubgrid a{margin:0}
 .city text{font-size:14px}
 .city .num{font-size:13px}
-#hubs{white-space:nowrap}
-#updates{margin-left:10px}
 .city:focus-visible circle{stroke:#f6b744;stroke-width:4}
 
 @media(max-width:1050px){nav span{display:none}
 }
 
 @media(max-width:760px){nav{flex-wrap:wrap;height:auto;padding:10px 0}
-#updates{order:4;justify-content:center;width:auto;margin:auto}
-#hubs{order:3;margin:auto}
-#compare{margin-left:auto}
 .hubgrid{display:block}
 .stageRow{gap:7px}
 #stages button{padding:6px 9px}
@@ -265,8 +248,7 @@ body{background:#f4f7f8;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#142
 nav,main{width:min(95%,1650px)}
 nav{height:66px;gap:14px}
 nav strong{font-size:24px}
-#updates{margin:0}
-main{padding-bottom:100px}
+main{padding-bottom:32px}
 .intro{padding:25px 0 20px}
 h1{font-size:clamp(24px,2.18vw,35px);margin:0 0 7px;letter-spacing:-.035em;text-wrap:balance}
 #scope{font-size:14px}
@@ -279,13 +261,12 @@ h1{font-size:clamp(24px,2.18vw,35px);margin:0 0 7px;letter-spacing:-.035em;text-
 .switch button{justify-content:center;flex:1;padding:7px 17px;border-radius:6px;color:#516674;font-size:14px}
 .switch button[aria-pressed=true]{background:var(--ink);color:white}
 #drawer{display:none}
-#chips,#picks{display:flex;gap:7px;flex-wrap:wrap}
+#chips{display:flex;gap:7px;flex-wrap:wrap}
 #chips{margin:14px 0}
-#chips button,#picks button{border:1px solid #abd7ce;border-radius:20px;padding:5px 11px;background:var(--mint);color:#006d61;font-size:13px;text-align:left;overflow-wrap:anywhere}
+#chips button{border:1px solid #abd7ce;border-radius:20px;padding:5px 11px;background:var(--mint);color:#006d61;font-size:13px;text-align:left;overflow-wrap:anywhere}
 #workspace{display:grid;grid-template-columns:clamp(238px,19vw,305px) minmax(0,1.08fr) minmax(0,1fr);gap:clamp(14px,1.3vw,24px)}
 #filterSlot,#mapPanel{position:sticky;top:14px;max-height:calc(100dvh - 28px);overflow:auto;scrollbar-width:thin}
 #mapPanel.expanded{max-height:none;overflow:hidden}
-body:has(#tray:not([hidden])) :is(#filterSlot,#mapPanel:not(.expanded)){max-height:calc(100dvh - 110px)}
 #filters{padding:16px;display:block}
 #filters h2{font-size:18px}
 #filters details{border:0;border-top:1px solid var(--line);margin-top:14px;padding:13px 0 0;border-radius:0}
@@ -323,9 +304,8 @@ article.linked,article:focus-within,article:hover{border-color:var(--teal);box-s
 .tags span.miss{background:#f4f5f6;color:#627480;border:1px dashed #c3ced1}
 .matchCount{color:var(--teal);font-size:13px;font-weight:600;margin-bottom:6px}
 .bottom{margin-top:12px;padding-top:10px}
-.bottom button,.bottom label{font-size:13px;min-height:26px}
-.bottom button:last-child{margin-left:7px}
-.bottom label{margin-right:auto;gap:7px}
+.bottom button{font-size:13px;min-height:26px}
+.bottom button:last-child{margin-left:auto}
 #workspace.list,#workspace.map{grid-template-columns:clamp(238px,19vw,305px) minmax(0,1fr)}
 #workspace.list #mapPanel,#workspace.map #directory{display:none}
 #workspace.list #cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,415px),1fr));gap:14px}
@@ -338,18 +318,9 @@ article.linked,article:focus-within,article:hover{border-color:var(--teal);box-s
 #mapPanel .maphead h2{font-size:17px}
 #mapPanel .legend{font-size:13px;gap:10px}
 .legend #about{font-size:13px}
-#tray{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;background:white;border-top:1px solid #cadcdd;padding:12px 2.5%;box-shadow:0 -4px 20px #1038460d;gap:15px;z-index:20}
-#picks{flex-wrap:nowrap;overflow-x:auto;flex:1}
-#picks button{flex:none;white-space:nowrap}
-#picks span{max-width:15vw;overflow:hidden;text-overflow:ellipsis}
-#openCompare,#done{background:var(--teal);padding:10px 15px;border-radius:8px;color:white;justify-content:center}
+#done{background:var(--teal);padding:10px 15px;border-radius:8px;color:white;justify-content:center}
 button:disabled{opacity:.55;cursor:default}
 .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:15px}
-.tableFrame{overflow:auto;max-height:57vh;margin-bottom:12px}
-thead{position:sticky;top:0;z-index:1}
-thead th:first-child{z-index:2}
-td,th{font-size:14px;max-width:310px;overflow-wrap:anywhere}
-td{line-height:1.7}
 #drawerModal{margin:0;width:min(380px,96vw);max-height:100dvh;height:100dvh;border-radius:0;padding:0 0 12px}
 #drawerModal #filters{border:0}
 #done{position:sticky;bottom:0;width:calc(100% - 28px);margin:auto;box-shadow:0 0 0 10px white}
@@ -361,16 +332,12 @@ td{line-height:1.7}
 }
 @media(max-width:800px){
  nav{height:auto;flex-wrap:wrap;gap:6px 10px;padding:10px 0}
- #hubs,#updates{margin:0;order:3;justify-content:center;width:47%;min-height:30px;font-size:13px}
- #compare{margin-left:auto}
  nav strong{font-size:21px}
- .intro{padding:15px 0 8px;display:grid;grid-template-columns:1fr auto;gap:6px 12px}
- .intro>div{display:contents}
- .intro h1{font-size:clamp(21px,6vw,26px);grid-column:1/-1;margin:0;line-height:1.18}
+ .intro{padding:15px 0 8px}
+ .intro h1{font-size:clamp(21px,6vw,26px);margin:0 0 7px;line-height:1.18}
  .intro #scope{line-height:1.45}
  #scope{font-size:12px}
  .outline{padding:9px;font-size:13px}
- #share svg{display:none}
  .toolbar{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;position:sticky;top:0;z-index:5;background:#f4f7f8;padding:6px 0}
  .search{grid-column:1/-1;height:44px}
  #chips{margin:8px 0}
@@ -383,18 +350,13 @@ td{line-height:1.7}
  #stages{gap:4px}
  article{padding:14px}
  .name{font-size:16px}
- .bottom button,.bottom label{min-height:36px}
- #tray{gap:8px;padding:10px 3% max(10px,env(safe-area-inset-bottom))}
- #picks span{max-width:26vw}
- #openCompare{padding:10px;font-size:13px}
- #clearPicks{font-size:12px}
+ .bottom button{min-height:36px}
  #modal{max-height:96dvh}
  .head{padding:13px}
  .head h2{font-size:17px}
  #dismiss{min-height:34px;min-width:34px;justify-content:center}
  .mapTools button,#zoomIn,#zoomOut{min-width:40px;min-height:40px}
  #mapPanel .mapTools{flex-wrap:nowrap}
- th:first-child{min-width:86px}
 }
 .focusName{margin:0 0 6px}
 #chips:empty{margin:18px 0}
@@ -415,7 +377,6 @@ td{line-height:1.7}
 @media(max-width:800px){
  #workspace.map #directory{margin-bottom:10px}
  #workspace.map #mapPanel.expanded{position:fixed}
- #tray{z-index:10}
 }
 
 /* Permanent pages and pre-rendered directory */
@@ -443,7 +404,7 @@ td{line-height:1.7}
 .archive .directoryItem h2{margin:6px 0}
 #technical a{font-weight:600;text-decoration:none}
 #technical[open] summary{color:var(--teal)}
-/* Data views share the explorer selection */
+/* Data views use the filtered results. */
 .tabs{margin-bottom:20px;flex-wrap:wrap}
 .charts,.totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:12px}
 .totals{grid-template-columns:repeat(4,1fr);gap:10px}
@@ -470,8 +431,6 @@ td{line-height:1.7}
 }
 
 /* User guide */
-.scopeRow{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
-.scopeRow a{font-size:14px;font-weight:600;margin:0;text-underline-offset:3px}
 .guideIntro{padding:10px 0 15px;border-bottom:1px solid var(--line)}
 .guideIntro small{color:var(--teal);font-weight:700;letter-spacing:1.6px;font-size:12px}
 .guideIntro h1{margin:8px 0 12px}
@@ -494,7 +453,6 @@ td{line-height:1.7}
 .pinKey dt{font-weight:600}
 .pinKey dd{margin:0}
 @media(max-width:800px){
- .scopeRow a{font-size:13px}
  .guideLayout{display:block}
  .contents{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(166px,1fr));gap:2px 6px}
  .contents a{font-size:13px;margin:0}
@@ -510,7 +468,7 @@ td{line-height:1.7}
  .expanded #wheelHint span{display:none}
 }
 
-#stages{flex-wrap:wrap} #stages button{flex:1 1 auto;min-width:0} .scopeRow{flex-wrap:wrap}
+#stages{flex-wrap:wrap} #stages button{flex:1 1 auto;min-width:0} 
 
 /* One compact directory navigation on every screen. */
 #resourceMenu{position:relative;margin:0 0 0 auto;padding:0;border:0;flex:0 0 auto;z-index:610}
@@ -522,15 +480,11 @@ td{line-height:1.7}
 #resourceMenu .resourceLinks a,#resourceMenu .resourceLinks button{display:flex;justify-content:flex-start;align-items:center;width:100%;margin:0;padding:10px 12px;min-height:42px;font-size:14px;border:0;border-radius:5px;text-decoration:none;color:#075e57;text-align:left;background:white;white-space:nowrap}
 #resourceMenu .resourceLinks a:hover,#resourceMenu .resourceLinks button:hover{background:#e8f4f2}
 #resourceMenu .resourceLinks button:disabled{opacity:.55}
-nav #compare{margin-left:0;flex:0 0 auto}
 @media(max-width:800px){
  body:not(.archive) nav{flex-wrap:nowrap;gap:7px;min-height:60px;width:95%}
- body:not(.archive) nav>svg{width:28px;flex-shrink:0}
- body:not(.archive) nav strong{font-size:19px;white-space:nowrap}
- #resourceMenu summary{font-size:12px;padding:9px 7px}
- nav #compare{font-size:12px;padding:9px 7px;gap:4px}
- .intro{align-items:flex-start}
+ body:not(.archive) nav>svg{width:32px;flex-shrink:0}
+ body:not(.archive) nav strong{font-size:21px;white-space:nowrap}
+ #resourceMenu summary{font-size:14px;padding:9px 11px}
  .intro h1{margin-top:0}
  #chips:empty{display:none}
 }
-@media(max-width:365px){body:not(.archive) nav{gap:4px}body:not(.archive) nav strong{font-size:16px}body:not(.archive) nav>svg{width:23px}}

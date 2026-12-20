@@ -15,7 +15,7 @@ Fab Atlas focuses on **where physical fabrication takes place** — in companies
 | **Documented physical fab groups** | **45** |
 | Total directory records, including non-fab facilities and projects | 90 |
 
-*V2.6.1 census snapshot, 20 December 2026.*
+*V2.6.2 explorer; census data unchanged since the V2.6.1 snapshot, 20 December 2026.*
 
 The census groups shared infrastructure and possible duplicates conservatively. Standalone testing, packaging, process services and planned facilities are tracked separately and do not inflate the fab count. The totals are provisional, not a count of CMOS foundries or a guarantee of current operation. See the [counting methodology](docs/CENSUS.md).
 
@@ -23,7 +23,7 @@ The census groups shared infrastructure and possible duplicates conservatively. 
 
 - **Facility map:** locate fabrication infrastructure across Australia.
 - **Capability search:** filter by process, material, equipment specifications and access options.
-- **Facility comparison:** compare documented capabilities and follow citations to the original evidence.
+- **Facility evidence:** inspect each physical group, location, capabilities and source citations.
 - **Data exports:** download the census, facility records, equipment inventory and monitoring reports.
 
 [User guide](https://xiaolong-6.github.io/fab-atlas-au/guide/) · [Equipment directory](https://xiaolong-6.github.io/fab-atlas-au/equipment/) · [Downloads](https://xiaolong-6.github.io/fab-atlas-au/?panel=data&tab=Downloads)
@@ -32,7 +32,7 @@ The census groups shared infrastructure and possible duplicates conservatively. 
 
 Records cite public sources from facility operators, universities, government agencies and ANFF. Missing specifications remain unknown. Evidence for a facility's existence is distinguished from evidence for its present operation.
 
-GitHub Actions runs weekly source checks, proposes alternate sources and independently scans public official sources for new Fabs. New facilities, technical claims and changes to census groupings require explicit review.
+GitHub Actions runs weekly source checks, proposes alternate sources and independently scans public official sources for new Fabs twice a week. New facilities, technical claims and changes to census groupings require explicit review.
 
 [Monitoring report](https://xiaolong-6.github.io/fab-atlas-au/monitor/) · [Discovery queue](https://xiaolong-6.github.io/fab-atlas-au/discovery/) · [Maintenance dashboard](https://xiaolong-6.github.io/fab-atlas-au/maintenance/) · [Bot review queue](https://github.com/Xiaolong-6/fab-atlas-au/issues/1)
 

@@ -1,4 +1,4 @@
-import {$,esc,show,modal,share} from './ui.js'
+import {$,esc,show} from './ui.js'
 import {facilities,marks,hubKeys,summary,isProject} from './data.js'
 import {locationActions,placeOf} from './map.js'
 import {correction} from './exports.js'
@@ -36,9 +36,6 @@ $('hubs').onclick=()=>{
  show('ANFF · 22 institutional hubs', '<p>Reviewed 18 December 2026 across eight nodes. Choose a facility to open its record and evidence. Each row represents one institution within a node.</p><div class=hubgrid>'+blocks+'</div><h3>How the count works</h3><p>UQ has several sites and services within one Queensland hub. Sydney Nano Foundry covers NSW and OptoFab fibre work in one record. ANU provides separate ACT and OptoFab services. MCN is counted once with Monash. Victoria University is a joint venture member without a separate location in the Victorian directory.</p><a target="_blank" href="https://anff.org.au/wp-content/uploads/2026/10/ANFF-2026-Casebook.pdf#page=4" rel="noopener">ANFF 2026 Casebook · national network</a><a href="https://anff.org.au/wp-content/uploads/2025/05/access_and_pricing_policy.pdf" target="_blank" rel="noopener">ANFF access and pricing policy</a><a href="https://www.ansto.gov.au/media/9687/download#page=14" target="_blank" rel="noopener">National semiconductor roadmap · infrastructure map</a>',true)
 }
 }
-export function check(d,s){
-  return '<label><input type="checkbox" data-pick="'+d.id+'" '+(s.selected.has(d.id)?'checked':s.selected.size>=4?'disabled':'')+'>Compare</label>'
-}
 export function card({d,hits,specs},s,options){
   const project=isProject(d)
   const words=tokens(s.q)
@@ -59,12 +56,12 @@ export function card({d,hits,specs},s,options){
     <div class="tags">${labels}</div>
     ${project?'<p class="milestone">'+esc(d.highlight)+'</p>':''}
     <div class="accessLine">${esc(d.accessModes.join(' · '))}${d.specs?.length?' · '+d.specs.length+' cited specs':''}</div>
-    <div class="row bottom">${check(d,s)}${placeOf(d)&&window.L?'<button class="link locate">Map</button>':''}<button class="link">View details →</button></div>
+    <div class="row bottom">${placeOf(d)&&window.L?'<button class="link locate">Map</button>':''}<button class="link">View details →</button></div>
   </article>`
 }
-export function fields(d,detail=false){
-  return {'Census classification':esc(d.census?.classification||'Unknown')+(detail&&d.census?.countGroup?'<br><a href="fabs/'+esc(d.census.countGroup)+'/">Physical Fab group →</a>':''),'Stage':d.stage,'Specialisation':d.category,'ANFF node / hub':hubKeys(d).join('<br>')||'—',
-    'Location':d.host+' · '+d.city,...(detail?{'Address':addressHTML(d)}:{}),'Facility type':d.type,
+function fields(d){
+  return {'Census classification':esc(d.census?.classification||'Unknown')+(d.census?.countGroup?'<br><a href="fabs/'+esc(d.census.countGroup)+'/">Physical Fab group →</a>':''),'Stage':d.stage,'Specialisation':d.category,'ANFF node / hub':hubKeys(d).join('<br>')||'—',
+    'Location':d.host+' · '+d.city,'Address':addressHTML(d),'Facility type':d.type,
     'Overview':d.overview,'Planned scope':d.planned?.join('<br>')||'—','Milestones':d.milestones?.join('<br>')||'—',
     'Fabrication':d.fabrication.join('<br>'),'Optical characterisation':d.optical.join('<br>'),
     'Electrical characterisation':d.electrical.join('<br>'),'Other equipment':d.equipment.join('<br>'),
@@ -72,30 +69,7 @@ export function fields(d,detail=false){
     'Technical specifications':specHTML(d,esc),'Source checks':summary(d),
     'Official sources':d.sources.map(url=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(new URL(url).hostname.replace(/^www\./,'')+' · '+url.split('/').filter(Boolean).pop().replace(/\.html$/,'').replaceAll('-',' '))+'</a>').join('')}
 }
-export function details(d,s){
-  show(d.name,'<div class="actions">'+check(d,s)+'<a href="facilities/'+d.id+'/">Full page ↗</a><button class="link" id="recordLink">Copy link</button><a target="_blank" rel="noopener" href="'+esc(correction(d))+'">Report error ↗</a><button class="link" id="allHubs">ANFF hubs</button></div>'+
-    Object.entries(fields(d,true)).map(([k,v])=>'<h3>'+k+'</h3>'+(v||unknown)).join('')+note)
-  $('recordLink').onclick=e=>share(e.currentTarget,new URL("facilities/"+d.id+"/",location.href).href)
-  $('allHubs').onclick=()=>$('hubs').click()
-}
-export function comparison(records,s){
-  const data=records.map(d=>fields(d))
-  const keys=data.length?Object.keys(data[0]).filter(k=>!s.diff||new Set(data.map(row=>row[k])).size>1):[]
-  const html='<div class="actions"><button id="copyCompare" class="link">Copy link</button><button id="export" class="link">Export CSV</button><button id="clearAll" class="link">Clear all</button><label><input id="diff" type="checkbox" '+(s.diff?'checked':'')+'>Differences only</label></div>'
-  show('Compare facilities',!records.length?'Select two to four facilities to compare.':html+
-    (records.length<2?'<p>Select another facility from the list.</p>':'')+
-    '<div class="tableFrame"><table><thead><tr><th>Facility</th>'+records.map(d=>'<th>'+esc(d.name)+'<button class="link" data-remove="'+d.id+'">Remove</button></th>').join('')+'</tr></thead><tbody>'+
-    keys.map(k=>'<tr><th>'+k+'</th>'+data.map(row=>'<td>'+(row[k]||unknown)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+note,true)
-  if(!records.length)return
-  $('copyCompare').onclick=e=>share(e.currentTarget)
-  $('export').onclick=()=>{
-    const quote=v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"'
-    const plain=v=>{const el=document.createElement('template');el.innerHTML=(v||'Unknown').replaceAll('<br>',' | ');return el.content.textContent}
-    const rows=[['Facility',...records.map(d=>d.name)],['ID',...records.map(d=>d.id)],...keys.map(k=>[k,...data.map((r,i)=>k==='Official sources'?records[i].sources.join(' | '):plain(r[k]))])]
-    const link=document.createElement('a')
-    link.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
-    link.download='fab-atlas-comparison.csv'
-    link.click()
-    setTimeout(()=>URL.revokeObjectURL(link.href),1000)
-  }
+export function details(d){
+  show(d.name,'<div class="actions"><a href="facilities/'+d.id+'/">Full page ↗</a><a target="_blank" rel="noopener" href="'+esc(correction(d))+'">Report error ↗</a></div>'+
+    Object.entries(fields(d)).map(([k,v])=>'<h3>'+k+'</h3>'+(v||unknown)).join('')+note)
 }
