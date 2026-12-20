@@ -11,6 +11,7 @@ LANES={
  'discovery':('discovery/state.json',),
  'index':('discovery/ai-state.json',),
  'repair':('maintenance/ai-repair-state.json',),
+ 'revalidation':('discovery/state.json',),
 }
 def stamp():return datetime.now(timezone.utc).isoformat(timespec='seconds')
 def read():return json.loads(STATE.read_text()) if STATE.exists() else {'schemaVersion':1,'lanes':{},'lastScheduled':None}
@@ -65,7 +66,7 @@ def watchdog():
     s=read()
     failed=[name for name,x in s['lanes'].items() if x['status']=='failed' or x.get('consecutiveFailures',0)>=2]
     if s.get('lanes',{}).get('index',{}).get('status')=='not configured':failed.append('index credentials missing')
-    for name in ('audit','discovery','index'):
+    for name in ('audit','discovery','index','revalidation'):
         row=s['lanes'].get(name,{})
         if row.get('status')=='disabled':continue
         last=row.get('lastSuccess')

@@ -1,0 +1,1231 @@
+{
+  "schemaVersion": 1,
+  "targets": [
+    {
+      "id": "trajan-ringwood",
+      "name": "Trajan · Ringwood (SilFlow)",
+      "facilityId": null,
+      "decision": "unresolved",
+      "rationale": "Current Ringwood microfluidic-device manufacture reported; historical SGE microchannel formation and bonding, current Australian-origin SKU clues, but current independent local channel formation versus overseas and shared MCN tools not established. No Fab promotion.",
+      "reviewedAt": "2026-12-20",
+      "priority": 0,
+      "intervalDays": 7,
+      "query": "Trajan SGE Ringwood SilFlow microchannel fabrication laser chemical milling diffusion bonding Australia production site",
+      "indexAnchors": [
+        [
+          "trajan",
+          "sge analytical science"
+        ],
+        [
+          "ringwood",
+          "melbourne"
+        ],
+        [
+          "microfluidic",
+          "microchannel",
+          "silflow"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.trajanscimed.com/pages/facilities",
+          "anchors": [
+            [
+              "ringwood"
+            ],
+            [
+              "diffusion bonding",
+              "nd yag laser"
+            ]
+          ],
+          "role": "primary"
+        },
+        {
+          "url": "https://www.manmonthly.com.au/where-precision-manufacturing-meets-healthcare/",
+          "anchors": [
+            [
+              "trajan"
+            ],
+            [
+              "ringwood"
+            ],
+            [
+              "microfluidic devices"
+            ]
+          ],
+          "role": "alternate"
+        },
+        {
+          "url": "https://www.trajanscimed.com/pages/collaborations-and-technologies",
+          "anchors": [
+            [
+              "trajan"
+            ],
+            [
+              "melbourne centre for nanofabrication"
+            ]
+          ],
+          "role": "context"
+        },
+        {
+          "url": "https://www.mz-at.de/en/123726-silflow-deans-switch-mcd.html",
+          "anchors": [
+            [
+              "silflow"
+            ],
+            [
+              "australia"
+            ]
+          ],
+          "role": "context"
+        },
+        {
+          "url": "https://investor.trajanscimed.com/",
+          "anchors": [
+            [
+              "trajan"
+            ],
+            [
+              "manufacturing",
+              "financial reports"
+            ]
+          ],
+          "role": "context"
+        }
+      ],
+      "relatedFacilityIds": [],
+      "releaseReview": true,
+      "aliases": [
+        "SGE Analytical Science",
+        "SilFlow",
+        "Melbourne Centre for Nanofabrication",
+        "Penang"
+      ],
+      "lifecycleQuestion": "Distinguish local device processing from MCN shared equipment and transferred overseas lines."
+    },
+    {
+      "id": "finisar-australia-wavelength-management",
+      "name": "Finisar / Coherent · Rosebery",
+      "facilityId": "finisar-australia-wavelength-management",
+      "decision": "excluded",
+      "rationale": "Existing record. WSS manufacture is documented, but published process split shows final module integration and calibration in Sydney; local chip formation remains unproven.",
+      "reviewedAt": "2026-12-20",
+      "priority": 0,
+      "intervalDays": 7,
+      "query": "Finisar Coherent Rosebery Sydney LCoS wafer cell fabrication front end local manufacture",
+      "indexAnchors": [
+        [
+          "finisar",
+          "coherent"
+        ],
+        [
+          "rosebery",
+          "sydney"
+        ],
+        [
+          "lcos",
+          "wavelength selective",
+          "wafer"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://buy.nsw.gov.au/supplier/profile/12462134",
+          "anchors": [
+            [
+              "finisar"
+            ],
+            [
+              "rosebery"
+            ],
+            [
+              "wavelength"
+            ]
+          ],
+          "role": "primary"
+        },
+        {
+          "url": "https://createdigital.org.au/fibre-optic-finesse-finisar-communications/",
+          "anchors": [
+            [
+              "finisar"
+            ],
+            [
+              "sydney"
+            ],
+            [
+              "subassembly",
+              "assembly"
+            ]
+          ],
+          "role": "alternate"
+        },
+        {
+          "url": "https://www.aumanufacturing.com.au/the-sydney-factory-with-a-hand-in-half-the-worlds-internet-traffic",
+          "anchors": [
+            [
+              "finisar"
+            ],
+            [
+              "rosebery"
+            ],
+            [
+              "cleanrooms"
+            ]
+          ],
+          "role": "alternate"
+        }
+      ],
+      "relatedFacilityIds": [],
+      "releaseReview": true
+    },
+    {
+      "id": "csiro-clayton-micro-nano-devices",
+      "name": "CSIRO–ANFF Micro and Nano Devices Laboratory · Clayton",
+      "facilityId": null,
+      "decision": "unresolved",
+      "rationale": "MCN lists the laboratory, but current independent physical equipment/workflow and relationship to BMTF, PPVF or MCN are not established.",
+      "reviewedAt": "2026-12-20",
+      "priority": 0,
+      "intervalDays": 7,
+      "query": "CSIRO ANFF Clayton Micro and Nano Devices Laboratory microfabrication cleanroom equipment location",
+      "indexAnchors": [
+        [
+          "csiro"
+        ],
+        [
+          "clayton"
+        ],
+        [
+          "micro and nano devices",
+          "microfabrication"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+          "anchors": [
+            [
+              "clayton"
+            ],
+            [
+              "micro and nano devices laboratory"
+            ]
+          ],
+          "role": "primary"
+        },
+        {
+          "url": "https://anff.org.au/locations/vic-node/",
+          "anchors": [
+            [
+              "csiro"
+            ],
+            [
+              "victoria",
+              "clayton"
+            ]
+          ],
+          "role": "alternate"
+        }
+      ],
+      "relatedFacilityIds": [
+        "biomedical-materials-translational-facility",
+        "printed-photovoltaics-facility"
+      ],
+      "releaseReview": true
+    },
+    {
+      "id": "biomedical-materials-translational-facility",
+      "name": "CSIRO BMTF · Clayton",
+      "facilityId": "biomedical-materials-translational-facility",
+      "decision": "unresolved",
+      "rationale": "Existing ISO 7 medical-device prototype facility. Official equipment list and biosensor context are strong process evidence, but independent onshore microdevice structure fabrication and identity relative to Micro and Nano Devices Lab are not established.",
+      "reviewedAt": "2026-12-20",
+      "priority": 0,
+      "intervalDays": 7,
+      "query": "CSIRO biomedical materials translational facility BMTF Clayton microfabrication biosensor microfluidic device fabrication",
+      "indexAnchors": [
+        [
+          "bmtf",
+          "biomedical materials translational facility"
+        ],
+        [
+          "csiro",
+          "clayton"
+        ],
+        [
+          "microfabrication",
+          "microfluidic",
+          "biosensor",
+          "prototype"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.csiro.au/en/research/health-medical/biomedical/BMTF",
+          "anchors": [
+            [
+              "bmtf",
+              "biomedical materials translational facility"
+            ],
+            [
+              "device fabrication"
+            ]
+          ],
+          "role": "primary"
+        },
+        {
+          "url": "https://research.csiro.au/bmtf/",
+          "anchors": [
+            [
+              "bmtf",
+              "biomedical materials translational facility"
+            ],
+            [
+              "device fabrication"
+            ]
+          ],
+          "role": "alternate"
+        },
+        {
+          "url": "https://research.csiro.au/bmtf/services/equipment/",
+          "anchors": [
+            [
+              "bmtf"
+            ],
+            [
+              "parylene",
+              "plasma reactor",
+              "spin processor"
+            ]
+          ],
+          "role": "alternate"
+        },
+        {
+          "url": "https://www.csiro.au/en/research/health-medical/biomedical/Biosensors_and_diagnostics",
+          "anchors": [
+            [
+              "bmtf"
+            ],
+            [
+              "biosensors"
+            ]
+          ],
+          "role": "context"
+        }
+      ],
+      "relatedFacilityIds": [],
+      "releaseReview": true
+    },
+    {
+      "id": "dstg-precision-optics",
+      "name": "DSTG · precision optics and engineering",
+      "facilityId": null,
+      "decision": "excluded",
+      "rationale": "National capital refresh documents precision optics and general fabrication/test; no distinct onshore micro/nanodevice workflow established. Mawson Lakes ANFF collaboration is already represented.",
+      "reviewedAt": "2026-12-20",
+      "priority": 0,
+      "intervalDays": 7,
+      "query": "DSTG Australia precision optics microfabrication microdevice cleanroom facility Fishermans Bend Edinburgh",
+      "indexAnchors": [
+        [
+          "dstg",
+          "defence science and technology group"
+        ],
+        [
+          "australia",
+          "edinburgh",
+          "fishermans bend",
+          "mawson lakes"
+        ],
+        [
+          "microfabrication",
+          "precision optics",
+          "thin film"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.defence.gov.au/news-events/news/2022-12-29/facilities-refreshed-future",
+          "anchors": [
+            [
+              "dstg"
+            ],
+            [
+              "precision optics"
+            ]
+          ],
+          "role": "primary"
+        },
+        {
+          "url": "https://www.anff-sa.com/case-studies-1/mawson-lakes-showcases-its-%2410-million-precision-optics-treasure-chest",
+          "anchors": [
+            [
+              "mawson lakes"
+            ],
+            [
+              "optics"
+            ]
+          ],
+          "role": "alternate"
+        }
+      ],
+      "relatedFacilityIds": [
+        "anff-south-australia-mawson-lakes"
+      ],
+      "releaseReview": true
+    },
+    {
+      "id": "ecu-satellite-cleanroom",
+      "name": "ECU / LatConnect 60 · satellite cleanroom",
+      "facilityId": null,
+      "decision": "excluded",
+      "rationale": "Opened June 2026 ISO 6 cleanroom for satellite assembly, integration and test; not evidence of fabrication of SWIR detectors or chips. Do not count satellite grant as Fab financing.",
+      "reviewedAt": "2026-12-20",
+      "priority": 0,
+      "intervalDays": 7,
+      "query": "Edith Cowan ECU LatConnect 60 satellite cleanroom Perth SWIR detector microfabrication fabrication",
+      "indexAnchors": [
+        [
+          "edith cowan",
+          "ecu",
+          "latconnect 60"
+        ],
+        [
+          "western australia",
+          "perth",
+          "wa"
+        ],
+        [
+          "satellite",
+          "swir",
+          "detector"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.ecu.edu.au/newsroom/articles/news/new-ecu-facility-marks-major-space-industry-milestone-for-wa",
+          "anchors": [
+            [
+              "satellite"
+            ],
+            [
+              "cleanroom"
+            ],
+            [
+              "assemble"
+            ]
+          ],
+          "role": "primary"
+        },
+        {
+          "url": "https://www.climatecontrolnews.com.au/news/latest/ecu-opens-satellite-cleanroom",
+          "anchors": [
+            [
+              "ecu"
+            ],
+            [
+              "satellite"
+            ],
+            [
+              "cleanroom"
+            ]
+          ],
+          "role": "alternate"
+        }
+      ],
+      "relatedFacilityIds": [],
+      "releaseReview": true,
+      "relatedWatchIds": [
+        "ecu-esri"
+      ]
+    },
+    {
+      "id": "ansto-synchrotron-liga",
+      "name": "ANSTO Australian Synchrotron · LIGA lead",
+      "facilityId": null,
+      "decision": "excluded",
+      "rationale": "Historical LIGA proposal is not evidence of a current installed production beamline. Current beamline register lists analysis techniques; existing NANO project is characterisation.",
+      "reviewedAt": "2026-12-20",
+      "priority": 0,
+      "intervalDays": 7,
+      "query": "ANSTO Australian Synchrotron Clayton LIGA deep x ray lithography microfabrication operating beamline",
+      "indexAnchors": [
+        [
+          "australian synchrotron"
+        ],
+        [
+          "liga",
+          "lithography",
+          "microfabrication"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.ansto.gov.au/facilities/australian-synchrotron/australian-synchrotron-beamlines",
+          "anchors": [
+            [
+              "australian synchrotron"
+            ],
+            [
+              "beamline"
+            ]
+          ],
+          "role": "primary"
+        },
+        {
+          "url": "https://www.ansto.gov.au/facilities/australian-synchrotron",
+          "anchors": [
+            [
+              "australian synchrotron"
+            ],
+            [
+              "beamlines"
+            ]
+          ],
+          "role": "alternate"
+        }
+      ],
+      "relatedFacilityIds": [
+        "bright-nanoprobe-beamline-nano"
+      ],
+      "releaseReview": true
+    },
+    {
+      "id": "biofabrix-sydney",
+      "name": "BioFabriX · Sydney",
+      "facilityId": null,
+      "decision": "unresolved",
+      "rationale": "In-house microfluidics cleanroom claim; independent site and Sydney Nano Foundry relationship unresolved.",
+      "reviewedAt": "2026-12-20",
+      "priority": 1,
+      "intervalDays": 21,
+      "query": "BioFabriX Sydney microfluidic cleanroom independent facility equipment Australia",
+      "indexAnchors": [
+        [
+          "biofabrix"
+        ],
+        [
+          "sydney",
+          "australia"
+        ],
+        [
+          "microfluidics",
+          "cleanroom"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://biofabrix.com.au/technology.html",
+          "anchors": [
+            [
+              "microfluidics"
+            ],
+            [
+              "cleanroom"
+            ]
+          ],
+          "role": "primary"
+        }
+      ],
+      "relatedFacilityIds": []
+    },
+    {
+      "id": "monash-applied-micro-nanotechnology",
+      "name": "Monash Applied Micro and Nanotechnology Lab",
+      "facilityId": null,
+      "decision": "unresolved",
+      "rationale": "Group research not distinct installed fab; resolve MCN overlap.",
+      "reviewedAt": "2026-12-20",
+      "priority": 1,
+      "intervalDays": 21,
+      "query": "Monash Applied Micro Nanotechnology Lab independent fabrication equipment Clayton",
+      "indexAnchors": [
+        [
+          "monash"
+        ],
+        [
+          "applied micro",
+          "nanotechnology"
+        ],
+        [
+          "fabrication",
+          "equipment"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.appliedmicronanolab.com/the-lab.html",
+          "anchors": [
+            [
+              "micro",
+              "nanotechnology"
+            ],
+            [
+              "lab"
+            ]
+          ],
+          "role": "primary"
+        }
+      ],
+      "relatedFacilityIds": []
+    },
+    {
+      "id": "monash-ht-pv",
+      "name": "Monash high-throughput PV materials discovery",
+      "facilityId": null,
+      "decision": "excluded",
+      "rationale": "Materials discovery and REL overlap, not separate device workflow.",
+      "reviewedAt": "2026-12-20",
+      "priority": 1,
+      "intervalDays": 21,
+      "query": "Monash high throughput photovoltaic materials discovery facility REL independent device fabrication",
+      "indexAnchors": [
+        [
+          "monash"
+        ],
+        [
+          "high throughput",
+          "photovoltaic"
+        ],
+        [
+          "fabrication",
+          "materials"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.acap.org.au/ht-pv-f",
+          "anchors": [
+            [
+              "materials"
+            ],
+            [
+              "pv",
+              "photovoltaic"
+            ]
+          ],
+          "role": "primary"
+        }
+      ],
+      "relatedFacilityIds": []
+    },
+    {
+      "id": "monash-nanophotonics",
+      "name": "Monash Nanophotonics Lab",
+      "facilityId": null,
+      "decision": "unresolved",
+      "rationale": "No independent equipment/room confirmation; avoid duplicate Monash Fab.",
+      "reviewedAt": "2026-12-20",
+      "priority": 1,
+      "intervalDays": 21,
+      "query": "Monash nanophotonics lab facility equipment microfabrication independent",
+      "indexAnchors": [
+        [
+          "monash"
+        ],
+        [
+          "nanophotonics"
+        ],
+        [
+          "facility",
+          "fabrication",
+          "equipment"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://monashnanophotonics.com/facilities",
+          "anchors": [
+            [
+              "nanophotonics"
+            ],
+            [
+              "facilities",
+              "equipment"
+            ]
+          ],
+          "role": "primary"
+        }
+      ],
+      "relatedFacilityIds": []
+    },
+    {
+      "id": "greatcell-materials",
+      "name": "Greatcell Solar Materials · Queanbeyan",
+      "facilityId": null,
+      "decision": "excluded",
+      "rationale": "Precursor/material supply only; require physical device fabrication.",
+      "reviewedAt": "2026-12-20",
+      "priority": 1,
+      "intervalDays": 21,
+      "query": "Greatcell Solar Materials Queanbeyan perovskite cell device manufacturing facility",
+      "indexAnchors": [
+        [
+          "greatcell"
+        ],
+        [
+          "queanbeyan",
+          "australia"
+        ],
+        [
+          "perovskite",
+          "solar"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.greatcellsolarmaterials.com/about-us",
+          "anchors": [
+            [
+              "greatcell"
+            ],
+            [
+              "materials"
+            ]
+          ],
+          "role": "primary"
+        }
+      ],
+      "relatedFacilityIds": []
+    },
+    {
+      "id": "csiro-flexible-electronics",
+      "name": "CSIRO Flexible Electronics Lab · Clayton",
+      "facilityId": null,
+      "decision": "unresolved",
+      "rationale": "Adjacent to PPVF; no separate physical operation proven.",
+      "reviewedAt": "2026-12-20",
+      "priority": 1,
+      "intervalDays": 21,
+      "query": "CSIRO Clayton flexible electronics laboratory printed photovoltaic independent device fabrication",
+      "indexAnchors": [
+        [
+          "csiro"
+        ],
+        [
+          "clayton"
+        ],
+        [
+          "flexible electronics",
+          "printed photovoltaics"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.acap.org.au/post/acap-and-csiro-s-new-roll-to-roll-pv-film-printing-laminating-facility",
+          "anchors": [
+            [
+              "csiro"
+            ],
+            [
+              "roll to roll",
+              "printing"
+            ]
+          ],
+          "role": "primary"
+        }
+      ],
+      "relatedFacilityIds": [
+        "printed-photovoltaics-facility"
+      ]
+    },
+    {
+      "id": "unsw-virtual-tandem",
+      "name": "UNSW virtual tandem platform",
+      "facilityId": null,
+      "decision": "excluded",
+      "rationale": "Integrated virtual facility not independent physical Fab; established SPREE/SIRF count unchanged.",
+      "reviewedAt": "2026-12-20",
+      "priority": 1,
+      "intervalDays": 21,
+      "query": "UNSW virtual tandem fabrication platform independent physical facility equipment",
+      "indexAnchors": [
+        [
+          "unsw"
+        ],
+        [
+          "tandem"
+        ],
+        [
+          "fabrication"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.acap.org.au/post/australia-s-first-virtual-tandem-fabrication-platform-delivers-world-record-effciencies",
+          "anchors": [
+            [
+              "tandem"
+            ],
+            [
+              "fabrication"
+            ]
+          ],
+          "role": "primary"
+        }
+      ],
+      "relatedFacilityIds": []
+    },
+    {
+      "id": "ecu-esri",
+      "name": "ECU · Electron Science Research Institute (ESRI)",
+      "facilityId": null,
+      "decision": "unresolved",
+      "rationale": "Historical sensor-device sputtering and 2022 ESRI nanofabrication publication verified. Current SSSRF lists thin-film tools for catalysis; no proof of ESRI equipment continuity, independent current device processing, or relationship to satellite-room conversion.",
+      "reviewedAt": "2026-12-20",
+      "priority": 0,
+      "releaseReview": true,
+      "intervalDays": 7,
+      "aliases": [
+        "Electron Science Research Institute",
+        "ESRI",
+        "Spectroscopy and Surface Science Research Facility",
+        "SSSRF"
+      ],
+      "lifecycleQuestion": "Check Methods, equipment migration, research-group succession and cleanroom conversion; do not merge sites or assume closure.",
+      "query": "Edith Cowan ECU Electron Science Research Institute ESRI SSSRF nanofabrication sputtering methods equipment relocation cleanroom device fabrication Joondalup",
+      "indexAnchors": [
+        [
+          "electron science research institute",
+          "esri",
+          "spectroscopy and surface science research facility",
+          "ss srf",
+          "sssrf"
+        ],
+        [
+          "ecu",
+          "edith cowan",
+          "joondalup"
+        ],
+        [
+          "sputter",
+          "sputtering",
+          "sputtered",
+          "cleanroom",
+          "nanofabrication",
+          "nano fabrication",
+          "thin film",
+          "relocation",
+          "relocated",
+          "relocating",
+          "decommission",
+          "decommissioned",
+          "decommissioning",
+          "repurpose",
+          "repurposed",
+          "repurposing"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility",
+          "role": "primary",
+          "anchors": [
+            [
+              "spectroscopy and surface science research facility"
+            ],
+            [
+              "magnetron sputtering"
+            ]
+          ]
+        },
+        {
+          "url": "https://watsonlaserlab.com/post/24-12-06-ecu-spec-launch/",
+          "role": "alternate",
+          "anchors": [
+            [
+              "ecu"
+            ],
+            [
+              "spectroscopy and surface science research facility"
+            ],
+            [
+              "rf sputtering"
+            ]
+          ]
+        },
+        {
+          "url": "https://ro.ecu.edu.au/ecuworks2022-2026/1564/",
+          "role": "context",
+          "anchors": [
+            [
+              "electron science research institute",
+              "esri"
+            ],
+            [
+              "magnetron sputter",
+              "nano fabrication"
+            ]
+          ]
+        },
+        {
+          "url": "https://phys.org/news/2013-10-sensor-litmus.html",
+          "role": "context",
+          "anchors": [
+            [
+              "electron science research institute"
+            ],
+            [
+              "magnetron sputtering"
+            ]
+          ]
+        },
+        {
+          "url": "https://www.ecu.edu.au/newsroom/articles/news/new-ecu-facility-marks-major-space-industry-milestone-for-wa",
+          "role": "context",
+          "anchors": [
+            [
+              "ecu"
+            ],
+            [
+              "cleanroom",
+              "clean room"
+            ],
+            [
+              "satellite"
+            ]
+          ]
+        }
+      ],
+      "relatedFacilityIds": [
+        "spectroscopy-and-surface-science-research-facility"
+      ],
+      "relatedWatchIds": [
+        "ecu-satellite-cleanroom"
+      ]
+    },
+    {
+      "id": "diraq-commercial-quantum-laboratory",
+      "name": "Diraq · independent Sydney fabrication question",
+      "facilityId": "diraq-commercial-quantum-laboratory",
+      "decision": "unresolved",
+      "rationale": "Existing test/characterisation record unchanged. Sydney manufacturing and cryo-test label does not establish an independent wafer line. ANFF-NSW documents shared fabrication; industrial CMOS qubits manufactured at imec.",
+      "reviewedAt": "2026-12-20",
+      "priority": 0,
+      "releaseReview": true,
+      "intervalDays": 7,
+      "aliases": [
+        "Diraq",
+        "Dzurak group",
+        "ANFF-NSW",
+        "UNSW",
+        "imec"
+      ],
+      "lifecycleQuestion": "Distinguish company-operated equipment and site-specific fabrication from shared ANFF-NSW and contracted overseas production.",
+      "query": "Diraq Sydney UNSW ANFF-NSW imec manufacturing cryo-test independent wafer fabrication foundry equipment methods outsourced",
+      "indexAnchors": [
+        [
+          "diraq"
+        ],
+        [
+          "sydney",
+          "unsw",
+          "anff",
+          "australia"
+        ],
+        [
+          "manufacturing",
+          "manufacture",
+          "manufactured",
+          "fabrication",
+          "fabricated",
+          "fabricate",
+          "foundry",
+          "wafer",
+          "outsourced",
+          "outsourcing",
+          "cryo test",
+          "cryogenic"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.diraq.com/about",
+          "role": "primary",
+          "anchors": [
+            [
+              "diraq"
+            ],
+            [
+              "sydney"
+            ],
+            [
+              "manufacturing",
+              "cryo test"
+            ]
+          ]
+        },
+        {
+          "url": "https://anff.org.au/news/a-partnership-that-delivers-diraq-and-anff-nsw-featured-in-equipment-and-expertise-turning-startups-into-unicorns/",
+          "role": "alternate",
+          "anchors": [
+            [
+              "diraq"
+            ],
+            [
+              "anff"
+            ],
+            [
+              "fabrication",
+              "fabricated",
+              "fabricate"
+            ]
+          ]
+        }
+      ],
+      "relatedFacilityIds": [
+        "anff-nsw-unsw"
+      ]
+    },
+    {
+      "id": "archer-materials",
+      "name": "Archer Materials · Sydney",
+      "facilityId": null,
+      "decision": "unresolved",
+      "rationale": "Fabless business and external foundry confirmed, but 2023 ASX disclosure explicitly states final semiconductor processing in-house in Australia. Independent site, nature of final processing, equipment ownership and present operation remain unresolved; current partners include overseas foundries.",
+      "reviewedAt": "2026-12-20",
+      "priority": 1,
+      "releaseReview": true,
+      "intervalDays": 21,
+      "aliases": [
+        "Archer Materials",
+        "ArcherX",
+        "Cicada Innovations",
+        "Applied Nanolayers"
+      ],
+      "lifecycleQuestion": "Determine whether reported final fabrication was device formation or downstream processing, and whether it used independent or shared Australian tools.",
+      "query": "Archer Materials ArcherX Sydney Cicada Innovations fabless foundry fabrication in-house wafer manufacturing outsourcing",
+      "indexAnchors": [
+        [
+          "archer materials",
+          "archerx"
+        ],
+        [
+          "sydney",
+          "australia",
+          "cicada"
+        ],
+        [
+          "foundry",
+          "fabrication",
+          "fabricated",
+          "fabricate",
+          "manufacturing",
+          "manufacture",
+          "manufactured",
+          "fabless",
+          "outsourced",
+          "outsourcing"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.archerx.com.au/newsroom/archer-develops-new-p-esr-chip-and-miniaturises-its-biochip-gfets",
+          "role": "primary",
+          "anchors": [
+            [
+              "archer"
+            ],
+            [
+              "commercial foundry",
+              "applied nanolayers"
+            ],
+            [
+              "fabrication",
+              "fabricated",
+              "fabricate"
+            ]
+          ]
+        },
+        {
+          "url": "https://www.archerx.com.au/",
+          "role": "context",
+          "anchors": [
+            [
+              "archer"
+            ],
+            [
+              "semiconductor",
+              "chip"
+            ]
+          ]
+        }
+      ],
+      "relatedFacilityIds": []
+    },
+    {
+      "id": "cylite",
+      "name": "Cylite / Alcon · Melbourne",
+      "facilityId": null,
+      "decision": "excluded",
+      "rationale": "Published production workflow describes sourced specialised optical components, local assembly, alignment and calibration, not micro-optic formation. Track acquisition and site changes.",
+      "reviewedAt": "2026-12-20",
+      "priority": 2,
+      "releaseReview": true,
+      "intervalDays": 42,
+      "aliases": [
+        "Cylite",
+        "Alcon",
+        "Notting Hill",
+        "Mulgrave"
+      ],
+      "lifecycleQuestion": "Watch Alcon successor and facility changes for independent micro-optical fabrication.",
+      "query": "Cylite Alcon Melbourne Notting Hill Mulgrave micro optics fabrication production cleanroom optical component manufacture assembly alignment relocation",
+      "indexAnchors": [
+        [
+          "cylite"
+        ],
+        [
+          "melbourne",
+          "notting hill",
+          "mulgrave",
+          "australia"
+        ],
+        [
+          "fabrication",
+          "fabricated",
+          "fabricate",
+          "manufacturing",
+          "manufacture",
+          "manufactured",
+          "assembly",
+          "alignment",
+          "acquired",
+          "acquisition",
+          "relocation",
+          "relocated",
+          "relocating"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.insightnews.com.au/australian-made-hp-oct-to-hit-the-market/",
+          "role": "primary",
+          "anchors": [
+            [
+              "cylite"
+            ],
+            [
+              "melbourne"
+            ],
+            [
+              "optical components",
+              "alignment"
+            ]
+          ]
+        },
+        {
+          "url": "https://www.insightnews.com.au/cylite-embarks-on-crucial-scale-up/",
+          "role": "alternate",
+          "anchors": [
+            [
+              "cylite"
+            ],
+            [
+              "melbourne"
+            ],
+            [
+              "optical alignment"
+            ]
+          ]
+        },
+        {
+          "url": "https://cyliteoptics.com/notice.htm",
+          "role": "context",
+          "anchors": [
+            [
+              "cylite"
+            ],
+            [
+              "alcon"
+            ]
+          ]
+        }
+      ],
+      "relatedFacilityIds": []
+    },
+    {
+      "id": "baraja",
+      "name": "Baraja · Sydney LiDAR",
+      "facilityId": null,
+      "decision": "unresolved",
+      "rationale": "No qualifying local device fabrication established. August 2025 global IP/technical asset sale initiative is documented; completion, continuing site operations and asset transfer remain unconfirmed.",
+      "reviewedAt": "2026-12-20",
+      "priority": 2,
+      "releaseReview": true,
+      "intervalDays": 42,
+      "aliases": [
+        "Baraja",
+        "Spectrum-Scan",
+        "IP Pioneer"
+      ],
+      "lifecycleQuestion": "Distinguish IP transfer, liquidation or business pivot from actual Australian fabrication/site continuity.",
+      "query": "Baraja Sydney Australia Spectrum-Scan LiDAR IP Pioneer asset sale acquisition manufacturing facility operational closure relocation fabrication",
+      "indexAnchors": [
+        [
+          "baraja"
+        ],
+        [
+          "sydney",
+          "australia",
+          "australian"
+        ],
+        [
+          "fabrication",
+          "fabricated",
+          "fabricate",
+          "manufacturing",
+          "manufacture",
+          "manufactured",
+          "production",
+          "asset",
+          "assets",
+          "sale",
+          "acquired",
+          "acquisition",
+          "closure",
+          "closed",
+          "closing",
+          "ip pioneer"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://finance.yahoo.com/news/baraja-appoints-ip-pioneer-lead-130000825.html",
+          "role": "primary",
+          "anchors": [
+            [
+              "baraja"
+            ],
+            [
+              "ip pioneer"
+            ],
+            [
+              "technical assets",
+              "sale"
+            ]
+          ]
+        },
+        {
+          "url": "https://www.streetinsider.com/Business%2BWire/Baraja%2BAppoints%2BIP%2BPioneer%2Bto%2BLead%2BGlobal%2BSale%2Bof%2BSpectrum-Scan%E2%84%A2%2BLiDAR%2BIP%2BAssets/25172198.html",
+          "role": "context",
+          "anchors": [
+            [
+              "baraja"
+            ],
+            [
+              "ip pioneer"
+            ],
+            [
+              "technical assets",
+              "sale"
+            ]
+          ]
+        }
+      ],
+      "relatedFacilityIds": []
+    }
+  ],
+  "reviewedChanges": []
+}

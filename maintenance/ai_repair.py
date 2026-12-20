@@ -9,6 +9,7 @@ from monitoring import engine
 from monitoring.reader import Text,parse
 from maintenance.discovery import Crawler,origin,safe_link
 from maintenance.state import blocked_hosts
+from discovery.revalidation import inherited_holds,shared_reports
 
 STATE=Path('maintenance/ai-repair-state.json')
 POLICY=dict(maxRequests=16,maxHostRequests=6,maxSeconds=90)
@@ -69,9 +70,9 @@ def main():
     if args.verify:verify(old);return
     now=ai.now_stamp();audit=ai.read('data/audit.json');maintenance=ai.read('maintenance/state.json');direct=ai.read('discovery/state.json')
     blocked=blocked_hosts(audit,now,maintenance)
-    for h,v in {**direct.get('holds',{}),**old.get('holds',{})}.items():
+    for h,v in {**inherited_holds(direct),**old.get('holds',{})}.items():
         if v['until']>now:blocked[h]=v['reason']
-    prior=Counter(origin(x['url']) for s in (maintenance,direct) if s.get('at','')[:10]==now[:10] for x in s.get('requests',[]))
+    prior=Counter(origin(x['url']) for s in (maintenance,*shared_reports(direct)) if s.get('at','')[:10]==now[:10] for x in s.get('requests',[]))
     crawler=Crawler(POLICY,blocked,prior_counts=prior) if args.live else None
     state=build(ai.read('data/facilities.json'),audit,ai.read(ai.STATE),old,now,crawler,args.limit)
     verify(state);ai.write(args.state,state)

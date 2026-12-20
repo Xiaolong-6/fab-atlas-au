@@ -831,13 +831,16 @@
     "biomedical-materials-translational-facility": {
       "classification": "Unresolved",
       "groupId": null,
-      "rationale": "CSIRO biomedical prototype manufacturing/coating facility; microdevice scope and relation to Micro and Nano Devices Lab need confirmation.",
+      "rationale": "ISO 7 biomedical prototype manufacturing/coating confirmed by official alternate site and equipment list; independent microdevice structure formation and relation to Micro and Nano Devices Lab remain unresolved.",
       "evidenceUrls": [
         "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
-        "https://www.csiro.au/en/research/health-medical/biomedical/BMTF"
+        "https://www.csiro.au/en/research/health-medical/biomedical/BMTF",
+        "https://research.csiro.au/bmtf/",
+        "https://research.csiro.au/bmtf/services/equipment/",
+        "https://www.csiro.au/en/research/health-medical/biomedical/Biosensors_and_diagnostics"
       ],
-      "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "reviewed": "2026-12-20",
+      "basis": "V2.9.2 official alternate and equipment review"
     },
     "monash-centre-for-electron-microscopy": {
       "classification": "Process service",
@@ -932,15 +935,16 @@
       "basis": "V2.4 evidence and scope review"
     },
     "finisar-australia-wavelength-management": {
-      "classification": "Unresolved",
+      "classification": "Packaging/assembly",
       "groupId": null,
-      "rationale": "NSW indexed supplier and Commonwealth-registered company filing identify wavelength management manufacture at Rosebery; front-end microfabrication not established.",
+      "rationale": "Rosebery WSS final module integration, electronics/software and calibration corroborated by manufacturing interview; optical subassemblies scaled overseas. Local front-end LCoS fabrication remains unproven.",
       "evidenceUrls": [
         "https://buy.nsw.gov.au/supplier/profile/12462134",
-        "https://modernslaveryregister.gov.au/statements/zVftZQ6d9qMhoKp/pdf/#page=3"
+        "https://modernslaveryregister.gov.au/statements/zVftZQ6d9qMhoKp/pdf/#page=3",
+        "https://createdigital.org.au/fibre-optic-finesse-finisar-communications/"
       ],
-      "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review; V2.5.1 evidence overlay"
+      "reviewed": "2026-12-20",
+      "basis": "V2.9.2 process-location review"
     },
     "syenta-semiconductor-cleanroom": {
       "classification": "Project",

@@ -150,7 +150,7 @@ buildMonitor({health,aiRepair,monitor:rawAudit.monitor,aiState:JSON.parse(readFi
 buildMaintenance({releaseMeta,state:existsSync('maintenance/state.json')?JSON.parse(readFileSync('maintenance/state.json')):null,write,page,esc,link,csv})
 const fundingEvents=JSON.parse(execFileSync('python3',['-B','-m','discovery.events','--json'],{encoding:'utf8'}))
 write('funding-events.json',JSON.stringify(fundingEvents,null,2))
-buildDiscovery({fundingEvents,aiState:existsSync('discovery/ai-state.json')?JSON.parse(readFileSync('discovery/ai-state.json')):null,state:JSON.parse(readFileSync('discovery/state.json')),registry:JSON.parse(readFileSync('discovery/registry.json')),write,page,esc,link,csv})
+buildDiscovery({reviewWatch:JSON.parse(execFileSync('python3',['-B','-m','discovery.revalidation','--export'],{encoding:'utf8',maxBuffer:10_000_000})),fundingEvents,aiState:existsSync('discovery/ai-state.json')?JSON.parse(readFileSync('discovery/ai-state.json')):null,state:JSON.parse(readFileSync('discovery/state.json')),registry:JSON.parse(readFileSync('discovery/registry.json')),write,page,esc,link,csv})
 const sourceById=new Map(records.map(d=>[d.id,d]))
 write('source-review.json',JSON.stringify({summary:repairSummary,records:sourceReview},null,2))
 write('source-review.csv',csv(sourceReview.map(r=>({...r,affectedFacilityIds:r.affectedFacilityIds.join(' | '),relatedFacilityIds:(r.relatedFacilityIds||[]).join(' | '),alternatives:r.alternatives.map(a=>a.url+' ['+a.mode+'] '+a.scope).join(' | '),activeReplacementUrls:r.activeReplacementUrls.join(' | ')}))))

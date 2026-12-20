@@ -28,6 +28,10 @@ def body(report,discovery=None,ai=None):
         prior={canonical(x['url']) for x in (discovery or {}).get('leads',[])}
         n=sum(x['urlKey'] not in prior for x in ai['candidates'])
         lines.insert(8,f"- {n} indexed AI candidate URLs outside the direct discovery queue (unverified) · [AI review queue](https://xiaolong-6.github.io/fab-atlas-au/discovery/)")
+    if discovery and (discovery.get('reviewWatch') or (ai or {}).get('reviewWatch')):
+        from discovery.revalidation import pending_targets
+        pending=pending_targets(discovery.get('reviewWatch'),(ai or {}).get('reviewWatch'))
+        lines.insert(8,f"- {len(pending)} excluded/unresolved targets with new observations (one review case per target; not new Fabs) · [Revalidation ledger](https://xiaolong-6.github.io/fab-atlas-au/revalidation.json)")
     if discovery and ai:
         from discovery.events import reconcile
         fs=reconcile(discovery,ai)['summary']
@@ -49,6 +53,9 @@ def plan(report,issues,discovery=None,ai=None):
     s=report['summary'];active=any(s[x] for x in ('facilityTasks','sourceTasks','proposals','pendingReview','newFabLeads'))
     active=active or bool(discovery and discovery["summary"]["pendingLeads"])
     active=active or bool(ai and ai.get('candidates'))
+    if discovery and (discovery.get('reviewWatch') or (ai or {}).get('reviewWatch')):
+        from discovery.revalidation import pending_targets
+        active=active or bool(pending_targets(discovery.get('reviewWatch'),(ai or {}).get('reviewWatch')))
     desired=body(report,discovery,ai)
     if not existing:return ('create',None,desired) if active else ('noop',None,desired)
     if existing['state']=='closed':
