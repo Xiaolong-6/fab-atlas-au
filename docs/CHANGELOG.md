@@ -1,5 +1,11 @@
 # Changelog
 
+## V2.6.6 — 20 December 2026
+
+- Review all 49 deployed HTTP 403 endpoints, including seven supplementary URLs. Preserve all primary URLs and the 45-group census.
+- Select an active freshly matched source per record, prefer facility-specific evidence and independent network fallback where applicable. Display source expiry, scope and domain distinction; stale or denied evidence cannot silently inflate rolling coverage.
+- Prioritise due facility-level alternate checks in the bounded Wednesday/Friday recovery runner. New evidence rules require actual matching reads before activation. See [403 review](../research/v2.6.6/README.md).
+
 ## V2.6.5 — 20 December 2026
 
 - Add bounded source recovery on Wednesday and Friday and on explicit recovery release. First check previously pending endpoints and retry eligible non-denial failures, with individual timestamps and origin/robots holds.

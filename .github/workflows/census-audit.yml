@@ -2,7 +2,7 @@ name: Fab census candidate
 on:
   workflow_dispatch:
   push:
-    branches: ['v2.5-national-fab-census', 'v2.5.1-source-repair', 'v2.5.2-monitoring', 'v2.5.3-maintenance', 'v2.6-fab-first', 'v2.6.1-coverage', 'v2.6.2-simplify', 'v2.6.3-roadmap', 'v2.6.4-funding', 'v2.6.5-source-recovery']
+    branches: ['v2.5-national-fab-census', 'v2.5.1-source-repair', 'v2.5.2-monitoring', 'v2.5.3-maintenance', 'v2.6-fab-first', 'v2.6.1-coverage', 'v2.6.2-simplify', 'v2.6.3-roadmap', 'v2.6.4-funding', 'v2.6.5-source-recovery', 'v2.6.6-failover']
 permissions:
   contents: read
 jobs:

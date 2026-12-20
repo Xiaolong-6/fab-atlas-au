@@ -27,7 +27,7 @@ def queues(data,facilities,old,now):
     for row in rows:
         status=row['status']
         # A routine deferred read is not an evidence gap while rolling coverage remains valid.
-        effective=row['recentStatus'] if status=='unverified' and row.get('recentStatus')!='unverified' else status
+        effective=row['failover']['scope'] if 'failover' in row else row['recentStatus'] if status=='unverified' and row.get('recentStatus')!='unverified' else status
         f=row['facilityId']; item=prior.get(f,{})
         failures=sum(bool(problem(data['sources'][u])) for u in set(by_facility[f]['sources']))
         if effective not in ('unverified','documentary') and not failures:continue

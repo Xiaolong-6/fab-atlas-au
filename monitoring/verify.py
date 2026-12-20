@@ -1,7 +1,9 @@
 """Release gate: validate generated audit and reconcile counts against original records."""
 import json
 from pathlib import Path
-from .engine import registry, validate_registry
+from .engine import registry, validate_registry, denied
+from . import failover
+from datetime import datetime, timedelta
 
 def verify(data,facilities):
     validate_registry(facilities)
@@ -25,7 +27,6 @@ def verify(data,facilities):
     assert monitor['summary']['supplementaryTotal']==len(data['supplementarySources'])
     assert monitor['summary']['supplementaryRead']==sum(r['result']=='ok' for r in data['supplementarySources'].values())
     if 'recovery' in monitor:
-        from datetime import datetime
         rec=monitor['recovery']
         assert run['recovery']==rec
         assert rec['mode']=='targeted recovery'
@@ -62,10 +63,14 @@ def verify(data,facilities):
             assert e['anchorGroups']==c['anchors']
             assert c['id'] not in seen; seen.add(c['id'])
             r=readings[c['url']]
-            matched=r['result']=='ok' and c['id'] in r.get('contractMatches',[])
+            matched=r['result']=='ok' and c['id'] in r.get('contractMatches',[]) and c['id'] not in r.get('pendingContracts',[])
             assert (e['result']=='matched')==matched
             if c['id'] in r.get('pendingContracts',[]):assert e['result']=='not yet checked'
             if matched: scopes.add(c['scope'])
+            recent = not denied(r) and not r.get('lastFailure') and (matched or (r['result']=='deferred' and c['id'] in r.get('contractMatches',[]) and c['id'] not in r.get('pendingContracts',[]))) and r.get('read') and datetime.fromisoformat(monitor['at'])-timedelta(days=8)<=datetime.fromisoformat(r['read'])<=datetime.fromisoformat(monitor['at'])
+            assert e['recentMatch']==bool(recent)
+        if 'failover' in monitor['summary']:
+            assert row['failover']==failover.choose(primary_urls,row['evidence'],readings,monitor['at'])
         assert row['status']==next((s for s in ('facility','project','documentary') if s in scopes),'unverified')
     assert seen==set(contracts)
     assert monitor['summary']['recordsWithReadablePrimary']==sum(r['primaryRead']>0 for r in monitor['facilities'])
@@ -75,6 +80,10 @@ def verify(data,facilities):
     validate(facilities)
     counted=counted_ids()
     assert monitor['summary']['documentedFabGroups']==len(counted)
+    if monitor['version']=='2.6.6':
+        assert monitor['summary']['failover']==failover.summary(monitor['facilities'],counted)
+        assert sum(monitor['summary']['failover']['groupScopes'].values())==len(counted)
+        assert monitor['summary']['http403']=={k:sum(r['result']=='HTTP 403' or r.get('http')==403 for r in data[key].values()) for k,key in [('primary','sources'),('supplementary','supplementarySources')]}
     assert monitor['summary']['fabGroupCoverage']==dict(Counter(r['status'] for r in monitor['facilities'] if r['facilityId'] in counted))
     assert monitor['summary']['recentCoverage']==dict(Counter(r['recentStatus'] for r in monitor['facilities']))
     assert monitor['summary']['hostBudgetSkipped']==sum(r['result']=='host time budget' for r in readings.values())

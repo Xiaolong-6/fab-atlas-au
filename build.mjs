@@ -121,7 +121,7 @@ for(const g of groupRows){
  '<h2>Counting evidence</h2>'+g.memberIds.map(id=>{const r=censusById.get(id);return block(r.name,esc(r.rationale)+'<div class="actions">'+r.evidenceUrls.map((u,i)=>link(u,'Source '+(i+1)+' ↗')).join('')+'</div>')}).join(''))
 }
 page('census/','Australian fab census','Documentary census of Australian fabrication groups and separately classified directory records.',
- '<h1>Australian fab census</h1><p class="hint">V2.6.5 · Classification reviewed '+esc(censusData.reviewedAt)+' · Preliminary, not a count of all operating fabs or individual cleanrooms.</p>'+
+ '<h1>Australian fab census</h1><p class="hint">V2.6.6 · Classification reviewed '+esc(censusData.reviewedAt)+' · Preliminary, not a count of all operating fabs or individual cleanrooms.</p>'+
  '<div class="totals"><div><b>'+censusSummary.documentedFabGroups+'</b>Fab groups</div><div><b>'+censusSummary.classes['Semiconductor/general fab']+'</b>Semiconductor / general</div><div><b>'+censusSummary.classes['Specialised device fab']+'</b>Specialised</div><div><b>'+censusSummary.projectRecords+'</b>Projects</div></div>'+
  '<p>'+censusSummary.otherRecords+' other records (including shared facilities) are excluded from the Fab count. Each provisional physical group has a stable ID and one representative.</p>'+
  '<div class="actions">'+link('../fab-groups.csv','Fab groups CSV ↓')+link('../fab-groups.json','Fab groups JSON ↓')+link('../census.csv','All decisions CSV ↓')+link('../census.json','Census JSON ↓')+link('../monitor/','Monitoring →')+link('../discovery/','Discovery →')+'</div>'+

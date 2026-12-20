@@ -1,0 +1,1415 @@
+{
+  "baselineAt": "2026-12-20T06:39:15+00:00",
+  "baselineSha": "cdf1d88046a5b0f60fd68b7f905e8c28afcef8e4",
+  "primary403": 42,
+  "supplementary403": 7,
+  "items": [
+    {
+      "url": "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admt.202301786",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "central-analytical-research-facility",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "central-analytical-research-facility:3",
+              "url": "https://cmm.centre.uq.edu.au/article/2019/03/qut-and-uq-join-forces-optimise-research-efforts",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            },
+            {
+              "contractId": "central-analytical-research-facility:261-8",
+              "url": "https://www.axt.com.au/qut-purchases-tescan-mira-feg-sem/",
+              "scope": "documentary",
+              "lastRead": "2026-12-20T02:38:13+00:00"
+            }
+          ],
+          "reviewedNewContracts": [
+            "central-analytical-research-facility:266-qut-group-facilities"
+          ],
+          "disposition": "documentary fallback only",
+          "nextAction": "QUT Surface Science group facility catalogue specifically lists CARF and FIB. Verify independent host. Older equipment purchase and UQ announcement remain documentary."
+        }
+      ]
+    },
+    {
+      "url": "https://bluglass.com/foundry-services-by-epiblu/",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "epiblu-foundry",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "epiblu-foundry:2",
+              "url": "https://announcements.asx.com.au/asxpdf/20240827/pdf/067398t7dm4xmf.pdf",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            },
+            {
+              "contractId": "epiblu-foundry:253-17",
+              "url": "https://www.semiconductor-today.com/news_items/2018/apr/bluglass_060418.shtml",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:57:40+00:00"
+            }
+          ],
+          "reviewedNewContracts": [
+            "epiblu-foundry:266-asx-2026-footprint",
+            "epiblu-foundry:266-marketindex-april-2026"
+          ],
+          "disposition": "documentary fallback only",
+          "nextAction": "2026 company disclosures explicitly describe Sydney epitaxy and foundry services, distinct from US wafer/packaging plants. Test public financial distribution endpoints; historical reports remain documentary."
+        }
+      ]
+    },
+    {
+      "url": "https://buy.nsw.gov.au/supplier/profile/12462134",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "finisar-australia-wavelength-management",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "finisar-australia-wavelength-management:1",
+              "url": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            },
+            {
+              "contractId": "finisar-australia-wavelength-management:2",
+              "url": "https://modernslaveryregister.gov.au/statements/zVftZQ6d9qMhoKp/pdf/#page=3",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://dbis.vic.gov.au/news-and-articles/quantum-sensing-company-nomad-atomics-expands-in-victoria",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "nomad-atomics-sovereign-manufacturing-facility",
+          "previousScope": "project",
+          "distinctDomainMatches": [
+            {
+              "contractId": "nomad-atomics-sovereign-manufacturing-facility:3",
+              "url": "https://www.defenceconnect.com.au/industry/19031-nomad-atomics-to-expand-domestic-manufacturing-in-victoria",
+              "scope": "project",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "project evidence already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://defencesa.com/industry/industry-directory/hendon-semi-conductors/",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "hendon-semiconductors-hybrid-packaging",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "hendon-semiconductors-hybrid-packaging:1",
+              "url": "https://www.hendonsemiconductors.com.au/about-us",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://djsir.vic.gov.au/news-and-articles/victorias-quantum-computing-shining-bright-like-a-diamond",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "quantum-diamond-foundry",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "quantum-diamond-foundry:1",
+              "url": "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            },
+            {
+              "contractId": "quantum-diamond-foundry:3",
+              "url": "https://quantumbrilliance.com/blog/is-diamond-quantum-technology-practical/",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            },
+            {
+              "contractId": "quantum-diamond-foundry:253-9",
+              "url": "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:57:39+00:00"
+            },
+            {
+              "contractId": "quantum-diamond-foundry:253-10",
+              "url": "https://quantumbrilliance.com/blog/diamond-is-to-quantum-what-silicon-was-to-microelectronics/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:57:40+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://eng.unimelb.edu.au/nanomaterials/access",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "materials-characterisation-and-fabrication-platform",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "materials-characterisation-and-fabrication-platform:1",
+              "url": "https://nanomelbourne.com/about-us/governance-and-network/university-of-melbourne/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://physics.unimelb.edu.au/research/facilities-and-services",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "school-of-physics-cleanrooms",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "school-of-physics-cleanrooms:2",
+              "url": "https://www.cqc2t.org/university-of-melbourne/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://research-repository.uwa.edu.au/en/equipments/electron-microscopy-fei-helios-fib-sem/",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "cmca-fib-nanofabrication",
+          "previousScope": "facility",
+          "distinctDomainMatches": [],
+          "reviewedNewContracts": [],
+          "disposition": "no distinct-domain recent match",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://research-repository.uwa.edu.au/en/organisations/electrical-electronic-and-computer-engineering/projects/",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "3d-nanofabrication-facility",
+          "previousScope": "project",
+          "distinctDomainMatches": [
+            {
+              "contractId": "3d-nanofabrication-facility:1",
+              "url": "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE260100016",
+              "scope": "project",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "project evidence already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "csiro-lindfield-superconducting-microfabrication",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "csiro-lindfield-superconducting-microfabrication:1",
+              "url": "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        },
+        {
+          "facilityId": "quantum-device-packaging-laboratory",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "quantum-device-packaging-laboratory:1",
+              "url": "https://dtb.solutions/news/announcement/trailblazer-boosts-defence-industry-manufacturing-capability-through-csiro-partnership/",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            },
+            {
+              "contractId": "quantum-device-packaging-laboratory:2",
+              "url": "https://www.ansto.gov.au/media/9687/download",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://researchportalplus.anu.edu.au/en/projects/3d-nanofabrication-facility/",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "3d-nanofabrication-facility",
+          "previousScope": "project",
+          "distinctDomainMatches": [
+            {
+              "contractId": "3d-nanofabrication-facility:1",
+              "url": "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE260100016",
+              "scope": "project",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "project evidence already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://sasic.sa.gov.au/space-ecosystem/industry-directory/norseld-photonics/",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "norseld-photonics-thin-film-cleanroom",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "norseld-photonics-thin-film-cleanroom:253-20",
+              "url": "https://amda.com.au/PDF/DSEIUK2023/norseld.pdf#page=1",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T15:02:15+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "national-advanced-photonics-facility",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "national-advanced-photonics-facility:1",
+              "url": "https://napf.services/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            },
+            {
+              "contractId": "national-advanced-photonics-facility:2",
+              "url": "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        },
+        {
+          "facilityId": "quantum-cryo-lab",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "quantum-cryo-lab:1",
+              "url": "https://www.unisq.edu.au/news/2026/04/cryo-lab",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        },
+        {
+          "facilityId": "queensland-advanced-photonics-packaging-centre",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [],
+          "reviewedNewContracts": [],
+          "disposition": "no distinct-domain recent match",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        },
+        {
+          "facilityId": "queensland-microtechnology-facility",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "queensland-microtechnology-facility:2",
+              "url": "https://anff-qld.org.au/access/inductions-and-training/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            },
+            {
+              "contractId": "queensland-microtechnology-facility:3",
+              "url": "https://researchinfrastructureportal.griffith.edu.au/l/425695",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            },
+            {
+              "contractId": "queensland-microtechnology-facility:4",
+              "url": "https://researchinfrastructureportal.griffith.edu.au/en-US/l/612512",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        },
+        {
+          "facilityId": "queensland-photon-detector-characterisation-facility",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "queensland-photon-detector-characterisation-facility:1",
+              "url": "https://amio.net.au/news/queensland-photon-detector-characterisation-facility/",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            },
+            {
+              "contractId": "queensland-photon-detector-characterisation-facility:3",
+              "url": "https://scmb.uq.edu.au/node/1260",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            },
+            {
+              "contractId": "queensland-photon-detector-characterisation-facility:4",
+              "url": "https://news.uq.edu.au/2024-10-04-uq-lead-quantum-evolution-29m-10-new-projects",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "advanced-prototype-packaging-facility-appf",
+          "previousScope": "project",
+          "distinctDomainMatches": [
+            {
+              "contractId": "advanced-prototype-packaging-facility-appf:2",
+              "url": "https://www.uts.edu.au/for-industry/tech-central",
+              "scope": "project",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "project evidence already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.csiro.au/-/media/About/AnnualReport/Files/2024-25/25-00169_CORP_REPORT_AnnualReport2024-25_WEB_251022.pdf#page=101",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "csiro-lindfield-superconducting-microfabrication",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "csiro-lindfield-superconducting-microfabrication:1",
+              "url": "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.csiro.au/-/media/About/AnnualReport/Files/2025-26/26-00132_CORP_REPORT_AnnualReport2025-26_WEB_261015.pdf#page=112",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "csiro-lindfield-superconducting-microfabrication",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "csiro-lindfield-superconducting-microfabrication:1",
+              "url": "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.csiro.au/en/about/locations/state-locations/NSW",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "csiro-lindfield-superconducting-microfabrication",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "csiro-lindfield-superconducting-microfabrication:1",
+              "url": "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "printed-photovoltaics-facility",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "printed-photovoltaics-facility:2",
+              "url": "https://arena.gov.au/projects/printed-perovskite-pv-modules/",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            },
+            {
+              "contractId": "printed-photovoltaics-facility:253-18",
+              "url": "https://ia.acs.org.au/article/2024/csiro-opens-new--cutting-edge--flexible-solar-plant.html",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:57:41+00:00"
+            },
+            {
+              "contractId": "printed-photovoltaics-facility:261-4",
+              "url": "https://www.acap.org.au/post/acap-and-csiro-s-new-roll-to-roll-pv-film-printing-laminating-facility",
+              "scope": "documentary",
+              "lastRead": "2026-12-20T02:38:11+00:00"
+            },
+            {
+              "contractId": "printed-photovoltaics-facility:261-5",
+              "url": "https://www.acap.org.au/post/acap-and-csiro-lead-global-progress-in-printed-photovoltaics",
+              "scope": "documentary",
+              "lastRead": "2026-12-20T02:38:10+00:00"
+            }
+          ],
+          "reviewedNewContracts": [
+            "printed-photovoltaics-facility:266-acap-commissioned-operations"
+          ],
+          "disposition": "documentary fallback only",
+          "nextAction": "ACAP partner January 2026 report describes actual fabricated modules and commissioned PPVF pilot line; add exact facility contract, not a promotion of general announcement. Existing read must be revalidated for new contract when due. AMIO page presents an access challenge and is not accepted."
+        }
+      ]
+    },
+    {
+      "url": "https://www.csiro.au/en/news/all/news/2026/september/qapp-facility-launch",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "queensland-advanced-photonics-packaging-centre",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "queensland-advanced-photonics-packaging-centre:3",
+              "url": "https://statements.qld.gov.au/statements/101515",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.csiro.au/en/research/health-medical/biomedical/BMTF",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "biomedical-materials-translational-facility",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "biomedical-materials-translational-facility:3",
+              "url": "https://announcements.asx.com.au/asxpdf/20260831/pdf/073hn1fvbtk7wz.pdf#page=11",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.csiro.au/en/research/production/materials/thin-film-coating-technologies",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "thin-film-coating-technologies",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [],
+          "reviewedNewContracts": [],
+          "disposition": "no distinct-domain recent match",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.deakin.edu.au/frontier-materials",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "institute-for-frontier-materials",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "institute-for-frontier-materials:1",
+              "url": "https://nanomelbourne.com/about-us/governance-and-network/deakin-university/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.jcu.edu.au/college-of-science-and-engineering/CSE-Research/engineering-research/electrical-and-electronic",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "electronic-materials-engineering",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [],
+          "reviewedNewContracts": [],
+          "disposition": "no distinct-domain recent match",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "la-trobe-atom-scale-laboratory",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [],
+          "reviewedNewContracts": [
+            "la-trobe-atom-scale-laboratory:266-diamond-group-laboratories",
+            "la-trobe-atom-scale-laboratory:266-steering-board"
+          ],
+          "disposition": "no distinct-domain recent match",
+          "nextAction": "May 2026 BioNTech/La Trobe event biography explicitly identifies Diamond Research Group laboratories housing atom-scale and surface engineering instrumentation; cross-checked with official department inventory and joint steering board. No separate group or CMSS promotion."
+        }
+      ]
+    },
+    {
+      "url": "https://www.latrobe.edu.au/melbourne/contact",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "la-trobe-atom-scale-laboratory",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [],
+          "reviewedNewContracts": [
+            "la-trobe-atom-scale-laboratory:266-diamond-group-laboratories",
+            "la-trobe-atom-scale-laboratory:266-steering-board"
+          ],
+          "disposition": "no distinct-domain recent match",
+          "nextAction": "May 2026 BioNTech/La Trobe event biography explicitly identifies Diamond Research Group laboratories housing atom-scale and surface engineering instrumentation; cross-checked with official department inventory and joint steering board. No separate group or CMSS promotion."
+        }
+      ]
+    },
+    {
+      "url": "https://www.latrobe.edu.au/research/centres/surface/analytical-services",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "centre-for-materials-and-surface-science",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "centre-for-materials-and-surface-science:1",
+              "url": "https://nanomelbourne.com/about-us/governance-and-network/la-trobe-university/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            },
+            {
+              "contractId": "centre-for-materials-and-surface-science:261-11",
+              "url": "https://latrobe.ilab.agilent.com/service_center/show_external/4652?name=centre-for-materials-and-surface-science",
+              "scope": "facility",
+              "lastRead": "2026-12-20T02:38:11+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.modularphotonics.com/about-us/",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "modular-photonics-glass-chip-manufacturing",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "modular-photonics-glass-chip-manufacturing:3",
+              "url": "https://anff.org.au/locations/optofab-node/",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.modularphotonics.com/contact-us/",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "modular-photonics-glass-chip-manufacturing",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "modular-photonics-glass-chip-manufacturing:3",
+              "url": "https://anff.org.au/locations/optofab-node/",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.modularphotonics.com/custompics/",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "modular-photonics-glass-chip-manufacturing",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "modular-photonics-glass-chip-manufacturing:3",
+              "url": "https://anff.org.au/locations/optofab-node/",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "renewable-energy-laboratory",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "renewable-energy-laboratory:3",
+              "url": "https://arena.gov.au/assets/2024/07/ACAP-Australian-Centre-for-Advanced-Photovoltaics-Appendix-to-Annual-Report-2023.pdf#page=73",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [
+            "renewable-energy-laboratory:266-acap-monash-processing"
+          ],
+          "disposition": "documentary fallback only",
+          "nextAction": "ACAP facility catalogue identifies installed Monash New Horizon process glovebox, spin coater, annealing and matching investigator Jasieniak, cross-checked against Monash REL and ACAP annual report. Do not count UNSW node or MCN."
+        }
+      ]
+    },
+    {
+      "url": "https://www.monash.edu/engineering/amblab",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "monash-applied-microfluidics-bioengineering-lab:253-5",
+              "url": "https://www.arch-india.org/researchers/reza-nosrati",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:57:39+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Monash official contact identifies room 3101b but denied by runner. Unrelated mirror domains (rezayazdan.com, sanghafactory.com, maksidom.com) have unverified provenance and are rejected; original lab URL redirect unverified. Keep documentary-only."
+        }
+      ]
+    },
+    {
+      "url": "https://www.monash.edu/engineering/amblab/contact",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "monash-applied-microfluidics-bioengineering-lab:253-5",
+              "url": "https://www.arch-india.org/researchers/reza-nosrati",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:57:39+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Monash official contact identifies room 3101b but denied by runner. Unrelated mirror domains (rezayazdan.com, sanghafactory.com, maksidom.com) have unverified provenance and are rejected; original lab URL redirect unverified. Keep documentary-only."
+        }
+      ]
+    },
+    {
+      "url": "https://www.monash.edu/engineering/amblab/facilities",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "monash-applied-microfluidics-bioengineering-lab:253-5",
+              "url": "https://www.arch-india.org/researchers/reza-nosrati",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:57:39+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Monash official contact identifies room 3101b but denied by runner. Unrelated mirror domains (rezayazdan.com, sanghafactory.com, maksidom.com) have unverified provenance and are rejected; original lab URL redirect unverified. Keep documentary-only."
+        }
+      ]
+    },
+    {
+      "url": "https://www.monash.edu/researchinfrastructure/mcem/access",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "monash-centre-for-electron-microscopy",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "monash-centre-for-electron-microscopy:1",
+              "url": "https://nanomelbourne.com/about-us/governance-and-network/monash-university/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.monash.edu/researchinfrastructure/mcem/facilities",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "monash-centre-for-electron-microscopy",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "monash-centre-for-electron-microscopy:1",
+              "url": "https://nanomelbourne.com/about-us/governance-and-network/monash-university/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-mathematical-and-physical-sciences/our-research/facilities",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "optofab-macquarie",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "optofab-macquarie:1",
+              "url": "https://anff.org.au/locations/optofab-node/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "central-analytical-research-facility",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "central-analytical-research-facility:3",
+              "url": "https://cmm.centre.uq.edu.au/article/2019/03/qut-and-uq-join-forces-optimise-research-efforts",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            },
+            {
+              "contractId": "central-analytical-research-facility:261-8",
+              "url": "https://www.axt.com.au/qut-purchases-tescan-mira-feg-sem/",
+              "scope": "documentary",
+              "lastRead": "2026-12-20T02:38:13+00:00"
+            }
+          ],
+          "reviewedNewContracts": [
+            "central-analytical-research-facility:266-qut-group-facilities"
+          ],
+          "disposition": "documentary fallback only",
+          "nextAction": "QUT Surface Science group facility catalogue specifically lists CARF and FIB. Verify independent host. Older equipment purchase and UQ announcement remain documentary."
+        }
+      ]
+    },
+    {
+      "url": "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "central-analytical-research-facility",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "central-analytical-research-facility:3",
+              "url": "https://cmm.centre.uq.edu.au/article/2019/03/qut-and-uq-join-forces-optimise-research-efforts",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            },
+            {
+              "contractId": "central-analytical-research-facility:261-8",
+              "url": "https://www.axt.com.au/qut-purchases-tescan-mira-feg-sem/",
+              "scope": "documentary",
+              "lastRead": "2026-12-20T02:38:13+00:00"
+            }
+          ],
+          "reviewedNewContracts": [
+            "central-analytical-research-facility:266-qut-group-facilities"
+          ],
+          "disposition": "documentary fallback only",
+          "nextAction": "QUT Surface Science group facility catalogue specifically lists CARF and FIB. Verify independent host. Older equipment purchase and UQ announcement remain documentary."
+        }
+      ]
+    },
+    {
+      "url": "https://www.statedevelopment.qld.gov.au/news-and-events/queensland-leading-the-charge-in-biomedical-innovation",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "wearoptimo-advanced-manufacturing-facility",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "wearoptimo-advanced-manufacturing-facility:1",
+              "url": "https://wearoptimo.com/australian-manufacturing-technology-spotlights-wearoptimo-amf/",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            },
+            {
+              "contractId": "wearoptimo-advanced-manufacturing-facility:2",
+              "url": "https://wearoptimo.com/our-platform/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.utas.edu.au/across/about",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "across-microfluidic-chip-fabrication",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "across-microfluidic-chip-fabrication:2",
+              "url": "https://electromaterials.edu.au/wp-content/uploads/2020/09/ACES-Symposium-Booklet-2021_REDUCED.pdf#page=44",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "UTAS resources remains denied; publications and 2021 symposium document research but no reviewed independent present facility/equipment inventory. Keep documentary-only and seek current facility confirmation."
+        }
+      ]
+    },
+    {
+      "url": "https://www.utas.edu.au/across/resources",
+      "category": "primary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "across-microfluidic-chip-fabrication",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "across-microfluidic-chip-fabrication:2",
+              "url": "https://electromaterials.edu.au/wp-content/uploads/2020/09/ACES-Symposium-Booklet-2021_REDUCED.pdf#page=44",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "UTAS resources remains denied; publications and 2021 symposium document research but no reviewed independent present facility/equipment inventory. Keep documentary-only and seek current facility confirmation."
+        }
+      ]
+    },
+    {
+      "url": "https://research.csiro.au/onalumni/csipic/",
+      "category": "supplementary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "queensland-advanced-photonics-packaging-centre",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "queensland-advanced-photonics-packaging-centre:3",
+              "url": "https://statements.qld.gov.au/statements/101515",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://researchers.mq.edu.au/en/persons/michael-withford/",
+      "category": "supplementary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:38:00.9575586Z",
+      "nextAttempt": "2027-01-02T14:38:00+00:00",
+      "records": [
+        {
+          "facilityId": "modular-photonics-glass-chip-manufacturing",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "modular-photonics-glass-chip-manufacturing:3",
+              "url": "https://anff.org.au/locations/optofab-node/",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://sasic.sa.gov.au/wp-content/uploads/2021/03/Norseld-Quadchart-2025.pdf#page=1",
+      "category": "supplementary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:37:55.4729018Z",
+      "nextAttempt": "2027-01-02T14:37:55+00:00",
+      "records": [
+        {
+          "facilityId": "norseld-photonics-thin-film-cleanroom",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "norseld-photonics-thin-film-cleanroom:253-20",
+              "url": "https://amda.com.au/PDF/DSEIUK2023/norseld.pdf#page=1",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T15:02:15+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "documentary fallback only",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://science.qld.gov.au/research/capability-directory/central-analytical-research-facility",
+      "category": "supplementary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "central-analytical-research-facility",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "central-analytical-research-facility:3",
+              "url": "https://cmm.centre.uq.edu.au/article/2019/03/qut-and-uq-join-forces-optimise-research-efforts",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            },
+            {
+              "contractId": "central-analytical-research-facility:261-8",
+              "url": "https://www.axt.com.au/qut-purchases-tescan-mira-feg-sem/",
+              "scope": "documentary",
+              "lastRead": "2026-12-20T02:38:13+00:00"
+            }
+          ],
+          "reviewedNewContracts": [
+            "central-analytical-research-facility:266-qut-group-facilities"
+          ],
+          "disposition": "documentary fallback only",
+          "nextAction": "QUT Surface Science group facility catalogue specifically lists CARF and FIB. Verify independent host. Older equipment purchase and UQ announcement remain documentary."
+        }
+      ]
+    },
+    {
+      "url": "https://www.innovationaus.com/the-electricity-free-cooling-tech-reducing-food-waste/",
+      "category": "supplementary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:37:59.3173625Z",
+      "nextAttempt": "2027-01-02T14:37:59+00:00",
+      "records": [
+        {
+          "facilityId": "innofocus-nano-manufacturing-plant",
+          "previousScope": "facility",
+          "distinctDomainMatches": [
+            {
+              "contractId": "innofocus-nano-manufacturing-plant:1",
+              "url": "https://innofocus.com.au/company/",
+              "scope": "facility",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            },
+            {
+              "contractId": "innofocus-nano-manufacturing-plant:2",
+              "url": "https://innofocus.com.au/semiconductor-sector-service-bureau-s3b-director-dr-nadia-court-visited-innofocus/",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "facility fallback already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.manmonthly.com.au/quantum-sensing-expansion-to-create-51-jobs/",
+      "category": "supplementary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:37:55.5189939Z",
+      "nextAttempt": "2027-01-02T14:37:55+00:00",
+      "records": [
+        {
+          "facilityId": "nomad-atomics-sovereign-manufacturing-facility",
+          "previousScope": "project",
+          "distinctDomainMatches": [
+            {
+              "contractId": "nomad-atomics-sovereign-manufacturing-facility:3",
+              "url": "https://www.defenceconnect.com.au/industry/19031-nomad-atomics-to-expand-domestic-manufacturing-in-victoria",
+              "scope": "project",
+              "lastRead": "2026-12-19T14:41:15+00:00"
+            }
+          ],
+          "reviewedNewContracts": [],
+          "disposition": "project evidence already matched",
+          "nextAction": "Retain failed URL and scheduled retry; alternative only covers its own matched contract, not every unavailable claim."
+        }
+      ]
+    },
+    {
+      "url": "https://www.monash.edu/energy-institute/research/facilities",
+      "category": "supplementary",
+      "result": "HTTP 403",
+      "http": 403,
+      "lastAttempt": "2026-12-19T14:20:08+00:00",
+      "nextAttempt": "2027-01-02T14:20:08+00:00",
+      "records": [
+        {
+          "facilityId": "renewable-energy-laboratory",
+          "previousScope": "documentary",
+          "distinctDomainMatches": [
+            {
+              "contractId": "renewable-energy-laboratory:3",
+              "url": "https://arena.gov.au/assets/2024/07/ACAP-Australian-Centre-for-Advanced-Photovoltaics-Appendix-to-Annual-Report-2023.pdf#page=73",
+              "scope": "documentary",
+              "lastRead": "2026-12-19T14:20:08+00:00"
+            }
+          ],
+          "reviewedNewContracts": [
+            "renewable-energy-laboratory:266-acap-monash-processing"
+          ],
+          "disposition": "documentary fallback only",
+          "nextAction": "ACAP facility catalogue identifies installed Monash New Horizon process glovebox, spin coater, annealing and matching investigator Jasieniak, cross-checked against Monash REL and ACAP annual report. Do not count UNSW node or MCN."
+        }
+      ]
+    }
+  ]
+}

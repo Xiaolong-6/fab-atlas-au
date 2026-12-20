@@ -54,3 +54,26 @@ V2.6.3 registry reconciliation retains previous bot observations and marks newly
 ## V2.6.5 targeted source recovery
 
 The same production workflow now runs `python3 -B -m monitoring.refresh` on Wednesday and Friday UTC, before existing discovery rotation, and on an explicit recovery release. It prioritises eligible pending and non-denial failure endpoints, especially records with no matched evidence. Up to 32 page endpoints per pass, at most four per host plus robots checks; eight independent host workers, 105-second host selection deadline (an in-flight request may finish later). Explicit access denials are not retried by recovery; normal official audit retains the existing backoff. The reader does not bypass origin holds or robots, and redirects are restricted to permitted same-origin destinations. No false successful observation is written for a held or unrequested URL. A recovery report retains the original timestamps and marks which observations were actual new attempts; rolling coverage requires a read within eight days. Supplementary sources are never counted as a successful read of the original primary URL.
+
+
+## V2.6.6 automatic failover
+
+`failover.py` is a pure selector: facility > project > documentary; within a
+scope, prefer a matching primary URL, then a different registered site domain,
+then a same-domain fallback. Within the same rank prefer the freshest actual
+read and stable contract ID. Matched anchors must belong to this exact record.
+An explicit denial, newer failure, pending contract, or read outside the eight-day
+window excludes that source. Deferred reads may be fresh only if no later
+failure occurred. Site-domain separation is network resilience, not proof of
+editorial independence; related publishers may share content. Only the census
+representative contributes to group totals. Active URL, scope, expiry and other
+matching site domains are in `monitor.json` and the existing dashboard.
+
+The recovery planner prioritises due facility contracts for counted groups
+without fresh facility evidence, near expiry, or relying on a fallback. The
+six-day success cadence, 32-request/4-host endpoint caps, robots and explicit
+denial holds remain unchanged. No alternate proxy/IP or denial bypass, and no
+read of a blocked URL is attributed to its fallback. An empty recovery pass
+recalculates ageing if coverage changes. Newly approved contracts on already
+read endpoints are pending until the next eligible read. The weekly audit
+and maintenance/discovery rotation are unchanged.

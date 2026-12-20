@@ -3904,6 +3904,196 @@
           "electron ion beam chemistry laboratory"
         ]
       ]
+    },
+    {
+      "id": "central-analytical-research-facility:266-qut-group-facilities",
+      "facilityId": "central-analytical-research-facility",
+      "url": "https://nmotta5.wixsite.com/ssqnano/uhv-scanning-probe-microscope",
+      "scope": "facility",
+      "anchors": [
+        [
+          "central analytical research facility"
+        ],
+        [
+          "surface science queensland"
+        ],
+        [
+          "focused ion beam microscope"
+        ],
+        [
+          "qut"
+        ]
+      ]
+    },
+    {
+      "id": "epiblu-foundry:266-asx-2026-footprint",
+      "facilityId": "epiblu-foundry",
+      "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03135762-2A1697292#page=16",
+      "scope": "facility",
+      "anchors": [
+        [
+          "sydney epitaxy fab"
+        ],
+        [
+          "gallium nitride laser materials"
+        ],
+        [
+          "foundry services"
+        ]
+      ]
+    },
+    {
+      "id": "epiblu-foundry:266-marketindex-april-2026",
+      "facilityId": "epiblu-foundry",
+      "url": "https://www.marketindex.com.au/data-api/api/v1/announcements/XASX%3ABLG%3A2A1666195/pdf/inline/capital-raise-presentation#page=5",
+      "scope": "facility",
+      "anchors": [
+        [
+          "sydney epitaxy fab"
+        ],
+        [
+          "gallium nitride laser materials"
+        ],
+        [
+          "foundry services"
+        ]
+      ]
+    },
+    {
+      "id": "printed-photovoltaics-facility:266-acap-commissioned-operations",
+      "facilityId": "printed-photovoltaics-facility",
+      "url": "https://www.acap.org.au/post/acap-and-csiro-lead-global-progress-in-printed-photovoltaics",
+      "scope": "facility",
+      "anchors": [
+        [
+          "printed photovoltaics facility"
+        ],
+        [
+          "csiro"
+        ],
+        [
+          "pilot line"
+        ],
+        [
+          "commercial scale printer"
+        ],
+        [
+          "commissioning"
+        ]
+      ]
+    },
+    {
+      "id": "renewable-energy-laboratory:266-acap-monash-processing",
+      "facilityId": "renewable-energy-laboratory",
+      "url": "https://www.acap.org.au/post/unsw-and-monash-university-s-atmospherically-controlled-pv-processing-and-accelerated-testing-facili",
+      "scope": "facility",
+      "anchors": [
+        [
+          "new horizon building",
+          "new horizons building"
+        ],
+        [
+          "monash university"
+        ],
+        [
+          "spin coater"
+        ],
+        [
+          "annealing process chamber"
+        ],
+        [
+          "jacek jasieniak"
+        ]
+      ]
+    },
+    {
+      "id": "halocell-perovskite-manufacturing:266-december-production",
+      "facilityId": "halocell-perovskite-manufacturing",
+      "url": "https://www.pv-magazine-australia.com/2026/12/15/halocell-targets-space-with-lightweight-single-junction-perovskite-solar-modules/",
+      "scope": "facility",
+      "anchors": [
+        [
+          "halocell"
+        ],
+        [
+          "perovskite solar modules"
+        ],
+        [
+          "manufacturing facility"
+        ],
+        [
+          "wagga wagga"
+        ],
+        [
+          "produces"
+        ]
+      ]
+    },
+    {
+      "id": "halocell-perovskite-manufacturing:266-december-existing-facility",
+      "facilityId": "halocell-perovskite-manufacturing",
+      "url": "https://www.pv-magazine.com/2026/12/02/halocell-secures-federal-support-for-next-gen-solar-manufacturing-platform/",
+      "scope": "facility",
+      "anchors": [
+        [
+          "halocell"
+        ],
+        [
+          "manufacturing facility"
+        ],
+        [
+          "wagga wagga"
+        ],
+        [
+          "produces"
+        ],
+        [
+          "existing manufacturing capability"
+        ]
+      ]
+    },
+    {
+      "id": "la-trobe-atom-scale-laboratory:266-diamond-group-laboratories",
+      "facilityId": "la-trobe-atom-scale-laboratory",
+      "url": "https://www.biontech.com/au/en/home/events/VIC_Bio_Briefing_with_La_Trobe_University.html",
+      "scope": "facility",
+      "anchors": [
+        [
+          "la trobe university"
+        ],
+        [
+          "diamond research group"
+        ],
+        [
+          "laboratories"
+        ],
+        [
+          "atom scale"
+        ],
+        [
+          "surface engineering"
+        ]
+      ]
+    },
+    {
+      "id": "la-trobe-atom-scale-laboratory:266-steering-board",
+      "facilityId": "la-trobe-atom-scale-laboratory",
+      "url": "https://eng.unimelb.edu.au/mric/about-us/steering-board",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "la trobe university"
+        ],
+        [
+          "diamond research group"
+        ],
+        [
+          "device fabrication"
+        ],
+        [
+          "magnetotransport"
+        ]
+      ]
     }
   ]
 }

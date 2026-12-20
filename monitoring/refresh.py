@@ -14,7 +14,7 @@ import time
 import check
 from maintenance.discovery import Crawler, UA, origin
 from maintenance.state import blocked_hosts
-from monitoring import engine
+from monitoring import engine, failover
 from monitoring.verify import verify
 
 MAX_ENDPOINTS = 32
@@ -30,16 +30,31 @@ def load(path):
 def plan(data, now):
     records = {**data['sources'], **data.get('supplementarySources', {})}
     primary = set(data['sources'])
-    gap = {row['facilityId'] for row in data['monitor']['facilities'] if row['status']=='unverified'}
-    gap_urls = {c['url'] for c in engine.registry() if c['facilityId'] in gap}
+    from census import counted_ids
+    counted = counted_ids()
+    rows = {r['facilityId']:r for r in data['monitor']['facilities']}
+    # Re-evaluate the eight-day freshness against *now*, not the last report date.
+    # Prioritise named Fab gaps, then due active fallbacks and their alternatives.
+    priority = {}
+    for c in engine.registry():
+        row=rows.get(c['facilityId'])
+        if not row or c['url'] not in records: continue
+        if row['facilityId'] in counted and c['scope']=='facility':
+            route=row.get('failover',{})
+            active=route.get('active')
+            threatened = not active or active['scope']!='facility' or datetime.fromisoformat(active['expiresAt'])<=datetime.fromisoformat(now)+timedelta(days=3)
+            if threatened or route.get('route','').endswith('fallback'):
+                priority[c['url']]=min(priority.get(c['url'],3),0 if threatened else 1)
+        elif row['status']=='unverified':
+            priority[c['url']]=min(priority.get(c['url'],3),2)
     # Normal weekly audit alone rechecks explicit denials after the longer backoff.
     candidates = [u for u,r in records.items() if engine.due(r, now)
-                  and (r['result']!='ok' or r.get('pendingContracts'))
+                  and (r['result']!='ok' or r.get('pendingContracts') or u in priority)
                   and not engine.denied(r)
                   and not (r.get('lastAttempt') and r.get('lastFailure') in
                            ('HTTP 401','HTTP 403','HTTP 429','HTTP 451','access check'))]
     candidates.sort(key=lambda u: (
-        u not in gap_urls, records[u]['result']!='not yet checked',
+        priority.get(u,3), records[u]['result']!='not yet checked',
         u not in primary, records[u].get('lastAttempt') or '',
         records[u].get('nextAttempt') or '', u))
     selected = defaultdict(list)
@@ -116,7 +131,10 @@ def main():
     facilities=load('facilities.json')
     selected=plan(data,now)
     if not selected:
-        print('No eligible recovery endpoints; retaining existing snapshot.')
+        output=merge(data,facilities,{},now)
+        if output['monitor']['summary']['failover']!=data['monitor']['summary'].get('failover'):
+            tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(output,indent=2,ensure_ascii=False)+'\n');tmp.replace(path)
+        print('No eligible recovery endpoints; freshness recalculated without page requests.')
         return
     blocked=blocked_hosts(data,now,load('maintenance/state.json'))
     discovery=load('discovery/state.json')

@@ -177,3 +177,7 @@ V2.6.1 preserves the Sunday full audit and adds a Wednesday discovery-only rotat
 Funding-specific discovery and numeric pagination remain within the robots-aware crawler; see [V2.6.4 funding review](../research/v2.6.4/README.md). No source-list registration represents a successful automatic read.
 
 V2.6.5: Wednesday and Friday source-recovery scans prioritise pending and due non-denial failures, independently of discovery. The Sunday full audit retains explicit-denial backoff; midweek repair does not retry such denials. See monitoring/README.md and research/v2.6.5/README.md.
+
+### V2.6.6 failover
+
+See [monitoring policy](../monitoring/README.md#v266-automatic-failover) and [49-endpoint review](../research/v2.6.6/README.md). Active source selection and coverage-gap tasks depend on fresh exact matches, not stale readable counts. Supplementary sources retain their own HTTP results; unapproved suggestions remain in the discovery/review queue.
