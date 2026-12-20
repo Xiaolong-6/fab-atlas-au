@@ -43,16 +43,16 @@ def verify(state,audit,facilities):
     dispositions={r['leadId']:r for r in decision_list};assert len(dispositions)==len(decision_list)
     assert all(d['decision'] in ('rejected','duplicate','reviewed','accepted into census') and d['reviewedAt'] and d['rationale'] for d in dispositions.values())
     assert all(d.get('groupId') in groupids for d in dispositions.values() if d['decision'] in ('duplicate','accepted into census'))
-    leads=state['leads'];assert len(leads)<=POLICY['maxLeads'] and len({x['id'] for x in leads})==len(leads)
+    leads=state['leads'];assert len({x['id'] for x in leads})==len(leads)
     for x in leads:
         seed=reg[x['sourceId']]
         assert re.fullmatch('[a-f0-9]{24}',x['id']) and origin(x['url'])==origin(seed['url'])
         if x['method'].startswith('funding '):
             assert seed['kind']=='funding' and x['method'] in ('funding detail','funding listing')
             assert x['status'].startswith('funding ')
-            assert x['fundingIdentity']==funding.lead_identity(x['url'],x['headline'],x['method'],seed['url'])
+            assert x['fundingIdentity']==funding.lead_identity(x['url'],x['headline'],x['method'],seed['url'],x.get('identityVersion',1))
             assert x['id']==stamp_key('funding',x['fundingIdentity'])
-            refs=x['sourceRefs'];assert 1<=len(refs)<=12 and len({(r['sourceId'],r['url'],r['method']) for r in refs})==len(refs)
+            refs=x['sourceRefs'];assert 1<=len(refs) and len({(r['sourceId'],r['url'],r['method']) for r in refs})==len(refs)
             assert any(r['sourceId']==x['sourceId'] and r['url']==x['url'] and r['method']==x['method'] for r in refs)
             for ref in refs:
                 sr=reg[ref['sourceId']]
@@ -61,7 +61,7 @@ def verify(state,audit,facilities):
                 if ref['method']=='funding listing':
                     assert ref['url']==sr['url'] or funding.page_url(sr['url'],ref['url'],sr.get('pagination'))==ref['url']
                 else:assert safe_link(sr['url'],ref['url'],{origin(sr['url'])})==ref['url'] and ref['url']!=sr['url']
-                assert funding.lead_identity(ref['url'],ref['headline'],ref['method'],sr['url'])==x['fundingIdentity']
+                assert funding.lead_identity(ref['url'],ref['headline'],ref['method'],sr['url'],x.get('identityVersion',1))==x['fundingIdentity']
         else:
             assert safe_link(seed['url'],x['url'],{origin(seed['url'])})==x['url']
             assert x['method'] in ('listing fragment','watch page') or canonical(x['url']) not in known

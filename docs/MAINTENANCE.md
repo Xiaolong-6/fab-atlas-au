@@ -42,6 +42,7 @@ Use a full Git checkout, Node.js 24 and Python 3. Run commands from the reposito
 git clone https://github.com/Xiaolong-6/fab-atlas-au.git
 cd fab-atlas-au
 python3 -B -m scripts.audit_store restore
+python3 -B -m scripts.ops_store restore
 python3 -B -m unittest
 node --test tests/explorer.test.mjs
 ```
@@ -116,6 +117,7 @@ For a local network audit use a disposable checkout, Chrome, curl, Poppler (`pdf
 
 ```sh
 python3 -B -m scripts.audit_store restore
+python3 -B -m scripts.ops_store restore
 python3 -m venv .venv
 .venv/bin/python -m pip install playwright==1.56.0
 .venv/bin/python -m monitoring.reader
@@ -146,6 +148,7 @@ The tracked [audit-manifest.json](../data/audit-manifest.json) is a small, versi
 
 ```sh
 python3 -B -m scripts.audit_store restore
+python3 -B -m scripts.ops_store restore
 ```
 
 A full clone can restore the original V2.8.1 migration snapshot directly from its pinned Git blob; a shallow or source-archive checkout can retrieve it from the pinned commit. After the first production archive, the manifest names a content-addressed `audit-<sha256>.json.gz` asset in an annual `audit-archive-YYYY` GitHub prerelease (never marked Latest). If immutable-release settings prevent appending assets or the annual archive approaches its asset limit, an individual digest-suffixed prerelease is used. No existing asset is overwritten. No account or API key is required for public downloads; Actions uses its built-in read or write token for the appropriate operation.
@@ -217,3 +220,19 @@ The full audit is loaded only when Source updates is opened; a small status proj
 GitHub Pages project paths cannot provide a host-root robots.txt ([RFC 9309 §2.3](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.3)). Do not publish a misleading project-level robots.txt. The build publishes [a host-root example](robots-host-root.example.txt) under a distinct filename; a host administrator must merge its scoped rules into `https://xiaolong-6.github.io/robots.txt`, preserving unrelated rules, or use an independently controlled domain. The custom source-available license remains unchanged; no crawler exclusion is claimed. The [sitemap](https://xiaolong-6.github.io/fab-atlas-au/sitemap.xml) remains public and is linked on the license page; submit that exact URL through a verified Search Console property. A host-root policy can also advertise it. The existing OSM attribution and modest interactive use remain; if traffic grows, evaluate tile-provider policy and costs before deploying an API-key-backed provider.
 
 A marked release push triggers the release job only after production deployment and the bot-owned queue update succeed. It tags the exact deployed snapshot with the version in version.json. Existing tags/releases are not overwritten.
+
+## V2.9 unattended monitoring and operational state
+
+Restore both manifests before testing, building or running any lane:
+```sh
+python3 -B -m scripts.audit_store restore
+python3 -B -m scripts.ops_store restore
+python3 -B -m discovery.ai_search --reconcile
+```
+The operational manifest pins the exact UTF-8 bytes of the direct/AI discovery and maintenance ledgers, the AI backup verification queue, and automation health. An initial pinned Git blob bootstrap preserves V2.8.2 data. Subsequent archives are non-overwritten `ops-<sha256>.json.gz` release assets; restore verifies the complete bundle before writing any file. Explicit `restore --replace` discards local modifications; save those first. Keep archive releases and their assets indefinitely. The audit archive and its 52-run window remain separate.
+
+All live CI Tavily requests must reserve credits first through the dedicated `automation-budget` branch using GitHub blob compare-and-swap. Limits: 60 reserved requests per UTC day across jobs, 36 per production run, and 800 per UTC month. Reservations are conservative, not refunded after failure; the bootstrap includes 48 previously observed requests plus six guard credits on 20 December 2026. A failed reservation makes no API call. This is repository-local budgeting, not a guarantee of other consumers sharing the same provider key. OpenRouter uses only `openrouter/free`; it is optional and status is reported separately. Configure API secrets in GitHub Actions, never in the repository.
+
+AI-origin backup candidates must refer to an existing counted representative, pass public HTTPS/origin and robots rules, and match the named facility and all anchor groups of an existing facility-level contract in the direct body. Only an explicit human review can add a contract. Per-host denials and request budgets are respected; proposals expire as operating evidence is never inferred from them. Index-only matches expire after 14 days and remain downloadable as historical observations.
+
+The weekly audit, midweek recovery, direct discovery, index, and backup-verification lanes report status independently. A failed command retains its previous validated state; a partial valid index result retains completed observations. The daily watchdog checks scheduled execution and persistent lane degradation. A workflow triggered by a push is not proof of cron execution. The monitor page provides health and proposal JSON; snapshot-derived coverage has its actual as-of time. A successful workflow may publish an explicitly degraded but verified state; a failed validation/build/archive blocks publication.

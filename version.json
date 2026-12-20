@@ -1,7 +1,7 @@
 {
-  "version": "2.8.2",
+  "version": "2.9.0",
   "date": "2026-12-20",
-  "summary": "Content-addressed monitoring archive and verified snapshot restoration",
+  "summary": "Verified discovery repair queue, financing observation identity and resilient monitoring",
   "schemas": {
     "census": 1,
     "discovery": 1,

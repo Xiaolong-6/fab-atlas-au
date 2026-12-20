@@ -20,6 +20,7 @@ const censusRows=censusData.records,censusSummary=censusData.summary
 const censusById=new Map(censusRows.map(r=>[r.facilityId,r]))
 const recordById=new Map(records.map(r=>[r.id,r]))
 if(!existsSync('data/audit.json'))throw Error('Missing audit snapshot: run python3 -B -m scripts.audit_store restore')
+if(!existsSync('discovery/state.json'))throw Error('Missing operational state: run python3 -B -m scripts.ops_store restore')
 const rawAudit=JSON.parse(readFileSync('data/audit.json'))
 const monitorByFacility=new Map((rawAudit.monitor?.facilities||[]).map(r=>[r.facilityId,r]))
 const moduleFiles=['app.js','data.js','search.js','state.js','catalog.js','insights.js','records.js','map.js','locations.js','ui.js','exports.js','inventory.js','text.js']
@@ -141,7 +142,11 @@ page('census/','Australian fab census','Documentary census of Australian fabrica
 const latestAudit=rawAudit.runs[0]
 const auditBrief=Object.fromEntries(['at','events','read','total','recovery','releaseProbe'].filter(k=>latestAudit[k]!==undefined).map(k=>[k,latestAudit[k]]))
 write(releaseDir+'audit-summary.json',JSON.stringify(auditBrief))
-buildMonitor({monitor:rawAudit.monitor,aiState:JSON.parse(readFileSync('discovery/ai-state.json')),write,page,esc,link,csv})
+const health=JSON.parse(readFileSync('automation/health-state.json'))
+const aiRepair=JSON.parse(readFileSync('maintenance/ai-repair-state.json'))
+write('automation-health.json',JSON.stringify(health,null,2))
+write('ai-repair.json',JSON.stringify(aiRepair,null,2))
+buildMonitor({health,aiRepair,monitor:rawAudit.monitor,aiState:JSON.parse(readFileSync('discovery/ai-state.json')),write,page,esc,link,csv})
 buildMaintenance({releaseMeta,state:existsSync('maintenance/state.json')?JSON.parse(readFileSync('maintenance/state.json')):null,write,page,esc,link,csv})
 const fundingEvents=JSON.parse(execFileSync('python3',['-B','-m','discovery.events','--json'],{encoding:'utf8'}))
 write('funding-events.json',JSON.stringify(fundingEvents,null,2))

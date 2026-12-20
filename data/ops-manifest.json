@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sha256": "5321b15d5eefb126f9fd957c4ee7c40794715241f8facef6fac889275af127a1",
+  "bytes": 188046,
+  "storage": {
+    "kind": "git",
+    "commit": "40c132e4185e9638b957288954696a0f9c17ab77",
+    "blobs": {
+      "discovery/ai-state.json": "d68a04f5aeb27070f02aca1d0f79ee00cc42eac5",
+      "discovery/state.json": "ff395e9052411fe854c66437462fce4ae7cb3c6b",
+      "maintenance/state.json": "b41d53090602d5f3545867059b058597c8ea37f1"
+    }
+  }
+}

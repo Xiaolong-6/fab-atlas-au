@@ -1,7 +1,7 @@
 name: AI discovery candidate
 on:
   push:
-    branches: ['v2.7-ai-discovery', 'v2.8-core']
+    branches: ['v2.9-candidate']
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,7 +11,9 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v6
         with:
@@ -23,7 +25,8 @@ jobs:
       - name: Restore checksummed audit snapshot
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -B -m scripts.audit_store restore
+        run: python3 -B -m scripts.audit_store restore && python3 -B -m scripts.ops_store restore
+      - run: python3 -B -m discovery.ai_search --reconcile
       - run: |
           python3 -B -m unittest
           python3 -B -m discovery.ai_search --verify
@@ -31,24 +34,34 @@ jobs:
           npm test
           node scripts/build.mjs
       - name: Live API smoke test (at most three credits)
-        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ai-search-live]')
+        if: github.ref == 'refs/heads/v2.9-candidate' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ai-search-live]'))
         env:
+          GH_TOKEN: ${{ github.token }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           test -n "$TAVILY_API_KEY" || { echo "Missing TAVILY_API_KEY; live test has not run."; exit 1; }
-          python3 -B -m discovery.ai_search --live --index-smoke --max-queries 3 --state ai-smoke.json
+          python3 -B -m discovery.ai_search --live --shared-budget --mixed-smoke --max-queries 3 --state ai-smoke.json
           python3 -B - <<'PY'
           import json
           s=json.load(open('ai-smoke.json'))
           assert len(s['lastRun']['attempts'])==3 and all(x['result']=='ok' for x in s['lastRun']['attempts']), s['lastRun']
-          assert all(x['queryId'].startswith('index:') for x in s['lastRun']['attempts'])
+          assert any(x['queryId'].startswith('index:') for x in s['lastRun']['attempts'])
+          assert any(x['queryId'].startswith('funding:') for x in s['lastRun']['attempts'])
+          assert any(x['queryId'].startswith('facility:') for x in s['lastRun']['attempts'])
+          print('Model triage:',s['lastRun'].get('triageStatus'))
           print('Indexed fallback metadata:', json.dumps(s.get('indexedFallbacks',[]),ensure_ascii=True))
           print('AI smoke candidate metadata:', json.dumps([{k:x.get(k) for k in ('title','url','kind','searchedFacilityIds','aiTriage')} for x in s['candidates']],ensure_ascii=True))
           PY
+      - name: Live backup validation
+        run: |
+          python3 -B -m maintenance.ai_repair --live --limit 3
+          python3 -B -m maintenance.ai_repair --verify
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ai-smoke
-          path: ai-smoke.json
+          path: |
+            ai-smoke.json
+            maintenance/ai-repair-state.json
           if-no-files-found: ignore

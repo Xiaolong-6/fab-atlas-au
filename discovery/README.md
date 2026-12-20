@@ -104,3 +104,7 @@ https://openrouter.ai/collections/free-models.
 The three known monitoring gaps receive an additional index lookup aimed at already registered, inaccessible sources. Each indexed observation must match existing contract anchor groups and records its actual index discovery timestamp and digest. Indexed fallback is explicitly separate from direct monitoring and is never counted as a readable URL, current direct evidence or a new Fab. Independent domain discovery remains in the normal rotation.
 
 Use `python3 -B -m discovery.events` to validate/reconcile and `python3 -B -m discovery.ai_search --reconcile` to apply dispositions without credits. The current review also rejects seven noisy V2.7 links; original review IDs remain in the disposition ledger.
+
+### V2.9 observation identity
+
+The canonical URL identifies a source, not a financing event. AI observations use source URL plus explicit single award ID, otherwise a snippet digest; direct non-ID detail observations distinguish headlines. Multiple observations from a shared portal remain separate provisional clusters unless explicit award identifiers or reviewed event-specific associations justify reconciliation. Historical legacy IDs are retained for existing review decisions. Search excerpts and model labels are not confirmation, and no pending observation is discarded simply because a queue length threshold is reached.

@@ -38,11 +38,11 @@ def page_number(url):return int(urlsplit(url).query.split('=')[-1])
 def is_detail(seed,url):
     path=urlsplit(url).path
     return any(path.startswith(prefix) and len(path)>len(prefix) for prefix in seed.get('detailPrefixes',[]))
-def lead_identity(url,hint,method,listing_base=None):
+def lead_identity(url,hint,method,listing_base=None,version=1):
     # Cross-source merge for explicit unique award IDs. Never conflate successive rounds,
     # amounts, co-investors, or companies. Non-ID listings stay source-scoped.
     id=award_id(unquote(urlsplit(url).path)+' '+hint)
-    return ('award:'+id if id else 'detail:'+canonical(url) if method=='funding detail' else 'listing:'+canonical(listing_base or url)+'|'+normalise(hint))
+    return ('award:'+id if id else 'detail:'+canonical(url)+('|' + normalise(hint) if version==2 else '') if method=='funding detail' else 'listing:'+canonical(listing_base or url)+'|'+normalise(hint))
 def aliases(hint,url,facilities,group_ids):
     text=' '+normalise(hint+' '+unquote(urlsplit(url).path))+' '
     matches=[]
