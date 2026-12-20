@@ -16,5 +16,24 @@
     "evidenceUrls": [
       "https://www.uwa.edu.au/rna-innovation-foundry"
     ]
+  },
+  {
+    "leadId": "69ac716371fe65bf42462a1f",
+    "decision": "rejected",
+    "reviewedAt": "2026-12-20",
+    "rationale": "Government customer story and CDU confirm portable industrial metal additive manufacture, not semiconductor or micro/nanodevice fabricating infrastructure.",
+    "evidenceUrl": "https://business.gov.au/grants-and-programs/cooperative-research-centres-projects-crcp-grants/crc-projects-selection-round-outcomes",
+    "evidenceUrls": [
+      "https://business.gov.au/grants-and-programs/cooperative-research-centres-projects-crcp-grants/customer-stories/spee3d",
+      "https://advancedmanufacturing.cdu.edu.au/"
+    ]
+  },
+  {
+    "leadId": "6490e135380879a9c9593dd4",
+    "decision": "duplicate",
+    "reviewedAt": "2026-12-20",
+    "rationale": "ACAP confirms a virtual cluster of newly commissioned tools within existing UNSW tandem-cell research, not a separate physical site from SPREE. Review again if a physically distinct facility is demonstrated.",
+    "evidenceUrl": "https://www.acap.org.au/post/australia-s-first-virtual-tandem-fabrication-platform-delivers-world-record-effciencies",
+    "groupId": "solar-industrial-research-facility-sirf-and-spree-labs"
   }
 ]

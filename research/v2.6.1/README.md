@@ -6,6 +6,13 @@ Review date: 20 December 2026. Preserve the V2.6.0 baseline and its exact primar
 - [Individual failed-primary source disposition](failed-primary-review.json): links each failure to affected records, prior matching evidence and newly registered alternatives. A matched alternative does not restore the failed original endpoint.
 - [New evidence contracts and rationale](added-contracts.json)
 - [Omission and duplicate decisions](omissions.md)
+- [Eight baseline Fab monitoring gaps](monitoring-gaps.md)
 - [Reproducible read-only candidate probe](probe.py)
 
 Original denial or retry cooldown is respected. The new target endpoints are checked independently; pending or failed reads never count as a match. Both previous observations and the actual new observation timestamps remain in audit.json. Documentary and project evidence are not treated as facility-specific operating evidence. Discovery remains a bounded review queue; no automated promotion.
+
+## Candidate verification
+
+[Candidate run 50571363490](https://github.com/Xiaolong-6/fab-atlas-au/actions/runs/50571363490) completed successfully, including the 13 new endpoints (nine page requests, four deferred; eight readable, one local PDF-tool failure), and two discovery rotations. All 64 registered sources have now been considered, 40 ever returned readable content; a considered source under a hold is not a successful request. All earlier evidence observations retain original dates. [Candidate snapshot and counts](verification/candidate.json), [actual initial endpoint readings](verification/initial-readings.json). Two bot leads reviewed and resolved without adding duplicate/out-of-scope fabs.
+
+The final candidate retries the single PDF only after installing required parser tools; no restricted or cooldown URL is retried. See retry-pdf.py.

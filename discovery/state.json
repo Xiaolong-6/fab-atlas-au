@@ -1,201 +1,73 @@
 {
-  "version": "2.6.0",
-  "at": "2026-12-20T02:23:03+00:00",
+  "version": "2.6.1",
+  "at": "2026-12-20T02:39:29+00:00",
   "mode": "live",
-  "monitorAt": "2026-12-19T15:03:06+00:00",
+  "monitorAt": "2026-12-20T02:38:18+00:00",
   "summary": {
-    "registeredSources": 56,
+    "registeredSources": 64,
     "registeredBySector": {
-      "government": 12,
-      "network": 5,
-      "university": 27,
-      "commercial": 12
+      "government": 14,
+      "network": 8,
+      "university": 28,
+      "commercial": 14
     },
     "registeredByRegion": {
-      "National": 12,
+      "National": 16,
       "QLD": 8,
-      "NSW": 14,
-      "VIC": 10,
+      "NSW": 17,
+      "VIC": 11,
       "SA": 5,
       "ACT": 1,
       "WA": 4,
       "TAS": 1,
       "NT": 1
     },
-    "checked": 18,
-    "readable": 11,
+    "checked": 4,
+    "readable": 3,
     "checkedBySector": {
-      "government": 4,
-      "university": 7,
-      "commercial": 7
+      "university": 4
     },
-    "sourcesEverChecked": 36,
-    "sourcesEverReadable": 20,
+    "sourcesEverChecked": 64,
+    "sourcesEverReadable": 40,
     "pendingLeads": 0,
     "bodySupported": 0,
     "possibleDuplicates": 0,
-    "requests": 27,
-    "newOrRefreshed": 2,
+    "requests": 7,
+    "newOrRefreshed": 0,
     "omittedLeadHistory": 0
   },
   "checks": [
     {
-      "sourceId": "ansto",
-      "url": "https://www.ansto.gov.au/news",
-      "sector": "government",
-      "region": "National",
-      "result": "ok",
-      "leads": 0,
-      "detailAttempts": 0
-    },
-    {
-      "sourceId": "unsw",
-      "url": "https://www.unsw.edu.au/research/facilities-and-infrastructure",
+      "sourceId": "unimelb",
+      "url": "https://research.unimelb.edu.au/study/experience/research-infrastructure",
       "sector": "university",
-      "region": "NSW",
+      "region": "VIC",
       "result": "robots unavailable or disallowed",
       "leads": 0,
       "detailAttempts": 0
     },
     {
-      "sourceId": "amrf",
-      "url": "https://www.amrf.sydney/",
-      "sector": "commercial",
-      "region": "NSW",
-      "result": "ok",
-      "leads": 0,
-      "detailAttempts": 0
-    },
-    {
-      "sourceId": "lief-2027",
-      "url": "https://www.arc.gov.au/news-and-publications/media/announcement-grants-linkage-infrastructure-equipment-and-facilities-2027",
-      "sector": "government",
-      "region": "National",
-      "result": "robots unavailable or disallowed",
-      "leads": 0,
-      "detailAttempts": 0
-    },
-    {
-      "sourceId": "uq",
-      "url": "https://research.uq.edu.au/facilities",
+      "sourceId": "unisq",
+      "url": "https://www.unisq.edu.au/research/facilities-infrastructure",
       "sector": "university",
       "region": "QLD",
       "result": "ok",
-      "leads": 1,
-      "detailAttempts": 1
-    },
-    {
-      "sourceId": "hendon",
-      "url": "https://www.hendonsemiconductors.com.au/about-us",
-      "sector": "commercial",
-      "region": "SA",
-      "result": "ok",
       "leads": 0,
       "detailAttempts": 0
     },
     {
-      "sourceId": "qcip",
-      "url": "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
-      "sector": "government",
-      "region": "QLD",
-      "result": "host held: HTTP 403",
-      "leads": 0,
-      "detailAttempts": 0
-    },
-    {
-      "sourceId": "utas",
-      "url": "https://www.utas.edu.au/research/facilities-and-infrastructure",
+      "sourceId": "uow",
+      "url": "https://www.uow.edu.au/research/facilities-and-infrastructure/",
       "sector": "university",
-      "region": "TAS",
-      "result": "host held: HTTP 403",
-      "leads": 0,
-      "detailAttempts": 0
-    },
-    {
-      "sourceId": "innofocus",
-      "url": "https://innofocus.com.au/",
-      "sector": "commercial",
-      "region": "VIC",
+      "region": "NSW",
       "result": "ok",
       "leads": 0,
       "detailAttempts": 0
     },
     {
-      "sourceId": "vic-investment",
-      "url": "https://breakthroughvictoria.com/stories/innovation-victoria-announcement/",
-      "sector": "government",
-      "region": "VIC",
-      "result": "robots unavailable or disallowed",
-      "leads": 0,
-      "detailAttempts": 0
-    },
-    {
-      "sourceId": "uwa",
-      "url": "https://www.uwa.edu.au/research/infrastructure",
+      "sourceId": "uts",
+      "url": "https://www.uts.edu.au/about/locations-facilities/research",
       "sector": "university",
-      "region": "WA",
-      "result": "ok",
-      "leads": 1,
-      "detailAttempts": 1
-    },
-    {
-      "sourceId": "neobionica",
-      "url": "https://neo-bionica.com/about-us",
-      "sector": "commercial",
-      "region": "VIC",
-      "result": "ok",
-      "leads": 0,
-      "detailAttempts": 0
-    },
-    {
-      "sourceId": "curtin",
-      "url": "https://jdlc.curtin.edu.au/",
-      "sector": "university",
-      "region": "WA",
-      "result": "ok",
-      "leads": 0,
-      "detailAttempts": 0
-    },
-    {
-      "sourceId": "norseld",
-      "url": "https://norseld.com/norseld-photonics/capabilities/",
-      "sector": "commercial",
-      "region": "SA",
-      "result": "host held: access check",
-      "leads": 0,
-      "detailAttempts": 0
-    },
-    {
-      "sourceId": "deakin",
-      "url": "https://www.deakin.edu.au/research/our-research/research-facilities",
-      "sector": "university",
-      "region": "VIC",
-      "result": "host held: HTTP 403",
-      "leads": 0,
-      "detailAttempts": 0
-    },
-    {
-      "sourceId": "quantumbrilliance",
-      "url": "https://quantumbrilliance.com/",
-      "sector": "commercial",
-      "region": "VIC",
-      "result": "ok",
-      "leads": 0,
-      "detailAttempts": 0
-    },
-    {
-      "sourceId": "ecu",
-      "url": "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility",
-      "sector": "university",
-      "region": "WA",
-      "result": "ok",
-      "leads": 0,
-      "detailAttempts": 0
-    },
-    {
-      "sourceId": "sqc",
-      "url": "https://sqc.com/news/silex-and-sqc-accelerate-production-of-quantum-silicon",
-      "sector": "commercial",
       "region": "NSW",
       "result": "ok",
       "leads": 0,
@@ -418,9 +290,233 @@
       "lastResult": "ok",
       "attempts": 1,
       "lastSuccess": "2026-12-20T02:23:03+00:00"
+    },
+    "bradfield-news": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "sydney-pathfinder": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "axt-news": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "acap-facilities": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "crc-projects": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "flinders": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "biofabrix": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "am2d-printer": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "defence-news": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "robots unavailable or disallowed",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "griffith": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "wearoptimo": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "tmos-labs": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "ncris": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "robots unavailable or disallowed",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "jcu": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "host held: HTTP 403",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "ric": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "sa-ncris": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "latrobe": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "host held: HTTP 403",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "mq": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "host held: HTTP 403",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "murdoch": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "newcastle": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "robots unavailable or disallowed",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "qut": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "host held: HTTP 403",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "scu": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "swinburne": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "sydney": {
+      "lastAttempt": "2026-12-20T02:38:18+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:38:18+00:00"
+    },
+    "unimelb": {
+      "lastAttempt": "2026-12-20T02:39:29+00:00",
+      "lastResult": "robots unavailable or disallowed",
+      "attempts": 1,
+      "lastSuccess": null
+    },
+    "unisq": {
+      "lastAttempt": "2026-12-20T02:39:29+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:39:29+00:00"
+    },
+    "uow": {
+      "lastAttempt": "2026-12-20T02:39:29+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:39:29+00:00"
+    },
+    "uts": {
+      "lastAttempt": "2026-12-20T02:39:29+00:00",
+      "lastResult": "ok",
+      "attempts": 1,
+      "lastSuccess": "2026-12-20T02:39:29+00:00"
     }
   },
   "leads": [
+    {
+      "id": "69ac716371fe65bf42462a1f",
+      "sourceId": "crc-projects",
+      "url": "https://business.gov.au/grants-and-programs/cooperative-research-centres-projects-crcp-grants/crc-projects-selection-round-outcomes",
+      "method": "listing fragment",
+      "headline": "Breaking the Mould: Making Australian Advanced Manufacturing Portable Effusiontech Pty Ltd Charles Darwin University PW Baxter & Associates Pty Ltd The novel, high speed advanced m",
+      "firstSeen": "2026-12-20T02:38:18+00:00",
+      "lastSeen": "2026-12-20T02:38:18+00:00",
+      "status": "grant listing lead — independent site evidence required",
+      "signals": [
+        "australian context"
+      ],
+      "possibleDuplicates": [],
+      "reviewRequired": false,
+      "digest": "30832f1ef91ea244b00b657fa2b563e038fe988eb43bc27f83b8e68e6c2d425d",
+      "disposition": "rejected",
+      "review": {
+        "leadId": "69ac716371fe65bf42462a1f",
+        "decision": "rejected",
+        "reviewedAt": "2026-12-20",
+        "rationale": "Government customer story and CDU confirm portable industrial metal additive manufacture, not semiconductor or micro/nanodevice fabricating infrastructure.",
+        "evidenceUrl": "https://business.gov.au/grants-and-programs/cooperative-research-centres-projects-crcp-grants/crc-projects-selection-round-outcomes",
+        "evidenceUrls": [
+          "https://business.gov.au/grants-and-programs/cooperative-research-centres-projects-crcp-grants/customer-stories/spee3d",
+          "https://advancedmanufacturing.cdu.edu.au/"
+        ]
+      }
+    },
+    {
+      "id": "6490e135380879a9c9593dd4",
+      "sourceId": "acap-facilities",
+      "url": "https://www.acap.org.au/post/australia-s-first-virtual-tandem-fabrication-platform-delivers-world-record-effciencies",
+      "method": "detail link",
+      "headline": "Australia’s first virtual tandem solar cell fabrication platform delivers world record efficiencies",
+      "firstSeen": "2026-12-20T02:38:18+00:00",
+      "lastSeen": "2026-12-20T02:38:18+00:00",
+      "status": "body-supported candidate — site and scope unverified",
+      "signals": [
+        "fabrication",
+        "facility",
+        "change",
+        "australian context"
+      ],
+      "possibleDuplicates": [],
+      "reviewRequired": false,
+      "digest": "b25c55d51de9a41ce3f0ab44697b076b2c0da62afd3a712ff6d56b86a9273940",
+      "disposition": "duplicate",
+      "review": {
+        "leadId": "6490e135380879a9c9593dd4",
+        "decision": "duplicate",
+        "reviewedAt": "2026-12-20",
+        "rationale": "ACAP confirms a virtual cluster of newly commissioned tools within existing UNSW tandem-cell research, not a separate physical site from SPREE. Review again if a physically distinct facility is demonstrated.",
+        "evidenceUrl": "https://www.acap.org.au/post/australia-s-first-virtual-tandem-fabrication-platform-delivers-world-record-effciencies",
+        "groupId": "solar-industrial-research-facility-sirf-and-spree-labs"
+      }
+    },
     {
       "id": "5b0cae92de6e482399290442",
       "sourceId": "uq",
@@ -482,141 +578,49 @@
     "research.monash.edu": {
       "reason": "HTTP 403",
       "until": "2027-01-03T02:21:20+00:00"
+    },
+    "www.newcastle.edu.au": {
+      "reason": "HTTP 403",
+      "until": "2027-01-03T02:39:23+00:00"
+    },
+    "research.unimelb.edu.au": {
+      "reason": "HTTP 403",
+      "until": "2027-01-03T02:39:30+00:00"
     }
   },
   "requests": [
     {
-      "url": "https://www.ansto.gov.au/robots.txt",
+      "url": "https://research.unimelb.edu.au/robots.txt",
+      "result": "HTTP 403",
+      "http": 403
+    },
+    {
+      "url": "https://www.unisq.edu.au/robots.txt",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.ansto.gov.au/news",
+      "url": "https://www.unisq.edu.au/research/facilities-infrastructure",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.unsw.edu.au/robots.txt",
+      "url": "https://www.uow.edu.au/robots.txt",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.amrf.sydney/robots.txt",
+      "url": "https://www.uow.edu.au/research/facilities-and-infrastructure/",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.amrf.sydney/",
+      "url": "https://www.uts.edu.au/robots.txt",
       "result": "ok",
       "http": 200
     },
     {
-      "url": "https://www.arc.gov.au/robots.txt",
-      "result": "TimeoutError",
-      "http": 0
-    },
-    {
-      "url": "https://research.uq.edu.au/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://research.uq.edu.au/facilities",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://research.uq.edu.au/facilities/microwave-engineering-photonics",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://www.hendonsemiconductors.com.au/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://www.hendonsemiconductors.com.au/about-us",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://innofocus.com.au/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://innofocus.com.au/",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://breakthroughvictoria.com/robots.txt",
-      "result": "HTTP 308",
-      "http": 308
-    },
-    {
-      "url": "https://www.uwa.edu.au/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://www.uwa.edu.au/research/infrastructure",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://www.uwa.edu.au/rna-innovation-foundry",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://neo-bionica.com/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://neo-bionica.com/about-us",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://jdlc.curtin.edu.au/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://jdlc.curtin.edu.au/",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://quantumbrilliance.com/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://quantumbrilliance.com/",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://www.ecu.edu.au/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://sqc.com/robots.txt",
-      "result": "ok",
-      "http": 200
-    },
-    {
-      "url": "https://sqc.com/news/silex-and-sqc-accelerate-production-of-quantum-silicon",
+      "url": "https://www.uts.edu.au/about/locations-facilities/research",
       "result": "ok",
       "http": 200
     }

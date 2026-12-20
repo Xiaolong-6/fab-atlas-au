@@ -1,0 +1,104 @@
+{
+  "run": 50571363490,
+  "job": 156043831473,
+  "commit": "68abf94b1b28fdc67ec9cbbe3d5d75e793d5b71a",
+  "artifactDigest": "sha256:f8a127d9803f72755e5ba55661f1166c937c483a6671dffc6060bcab89abb0ce",
+  "monitor": {
+    "records": 90,
+    "coverage": {
+      "facility": 56,
+      "documentary": 23,
+      "project": 11
+    },
+    "documentedFabGroups": 45,
+    "fabGroupCoverage": {
+      "facility": 37,
+      "documentary": 8
+    },
+    "primaryTotal": 226,
+    "primaryRead": 166,
+    "recordsWithReadablePrimary": 78,
+    "recordsWithNoReadablePrimaryAndMatchedAlternative": 12,
+    "supplementaryTotal": 73,
+    "supplementaryRead": 50,
+    "deferred": 6,
+    "hostRateLimited": 0,
+    "hostBudgetSkipped": 0,
+    "recentCoverage": {
+      "facility": 56,
+      "documentary": 23,
+      "project": 11
+    },
+    "alerts": 53,
+    "pendingReview": 50
+  },
+  "discoveryFirstPass": {
+    "registeredSources": 64,
+    "registeredBySector": {
+      "government": 14,
+      "network": 8,
+      "university": 28,
+      "commercial": 14
+    },
+    "registeredByRegion": {
+      "National": 16,
+      "QLD": 8,
+      "NSW": 17,
+      "VIC": 11,
+      "SA": 5,
+      "ACT": 1,
+      "WA": 4,
+      "TAS": 1,
+      "NT": 1
+    },
+    "checked": 24,
+    "readable": 17,
+    "checkedBySector": {
+      "government": 5,
+      "university": 12,
+      "commercial": 3,
+      "network": 4
+    },
+    "sourcesEverChecked": 60,
+    "sourcesEverReadable": 37,
+    "pendingLeads": 2,
+    "bodySupported": 1,
+    "possibleDuplicates": 0,
+    "requests": 37,
+    "newOrRefreshed": 2,
+    "omittedLeadHistory": 0
+  },
+  "discoverySecondPass": {
+    "registeredSources": 64,
+    "registeredBySector": {
+      "government": 14,
+      "network": 8,
+      "university": 28,
+      "commercial": 14
+    },
+    "registeredByRegion": {
+      "National": 16,
+      "QLD": 8,
+      "NSW": 17,
+      "VIC": 11,
+      "SA": 5,
+      "ACT": 1,
+      "WA": 4,
+      "TAS": 1,
+      "NT": 1
+    },
+    "checked": 4,
+    "readable": 3,
+    "checkedBySector": {
+      "university": 4
+    },
+    "sourcesEverChecked": 64,
+    "sourcesEverReadable": 40,
+    "pendingLeads": 2,
+    "bodySupported": 1,
+    "possibleDuplicates": 0,
+    "requests": 7,
+    "newOrRefreshed": 0,
+    "omittedLeadHistory": 0
+  }
+}

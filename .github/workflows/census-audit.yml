@@ -85,7 +85,7 @@ jobs:
           path: audit.json
           retention-days: 14
   explorer:
-    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[coverage]')
+    if: github.event_name != 'push' || (!contains(github.event.head_commit.message, '[coverage]') && !contains(github.event.head_commit.message, '[pdf-check]'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -158,6 +158,7 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
           PYTHONPATH=. python3 -B research/v2.6.1/probe.py
           python3 -B -m maintenance --offline
           python3 -B -m discovery
@@ -181,3 +182,43 @@ jobs:
             discovery-pass-1.json
             release-readings.json
           retention-days: 14
+
+  coverage-pdf:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[pdf-check]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: |
+          (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
+          PYTHONPATH=. python3 -B research/v2.6.1/retry-pdf.py
+          python3 -B -m maintenance --offline
+          python3 -B -m unittest
+          python3 -B -m census
+          python3 -B -m monitoring.verify
+          python3 -B -m maintenance.verify
+          python3 -B -m discovery.verify
+          node --test explorer.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-final
+          path: |
+            audit.json
+            maintenance/state.json
+            discovery/state.json
+            pdf-retry-reading.json
+          retention-days: 14
+      - run: |
+          mkdir public
+          cp index.html exports.js insights.js catalog.js inventory.js atlas.css search.js ui.js state.js records.js map.js locations.js app.js data.js facilities.json audit.json marks.json independent.json public/
+          cp -r assets public/
+          node build.mjs
+          node history.mjs
+          npm install --prefix "$RUNNER_TEMP/map" --no-save --ignore-scripts playwright@1.56.0
+          python3 -m http.server 8760 --bind 127.0.0.1 --directory public >/dev/null 2>&1 &
+          trap 'kill $!' EXIT
+          NODE_PATH="$RUNNER_TEMP/map/node_modules" FAB_WIDTHS=1440,1366,1120,768,390,360 node map_smoke.cjs

@@ -1,19 +1,20 @@
 {
-  "version": "2.6.0",
-  "monitorAt": "2026-12-19T15:03:06+00:00",
-  "at": "2026-12-20T02:17:32+00:00",
+  "version": "2.6.1",
+  "monitorAt": "2026-12-20T02:38:18+00:00",
+  "at": "2026-12-20T02:40:29+00:00",
   "mode": "offline triage",
   "summary": {
-    "facilityTasks": 49,
-    "countedTasks": 22,
+    "facilityTasks": 50,
+    "countedTasks": 23,
     "coverageTasks": 23,
     "countedCoverageTasks": 8,
-    "sourceTasks": 58,
+    "sourceTasks": 60,
     "sourceResultCounts": {
-      "HTTP 403": 42,
+      "HTTP 403": 43,
       "instrument rows absent": 1,
       "access check": 5,
       "other host": 2,
+      "robots unavailable or disallowed": 1,
       "TimeoutError": 8
     },
     "proposals": 5,
@@ -347,6 +348,20 @@
       "lastDiscovery": "2026-12-19T15:03:09+00:00",
       "lastAction": "robots unavailable or disallowed",
       "attempts": 1
+    },
+    {
+      "facilityId": "monash-advanced-functional-printer-facility",
+      "name": "Advanced Functional Printer Facility (2DProtoPrint)",
+      "status": "facility",
+      "effectiveStatus": "facility",
+      "counted": true,
+      "priority": 6,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 2,
+      "firstSeen": "2026-12-20T02:38:18+00:00",
+      "lastDiscovery": null,
+      "lastAction": null,
+      "attempts": 0
     },
     {
       "facilityId": "wearoptimo-advanced-manufacturing-facility",
@@ -818,6 +833,20 @@
       "failuresConsecutive": 1
     },
     {
+      "id": "e487e8a35b6d6427d0a2",
+      "url": "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE200100168",
+      "facilityIds": [
+        "monash-advanced-functional-printer-facility"
+      ],
+      "counted": true,
+      "result": "robots unavailable or disallowed",
+      "observedResult": "deferred",
+      "firstSeen": "2026-12-20T02:38:18+00:00",
+      "lastAttempt": null,
+      "nextAttempt": "2027-01-03T02:38:10+00:00",
+      "failuresConsecutive": 0
+    },
+    {
       "id": "8f928157e8fb11d85e54",
       "url": "https://djsir.vic.gov.au/news-and-articles/victorias-quantum-computing-shining-bright-like-a-diamond",
       "facilityIds": [
@@ -1073,6 +1102,20 @@
       "lastAttempt": "2026-12-19T14:20:08+00:00",
       "nextAttempt": "2027-01-02T14:20:08+00:00",
       "failuresConsecutive": 1
+    },
+    {
+      "id": "bbd0d39b7c7647d61fc7",
+      "url": "https://www.monash.edu/mcmi/facility",
+      "facilityIds": [
+        "monash-advanced-functional-printer-facility"
+      ],
+      "counted": true,
+      "result": "HTTP 403",
+      "observedResult": "deferred",
+      "firstSeen": "2026-12-20T02:38:18+00:00",
+      "lastAttempt": null,
+      "nextAttempt": "2027-01-03T02:38:10+00:00",
+      "failuresConsecutive": 0
     },
     {
       "id": "43cedb5059d91b40a85d",
@@ -1617,7 +1660,7 @@
       "discoveredFrom": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3",
       "method": "page/query-scoped redirect review",
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastChecked": "2026-12-20T02:17:32+00:00",
+      "lastChecked": "2026-12-20T02:40:29+00:00",
       "result": "manual migration review",
       "matchedContracts": [],
       "requiredOriginalUrl": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3"

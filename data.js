@@ -8,8 +8,7 @@ let independent=null
 export let marks={}
 let audit={runs:[],sources:{}}
 async function loadJSON(file){
-  const rev=new URL(import.meta.url).searchParams.get('v')
-  const res=await fetch(file+(rev?'?v='+encodeURIComponent(rev):''),{cache:'no-cache'})
+  const res=await fetch(new URL(file,import.meta.url),{cache:'no-cache'})
   if(!res.ok)throw Error(file)
   return res.json()
 }

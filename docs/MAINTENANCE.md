@@ -171,3 +171,5 @@ See [bot policy and commands](../maintenance/README.md). The weekly production j
 
 Validate the active registry (`python3 -B -m census`), discovery state (`python3 -B -m discovery.verify`), monitoring and maintenance ledgers, all unit and browser tests. The candidate branch `v2.6-fab-first` runs the responsive explorer matrix; a commit with `[discovery]` additionally runs a live non-publishing discovery scan. Its artifact is a separate dated snapshot. Production weekly/manual runs perform known-site checks, maintenance and discovery, verify all ledgers, test the site, then publish. Source and candidate counts are independent. Do not edit the pre-V2.6 research archive to add live facilities. The single bot issue includes the discovery queue.
 
+
+V2.6.1 preserves the Sunday full audit and adds a Wednesday discovery-only rotation. Midweek discovery reuses the most recent validated facility evidence snapshot; no premature source retries or dummy full-audit run. Explorer build places the JavaScript modules and matching data snapshot at one content-addressed release path to avoid stale mixed-release counts.

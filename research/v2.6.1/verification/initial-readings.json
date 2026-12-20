@@ -1,0 +1,176 @@
+{
+  "at": "2026-12-20T02:38:18+00:00",
+  "readings": {
+    "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE200100168": {
+      "result": "deferred",
+      "lastFailure": "robots unavailable or disallowed",
+      "holdReason": "prior origin hold or robots restriction; no page request",
+      "nextAttempt": "2027-01-03T02:38:10+00:00",
+      "observedAt": "2026-12-20T02:38:11+00:00"
+    },
+    "https://www.monash.edu/mcmi/facility": {
+      "result": "deferred",
+      "lastFailure": "HTTP 403",
+      "holdReason": "prior origin hold or robots restriction; no page request",
+      "nextAttempt": "2027-01-03T02:38:10+00:00",
+      "observedAt": "2026-12-20T02:38:10+00:00"
+    },
+    "https://announcements.asx.com.au/asxpdf/20260827/pdf/0739cqyqk94kz0.pdf#page=5": {
+      "result": "FileNotFoundError",
+      "observedAt": "2026-12-20T02:38:11+00:00"
+    },
+    "https://assets.breakthroughvictoria.com/assets/FAST-TRACKING-MEDTECH-MANUFACTURING-FOR-STARTUPS-IN-VICTORIA.pdf#page=1": {
+      "result": "deferred",
+      "lastFailure": "robots unavailable or disallowed",
+      "holdReason": "prior origin hold or robots restriction; no page request",
+      "nextAttempt": "2027-01-03T02:38:10+00:00",
+      "observedAt": "2026-12-20T02:38:10+00:00"
+    },
+    "https://business.gov.au/grants-and-programs/cooperative-research-centres-projects-crcp-grants/crc-projects-selection-round-outcomes": {
+      "result": "ok",
+      "digest": "b340264423468ce186805e4e3dfd9c3f3d142e05d71d3de4b49d3d6f4f12f3ed",
+      "terms": [
+        "commissioning",
+        "construction",
+        "funding",
+        "industry",
+        "lithography",
+        "maintenance",
+        "operator",
+        "packaging",
+        "spectrometer",
+        "training"
+      ],
+      "contractMatches": [
+        "halocell-perovskite-line-upgrade:261-7"
+      ],
+      "supportMatches": [],
+      "method": "html",
+      "http": 200,
+      "finalUrl": "https://business.gov.au/grants-and-programs/cooperative-research-centres-projects-crcp-grants/crc-projects-selection-round-outcomes",
+      "observedAt": "2026-12-20T02:38:12+00:00"
+    },
+    "https://latrobe.ilab.agilent.com/service_center/show_external/4652?name=centre-for-materials-and-surface-science": {
+      "result": "ok",
+      "digest": "9b52c8366a2c2ed4e043e09c644dae627c72a565150d122e30e2751b9cdad48d",
+      "terms": [],
+      "contractMatches": [
+        "centre-for-materials-and-surface-science:261-11"
+      ],
+      "supportMatches": [],
+      "method": "html",
+      "http": 200,
+      "finalUrl": "https://latrobe.ilab.agilent.com/service_center/show_external/4652?name=centre-for-materials-and-surface-science",
+      "observedAt": "2026-12-20T02:38:11+00:00"
+    },
+    "https://am2d.org/printer/": {
+      "result": "ok",
+      "digest": "b0f008ee8977ae73e856b6c641c1c2798eec3da703ea7f11ab5b006701e0284a",
+      "terms": [],
+      "contractMatches": [
+        "monash-advanced-functional-printer-facility:261-1"
+      ],
+      "supportMatches": [],
+      "method": "html",
+      "http": 200,
+      "finalUrl": "https://am2d.org/printer/",
+      "observedAt": "2026-12-20T02:38:12+00:00"
+    },
+    "https://www.acap.org.au/post/acap-and-csiro-lead-global-progress-in-printed-photovoltaics": {
+      "result": "ok",
+      "digest": "217ad7476554e763c969166fb545d33aa9a989bfdefcc10535f735c139759e5e",
+      "terms": [
+        "commissioning",
+        "industry"
+      ],
+      "contractMatches": [
+        "printed-photovoltaics-facility:261-5"
+      ],
+      "supportMatches": [],
+      "method": "html",
+      "http": 200,
+      "finalUrl": "https://www.acap.org.au/post/acap-and-csiro-lead-global-progress-in-printed-photovoltaics",
+      "observedAt": "2026-12-20T02:38:10+00:00"
+    },
+    "https://www.acap.org.au/post/acap-and-csiro-s-new-roll-to-roll-pv-film-printing-laminating-facility": {
+      "result": "ok",
+      "digest": "473dae26d1b132d29fd939b7b7aa0ff92c196f2b8a6650ec0fb62ef745ea1f91",
+      "terms": [
+        "funding",
+        "industry"
+      ],
+      "contractMatches": [
+        "printed-photovoltaics-facility:261-4"
+      ],
+      "supportMatches": [],
+      "method": "html",
+      "http": 200,
+      "finalUrl": "https://www.acap.org.au/post/acap-and-csiro-s-new-roll-to-roll-pv-film-printing-laminating-facility",
+      "observedAt": "2026-12-20T02:38:11+00:00"
+    },
+    "https://www.axt.com.au/qut-purchases-tescan-mira-feg-sem/": {
+      "result": "ok",
+      "digest": "78747ca684898d217839bd3650e847c4d6bd857dc714537d582b85ec0b081c4f",
+      "terms": [
+        "EBL",
+        "SEM",
+        "lithography",
+        "maintenance",
+        "microscope",
+        "training"
+      ],
+      "contractMatches": [
+        "central-analytical-research-facility:261-8"
+      ],
+      "supportMatches": [],
+      "method": "html",
+      "http": 200,
+      "finalUrl": "https://www.axt.com.au/qut-purchases-tescan-mira-feg-sem/",
+      "observedAt": "2026-12-20T02:38:13+00:00"
+    },
+    "https://tmos.org.au/research/laboratories/": {
+      "result": "ok",
+      "digest": "c93bb9c974f1a286515fbe9b9cb69d65c258163edf0ddb941d2f31dbd054830a",
+      "terms": [
+        "deposition",
+        "ellipsometer",
+        "etching",
+        "lithography",
+        "nanoimprint",
+        "sputtering"
+      ],
+      "contractMatches": [
+        "anff-act:261-12",
+        "micronano-research-facility:261-13"
+      ],
+      "supportMatches": [],
+      "method": "html",
+      "http": 200,
+      "finalUrl": "https://tmos.org.au/research/laboratories/",
+      "observedAt": "2026-12-20T02:38:11+00:00"
+    },
+    "https://www.premier.vic.gov.au/world-first-lab-grown-diamonds-transform-tech": {
+      "result": "deferred",
+      "lastFailure": "robots unavailable or disallowed",
+      "holdReason": "prior origin hold or robots restriction; no page request",
+      "nextAttempt": "2027-01-03T02:38:10+00:00",
+      "observedAt": "2026-12-20T02:38:11+00:00"
+    },
+    "https://www.pv-magazine.com/2026/12/02/halocell-secures-federal-support-for-next-gen-solar-manufacturing-platform/": {
+      "result": "ok",
+      "digest": "02e3e262a1f51d5b6f5a899a019db46a3ddbb1f0e251185e6348388369fcdc44",
+      "terms": [
+        "funding",
+        "industry"
+      ],
+      "contractMatches": [
+        "halocell-perovskite-manufacturing:261-6"
+      ],
+      "supportMatches": [],
+      "method": "html",
+      "http": 200,
+      "finalUrl": "https://www.pv-magazine.com/2026/12/02/halocell-secures-federal-support-for-next-gen-solar-manufacturing-platform/",
+      "observedAt": "2026-12-20T02:38:12+00:00"
+    }
+  }
+}

@@ -19,7 +19,8 @@ const rawAudit=JSON.parse(readFileSync('audit.json'))
 const monitorByFacility=new Map((rawAudit.monitor?.facilities||[]).map(r=>[r.facilityId,r]))
 const moduleFiles=['app.js','data.js','search.js','state.js','catalog.js','insights.js','records.js','map.js','locations.js','ui.js','exports.js','inventory.js']
 const revision=createHash('sha256').update([...moduleFiles,'index.html','atlas.css','facilities.json','census/registry.json','audit.json','marks.json','independent.json'].map(f=>readFileSync(f)).reduce((a,b)=>Buffer.concat([a,b]),Buffer.alloc(0))).digest('hex').slice(0,16)
-const versioned=f=>f+'?v='+revision
+const releaseDir='release/'+revision+'/'
+const versioned=f=>releaseDir+f
 const html=readFileSync('index.html','utf8').replace('href="atlas.css"','href="'+versioned('atlas.css')+'"').replace('src="app.js"','src="'+versioned('app.js')+'"')
 
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -161,7 +162,8 @@ const mark=html.match(/<nav>(<svg.*?<\/svg>)/)[1]
 const map=html.match(/<svg id=overview[\s\S]*?<\/svg>/)[0]
 write('social.html',`<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#103846;color:white;display:flex;align-items:center;font:600 36px Arial;height:630px}div{padding-left:67px;width:580px}h1{font-size:57px;line-height:1.13;letter-spacing:-2px}small{color:#55dfc2}#overview{width:530px}svg{vertical-align:middle}</style><div>${mark} Fab Atlas <small>Australia</small><h1>Semiconductor cleanrooms &amp; micro/nanofabrication</h1><small>${censusSummary.documentedFabGroups} documented Fab groups</small></div>${map}`)
 
-for(const file of moduleFiles){
-  const source=readFileSync(file,'utf8').replace(/(['"])\.\/([a-zA-Z0-9_-]+\.js)\1/g,(match,q,name)=>moduleFiles.includes(name)?q+'./'+versioned(name)+q:match)
-  writeFileSync('public/'+file,source)
+// Physical content-addressed paths keep HTML, JS and census data in a single release.
+for(const file of [...moduleFiles,'atlas.css','facilities.json','audit.json','marks.json','independent.json']){
+  write(releaseDir+file,readFileSync(file,'utf8'))
 }
+write(releaseDir+'census.json',JSON.stringify(censusData,null,2))

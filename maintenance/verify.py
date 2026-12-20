@@ -7,7 +7,7 @@ from .discovery import safe_link
 from monitoring import engine
 
 def verify(state,audit,facilities):
-    assert state['version']=='2.6.0' and state['monitorAt']==audit['monitor']['at']
+    assert state['version']=='2.6.1' and state['monitorAt']==audit['monitor']['at']
     tasks,sources=queues(audit,facilities,state,state['at'])
     assert tasks==state['tasks']
     assert len(tasks)==len(state['tasks'])
