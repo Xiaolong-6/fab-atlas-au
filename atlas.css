@@ -471,7 +471,7 @@ button:disabled{opacity:.55;cursor:default}
 #stages{flex-wrap:wrap} #stages button{flex:1 1 auto;min-width:0} 
 
 /* One compact directory navigation on every screen. */
-#resourceMenu{position:relative;margin:0 0 0 auto;padding:0;border:0;flex:0 0 auto;z-index:610}
+#resourceMenu{position:relative;margin:0 0 0 auto;padding:0;border:0;flex:0 0 auto;z-index:50}
 #resourceMenu summary{border:1px solid var(--line);border-radius:8px;padding:10px 12px;white-space:nowrap;list-style:none;color:#123d50;background:white}
 #resourceMenu summary::-webkit-details-marker{display:none}
 #resourceMenu summary:after{content:" ▾"}
