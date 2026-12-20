@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "censusRevision": "2026-12-19.1",
-  "reviewedAt": "2026-12-19",
+  "censusRevision": "2026-12-20.1",
+  "reviewedAt": "2026-12-20",
   "groups": [
     {
       "id": "anff-south-australia-mawson-lakes",
@@ -358,6 +358,14 @@
       "memberIds": [
         "laser-physics-photonics-devices-labs"
       ]
+    },
+    {
+      "id": "monash-advanced-functional-printer-facility",
+      "representativeId": "monash-advanced-functional-printer-facility",
+      "classification": "Specialised device fab",
+      "memberIds": [
+        "monash-advanced-functional-printer-facility"
+      ]
     }
   ],
   "decisions": {
@@ -452,9 +460,10 @@
       "evidenceUrls": [
         "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility",
         "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admt.202301786",
-        "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant"
+        "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant",
+        "https://www.axt.com.au/qut-purchases-tescan-mira-feg-sem/"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "basis": "V2.5 batch 02 evidence review"
     },
     "silanna-uv-led-facility": {
@@ -497,9 +506,10 @@
       "evidenceUrls": [
         "https://anff-act.anu.edu.au/HTML/Contact_us.html",
         "https://anff.org.au/locations/act-node/",
-        "https://anff.org.au/services/"
+        "https://anff.org.au/services/",
+        "https://tmos.org.au/research/laboratories/"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "basis": "V2.4 evidence and scope review"
     },
     "sydney-nano-foundry": {
@@ -565,9 +575,10 @@
       "rationale": "RMIT MNRF cleanroom cluster.",
       "evidenceUrls": [
         "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities/micronano-research-facility/complete-equipment-list",
-        "https://anff.org.au/locations/vic-node/"
+        "https://anff.org.au/locations/vic-node/",
+        "https://tmos.org.au/research/laboratories/"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "basis": "V2.4 evidence and scope review"
     },
     "printed-photovoltaics-facility": {
@@ -575,9 +586,11 @@
       "groupId": "printed-photovoltaics-facility",
       "rationale": "CSIRO printed PV pilot facility, distinct from biomedical processing.",
       "evidenceUrls": [
-        "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world"
+        "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world",
+        "https://www.acap.org.au/post/acap-and-csiro-s-new-roll-to-roll-pv-film-printing-laminating-facility",
+        "https://www.acap.org.au/post/acap-and-csiro-lead-global-progress-in-printed-photovoltaics"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "basis": "V2.4 evidence and scope review"
     },
     "quantum-diamond-foundry": {
@@ -587,9 +600,10 @@
       "evidenceUrls": [
         "https://djsir.vic.gov.au/news-and-articles/victorias-quantum-computing-shining-bright-like-a-diamond",
         "https://breakthroughvictoria.com/stories/investment-update-quantum-brilliance-opens-worlds-first-quantum-diamond-foundry/",
-        "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/"
+        "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/",
+        "https://www.premier.vic.gov.au/world-first-lab-grown-diamonds-transform-tech"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "basis": "V2.5 batch 03 identity/coverage review; V2.5.1 evidence overlay"
     },
     "amrf-semiconductor-advanced-packaging-facility": {
@@ -620,9 +634,10 @@
       "rationale": "Federal grant recipient register confirms an upgrade of Halocell’s existing Wagga Wagga facility. Commissioning and actual annual output not established. Excluded as project.",
       "evidenceUrls": [
         "https://www.halocell.energy/news",
-        "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients"
+        "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
+        "https://business.gov.au/grants-and-programs/cooperative-research-centres-projects-crcp-grants/crc-projects-selection-round-outcomes"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "basis": "V2.4 evidence and scope review; V2.5.1 evidence overlay"
     },
     "3d-nanofabrication-facility": {
@@ -643,9 +658,10 @@
       "rationale": "Commissioning silicon enrichment plant; materials supply rather than device fab.",
       "evidenceUrls": [
         "https://www.silex.com.au/silex-technology/silex-zs-si-production-for-quantum-computing/",
-        "https://sqc.com/news/silex-and-sqc-accelerate-production-of-quantum-silicon"
+        "https://sqc.com/news/silex-and-sqc-accelerate-production-of-quantum-silicon",
+        "https://announcements.asx.com.au/asxpdf/20260827/pdf/0739cqyqk94kz0.pdf#page=5"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "basis": "V2.4 evidence and scope review"
     },
     "nomad-atomics-sovereign-manufacturing-facility": {
@@ -792,9 +808,10 @@
       "rationale": "Surface/material characterisation; separate lithography site unconfirmed.",
       "evidenceUrls": [
         "https://nanomelbourne.com/about-us/governance-and-network/la-trobe-university/",
-        "https://www.latrobe.edu.au/research/centres/surface/analytical-services"
+        "https://www.latrobe.edu.au/research/centres/surface/analytical-services",
+        "https://latrobe.ilab.agilent.com/service_center/show_external/4652?name=centre-for-materials-and-surface-science"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "basis": "V2.4 evidence and scope review"
     },
     "biointerface-engineering-hub-and-nano-lab": {
@@ -1269,9 +1286,10 @@
       "evidenceUrls": [
         "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy",
         "https://www.pv-magazine.com/2026/06/08/halocell-energy-secures-grant-for-perovskite-pv-scale-up/",
-        "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients"
+        "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
+        "https://www.pv-magazine.com/2026/12/02/halocell-secures-federal-support-for-next-gen-solar-manufacturing-platform/"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "basis": "V2.5 batch 01 + batch 02 supplier corroboration"
     },
     "monash-applied-microfluidics-bioengineering-lab": {
@@ -1345,9 +1363,10 @@
       "evidenceUrls": [
         "https://neo-bionica.com/about-us",
         "https://www.breakthroughvictoria.com/stories/neo-bionica-media-release/",
-        "https://www.bionicsinstitute.org/latest-news-newsletter/whats-the-connection-between-jewellery-and-electrodes/"
+        "https://www.bionicsinstitute.org/latest-news-newsletter/whats-the-connection-between-jewellery-and-electrodes/",
+        "https://assets.breakthroughvictoria.com/assets/FAST-TRACKING-MEDTECH-MANUFACTURING-FOR-STARTUPS-IN-VICTORIA.pdf#page=1"
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-20",
       "basis": "V2.5 batch 03 operator/site review"
     },
     "innofocus-nano-manufacturing-plant": {
@@ -1376,6 +1395,18 @@
       ],
       "reviewed": "2026-12-19",
       "basis": "V2.5 batch 03 operator/site review; V2.5.1 evidence overlay"
+    },
+    "monash-advanced-functional-printer-facility": {
+      "classification": "Specialised device fab",
+      "groupId": "monash-advanced-functional-printer-facility",
+      "rationale": "Dedicated printed-electronics and functional-device prototyping node (AFPF/2DProtoPrint, ARC LE200100168); same Challenger 650 listed in the MCMI pilot facility, counted once. Different named operation from the Renewable Energy and AMB labs. Exact instrument room not verified.",
+      "evidenceUrls": [
+        "https://am2d.org/printer/",
+        "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE200100168",
+        "https://www.monash.edu/mcmi/facility"
+      ],
+      "reviewed": "2026-12-20",
+      "basis": "V2.6.1 review of research hub, ARC grant outcome and university pilot-facility instrument inventory"
     }
   }
 }

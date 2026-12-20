@@ -162,4 +162,4 @@ def build(facilities,audit,old,now,crawler=None,sources=None):
         sourcesEverChecked=len(history),sourcesEverReadable=sum(bool(r.get('lastSuccess')) for r in history.values()),pendingLeads=sum(r['reviewRequired'] for r in items),
         bodySupported=sum(r['status'].startswith('body-supported') and r['reviewRequired'] for r in items),possibleDuplicates=sum(bool(r['possibleDuplicates']) and r['reviewRequired'] for r in items),
         requests=len(crawler.log) if crawler else 0,newOrRefreshed=len(found_ids),omittedLeadHistory=overflow)
-    return dict(version='2.6.0',at=now,mode='live' if crawler else 'offline',monitorAt=audit['monitor']['at'],summary=summary,checks=checks,sourceHistory=history,leads=items,holds=holds,requests=crawler.log if crawler else [])
+    return dict(version='2.6.1',at=now,mode='live' if crawler else 'offline',monitorAt=audit['monitor']['at'],summary=summary,checks=checks,sourceHistory=history,leads=items,holds=holds,requests=crawler.log if crawler else [])

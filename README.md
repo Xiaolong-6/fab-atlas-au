@@ -11,11 +11,11 @@ Fab Atlas focuses on **where physical fabrication takes place** — in companies
 | Census category | Count |
 | :--- | ---: |
 | Semiconductor and general micro/nanofabrication | 19 |
-| Specialised micro/nanodevice fabrication | 25 |
-| **Documented physical fab groups** | **44** |
-| Total directory records, including non-fab facilities and projects | 89 |
+| Specialised micro/nanodevice fabrication | 26 |
+| **Documented physical fab groups** | **45** |
+| Total directory records, including non-fab facilities and projects | 90 |
 
-*V2.6.0 census snapshot, 19 December 2026.*
+*V2.6.1 census snapshot, 20 December 2026.*
 
 The census groups shared infrastructure and possible duplicates conservatively. Standalone testing, packaging, process services and planned facilities are tracked separately and do not inflate the fab count. The totals are provisional, not a count of CMOS foundries or a guarantee of current operation. See the [counting methodology](docs/CENSUS.md).
 

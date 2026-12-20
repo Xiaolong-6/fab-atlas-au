@@ -1,5 +1,12 @@
 # Changelog
 
+## V2.6.1 — 20 December 2026
+
+- Targeted census and monitoring coverage review; one additional specialised, shared-instrument printing operation counted once. Preserve all original failed URLs.
+- Independently reviewed evidence rules; discovery rotates twice weekly with bounded request budgets.
+- Consolidated explorer links in Resources, corrected release-asset versioning and added mobile count regression checks.
+- See [V2.6.1 evidence dossier](../research/v2.6.1/README.md) for individual decisions, endpoint checks and outstanding limitations.
+
 ## V2.6.0 — 20 December 2026
 
 - Dedicated physical Fab registry, stable group IDs, per-record evidence decisions and group-level exports/pages.

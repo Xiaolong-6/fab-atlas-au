@@ -7,6 +7,7 @@ import {buildIndex} from './search.js'
 import {buildMonitor} from './monitoring/page.mjs'
 import {buildMaintenance} from './maintenance/page.mjs'
 import {census} from './census/build.mjs'
+import {createHash} from 'node:crypto'
 import {buildDiscovery} from './discovery/page.mjs'
 const base='https://xiaolong-6.github.io/fab-atlas-au/'
 const records=JSON.parse(readFileSync('facilities.json'))
@@ -16,7 +17,11 @@ const censusById=new Map(censusRows.map(r=>[r.facilityId,r]))
 const recordById=new Map(records.map(r=>[r.id,r]))
 const rawAudit=JSON.parse(readFileSync('audit.json'))
 const monitorByFacility=new Map((rawAudit.monitor?.facilities||[]).map(r=>[r.facilityId,r]))
-const html=readFileSync('index.html','utf8')
+const moduleFiles=['app.js','data.js','search.js','state.js','catalog.js','insights.js','records.js','map.js','locations.js','ui.js','exports.js','inventory.js']
+const revision=createHash('sha256').update([...moduleFiles,'index.html','atlas.css','facilities.json','census/registry.json','audit.json','marks.json','independent.json'].map(f=>readFileSync(f)).reduce((a,b)=>Buffer.concat([a,b]),Buffer.alloc(0))).digest('hex').slice(0,16)
+const versioned=f=>f+'?v='+revision
+const html=readFileSync('index.html','utf8').replace('href="atlas.css"','href="'+versioned('atlas.css')+'"').replace('src="app.js"','src="'+versioned('app.js')+'"')
+
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const slug=v=>v.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const urls=[]
@@ -40,7 +45,7 @@ function page(path,title,desc,body){
   const root='../'.repeat(path.split('/').length-1)
   write(path+'index.html',`<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${esc(title)} | Fab Atlas Australia</title><meta name="description" content="${esc(desc)}">
-  ${meta(path,title,desc)}<link rel="stylesheet" href="${root}atlas.css"></head>
+  ${meta(path,title,desc)}<link rel="stylesheet" href="${root}${versioned("atlas.css")}"></head>
   <body class="archive"><header><nav><a href="${root}" class="wordmark">Fab Atlas <small>Australia</small></a><a href="${root}" class="push">← Explorer</a></nav></header>
   <main>${body}</main></body></html>`)
 }
@@ -115,7 +120,7 @@ for(const g of groupRows){
  '<h2>Counting evidence</h2>'+g.memberIds.map(id=>{const r=censusById.get(id);return block(r.name,esc(r.rationale)+'<div class="actions">'+r.evidenceUrls.map((u,i)=>link(u,'Source '+(i+1)+' ↗')).join('')+'</div>')}).join(''))
 }
 page('census/','Australian fab census','Documentary census of Australian fabrication groups and separately classified directory records.',
- '<h1>Australian fab census</h1><p class="hint">V2.6.0 · Classification reviewed '+esc(censusData.reviewedAt)+' · Preliminary, not a count of all operating fabs or individual cleanrooms.</p>'+
+ '<h1>Australian fab census</h1><p class="hint">V2.6.1 · Classification reviewed '+esc(censusData.reviewedAt)+' · Preliminary, not a count of all operating fabs or individual cleanrooms.</p>'+
  '<div class="totals"><div><b>'+censusSummary.documentedFabGroups+'</b>Fab groups</div><div><b>'+censusSummary.classes['Semiconductor/general fab']+'</b>Semiconductor / general</div><div><b>'+censusSummary.classes['Specialised device fab']+'</b>Specialised</div><div><b>'+censusSummary.projectRecords+'</b>Projects</div></div>'+
  '<p>'+censusSummary.otherRecords+' other records (including shared facilities) are excluded from the Fab count. Each provisional physical group has a stable ID and one representative.</p>'+
  '<div class="actions">'+link('../fab-groups.csv','Fab groups CSV ↓')+link('../fab-groups.json','Fab groups JSON ↓')+link('../census.csv','All decisions CSV ↓')+link('../census.json','Census JSON ↓')+link('../monitor/','Monitoring →')+link('../discovery/','Discovery →')+'</div>'+
@@ -147,7 +152,7 @@ write('LICENSE.txt',readFileSync('LICENSE','utf8'))
 write('THIRD_PARTY_NOTICES.txt',readFileSync('THIRD_PARTY_NOTICES.md','utf8'))
 const title='Australian Semiconductor Cleanrooms & Micro/Nanofabrication Facilities'
 const description='Explore Australian fabrication, optical and electrical characterisation, external access and planned projects.'
-write('index.html',html.replace('<body>',meta('',title,description)+'<body>').replace('<div id=cards></div>','<div id=cards>'+list(groupRows.map(g=>recordById.get(g.representativeId)),'')+'</div>').replace('<noscript>','<noscript><style>.toolbar,#stages,#filterSlot,#mapPanel,.bar,#share,nav button{display:none!important}#workspace{display:block}</style>'))
+write('index.html',html.replace('<body>',meta('',title,description)+'<body>').replace('<div id=cards></div>','<div id=cards>'+list(groupRows.map(g=>recordById.get(g.representativeId)),'')+'</div>').replace('Documented Fab groups, other records and projects across Australia.',censusSummary.documentedFabGroups+' documented Fab groups · '+censusSummary.otherRecords+' other records · '+censusSummary.projectRecords+' projects').replace('<noscript>','<noscript><style>.toolbar,#stages,#filterSlot,#mapPanel,.bar,#share,nav button{display:none!important}#workspace{display:block}</style>'))
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'</urlset>')
 write('robots.txt','User-agent: ClaudeBot\nUser-agent: Claude-Web\nUser-agent: Claude-User\nUser-agent: Claude-SearchBot\nUser-agent: anthropic-ai\nDisallow: /fab-atlas-au/\n\nUser-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
 for(const d of records)if(!existsSync('public/facilities/'+d.id+'/index.html'))throw Error(d.id)
@@ -155,3 +160,8 @@ console.log('Built',records.length,'profiles and',urls.length,'sitemap URLs')
 const mark=html.match(/<nav>(<svg.*?<\/svg>)/)[1]
 const map=html.match(/<svg id=overview[\s\S]*?<\/svg>/)[0]
 write('social.html',`<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#103846;color:white;display:flex;align-items:center;font:600 36px Arial;height:630px}div{padding-left:67px;width:580px}h1{font-size:57px;line-height:1.13;letter-spacing:-2px}small{color:#55dfc2}#overview{width:530px}svg{vertical-align:middle}</style><div>${mark} Fab Atlas <small>Australia</small><h1>Semiconductor cleanrooms &amp; micro/nanofabrication</h1><small>${censusSummary.documentedFabGroups} documented Fab groups</small></div>${map}`)
+
+for(const file of moduleFiles){
+  const source=readFileSync(file,'utf8').replace(/(['"])\.\/([a-zA-Z0-9_-]+\.js)\1/g,(match,q,name)=>moduleFiles.includes(name)?q+'./'+versioned(name)+q:match)
+  writeFileSync('public/'+file,source)
+}

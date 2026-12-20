@@ -218,8 +218,10 @@ document.addEventListener('change',({target:t})=>{
   }
 })
 document.addEventListener('click',e=>{
+  if(!e.target.closest('#resourceMenu'))$('resourceMenu').open=false
   const b=e.target.closest('button')
   if(!b)return
+  if(b.closest('#resourceMenu'))$('resourceMenu').open=false
   const p=b.dataset
   if(p.tab){s.tab=p.tab;syncURL(s,true);panel()}
   if(p.breakdown){

@@ -672,6 +672,102 @@
       "intervalDays": 7,
       "registered": "2026-12-20",
       "provenance": "Official public facility directory, national infrastructure page or public news page identified in web evidence on 2026-12-20; direct automated retrieval pending"
+    },
+    {
+      "id": "crc-projects",
+      "sector": "government",
+      "region": "National",
+      "organisation": "CRC Projects outcomes",
+      "url": "https://business.gov.au/grants-and-programs/cooperative-research-centres-projects-crcp-grants/crc-projects-selection-round-outcomes",
+      "kind": "grant",
+      "priority": 1,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.1 reviewed public evidence source; live accessibility not assumed"
+    },
+    {
+      "id": "acap-facilities",
+      "sector": "network",
+      "region": "National",
+      "organisation": "ACAP facilities",
+      "url": "https://www.acap.org.au/blog/categories/our-facilities",
+      "kind": "directory",
+      "priority": 1,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.1 reviewed public evidence source; live accessibility not assumed"
+    },
+    {
+      "id": "tmos-labs",
+      "sector": "network",
+      "region": "National",
+      "organisation": "ARC TMOS laboratories",
+      "url": "https://tmos.org.au/research/laboratories/",
+      "kind": "directory",
+      "priority": 1,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.1 reviewed public evidence source; live accessibility not assumed"
+    },
+    {
+      "id": "axt-news",
+      "sector": "commercial",
+      "region": "National",
+      "organisation": "AXT equipment installations",
+      "url": "https://www.axt.com.au/news/",
+      "kind": "news",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.1 reviewed public evidence source; live accessibility not assumed"
+    },
+    {
+      "id": "biofabrix",
+      "sector": "commercial",
+      "region": "NSW",
+      "organisation": "BioFabriX technology",
+      "url": "https://biofabrix.com.au/technology.html",
+      "kind": "directory",
+      "priority": 1,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.1 reviewed public evidence source; live accessibility not assumed"
+    },
+    {
+      "id": "am2d-printer",
+      "sector": "network",
+      "region": "VIC",
+      "organisation": "AM2D functional printing",
+      "url": "https://am2d.org/printer/",
+      "kind": "directory",
+      "priority": 1,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.1 reviewed public evidence source; live accessibility not assumed"
+    },
+    {
+      "id": "sydney-pathfinder",
+      "sector": "university",
+      "region": "NSW",
+      "organisation": "Sydney Nano Pathfinder",
+      "url": "https://www.sydney.edu.au/nano/our-research/pathfinder.html",
+      "kind": "directory",
+      "priority": 1,
+      "intervalDays": 21,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.1 reviewed public evidence source; live accessibility not assumed"
+    },
+    {
+      "id": "bradfield-news",
+      "sector": "government",
+      "region": "NSW",
+      "organisation": "Bradfield City news",
+      "url": "https://bradfield.city/news",
+      "kind": "news",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.1 reviewed public evidence source; live accessibility not assumed"
     }
   ]
 }

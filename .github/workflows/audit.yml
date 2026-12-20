@@ -2,6 +2,7 @@ name: Fab Atlas updates
 on:
   schedule:
     - cron: '17 22 * * 0'
+    - cron: '17 22 * * 3' # Discovery-only midweek rotation
   workflow_dispatch:
   push:
     branches: [main]
@@ -26,7 +27,7 @@ jobs:
       - name: Test change detection
         run: python3 -B -m unittest && node --check app.js && node --check data.js && node --check locations.js && node --check map.js
       - name: Check official sources
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[audit]')
+        if: (github.event_name != 'push' && github.event.schedule != '17 22 * * 3') || contains(github.event.head_commit.message, '[audit]')
         run: |
           (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
           python3 -m venv "$RUNNER_TEMP/monitor"
@@ -42,8 +43,11 @@ jobs:
       - name: Verify monitoring report
         run: python3 -B -m monitoring.verify
       - name: Discover and prioritise source repairs
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[audit]')
+        if: (github.event_name != 'push' && github.event.schedule != '17 22 * * 3') || contains(github.event.head_commit.message, '[audit]')
         run: python3 -B -m maintenance && python3 -B -m discovery
+      - name: Rotate discovery sources midweek
+        if: github.event_name == 'schedule' && github.event.schedule == '17 22 * * 3'
+        run: python3 -B -m discovery
       - name: Verify maintenance ledger
         run: python3 -B -m census && python3 -B -m maintenance.verify && python3 -B -m discovery.verify && python3 -B -m maintenance.issues > maintenance-issue-preview.md
       - name: Verify permanent IDs, professional search and shareable filters

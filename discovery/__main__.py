@@ -13,7 +13,9 @@ def main():
     maint=json.loads(Path('maintenance/state.json').read_text());now=stamp()
     hold=blocked_hosts(audit,now,maint)
     hold.update(blocked_hosts(audit,now,{'discoveryHolds':old.get('holds',{})}))
-    crawler=None if args.offline else Crawler(POLICY,hold,prior_counts=Counter(origin(x['url']) for x in maint.get('requests',[])))
+    # A same-day follow-up shares per-origin budgets with the previous discovery and maintenance passes.
+    prior=Counter(origin(x['url']) for state in (maint,old) if state.get('at','')[:10]==now[:10] for x in state.get('requests',[]))
+    crawler=None if args.offline else Crawler(POLICY,hold,prior_counts=prior)
     state=build(facilities,audit,old,now,crawler)
     verify(state,audit,facilities);tmp=STATE.with_suffix('.tmp');tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n');tmp.replace(STATE)
 if __name__=='__main__':main()

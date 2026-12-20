@@ -1,0 +1,11 @@
+# V2.6.1 — evidence coverage and omission review
+
+Review date: 20 December 2026. Preserve the V2.6.0 baseline and its exact primary failures; this is a targeted release probe, not a fresh full audit.
+
+- [Baseline counts and 58 original failed URLs](baseline.json)
+- [Individual failed-primary source disposition](failed-primary-review.json): links each failure to affected records, prior matching evidence and newly registered alternatives. A matched alternative does not restore the failed original endpoint.
+- [New evidence contracts and rationale](added-contracts.json)
+- [Omission and duplicate decisions](omissions.md)
+- [Reproducible read-only candidate probe](probe.py)
+
+Original denial or retry cooldown is respected. The new target endpoints are checked independently; pending or failed reads never count as a match. Both previous observations and the actual new observation timestamps remain in audit.json. Documentary and project evidence are not treated as facility-specific operating evidence. Discovery remains a bounded review queue; no automated promotion.

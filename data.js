@@ -8,7 +8,8 @@ let independent=null
 export let marks={}
 let audit={runs:[],sources:{}}
 async function loadJSON(file){
-  const res=await fetch(file,{cache:'no-cache'})
+  const rev=new URL(import.meta.url).searchParams.get('v')
+  const res=await fetch(file+(rev?'?v='+encodeURIComponent(rev):''),{cache:'no-cache'})
   if(!res.ok)throw Error(file)
   return res.json()
 }
@@ -17,7 +18,7 @@ export async function loadRecords(onReady){
   const [records,census]=await Promise.all([loadJSON('facilities.json'),loadJSON('census.json')])
   censusInfo=census
   const decisions=new Map(census.records.map(r=>[r.facilityId,r]))
-  if(decisions.size!==records.length||records.some(r=>!decisions.has(r.id)))throw Error('Census mismatch')
+  if(census.version!=='2.6.1'||decisions.size!==records.length||records.some(r=>!decisions.has(r.id))||census.records.filter(r=>r.countsTowardDocumentedFab).length!==census.summary.documentedFabGroups)throw Error('Census mismatch')
   facilities.push(...records.map(d=>({...d,region:loc[d.city],census:decisions.get(d.id)})))
   onReady()
   const [report,icons,review]=await extras

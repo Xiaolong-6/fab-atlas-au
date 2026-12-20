@@ -1558,11 +1558,11 @@
       "Automated test-cell printer"
     ],
     "access": "Industry R&D partnerships for equipment and expertise.",
-    "overview": "Flexible perovskite solar cells and automated test cell production.",
+    "overview": "Flexible perovskite solar cells and automated test cell production. ACAP reports that the commissioned pilot line fabricated 100 cm² modules in 2025; the associated Flexible Electronics Laboratory is adjacent, not separately counted without independent operational evidence.",
     "sources": [
       "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world"
     ],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-20",
     "stage": "Existing",
     "category": "Solar & printed electronics",
     "brand": "CSIRO",
@@ -1624,7 +1624,7 @@
   },
   {
     "id": "amrf-semiconductor-advanced-packaging-facility",
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-20",
     "fabrication": [],
     "equipment": [],
     "optical": [],
@@ -1634,7 +1634,7 @@
     "host": "NSW Government · Bradfield City",
     "type": "Government",
     "stage": "Under construction",
-    "overview": "Construction of the Bradfield building that will house the facility has begun. Operator selection and tool installation remain unconfirmed.",
+    "overview": "Construction of the Bradfield building that will house the facility has begun. Operator selection and tool installation remain unconfirmed. December 2026 RFI seeks an operating partner; RFI closes 29 January 2027, partner selection anticipated late 2027 and opening remains targeted for 2028.",
     "access": "Future industry and research access envisaged. The RFI solicits input only. No bookings confirmed.",
     "planned": [
       "Flip-chip assembly",
@@ -1716,7 +1716,7 @@
     "host": "Halocell Energy · Existing factory",
     "type": "Commercial",
     "stage": "Funded upgrade",
-    "overview": "Federal Industry Growth Program grant recipients identify the planned Wagga Wagga R2R upgrade and a target increase from 7,000 to 100,000 modules per year. Installation and achieved output are unconfirmed.",
+    "overview": "Federal Industry Growth Program grant recipients identify the planned Wagga Wagga R2R upgrade and a target increase from 7,000 to 100,000 modules per year. Installation and achieved output are unconfirmed. A December 2026 CRC-P award supports lead-free perovskite module scale-up; no additional physical fab is established by the award.",
     "access": "External equipment access unknown.",
     "sources": [
       "https://www.halocell.energy/news",
@@ -1735,7 +1735,7 @@
     "optical": [],
     "electrical": [],
     "equipment": [],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-20",
     "category": "Solar & printed electronics",
     "brand": "HC",
     "address": {
@@ -1794,7 +1794,7 @@
     "host": "Silex Systems · Semiconductor materials",
     "type": "Commercial",
     "stage": "Commissioning",
-    "overview": "Upstream material supply for quantum chips, separate from Queensland’s QSi Fab 1. Silex reported hot commissioning in its 14 December 2026 ASX update. Routine production remains unconfirmed.",
+    "overview": "Upstream material supply for quantum chips, separate from Queensland’s QSi Fab 1. Silex reported hot commissioning in its 14 December 2026 ASX update. Routine production remains unconfirmed. SQC’s 15 December 2026 update confirms construction complete, with production expected to begin in 2027; remains a materials project.",
     "access": "Commercial partner project with SQC and UNSW. No public tool access confirmed.",
     "sources": [
       "https://www.silex.com.au/silex-technology/silex-zs-si-production-for-quantum-computing/",
@@ -1815,7 +1815,7 @@
     "optical": [],
     "electrical": [],
     "equipment": [],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-20",
     "category": "Materials supply",
     "brand": "SLX",
     "address": {
@@ -4649,13 +4649,13 @@
     "electrical": [],
     "equipment": [],
     "access": "Internal production; no public facility access confirmed.",
-    "overview": "Existing flexible perovskite film/module manufacturing at Wagga Wagga. The funded expansion is a separate project record at the same operation.",
+    "overview": "Existing flexible perovskite film/module manufacturing at Wagga Wagga. The funded expansion is a separate project record at the same operation. December 2026 reporting confirms manufacturing at Wagga Wagga and a new CRC-P project for lead-free modules, distinct from current production.",
     "sources": [
       "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy",
       "https://www.pv-magazine.com/2026/06/08/halocell-energy-secures-grant-for-perovskite-pv-scale-up/",
       "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients"
     ],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-20",
     "stage": "Existing",
     "category": "Solar & printed electronics",
     "brand": "HC",
@@ -5024,5 +5024,45 @@
         "evidenceLevel": "A"
       }
     ]
+  },
+  {
+    "id": "monash-advanced-functional-printer-facility",
+    "city": "Melbourne",
+    "name": "Advanced Functional Printer Facility (2DProtoPrint)",
+    "host": "Monash University · Faculty of Engineering / Monash Centre for Membrane Innovation",
+    "type": "University",
+    "fabrication": [
+      "Functional printing",
+      "Gravure printing",
+      "Flexographic printing",
+      "Screen printing",
+      "Coating",
+      "Lamination"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [
+      "Multi-functional printer/coater: NSM Challenger 650"
+    ],
+    "access": "Research and prototyping enquiries through the AM2D research hub. Confirm access, supported substrates and device processes.",
+    "overview": "Monash engineering’s precision functional-printing and device-prototyping facility. ARC LE200100168 records commissioning and project usage. The same Challenger 650 is listed in the Joint Monash–CSIRO Membrane Pilot Facility; these are not two fabs. Separate from the Renewable Energy Laboratory and AMB room, but exact printer room is unconfirmed.",
+    "sources": [
+      "https://am2d.org/printer/",
+      "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE200100168",
+      "https://www.monash.edu/mcmi/facility"
+    ],
+    "reviewed": "2026-12-20",
+    "stage": "Existing",
+    "category": "Microfluidics & materials",
+    "brand": "MU",
+    "address": {
+      "address": "New Horizons Building, Monash University, Clayton VIC (building; individual printer room unconfirmed)",
+      "level": "Building",
+      "url": "https://www.monash.edu/news/articles/monash-and-csiro-open-new-pilot-facility-to-fast-track-membrane-innovation"
+    },
+    "accessModes": [
+      "Research partnership"
+    ],
+    "reviewNote": "Specialised printed-device prototyping infrastructure; not a silicon wafer fab. The 10 µm positioning figure is not a minimum printable feature."
   }
 ]

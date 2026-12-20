@@ -686,7 +686,21 @@ def main():
     urls=primary|set(engine.by_url())|{v[0] for v in {**SUPPORT,**RELATED}.values()}
     last={**prev.get('supplementarySources',{}),**prev['sources']}
     due={u for u in urls if engine.due(last.get(u,{}),stamp)}
-    results=collect(due)
+    # A release probe may explicitly defer a new URL because robots were unavailable or disallowed.
+    # Recheck the policy before the first eligible page request; never treat an old denial as permission.
+    guarded={u for u in due if last.get(u,{}).get('holdReason','').endswith('no page request')}
+    if guarded:
+        from maintenance.discovery import Crawler,UA,origin
+        policy={'maxRequests':40,'maxHostRequests':6,'maxSeconds':100}
+        robot=Crawler(policy,{})
+        allowed=set()
+        for u in sorted(guarded):
+            rules=robot.rules(origin(u))
+            if rules and rules.can_fetch(UA,u):allowed.add(u)
+        postponed=guarded-allowed
+    else:postponed=set()
+    results=collect(due-postponed)
+    for u in postponed:results[u]={'result':'deferred'}
     for u in urls-due:
         results[u]={'result':'deferred'}
     records,events={},{}
@@ -694,6 +708,9 @@ def main():
         old=last.get(url,{})
         records[url],status=compare(old,new,stamp)
         records[url].update(engine.schedule(old,new,stamp))
+        if url in postponed:
+            records[url]['nextAttempt']=(datetime.datetime.fromisoformat(stamp)+datetime.timedelta(days=14)).isoformat(timespec='seconds')
+        elif url in guarded and new['result']!='deferred':records[url].pop('holdReason',None)
         events[url]=status
         print(status,new['result'],url,flush=True)
     total=len(primary)

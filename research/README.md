@@ -22,3 +22,5 @@ Versioned documentary evidence and investigation history for Fab Atlas Australia
 The stable data source is [facilities.json](../facilities.json). Project-wide policies are in [docs/CENSUS.md](../docs/CENSUS.md), [docs/DATA.md](../docs/DATA.md) and [docs/MAINTENANCE.md](../docs/MAINTENANCE.md). Do not duplicate full live records within the research archive. Record changes in Git and keep batch evidence review within the active version.
 
 - [V2.6.0](v2.6.0/README.md): active registry migration, independent discovery and release verification.
+
+- [V2.6.1 — coverage and omission review](v2.6.1/README.md)

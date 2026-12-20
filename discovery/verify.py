@@ -9,7 +9,7 @@ from census import registry as census_registry
 
 def verify(state,audit,facilities):
     reg={r['id']:r for r in load_registry()};s=state['summary']
-    assert state['version']=='2.6.0' and state['monitorAt']==audit['monitor']['at']
+    assert state['version']=='2.6.1' and state['monitorAt']==audit['monitor']['at']
     assert s['registeredSources']==len(reg) and s['registeredBySector']==dict(Counter(r['sector'] for r in reg.values()))
     assert s['registeredByRegion']==dict(Counter(r['region'] for r in reg.values()))
     assert s['checked']==len(state['checks'])<=POLICY['maxSeeds'] and s['readable']==sum(x['result']=='ok' for x in state['checks'])

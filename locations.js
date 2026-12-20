@@ -729,6 +729,16 @@ export const places={
     ],
     "source": "https://www.openstreetmap.org/way/4814155"
   },
+  "monash-advanced-functional-printer-facility": {
+    "kind": "site",
+    "level": "Building",
+    "zoom": 18,
+    "coords": [
+      -37.908285,
+      145.132675
+    ],
+    "source": "https://www.openstreetmap.org/way/830557318"
+  },
   "renewable-energy-laboratory": {
     "kind": "site",
     "level": "Building",

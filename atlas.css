@@ -511,3 +511,26 @@ td{line-height:1.7}
 }
 
 #stages{flex-wrap:wrap} #stages button{flex:1 1 auto;min-width:0} .scopeRow{flex-wrap:wrap}
+
+/* One compact directory navigation on every screen. */
+#resourceMenu{position:relative;margin:0 0 0 auto;padding:0;border:0;flex:0 0 auto;z-index:610}
+#resourceMenu summary{border:1px solid var(--line);border-radius:8px;padding:10px 12px;white-space:nowrap;list-style:none;color:#123d50;background:white}
+#resourceMenu summary::-webkit-details-marker{display:none}
+#resourceMenu summary:after{content:" ▾"}
+#resourceMenu[open] summary:after{content:" ▴"}
+.resourceLinks{position:absolute;right:0;top:calc(100% + 6px);min-width:210px;padding:7px;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 7px 22px #123d5020}
+#resourceMenu .resourceLinks a,#resourceMenu .resourceLinks button{display:flex;justify-content:flex-start;align-items:center;width:100%;margin:0;padding:10px 12px;min-height:42px;font-size:14px;border:0;border-radius:5px;text-decoration:none;color:#075e57;text-align:left;background:white;white-space:nowrap}
+#resourceMenu .resourceLinks a:hover,#resourceMenu .resourceLinks button:hover{background:#e8f4f2}
+#resourceMenu .resourceLinks button:disabled{opacity:.55}
+nav #compare{margin-left:0;flex:0 0 auto}
+@media(max-width:800px){
+ body:not(.archive) nav{flex-wrap:nowrap;gap:7px;min-height:60px;width:95%}
+ body:not(.archive) nav>svg{width:28px;flex-shrink:0}
+ body:not(.archive) nav strong{font-size:19px;white-space:nowrap}
+ #resourceMenu summary{font-size:12px;padding:9px 7px}
+ nav #compare{font-size:12px;padding:9px 7px;gap:4px}
+ .intro{align-items:flex-start}
+ .intro h1{margin-top:0}
+ #chips:empty{display:none}
+}
+@media(max-width:365px){body:not(.archive) nav{gap:4px}body:not(.archive) nav strong{font-size:16px}body:not(.archive) nav>svg{width:23px}}

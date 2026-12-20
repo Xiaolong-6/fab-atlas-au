@@ -1,8 +1,8 @@
 {
-  "maxRequests": 72,
+  "maxRequests": 96,
   "maxHostRequests": 6,
-  "maxSeconds": 160,
-  "maxSeeds": 18,
+  "maxSeconds": 240,
+  "maxSeeds": 24,
   "maxCandidatesPerSeed": 2,
   "maxLeads": 300,
   "candidateRetryDays": 21

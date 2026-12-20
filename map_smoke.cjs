@@ -16,6 +16,7 @@ const reps=canonical.groups.map(g=>records.find(r=>r.id===g.representativeId))
  const archive=await br.newPage({javaScriptEnabled:false,viewport:{width,height:855}})
  await archive.goto('http://127.0.0.1:8760/')
  assert.equal(await archive.locator('#cards a').count(),reps.length)
+ await archive.click('#resourceMenu summary')
  await archive.click('#guideLink')
  assert(await archive.isVisible('.guide h1'))
  assert.equal(await archive.locator('.guideBody>div').count(),6)
@@ -83,18 +84,26 @@ const reps=canonical.groups.map(g=>records.find(r=>r.id===g.representativeId))
  const err=[]
  p.on('pageerror',e=>{err.push(e.message);console.log(e.message)})
  await p.route('https://tile.openstreetmap.org/**',r=>r.abort())
- const click=selector=>p.click(selector)
+ const click=async selector=>{if(['#dataCenter','#hubs','#updates'].includes(selector)&&!await p.locator('#resourceMenu').evaluate(e=>e.open))await p.click('#resourceMenu summary');return p.click(selector)}
  const count=async n=>assert.equal(await p.locator('article').count(),n)
  const drawer=async()=>{if(width<1121)await click('#drawer')}
  const done=async()=>{if(width<1121)await click('#done')}
  const view=async name=>click('[data-view="'+name+'"]')
  const reset=async()=>{await drawer();await click('#reset');await done()}
  const city=async name=>{await drawer();await p.selectOption('#city',name);await done()}
- const ready=async()=>{await p.waitForSelector('#updates:enabled');await p.waitForSelector('article',{state:'attached'})}
+ const ready=async()=>{await p.waitForSelector('#updates:enabled',{state:'attached'});await p.waitForSelector('article',{state:'attached'})}
  await p.goto('http://127.0.0.1:8760/')
  await ready()
  await count(reps.length)
  assert.match(await p.textContent('#count'),/Fab groups/)
+ assert.equal(await p.locator('#stages [data-stage="Fabs"] b').textContent(),String(reps.length))
+ assert.equal(await p.locator('#stages [data-stage="Other"] b').textContent(),String(records.filter(r=>r.stage==='Existing').length-reps.length))
+ assert.equal(await p.locator('#stages [data-stage="All"] b').textContent(),String(records.length))
+ assert.match(await p.textContent('#scope'),new RegExp('^'+reps.length+' documented Fab groups'))
+ assert(await p.locator('script[type="module"]').getAttribute('src').then(v=>/app\.js\?v=[a-f0-9]{16}$/.test(v)))
+ assert(await p.evaluate(()=>{const arr=performance.getEntriesByType('resource').map(e=>new URL(e.name)).filter(u=>u.pathname.endsWith('.js')&&!u.pathname.includes('/assets/'));return arr.length>4&&new Set(arr.map(u=>u.searchParams.get('v'))).size===1&&arr.every(u=>u.searchParams.has('v'))}))
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+
  assert.deepEqual((await p.locator('article').evaluateAll(els=>els.map(e=>e.dataset.id))).sort(),reps.map(r=>r.id).sort())
  await click('[data-stage="Other"]')
  await count(records.filter(r=>r.stage==='Existing').length-reps.length)

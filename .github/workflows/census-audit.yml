@@ -2,7 +2,7 @@ name: Fab census candidate
 on:
   workflow_dispatch:
   push:
-    branches: ['v2.5-national-fab-census', 'v2.5.1-source-repair', 'v2.5.2-monitoring', 'v2.5.3-maintenance', 'v2.6-fab-first']
+    branches: ['v2.5-national-fab-census', 'v2.5.1-source-repair', 'v2.5.2-monitoring', 'v2.5.3-maintenance', 'v2.6-fab-first', 'v2.6.1-coverage']
 permissions:
   contents: read
 jobs:
@@ -85,6 +85,7 @@ jobs:
           path: audit.json
           retention-days: 14
   explorer:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[coverage]')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -146,4 +147,37 @@ jobs:
         with:
           name: candidate-discovery
           path: discovery/state.json
+          retention-days: 14
+
+  coverage:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[coverage]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          PYTHONPATH=. python3 -B research/v2.6.1/probe.py
+          python3 -B -m maintenance --offline
+          python3 -B -m discovery
+          cp discovery/state.json discovery-pass-1.json
+          python3 -B -m discovery
+          python3 -B -m unittest
+          python3 -B -m census
+          python3 -B -m monitoring.verify
+          python3 -B -m maintenance.verify
+          python3 -B -m discovery.verify
+          node --test explorer.test.mjs
+          node build.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-snapshot
+          path: |
+            audit.json
+            maintenance/state.json
+            discovery/state.json
+            discovery-pass-1.json
+            release-readings.json
           retention-days: 14
