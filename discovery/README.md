@@ -2,7 +2,7 @@
 
 Separate from monitoring known facilities. The versioned source registry covers public federal/state, ANFF/network, university and commercial operator sources. It includes both recurring directories/news and specific grant/announcement pages; not all are continuous feeds. Registration is not successful retrieval or evidence that all sites are covered. An eligible source considered under a host or robots hold may have no actual page request; the dashboard distinguishes readable sources, considered sources and the HTTP request count.
 
-Each Sunday, Wednesday and Friday run rotates oldest eligible sources by sector, checking at most 32 seeds, two detail links per seed, two grant text fragments per listing, 112 requests, six per origin (including maintenance's actual requests), and 300 seconds. News is normally eligible after seven days; other sources after 21 days. Robots restrictions, timeouts, origin boundaries and shared access holds are respected. It does not crawl the general web, bypass access restrictions, run paid search APIs, or automatically add records. See `policy.json` for operative parameters.
+Each Sunday, Wednesday and Friday run rotates oldest eligible sources by sector, checking at most 32 seeds, two detail links per seed, two grant text fragments per listing, 112 requests, six per origin (including maintenance's actual requests), and 300 seconds. News is normally eligible after seven days; other sources after 21 days. Robots restrictions, timeouts, origin boundaries and shared access holds are respected. The original direct-source rotation does not crawl the general web or run paid search APIs; neither it nor the optional index-first search bypasses access restrictions or automatically adds records. See `policy.json` for operative parameters.
 
 - `registry.json`: reviewed seed URLs, organisations, sector, region and scheduling.
 - `engine.py`: candidate extraction from public links and short grant fragments, lexical scope checks, broader headline cues for micro/nano research and semiconductor infrastructure, possible duplicate hints. A readable body with Australian, fabrication and site terms is a candidate, not verification of local independent device fabrication.
@@ -26,3 +26,73 @@ The official source registry includes S3B implementation, network case studies, 
 The funding source kind has a narrower device/semiconductor/photonics topic gate, separately labelled funding leads and explicit portal gaps. It never labels a finance lead body-supported physical Fab evidence. Source-specific same-origin detail path prefixes allow rotating even opaque company names; attempted links including unrelated portfolios are retained in a bounded history. A listing may opt into link-discovered numeric `page=N` pagination on its exact registered path (one extra page per visit and no arbitrary query). Award/project IDs merge a lead across reporting sources, preserving provenance. URL identity and source-scoped exact snippets deduplicate repeated listings; no speculative cross-source round match or capital aggregation. Physical facility group identity remains in the census registry.
 
 See [funding review](../research/v2.6.4/README.md). Wednesday and Friday run discovery alone; Sunday remains the weekly facility monitor plus discovery. Actual coverage depends on the crawl limits and source permissions.
+
+## V2.7 candidate: index-first AI search
+
+`ai_search.py` adds a **separate, unverified search-candidate queue** to the
+existing discovery page. It uses Tavily's documented search endpoint to
+discover indexed public pages, rather than requesting every target URL. A
+result is NOT an HTTP observation, commissioning confirmation, new Fab,
+validated funding event or substitute for a blocked evidence contract.
+
+- Every one of the 45 existing representative IDs receives two rotating
+  queries (facility/operation/update and funding). The national catalog also
+  covers regions, federal/state awards, private capital, debt and procurement.
+  Oldest eligible queries first, prioritising existing facility evidence gaps
+  among equal-age queries. At three scheduled runs per week, 36 queries per run
+  covers the 100-query catalog during ordinary weeks, subject to API failures
+  and quota.
+- Only basic searches, at most 36 attempts per UTC day and 800 per month.
+  An attempted request reserves credit before sending; errors stop the pass,
+  no paid retries or alternative paid models. A monthly local budget is a
+  safeguard, not a provider billing guarantee; use the free plan without
+  pay-as-you-go and account for other applications sharing the key.
+- Tavily result excerpts are treated as untrusted index text; only metadata,
+  scope signals, snippet digest, exact source URL and possible overlap hints
+  are stored. No article bodies or generated descriptions are published.
+  Duplicate URLs (including tracking parameters) merge query provenance.
+  URLs already registered by the monitoring system or ordinary discovery
+  queue are excluded. Explicit award IDs are hints, not consolidated funding
+  totals; multiple articles on the same funding round are not unique events.
+- Optional OpenRouter classification via `openrouter/free` runs on supplied
+  excerpts only (no search tools, no model-generated URLs, no automatic
+  promotion). Unknown IDs, invalid categories and invented quotations are
+  rejected; unclassifiable candidates remain in the manual queue. Up to four
+  batched requests per pass; no paid-model fallback.
+- `ai-state.json` holds query history, quota reservations and pending candidate
+  metadata. Add explicit human dispositions by candidate ID in
+  `ai-dispositions.json` (decision, reviewedAt, rationale) to retire a
+  duplicate or reviewed lead. When a researcher approves a source, add a
+  reviewed exact-source contract in monitoring; direct verification is still
+  necessary for the 45-group monitor. No code modifies census or facility
+  records. Older candidates beyond the bounded 750-URL queue are explicitly
+  counted as omitted.
+
+### Setup and test before activation
+
+1. Create a free key at https://app.tavily.com/ (Researcher, no card, no PAYG).
+2. In https://github.com/Xiaolong-6/fab-atlas-au/settings/secrets/actions
+   add repository secret `TAVILY_API_KEY`. Optional:
+   https://openrouter.ai/keys → `OPENROUTER_API_KEY` (free models only).
+   Never paste keys in commits, public issues, console logs or chats.
+3. Candidate branch `v2.7-ai-discovery`: test-only actions run on every push.
+   An explicitly marked `[ai-search-live]` push runs a read-only smoke job
+   (at most three credits, one national and two facility queries), preserves
+   the separate candidate artifact and fails if real requests fail. It does
+   not deploy pages, alter published data, or write the audit.
+4. Only after a successful live smoke test, review the actual candidates and
+   release as usual. A configured Tavily key enables scheduled live runs; set the Actions
+   repository variable `FAB_AI_SEARCH_ENABLED=false` to pause all API
+   discovery. Missing secrets skip production searches without modifying AI state. Production
+   direct-source monitor and discovery remain operational regardless of API
+   health. The provider may return stale or incomplete indexed content.
+
+Local commands: `python3 -B -m discovery.ai_search --max-queries 3` (dry run,
+no request), `python3 -B -m discovery.ai_search --verify` (state validation),
+`python3 -B -m unittest` (offline transport/limits/dedup/triage tests).
+Real API requests require explicit `--live` and credentials in the
+environment. The current candidate is not a claim that live API calls work.
+
+Official docs: https://docs.tavily.com/documentation/api-reference/endpoint/search,
+https://docs.tavily.com/documentation/api-credits,
+https://openrouter.ai/collections/free-models.

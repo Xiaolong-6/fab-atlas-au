@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "queryHistory": {},
+  "candidates": [],
+  "budget": {
+    "month": "",
+    "monthAttempts": 0,
+    "day": "",
+    "dayAttempts": 0
+  },
+  "lastRun": null,
+  "mode": "not configured"
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## V2.7.0 — 20 December 2026
+
+- Add optional Tavily index-first discovery, rotating all 45 existing Fab representatives and national financing/infrastructure searches; cap provider requests to the free-tier budget.
+- Optional OpenRouter free-model classification, validate exact source IDs and snippet excerpts; indexed results remain unverified candidate metadata, never direct source reads or census additions.
+- Separate candidate cache, normalized URL deduplication, explicit review dispositions, dry-run and live-smoke gates. See [policy and setup](../discovery/README.md#v27-candidate-index-first-ai-search).
+
 ## V2.6.6 — 20 December 2026
 
 - Review all 49 deployed HTTP 403 endpoints, including seven supplementary URLs. Preserve all primary URLs and the 45-group census.

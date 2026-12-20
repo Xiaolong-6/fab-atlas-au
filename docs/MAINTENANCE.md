@@ -181,3 +181,7 @@ V2.6.5: Wednesday and Friday source-recovery scans prioritise pending and due no
 ### V2.6.6 failover
 
 See [monitoring policy](../monitoring/README.md#v266-automatic-failover) and [49-endpoint review](../research/v2.6.6/README.md). Active source selection and coverage-gap tasks depend on fresh exact matches, not stale readable counts. Supplementary sources retain their own HTTP results; unapproved suggestions remain in the discovery/review queue.
+
+### V2.7 candidate · optional AI search
+
+See [index-first discovery and setup](../discovery/README.md#v27-candidate-index-first-ai-search). The candidate workflow validates offline; a real API smoke test and explicit secret configuration are required before production activation. AI hits remain unverified leads and do not alter the 45-Fab census.

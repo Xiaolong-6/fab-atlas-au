@@ -43,6 +43,12 @@ jobs:
           git add marks.json
       - name: Verify monitoring report
         run: python3 -B -m monitoring.verify
+      - name: Search indexed public information for Fab and funding leads
+        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ai-search-release]')) && vars.FAB_AI_SEARCH_ENABLED != 'false'
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 -B -m discovery.ai_search --live
       - name: Discover and prioritise source repairs
         if: (github.event_name != 'push' && github.event.schedule != '17 22 * * 3' && github.event.schedule != '17 22 * * 5') || contains(github.event.head_commit.message, '[audit]')
         run: python3 -B -m maintenance && python3 -B -m discovery
@@ -58,7 +64,7 @@ jobs:
         if: (github.event_name == 'schedule' && (github.event.schedule == '17 22 * * 3' || github.event.schedule == '17 22 * * 5')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[funding-release]'))
         run: python3 -B -m discovery
       - name: Verify maintenance ledger
-        run: python3 -B -m census && python3 -B -m maintenance.verify && python3 -B -m discovery.verify && python3 -B -m maintenance.issues > maintenance-issue-preview.md
+        run: python3 -B -m census && python3 -B -m maintenance.verify && python3 -B -m discovery.verify && python3 -B -m discovery.ai_search --verify && python3 -B -m maintenance.issues > maintenance-issue-preview.md
       - name: Verify permanent IDs, professional search and shareable filters
         run: node --test explorer.test.mjs
       - name: Prepare public site
@@ -82,7 +88,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add audit.json maintenance/state.json discovery/state.json
+          git add audit.json maintenance/state.json discovery/state.json discovery/ai-state.json
           if ! git diff --cached --quiet; then
             git commit -m "Update generated directory assets"
             git push origin HEAD:main

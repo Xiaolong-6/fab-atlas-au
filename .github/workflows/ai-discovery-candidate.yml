@@ -1,0 +1,44 @@
+name: AI discovery candidate
+on:
+  push:
+    branches: ['v2.7-ai-discovery']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fab-ai-candidate
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -B -m unittest
+          python3 -B -m discovery.ai_search --verify
+          python3 -B -m discovery.ai_search --max-queries 3
+          node --test explorer.test.mjs
+          node build.mjs
+      - name: Live API smoke test (at most three credits)
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ai-search-live]')
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          test -n "$TAVILY_API_KEY" || { echo "Missing TAVILY_API_KEY; live test has not run."; exit 1; }
+          python3 -B -m discovery.ai_search --live --max-queries 3 --state ai-smoke.json
+          python3 -B - <<'PY'
+          import json
+          s=json.load(open('ai-smoke.json'))
+          assert len(s['lastRun']['attempts'])==3 and all(x['result']=='ok' for x in s['lastRun']['attempts']), s['lastRun']
+          print('AI smoke candidate metadata:', json.dumps([{k:x.get(k) for k in ('title','url','kind','searchedFacilityIds','aiTriage')} for x in s['candidates']],ensure_ascii=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-smoke
+          path: ai-smoke.json
+          if-no-files-found: ignore
