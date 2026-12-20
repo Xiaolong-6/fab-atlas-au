@@ -68,6 +68,8 @@ const reps=canonical.groups.map(g=>records.find(r=>r.id===g.representativeId))
  if(monitor){
    assert.equal(Number(await inventory.locator('.totals b').first().textContent()),records.length)
    assert.equal(await inventory.locator('details.directoryItem').count(),records.length+1)
+   assert.equal(await inventory.locator('a[href="../automation-health.json"]').count(),1)
+   assert.equal(await inventory.locator('a[href="../ai-repair.json"]').count(),1)
    assert(await inventory.locator('a[href="../monitor.csv"]').isVisible())
    assert(await inventory.locator('a[href="../monitor-alerts.json"]').isVisible())
    assert(await inventory.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
