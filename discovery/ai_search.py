@@ -39,7 +39,7 @@ NATIONAL={
     'fab-west':'Australia Western Australia Perth Tasmania Hobart ACT Canberra NT Darwin microfabrication photonics semiconductor device fabrication facility',
     'grant-federal':'Australia semiconductor photonics quantum device fabrication research infrastructure government grant award ARC LIEF CRC-P Industry Growth Program ARENA',
     'grant-state':'Australia state investment government grant semiconductor photonics microfabrication manufacturing facility Queensland Victoria NSW South Australia',
-    'capital':'Australian semiconductor photonics quantum hardware manufacturing startups raised capital secured funding investment round',
+    'capital':'Australian semiconductor photonic chip manufacturing startup raised capital secured funding investment round',
     'debt':'Australia semiconductor photonics advanced manufacturing facility debt funding loan Export Finance Australia National Reconstruction Fund investment',
     'procurement':'Australia semiconductor photonics cleanroom microfabrication facility equipment tender procurement contract award fabrication infrastructure',
 }
@@ -47,6 +47,17 @@ MONEY=re.compile(r'\b(?:grant\w*|fund\w*|invest\w*|equity|capital raising|ventur
 # Generic investor conferences, corporate profiles and "interested in investing" are not financing events.
 FINANCE_EVENT=re.compile(r'\b(?:raised|raises|received|receives|secured|secures|awarded|awards|granted|funded|invested|invests|backs|backed|selected for funding|funding round|capital raising|seed funding|series [a-e] round|grant recipient|grant recipients|financing agreement|loan agreement|contract award|tender awarded|grant funding|investment commitment|funding package)\b',re.I)
 FINANCE_AMOUNT=re.compile(r'(?:A\$|AU\$|\$|AUD\s*)\s*\d',re.I)
+PHYSICAL_SECTOR=re.compile(r'\b(?:semiconductor\w*|microelectronics|photonics|photonic\s*chips?|optoelectronic\w*|micro\s*fabricat\w*|nano\s*fabricat\w*|clean\s*room|wafer\w*|perovskite\w*|photovoltaic\w*|quantum\s*(?:chips?|devices?|processors?|sensors?|hardware\s*manufacturing))\b',re.I)
+# Broad "quantum computing" alone includes software, and hardware compatibility
+# is not device manufacturing. Require the physical sector and finance event
+# to occur near each other rather than mixing unrelated roundup entries.
+def financing_event(body):
+    sectors=list(PHYSICAL_SECTOR.finditer(body))
+    for sector in sectors:
+        context=body[max(0,sector.start()-240):sector.end()+240]
+        if MONEY.search(context) and (FINANCE_EVENT.search(context) or (FINANCE_AMOUNT.search(context) and re.search(r'\b(?:funding|investment|grant|capital|loan)\b',context,re.I))):
+            return True
+    return False
 NON_SOURCE_DOMAINS={'youtube.com','youtu.be','linkedin.com','facebook.com','instagram.com','tiktok.com','x.com','twitter.com','reddit.com'}
 # Explicit reviewed search names for the remaining three documentary-level groups.
 TARGETS={
@@ -195,7 +206,7 @@ def candidate(result,q,facilities,known,now):
     if not title:return None
     # Search excerpts are untrusted index text; no site download or attempted 403 bypass.
     body=clip(title+' '+content,1200);sig=signals(body)
-    isfund=funding.relevant(body) and bool(MONEY.search(body)) and bool(FINANCE_EVENT.search(body) or (FINANCE_AMOUNT.search(body) and re.search(r'\b(?:funding|investment|grant|capital|loan)\b',body,re.I)))
+    isfund=financing_event(body)
     country='australian context' in sig or urlsplit(url).hostname.endswith('.au')
     if not country or not match_target(body,q,facilities):return None
     if not isfund and not {'fabrication','facility'}<=set(sig):return None

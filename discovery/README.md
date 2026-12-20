@@ -39,7 +39,7 @@ validated funding event or substitute for a blocked evidence contract.
   queries (facility/operation/update and funding). The national catalog also
   covers regions, federal/state awards, private capital, debt and procurement.
   Oldest eligible queries first, prioritising existing facility evidence gaps
-  among equal-age queries. Gap-specific searches exclude domains with denied primary endpoints, seeking independent sources rather than cached duplicates. Targeted results must contain facility/operator identity, and funding leads must have financing-event signals; generic investor conferences and video/social posts are omitted. At three scheduled runs per week, 36 queries per run
+  among equal-age queries. Gap-specific searches exclude domains with denied primary endpoints, seeking independent sources rather than cached duplicates. Targeted results must contain facility/operator identity, and funding leads must have nearby financing-event and physical device-sector signals; generic quantum software, investor conferences and video/social posts are omitted. At three scheduled runs per week, 36 queries per run
   covers the 100-query catalog during ordinary weeks, subject to API failures
   and quota.
 - Only basic searches, at most 36 attempts per UTC day and 800 per month.

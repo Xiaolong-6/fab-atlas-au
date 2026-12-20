@@ -80,6 +80,8 @@ class AiSearchTests(TestCase):
         nat=dict(id='capital',facilityId=None,kind='funding')
         unknown=dict(url='https://example.org/conference',title='Global investors to explore Australian quantum industry',content='Investors may attend a conference on Australian quantum technology and venture capital.')
         self.assertIsNone(a.candidate(unknown,nat,self.facilities,set(),NOW))
+        software=dict(url='https://example.org/software',title='Quantum computing startup raises capital',content='Australian quantum computing startup raised $3.1 million to develop software for different types of quantum hardware.')
+        self.assertIsNone(a.candidate(software,nat,self.facilities,set(),NOW))
         self.assertIsNone(a.candidate(dict(url='https://youtube.com/watch?v=123',title='Australian photonics startup raises funding',content='Australian photonics startup raised a grant'),nat,self.facilities,set(),NOW))
         monash=dict(id='facility:monash-applied-microfluidics-bioengineering-lab',facilityId='monash-applied-microfluidics-bioengineering-lab',kind='facility')
         unrelated=dict(url='https://example.org/monash',title='Monash Australian microfabrication facility',content='A different Monash nanofabrication facility.')
