@@ -1,7 +1,7 @@
 {
-  "version": "2.9.0",
+  "version": "2.9.1",
   "date": "2026-12-20",
-  "summary": "Verified discovery repair queue, financing observation identity and resilient monitoring",
+  "summary": "Strict zero-price OpenRouter discovery, health-ranked failover and live classification gate",
   "schemas": {
     "census": 1,
     "discovery": 1,

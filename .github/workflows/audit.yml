@@ -44,6 +44,12 @@ jobs:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python3 -B -m automation.health run index python3 -B -m discovery.ai_search --live --shared-budget
+      - name: Require a successful free-model release acceptance
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-v2.9.1]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: timeout 200s python3 -B -m discovery.model_probe --production
       - name: Check official sources
         if: (github.event_name != 'push' && github.event.schedule != '17 22 * * 3' && github.event.schedule != '17 22 * * 5') || contains(github.event.head_commit.message, '[audit]')
         run: |
@@ -180,7 +186,7 @@ jobs:
 
   release:
     needs: [audit, deploy, maintenance-issue]
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-v2.9]') && needs.deploy.result == 'success' && needs.maintenance-issue.result == 'success'
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-v2.9.1]') && needs.deploy.result == 'success' && needs.maintenance-issue.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write

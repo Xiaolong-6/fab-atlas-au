@@ -16,3 +16,5 @@ __pycache__/
 /maintenance/state.json
 /maintenance/ai-repair-state.json
 /automation/health-state.json
+
+/router-smoke.json

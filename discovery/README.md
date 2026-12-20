@@ -54,19 +54,23 @@ validated funding event or substitute for a blocked evidence contract.
   URLs already registered by the monitoring system or ordinary discovery
   queue are excluded. Explicit award IDs are hints, not consolidated funding
   totals; multiple articles on the same funding round are not unique events.
-- Optional OpenRouter classification via `openrouter/free` runs on supplied
-  excerpts only (no search tools, no model-generated URLs, no automatic
-  promotion). Unknown IDs, invalid categories and invented quotations are
-  rejected; unclassifiable candidates remain in the manual queue. Up to four
-  batched requests per pass; no paid-model fallback.
+- Optional OpenRouter classification discovers explicit `:free` chat models
+  from the live catalog and rejects any missing or nonzero prompt/completion
+  price or other advertised charge. Every request pins a single validated free
+  model and a zero provider price cap. Every accepted label requires zero
+  reported cost, the requested model, a known ID, allowed label and exact
+  copied quotation. No tools, outside facts or model-generated URLs.
+  Health-based ranking uses recent valid response rate and latency, with
+  retry cooldowns for failed models. Up to eight reserved requests per
+  session, across small batches and distinct model fallbacks. An auth,
+  unexpected model or unconfirmed cost failure halts the session. No paid fallback.
 - `ai-state.json` holds query history, quota reservations and pending candidate
   metadata. Add explicit human dispositions by candidate ID in
   `ai-dispositions.json` (decision, reviewedAt, rationale) to retire a
   duplicate or reviewed lead. When a researcher approves a source, add a
   reviewed exact-source contract in monitoring; direct verification is still
   necessary for the 45-group monitor. No code modifies census or facility
-  records. Older candidates beyond the bounded 750-URL queue are explicitly
-  counted as omitted.
+  records. Pending observations are retained in the archived operational state.
 
 ### Setup and test before activation
 
