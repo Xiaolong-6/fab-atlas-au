@@ -21,7 +21,7 @@ def start(s,now,event,run):
     return s
 def result(s,lane,now,status,detail=None):
     prev=s['lanes'].get(lane,{})
-    row={'lastAttempt':now,'status':status,'lastSuccess':now if status=='ok' else prev.get('lastSuccess'),'consecutiveFailures':prev.get('consecutiveFailures',0)+1 if status=='failed' else 0 if status=='ok' else prev.get('consecutiveFailures',0)}
+    row={'firstObserved':prev.get('firstObserved') or prev.get('lastAttempt') or now,'lastAttempt':now,'status':status,'lastSuccess':now if status=='ok' else prev.get('lastSuccess'),'consecutiveFailures':prev.get('consecutiveFailures',0)+1 if status in ('failed','degraded') else 0 if status=='ok' else prev.get('consecutiveFailures',0)}
     if detail:row['detail']=detail
     s['lanes'][lane]=row
     return s
@@ -42,7 +42,19 @@ def run(lane,cmd):
                 new=json.loads(Path(LANES[lane][0]).read_text()).get('lastRun')
                 if new==old:status='held (quota or freshness)'
                 elif not new or new.get('halt'):status='failed';reason=(new or {}).get('halt') or 'no run'
+                elif not any(a['result']=='ok' for a in new.get('attempts',[])):status='degraded';reason='no successful indexed searches'
+                elif new.get('triageStatus') not in ('classified','no candidates'):status='degraded';reason='Model triage: '+new.get('triageStatus','not recorded')
                 else:reason='Model triage: '+new.get('triageStatus','not recorded')
+            if status=='ok' and lane=='revalidation':
+                old=json.loads(files[Path(LANES[lane][0])] or b'{}').get('reviewWatch',{}).get('lastRun')
+                new=json.loads(Path(LANES[lane][0]).read_text()).get('reviewWatch',{}).get('lastRun')
+                if new==old or not new or not new.get('checks'):status='held (no due targets)'
+                elif not new.get('requests'):status='degraded';reason='all selected sources held; no requests'
+            if status=='ok' and lane=='discovery':
+                old=json.loads(files[Path(LANES[lane][0])] or b'{}')
+                new=json.loads(Path(LANES[lane][0]).read_text())
+                if new==old or not new.get('checks'):status='held (no due sources)'
+                elif not any(c['result']=='ok' for c in new['checks']):status='degraded';reason='no readable sources in rotation'
     except (OSError,ValueError,subprocess.TimeoutExpired) as e:
         status='failed';reason=type(e).__name__
     if status=='failed' and (lane!='index' or code!=0):
@@ -52,7 +64,7 @@ def run(lane,cmd):
             else:atomic_write(p,data)
     result(s,lane,now,status,reason);write(s)
     print(f'{lane}: {status}; {reason or ""}',flush=True)
-    if status=='failed':print(f'::warning::{lane} failed; validated previous data retained where needed')
+    if status in ('failed','degraded'):print(f'::warning::{lane} {status}; validated previous data retained where needed')
 def watchdog():
     now=datetime.now(timezone.utc)
     runs=json.loads(subprocess.check_output(['gh','api',f'repos/{REPO}/actions/workflows/audit.yml/runs?event=schedule&per_page=5']))['workflow_runs']
@@ -71,6 +83,7 @@ def watchdog():
         if row.get('status')=='disabled':continue
         last=row.get('lastSuccess')
         if last and now-datetime.fromisoformat(last)>timedelta(days=10):failed.append(name+' stale')
+        if not last and now-datetime.fromisoformat(row.get('firstObserved') or row.get('lastAttempt') or runs[-1]['created_at'].replace('Z','+00:00'))>timedelta(days=7):failed.append(name+' never succeeded')
     if failed:raise SystemExit('Degraded monitoring lanes: '+', '.join(failed))
     print('Scheduled monitoring heartbeat verified:',latest['html_url'])
 def main():

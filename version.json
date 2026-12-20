@@ -1,7 +1,7 @@
 {
-  "version": "2.9.2",
+  "version": "3.0.0",
   "date": "2026-12-20",
-  "summary": "Revalidation of excluded and unresolved facilities, source failover and scoped review",
+  "summary": "Evidence-scored discovery, financing identity and monitored release acceptance",
   "schemas": {
     "census": 1,
     "discovery": 1,

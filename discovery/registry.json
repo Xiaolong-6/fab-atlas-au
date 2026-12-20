@@ -1200,7 +1200,8 @@
       "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
       "detailPrefixes": [
         "/portfolio/"
-      ]
+      ],
+      "contextOnly": true
     },
     {
       "id": "blackbird",
@@ -1217,7 +1218,8 @@
       "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
       "detailPrefixes": [
         "/portfolio/"
-      ]
+      ],
+      "contextOnly": true
     },
     {
       "id": "uniseed",
@@ -1234,7 +1236,8 @@
       "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
       "detailPrefixes": [
         "/portfolio/"
-      ]
+      ],
+      "contextOnly": true
     },
     {
       "id": "playground",
@@ -1251,7 +1254,8 @@
       "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
       "detailPrefixes": [
         "/portfolio/"
-      ]
+      ],
+      "contextOnly": true
     },
     {
       "id": "ipgroup",
@@ -1265,7 +1269,8 @@
       "priority": 1,
       "intervalDays": 14,
       "registered": "2026-12-20",
-      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
+      "contextOnly": true
     },
     {
       "id": "asx-announcements",
@@ -1401,6 +1406,107 @@
       "intervalDays": 14,
       "registered": "2026-12-20",
       "provenance": "V2.6.4 official dated news index. Review year rollover; portfolio remains separately registered."
+    },
+    {
+      "id": "austender",
+      "organisation": "AusTender Commonwealth procurement notices",
+      "url": "https://www.tenders.gov.au/",
+      "kind": "funding",
+      "fundingType": "procurement",
+      "coverageMode": "portal",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V3.0 official program/operator/investor source; reachability and individual events independently verified"
+    },
+    {
+      "id": "investible-news",
+      "organisation": "Investible investment notes and news",
+      "url": "https://www.investible.com/blog",
+      "kind": "funding",
+      "fundingType": "equity",
+      "coverageMode": "announcement",
+      "sector": "commercial",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V3.0 official program/operator/investor source; reachability and individual events independently verified",
+      "detailPrefixes": [
+        "/blog/"
+      ]
+    },
+    {
+      "id": "investible-syenta",
+      "organisation": "Investible Syenta funding announcement",
+      "url": "https://www.investible.com/blog/investment-notes-syenta",
+      "kind": "funding",
+      "fundingType": "equity",
+      "coverageMode": "announcement",
+      "sector": "commercial",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V3.0 official program/operator/investor source; reachability and individual events independently verified"
+    },
+    {
+      "id": "halocell-igp",
+      "organisation": "Halocell official IGP award",
+      "url": "https://www.halocell.energy/news-posts/halocell-awarded-industry-growth-program-grant",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "announcement",
+      "sector": "commercial",
+      "region": "NSW",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V3.0 official program/operator/investor source; reachability and individual events independently verified"
+    },
+    {
+      "id": "syenta-series-a",
+      "organisation": "Syenta Series A official announcement",
+      "url": "https://www.syenta.com/news-and-research/pat-gelsinger-joins-syentas-board-as-playground-global-and-nrf-lead-a-37m-raise",
+      "kind": "funding",
+      "fundingType": "equity",
+      "coverageMode": "announcement",
+      "sector": "commercial",
+      "region": "NSW",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V3.0 official program/operator/investor source; reachability and individual events independently verified"
+    },
+    {
+      "id": "nhmrc-outcomes",
+      "organisation": "NHMRC grant outcomes and datasets",
+      "url": "https://www.nhmrc.gov.au/funding/data-research/outcomes",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "portal",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "Official published data portal; document/interactive-data coverage not inferred from landing page"
+    },
+    {
+      "id": "mrff-recipients",
+      "organisation": "MRFF official grant recipient dataset",
+      "url": "https://www.health.gov.au/resources/publications/medical-research-future-fund-mrff-grant-recipients",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "portal",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "Official published data portal; document/interactive-data coverage not inferred from landing page"
     }
   ]
 }

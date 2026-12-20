@@ -32,7 +32,13 @@ jobs:
       - name: Restore checksummed audit snapshot
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -B -m scripts.audit_store restore && python3 -B -m scripts.ops_store restore
+        run: |
+          python3 -B -m scripts.audit_store restore && python3 -B -m scripts.ops_store restore
+          cp data/audit.json "$RUNNER_TEMP/pinned-audit.json"
+          echo "FAB_PINNED_AUDIT=$RUNNER_TEMP/pinned-audit.json" >> "$GITHUB_ENV"
+          python3 -B -m monitoring.contract_sync
+          python3 -B -m maintenance --offline
+          python3 -B -m discovery --offline
       - name: Start monitoring heartbeat
         run: python3 -B -m automation.health begin
       - name: Test change detection
@@ -90,6 +96,19 @@ jobs:
       - name: Revalidate previously excluded and unresolved operations
         if: github.event_name != 'push'
         run: python3 -B -m automation.health run revalidation python3 -B -m discovery.revalidation --live
+      - name: Verify V3.0 candidate acceptance from real free API and scheduled production heartbeat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(python3 -c 'import json;print(json.load(open("version.json"))["version"])')" = '3.0.0' ] && ! gh release view v3.0.0 >/dev/null 2>&1; then
+            python3 -B -m automation.release_gate
+          fi
+      - name: Verify reviewed monitoring alternatives before V3.0 publishing
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-v3.0.0]')
+        run: |
+          python3 -B -m monitoring.gap_probe
+          python3 -B -m maintenance --offline
+          python3 -B -m discovery --offline
       - name: Require actual priority-case revalidation before V2.9.2 release
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-v2.9.2]')
         run: timeout 340s python3 -B -m discovery.revalidation --live --release
@@ -193,7 +212,7 @@ jobs:
 
   release:
     needs: [audit, deploy, maintenance-issue]
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-v2.9.2]') && needs.deploy.result == 'success' && needs.maintenance-issue.result == 'success'
+    if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[release-v2.9.2]') || contains(github.event.head_commit.message, '[release-v3.0.0]')) && needs.deploy.result == 'success' && needs.maintenance-issue.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write

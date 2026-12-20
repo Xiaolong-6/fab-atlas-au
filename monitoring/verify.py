@@ -29,7 +29,8 @@ def verify(data,facilities):
     if 'recovery' in monitor:
         rec=monitor['recovery']
         assert run['recovery']==rec
-        assert rec['mode']=='targeted recovery'
+        assert rec['mode'] in ('targeted recovery','registry migration (no page requests)')
+        if rec['mode']!='targeted recovery':assert not rec['attempted'] and not rec['held']
         assert rec['primaryAfter']==run['read']
         assert rec['retained']+len(rec['attempted'])==len(readings)
         attempted={a['url']:a for a in rec['attempted']}

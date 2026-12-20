@@ -31,9 +31,9 @@ class V29(unittest.TestCase):
         self.assertEqual(len(new['candidates']),len(old['candidates']))
     def test_expired_index_fallback(self):
         c=next(x for x in engine.registry() if x['facilityId']=='across-microfluidic-chip-fabrication' and x['scope']=='facility')
-        body=' '.join(g[0] for g in c['anchors']);x=a.indexed_fallback({'url':c['url'],'content':body},{'facilityId':c['facilityId']},self.audit,NOW)
+        body=' '.join(g[0] for g in c['anchors']);blocked=copy.deepcopy(self.audit);blocked['sources'][c['url']]['result']='HTTP 403';x=a.indexed_fallback({'url':c['url'],'content':body},{'facilityId':c['facilityId']},blocked,NOW)
         self.assertIsNotNone(x)
-        s=a.migrate({**a.empty(),'indexedFallbacks':[x]},self.audit,(datetime.fromisoformat(NOW)+timedelta(days=15)).isoformat())
+        s=a.migrate({**a.empty(),'indexedFallbacks':[x]},blocked,(datetime.fromisoformat(NOW)+timedelta(days=15)).isoformat())
         self.assertEqual(s['indexedFallbacks'][0]['availability'],'expired');a.verify(s,self.f)
     def test_quota_overlapping_jobs_and_new_day(self):
         old=dict(schemaVersion=1,month='2026-12',monthReserved=54,day='2026-12-20',dayReserved=54,reservations={})
@@ -88,4 +88,4 @@ class V29(unittest.TestCase):
         self.assertEqual(len(state['proposals']),1)
         self.assertEqual(state['proposals'][0]['matchedContracts'],[c['id']])
         self.assertTrue(ai_repair.verify(state))
-        self.assertEqual(self.audit['monitor']['summary']['failover']['groupScopes']['facility'],42)
+        self.assertEqual(sum(self.audit['monitor']['summary']['failover']['groupScopes'].values()),45)

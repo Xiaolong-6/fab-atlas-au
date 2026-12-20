@@ -1,8 +1,8 @@
-# Fab Atlas Australia V2.9.2
+# Fab Atlas Australia V3.0.0
 
-- Re-examine twelve external leads individually; preserve physical scope and group IDs. Finisar is an existing related packaging/assembly record; BMTF is an existing unresolved prototype facility. Trajan stays a priority uncounted candidate pending present independent Ringwood microchannel formation evidence.
-- Track historical ESRI equipment and potential campus facility transitions, Diraq shared/outsourced wafer processing, Archer’s disclosed in-house final processing, Cylite/Alcon succession, and Baraja IP sale uncertainty without treating historical evidence as current ownership.
-- Recheck every non-representative existing record and explicitly named historical omissions in a bounded rotation; match reviewed direct source anchors, switch to approved alternatives without bypassing robots or denials, and preserve failed/held outcomes separately.
-- Allocate up to four revalidation queries inside the existing free indexed-search allowance; new URL/excerpt observations remain unverified. One review case per target across channels; no automatic count or financing changes. Store results in existing checksummed operational archives.
-- Candidate and production releases require actual consideration of all twelve newly reviewed leads and at least one matched direct source, along with CI/build/browser validation. Individual inaccessible sources are retained rather than falsely marked verified.
-- Keep 45 physical Fab groups, 95 directory records, and original monitoring and financing histories unchanged.
+- Physical change discovery uses local context rather than generic research or portfolio descriptions. Model triage cannot promote a result to a different evidence lane; unchanged classified observations are not sent repeatedly.
+- Reserve financing-query slots within the existing free search quota. Add reviewed operator and investor announcements, AusTender, NHMRC and MRFF portals, and dedicated medical, market, investment and procurement search lanes.
+- Separate repeat single-article headlines from changing excerpts, retain prior IDs and excerpt digests, and cluster exact article/headline or explicit award IDs conservatively. Investor portfolio context is not a financing event. Neither a pending cluster nor multiple reports are added to the confirmed event ledger.
+- Probe a strict ACAP operational-process alternative for the existing CSIRO printed PV facility. Indexed or historical reports never count as facility-level direct readings.
+- Explicit degraded, held and actual-success lane state, immutable archives, and a release gate requiring successful real indexed search and zero-cost classification, all candidate CI checks, and an observed successful scheduled production workflow.
+- Preserve the 45 physical Fab groups, 95 existing directory records and 54 revalidation targets. No automatic census changes or paid AI calls.

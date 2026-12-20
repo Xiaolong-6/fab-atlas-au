@@ -38,7 +38,7 @@ def load_registry():
         if r['kind']=='funding':
             assert r.get('fundingType') in ('equity','grant','debt','market','procurement','mixed')
             assert r.get('coverageMode') in ('listing','portal','announcement')
-            assert isinstance(r.get('pagination',False),bool)
+            assert isinstance(r.get('pagination',False),bool) and isinstance(r.get('contextOnly',False),bool)
             assert all(re.fullmatch(r'/[a-zA-Z0-9/_-]+/',p) for p in r.get('detailPrefixes',[]))
             assert not r.get('pagination') or r['coverageMode']=='listing'
     return rows
@@ -296,6 +296,8 @@ def build(facilities,audit,old,now,crawler=None,sources=None):
     detail_history=dict(sorted(detail_history.items(),key=lambda x:x[1]['lastAttempt'],reverse=True)[:POLICY['maxFundingDetailHistory']])
     summary=dict(fundingSources=sum(r['kind']=='funding' for r in sources),
         fundingSourcesEverReadable=sum(bool(history.get(r['id'],{}).get('lastSuccess')) for r in sources if r['kind']=='funding'),
+        fundingSourcesByType=dict(Counter(r['fundingType'] for r in sources if r['kind']=='funding')),
+        fundingReadableByType=dict(Counter(r['fundingType'] for r in sources if r['kind']=='funding' and history.get(r['id'],{}).get('lastSuccess'))),
         pendingFundingLeads=sum(r['reviewRequired'] and r['method'].startswith('funding ') for r in items),
         registeredSources=len(sources),registeredBySector=dict(Counter(r['sector'] for r in sources)),registeredByRegion=dict(Counter(r['region'] for r in sources)),
         checked=len(checks),readable=sum(r['result']=='ok' for r in checks),checkedBySector=dict(Counter(r['sector'] for r in checks)),
