@@ -1205,5 +1205,31 @@
     ],
     "halt": null,
     "triageCalls": 0
-  }
+  },
+  "indexedFallbacks": [
+    {
+      "id": "5306f1ba4be67c82c2aa1255",
+      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+      "url": "https://www.monash.edu/engineering/amblab/contact",
+      "contractIds": [
+        "monash-applied-microfluidics-bioengineering-lab:2"
+      ],
+      "lastSeen": "2026-12-20T07:46:16+00:00",
+      "status": "indexed anchors only — no direct reading",
+      "snippetSha256": "af150cf4d0b863258e63873d641d74df48b6da27d60cdcba80f9905beb75eb95",
+      "sourceRun": "50598093719"
+    },
+    {
+      "id": "d0dac6346f8ccdd2b4245012",
+      "facilityId": "across-microfluidic-chip-fabrication",
+      "url": "https://www.utas.edu.au/across/resources",
+      "contractIds": [
+        "across-microfluidic-chip-fabrication:1"
+      ],
+      "lastSeen": "2026-12-20T07:46:16+00:00",
+      "status": "indexed anchors only — no direct reading",
+      "snippetSha256": "c97f2a7d569ec73eaacbc2bec27405895cf0104e1a3fc51b5616e7af38b49c60",
+      "sourceRun": "50598093719"
+    }
+  ]
 }

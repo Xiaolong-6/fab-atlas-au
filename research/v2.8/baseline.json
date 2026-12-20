@@ -1,0 +1,10 @@
+{
+  "deployedCommit": "256800e98b9d4d39a2dc38892d27bb9ab3586182",
+  "facilitySha256": "6d8053da597a8181ce00e396818141834497c433e39aa9ba1f6e5b23cc11b172",
+  "censusSha256": "ce3786aa8461d28dbbe2c258b739748636f3ab2379a3bfee43d129363fdfe9e9",
+  "documentedFabGroups": 45,
+  "records": 95,
+  "primaryReadable": 171,
+  "primaryTotal": 242,
+  "facilityLevelFresh": 42
+}

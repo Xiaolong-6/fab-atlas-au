@@ -1,7 +1,7 @@
 // Keep reviewed edits separate from automated observations of external URLs.
 import {execFileSync} from 'node:child_process'
 import {writeFileSync} from 'node:fs'
-const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:8*1024*1024})
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:8*1024*1024,stdio:['ignore','pipe','ignore']})
 const log=git('log','-100','--format=%H%x09%cI%x09%s','--','facilities.json','data/facilities.json').trim().split('\n').reverse()
 const history=[]
 let before

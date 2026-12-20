@@ -87,7 +87,7 @@ const reps=canonical.groups.map(g=>records.find(r=>r.id===g.representativeId))
  p.on('pageerror',e=>{err.push(e.message);console.log(e.message)})
  await p.route('https://tile.openstreetmap.org/**',r=>r.abort())
  const click=async selector=>{if(['#dataCenter','#hubs','#updates'].includes(selector)&&!await p.locator('#resourceMenu').evaluate(e=>e.open))await p.click('#resourceMenu summary');return p.click(selector)}
- const count=async n=>assert.equal(await p.locator('article').count(),n)
+ const count=async n=>{await p.waitForFunction(expected=>document.querySelectorAll('article').length===expected,n);assert.equal(await p.locator('article').count(),n)}
  const drawer=async()=>{if(width<1121)await click('#drawer')}
  const done=async()=>{if(width<1121)await click('#done')}
  const view=async name=>click('[data-view="'+name+'"]')

@@ -30,3 +30,5 @@ The stable data source is [facilities.json](../data/facilities.json). Project-wi
 - [V2.6.5 source recovery](v2.6.5/README.md): 76 pre-release incomplete primary URLs, independent evidence rules and targeted recovery.
 
 - [V2.6.6 verified failover](v2.6.6/README.md): frozen review of all 49 HTTP 403 endpoints, eight Fab coverage gaps and fallback evidence.
+
+- [V2.8 core review and index fallback evidence](v2.8/README.md)
