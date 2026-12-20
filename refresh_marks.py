@@ -7,6 +7,10 @@ from html.parser import HTMLParser
 from PIL import Image
 Image.MAX_IMAGE_PIXELS=8000000
 NO_MARK = {'QSi', 'CSIRO'}  # Maintain the unverified QSi fallback and supplied official CSIRO asset.
+# Official press-kit image, not a generic favicon. Preserve the cached mark if it is unavailable.
+REVIEWED_MARK_URLS = {
+    'AdNav': 'https://www.advancednavigation.com/wp-content/uploads/2024/09/cropped-Advanced-Navigation-Icon-1-1.png',
+}
 
 class Links(HTMLParser):
     def __init__(self):
@@ -27,20 +31,23 @@ def fetch(item):
     if key in NO_MARK:
         print(key,'initials',flush=True)
         return key,None
-    home='https://'+host+'/'
-    links=Links()
-    try:
-        links.feed(read(home).decode('utf8','ignore'))
-    except Exception:
-        pass
-    urls=[]
-    for _,href in sorted(links.icons,reverse=True):
-        url=urljoin(home,href)
-        dest=urlsplit(url)
-        if dest.scheme=='https' and dest.hostname in (host,host.removeprefix('www.'), 'www.'+host.removeprefix('www.')) and not dest.path.endswith('.svg'):
-            urls.append(url)
-    urls=list(dict.fromkeys(urls))[:3]
-    urls+=['https://www.google.com/s2/favicons?domain='+host+'&sz=128',home+'favicon.ico','https://icons.duckduckgo.com/ip3/'+host+'.ico']
+    if key in REVIEWED_MARK_URLS:
+        urls=[REVIEWED_MARK_URLS[key]]
+    else:
+        home='https://'+host+'/'
+        links=Links()
+        try:
+            links.feed(read(home).decode('utf8','ignore'))
+        except Exception:
+            pass
+        urls=[]
+        for _,href in sorted(links.icons,reverse=True):
+            url=urljoin(home,href)
+            dest=urlsplit(url)
+            if dest.scheme=='https' and dest.hostname in (host,host.removeprefix('www.'), 'www.'+host.removeprefix('www.')) and not dest.path.endswith('.svg'):
+                urls.append(url)
+        urls=list(dict.fromkeys(urls))[:3]
+        urls+=['https://www.google.com/s2/favicons?domain='+host+'&sz=128',home+'favicon.ico','https://icons.duckduckgo.com/ip3/'+host+'.ico']
     best=None
     for url in dict.fromkeys(urls):
         try:

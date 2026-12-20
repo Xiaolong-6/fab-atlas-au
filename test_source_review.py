@@ -68,8 +68,11 @@ class SourceRepairTest(unittest.TestCase):
         self.assertEqual(next(r['brand'] for r in read('facilities.json') if r['id']=='halocell-perovskite-manufacturing'),'HC')
         self.assertEqual(next(r['brand'] for r in read('facilities.json') if r['id']=='monash-applied-microfluidics-bioengineering-lab'),'MU')
         marks=read('marks.json')
-        for k in ('FIN','NMI','WearOptimo','MP','Hendon','Neo-Bionica','Innofocus','HC','MU'):
+        for k in ('FIN','NMI','WearOptimo','MP','Hendon','Neo-Bionica','Innofocus','HC','MU','AdNav'):
             self.assertTrue(base64.b64decode(marks[k]['png']).startswith(b'\x89PNG\r\n\x1a\n'))
             self.assertGreaterEqual(marks[k]['width'],16)
+        self.assertEqual(next(r['brand'] for r in read('facilities.json') if r['id']=='advanced-navigation-photonic-chip-project'),'AdNav')
+        self.assertEqual(marks['AdNav']['site'],brands['AdNav'])
+        self.assertTrue(marks['AdNav']['source'].startswith('https://www.advancednavigation.com/'))
 if __name__=='__main__':
     unittest.main()
