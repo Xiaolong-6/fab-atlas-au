@@ -68,7 +68,7 @@ for(const {d,keys} of indexed){
   page('facilities/'+d.id+'/',d.name+' · '+d.city,desc,`
     <div class="actions">${link('../../cities/'+slug(d.city)+'/',d.city)}<span class="pill">${esc(d.stage)}</span><small>${esc(d.type)}</small></div>
     <h1>${esc(d.name)}</h1><p>${esc(d.host)} · ${esc(d.category)}</p>
-    <div class="actions">${link('../../?facility='+d.id,'Open in explorer')}${link('../../?selected='+d.id,'Add to a new comparison')}${link(correction(d),'Report error ↗')}</div>
+    <div class="actions">${link('../../?facility='+d.id,'Open in explorer')}${link(correction(d),'Report error ↗')}</div>
     <div class="facts">${block('Census classification',esc(decision.classification)+'<p>'+esc(decision.rationale)+'</p>'+(decision.countGroup?link('../../fabs/'+decision.countGroup+'/', 'Physical Fab group →'):''))}${block('Overview',esc(d.overview||d.highlight))}${block('Location',address+pin)}
     ${d.planned?block('Planned scope',tags(d.planned))+block('Milestones',d.milestones.map(esc).join('<br>')):block('Fabrication',fab)+['Optical characterisation','Electrical characterisation','Other equipment'].map((t,i)=>{const a=[d.optical,d.electrical,d.equipment][i];return block(t,a.length?tags(a):'')}).join('')}
     ${block('External access',tags(d.accessModes)+'<p>'+esc(d.access||'Unknown')+'</p>')}
@@ -121,7 +121,7 @@ for(const g of groupRows){
  '<h2>Counting evidence</h2>'+g.memberIds.map(id=>{const r=censusById.get(id);return block(r.name,esc(r.rationale)+'<div class="actions">'+r.evidenceUrls.map((u,i)=>link(u,'Source '+(i+1)+' ↗')).join('')+'</div>')}).join(''))
 }
 page('census/','Australian fab census','Documentary census of Australian fabrication groups and separately classified directory records.',
- '<h1>Australian fab census</h1><p class="hint">V2.6.2 · Classification reviewed '+esc(censusData.reviewedAt)+' · Preliminary, not a count of all operating fabs or individual cleanrooms.</p>'+
+ '<h1>Australian fab census</h1><p class="hint">V2.6.3 · Classification reviewed '+esc(censusData.reviewedAt)+' · Preliminary, not a count of all operating fabs or individual cleanrooms.</p>'+
  '<div class="totals"><div><b>'+censusSummary.documentedFabGroups+'</b>Fab groups</div><div><b>'+censusSummary.classes['Semiconductor/general fab']+'</b>Semiconductor / general</div><div><b>'+censusSummary.classes['Specialised device fab']+'</b>Specialised</div><div><b>'+censusSummary.projectRecords+'</b>Projects</div></div>'+
  '<p>'+censusSummary.otherRecords+' other records (including shared facilities) are excluded from the Fab count. Each provisional physical group has a stable ID and one representative.</p>'+
  '<div class="actions">'+link('../fab-groups.csv','Fab groups CSV ↓')+link('../fab-groups.json','Fab groups JSON ↓')+link('../census.csv','All decisions CSV ↓')+link('../census.json','Census JSON ↓')+link('../monitor/','Monitoring →')+link('../discovery/','Discovery →')+'</div>'+
@@ -137,7 +137,7 @@ write('source-review.csv',csv(sourceReview.map(r=>({...r,affectedFacilityIds:r.a
 page('sources/','Source verification · V2.5.1','Source-by-source review of the 55 incomplete V2.5 checks; replacement evidence, remaining limitations and independent automated results.',
   '<h1>Source verification</h1><p>V2.5.1 · 19 December 2026. A dated documentary review of all 55 incomplete V2.5 source checks. Public web retrieval may use cached snapshots, and indexed documents are not live readings.</p>'+
   '<div class="totals"><div><b>'+repairSummary.reviewedSources+'</b>Original failures reviewed</div><div><b>'+repairSummary.replacementOriginalUrls+'</b>Original URLs replaced</div><div><b>'+repairSummary.affectedFacilityRecords+'</b>Facility records reviewed</div><div><b>'+repairSummary.documentedFabGroups+'</b>Fab groups (unchanged)</div></div>'+
-  '<p><strong>Automated source check:</strong> '+latestAudit.read+'/'+latestAudit.total+' readable · '+esc(latestAudit.at.slice(0,10))+' '+esc(latestAudit.at.slice(11,16))+' UTC. These totals count successful automated reads only; the review below does not change them.</p>'+
+  '<p><strong>'+ (latestAudit.releaseProbe?.mode==='registry reconciliation'?'Registry reconciliation (prior bot readings; no new requests)':'Automated source check') +':</strong> '+latestAudit.read+'/'+latestAudit.total+' readable · '+esc(latestAudit.at.slice(0,10))+' '+esc(latestAudit.at.slice(11,16))+' UTC. These totals count successful automated reads only; the review below does not change them.</p>'+
   '<p>V2.5 baseline: 164/219 readable, 55 incomplete. The review retained 39 original sources with relevant body evidence, seven with indexed, alternate or context-only evidence, and replaced nine active URLs. Replacement does not certify commissioning, independent fab identity, tool availability or live access.</p>'+
   '<div class="actions">'+link('../monitor/','Automated facility monitoring →')+link('../census/','Census →')+link('../source-review.csv','CSV ↓')+link('../source-review.json','JSON ↓')+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/research/v2.5.1','Review dossier ↗')+'</div>'+
   '<h2>Review results</h2>'+

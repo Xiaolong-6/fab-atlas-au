@@ -17,5 +17,10 @@ def main():
     prior=Counter(origin(x['url']) for state in (maint,old) if state.get('at','')[:10]==now[:10] for x in state.get('requests',[]))
     crawler=None if args.offline else Crawler(POLICY,hold,prior_counts=prior)
     state=build(facilities,audit,old,now,crawler)
+    # Offline registry reconciliation cannot erase same-day request accounting.
+    if args.offline and old.get('at') and old.get('checks') is not None:
+        state.update(at=old['at'],mode='registry reconciliation',checks=old['checks'],requests=old['requests'])
+        for key in ('checked','readable','checkedBySector','requests'):
+            state['summary'][key]=old['summary'][key]
     verify(state,audit,facilities);tmp=STATE.with_suffix('.tmp');tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n');tmp.replace(STATE)
 if __name__=='__main__':main()

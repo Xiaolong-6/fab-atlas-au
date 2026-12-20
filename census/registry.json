@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "censusRevision": "2026-12-20.1",
+  "censusRevision": "2.6.3",
   "reviewedAt": "2026-12-20",
   "groups": [
     {
@@ -145,7 +145,8 @@
       "representativeId": "anff-nsw-uts",
       "classification": "Semiconductor/general fab",
       "memberIds": [
-        "anff-nsw-uts"
+        "anff-nsw-uts",
+        "uts-quantum-materials-nanophotonics"
       ]
     },
     {
@@ -1407,6 +1408,63 @@
       ],
       "reviewed": "2026-12-20",
       "basis": "V2.6.1 review of research hub, ARC grant outcome and university pilot-facility instrument inventory"
+    },
+    "advanced-navigation-photonic-chip-project": {
+      "classification": "Project",
+      "groupId": null,
+      "rationale": "2023 grant supports local photonic-chip manufacturing, but the independent chip fabrication site and present commissioning are not confirmed. Botany robotics/FOG manufacturing is not evidence of wafer fabrication.",
+      "evidenceUrls": [
+        "https://www.advancednavigation.com/news/department-of-defence-awards-advanced-navigation-photonic-chip-grant/",
+        "https://www.advancednavigation.com/news/advanced-navigation-opens-high-tech-robotics-manufacturing-facility/",
+        "https://anff.org.au/news/moving-in-the-right-direction/"
+      ],
+      "reviewed": "2026-12-20",
+      "basis": "V2.6.3 S3B roadmap source review"
+    },
+    "altum-rf-sydney-lab": {
+      "classification": "Test/characterisation",
+      "groupId": null,
+      "rationale": "Operator announced ESD-safe RF characterisation laboratory, not wafer fabrication. The fabless model uses external manufacturing partners.",
+      "evidenceUrls": [
+        "https://www.altumrf.com/altum-rf-opens-new-larger-office-for-sydney-design-center/",
+        "https://www.altumrf.com/contact/",
+        "https://www.altumrf.com/about-us/"
+      ],
+      "reviewed": "2026-12-20",
+      "basis": "V2.6.3 S3B roadmap source review"
+    },
+    "macquarie-analog-devices-laboratory": {
+      "classification": "Test/characterisation",
+      "groupId": null,
+      "rationale": "Named laboratory and RF device measurement capabilities are listed; semiconductor wafer fabrication on site is not established.",
+      "evidenceUrls": [
+        "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-engineering/our-research/advanced-analogue-integrated-circuit-design"
+      ],
+      "reviewed": "2026-12-20",
+      "basis": "V2.6.3 S3B roadmap source review"
+    },
+    "uts-quantum-materials-nanophotonics": {
+      "classification": "Shared/possible duplicate",
+      "groupId": "anff-nsw-uts",
+      "rationale": "Operator lists physics cleanroom etching and vacuum lab growth tools alongside shared MAU and UTS ANFF instruments. Physical independence from existing UTS infrastructure is not established; the UTS ANFF group is counted once.",
+      "evidenceUrls": [
+        "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics",
+        "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics/facilities",
+        "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities/wide-bandgap-nanophotonicsfacilities"
+      ],
+      "reviewed": "2026-12-20",
+      "basis": "V2.6.3 S3B roadmap source review"
+    },
+    "rmit-combs-photonic-integration-labs": {
+      "classification": "Test/characterisation",
+      "groupId": null,
+      "rationale": "Six laboratory spaces opened 3 December 2026 including precision measurement and photonic chips/materials integration. No independent semiconductor wafer fabrication operation or separation from RMIT MNRF proved.",
+      "evidenceUrls": [
+        "https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/combs-lab-launch",
+        "https://www.combs.org.au/rmit-news-article-new-high-spec-labs-to-support-next-generation-of-medical-and-technology-breakthroughs/"
+      ],
+      "reviewed": "2026-12-20",
+      "basis": "V2.6.3 S3B roadmap source review"
     }
   }
 }

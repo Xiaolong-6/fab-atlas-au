@@ -47,3 +47,6 @@ Run `python3 -B -m unittest`, `python3 -B -m monitoring.verify`, `node --test ex
 ## V2.5.3 maintenance integration
 
 The separately versioned [maintenance bot](../maintenance/README.md) derives tasks from a validated audit, discovers only allowed public links and records independent review proposals. It cannot change current or rolling evidence coverage; only manually approved independent contracts in this directory participate in the monitor.
+
+
+V2.6.3 registry reconciliation retains previous bot observations and marks newly registered endpoints or untested anchor contracts “not yet checked”. No new HTTP reads are inferred from manual official-source research. New URLs use robots-aware first checks and respect unexpired origin denials; successful body extraction evaluates all registered contracts. See `research/v2.6.3/`.

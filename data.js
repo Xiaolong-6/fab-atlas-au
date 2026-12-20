@@ -24,7 +24,7 @@ export async function loadRecords(onReady){
   independent=review
   marks=icons||{}
   if(report?.runs)audit=report
-  $('updates').title='Last automated check: '+dateLabel(audit.runs[0]?.at)
+  $('updates').title='Source snapshot: '+dateLabel(audit.runs[0]?.releaseProbe?.retainedAt||audit.runs[0]?.at)
   $('updates').disabled=false
   $('updates').onclick=reportView
 }
@@ -35,8 +35,8 @@ export function summary(facility){
   let msg='Record reviewed '+dateLabel(facility.reviewed)
   if(run){
     const affected=facility.sources.filter(url=>['missing','unconfirmed','changed'].includes(run.events[url]))
-    if(facility.sources.some(url=>!run.events[url]))return msg+' · New source check pending'
-    msg+=' · Checked '+dateLabel(run.at)
+    if(facility.sources.some(url=>!run.events[url]||run.events[url]==='not yet checked'))return msg+' · New source check pending'
+    msg+=' · '+(run.releaseProbe?.mode==='registry reconciliation'?'Prior source snapshot ':'Checked ')+dateLabel(run.releaseProbe?.mode==='registry reconciliation'?run.releaseProbe.retainedAt:run.at)
     if(affected.length)msg+=' · '+affected.length+' to review'
   }
   return msg
@@ -252,7 +252,7 @@ function reportView(){
     const entries=Object.entries(run.events)
     const supported=entries.filter(([url,state])=>['missing','unconfirmed'].includes(state)&&run.support?.[url]?.digest).length
     const changes=entries.filter(([,state])=>state==='changed').length
-    return '<details '+(i===0?'open':'')+'><summary>'+dateLabel(run.at)+' · '+run.at.slice(11,16)+' UTC · '+run.read+'/'+run.total+' readable · '+changes+' changed</summary>'+(supported?'<p class=small>'+supported+' incomplete checks have readable supporting material. These are excluded from the primary success count.</p>':'')+
+    return '<details '+(i===0?'open':'')+'><summary>'+dateLabel(run.at)+' · '+run.at.slice(11,16)+' UTC · '+(run.releaseProbe?.mode==='registry reconciliation'?'Registry reconciliation · ':'')+run.read+'/'+run.total+' readable · '+changes+' changed</summary>'+(supported?'<p class=small>'+supported+' incomplete checks have readable supporting material. These are excluded from the primary success count.</p>':'')+
       independentSummary(run)+entries.sort((a,b)=>['missing','unconfirmed','deferred','extractor changed','changed','restored','baseline','unchanged'].indexOf(a[1])-['missing','unconfirmed','deferred','extractor changed','changed','restored','baseline','unchanged'].indexOf(b[1])).map(([url,state])=>{
         const rec=audit.sources[url]||{}
         const names=facilities.filter(f=>f.sources.includes(url)).map(f=>f.name)

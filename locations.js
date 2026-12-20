@@ -889,5 +889,35 @@ export const places={
     ],
     "source": "https://adelaide.edu.au/life-at-adelaide/campuses/mawson-lakes-campus/",
     "query": "Adelaide University, Mawson Lakes campus, SA, Australia"
+  },
+  "uts-quantum-materials-nanophotonics": {
+    "kind": "contact",
+    "level": "Building 4 · group contact; tool rooms unconfirmed",
+    "zoom": 17,
+    "coords": [
+      -33.88295,
+      151.20102
+    ],
+    "source": "https://mapcarta.com/W182625644"
+  },
+  "macquarie-analog-devices-laboratory": {
+    "kind": "campus",
+    "level": "Campus only · laboratory room unconfirmed",
+    "zoom": 15,
+    "coords": [
+      -33.7765,
+      151.11182
+    ],
+    "source": "https://mapcarta.com/W271661421"
+  },
+  "rmit-combs-photonic-integration-labs": {
+    "kind": "campus",
+    "level": "City campus only · laboratory rooms unconfirmed",
+    "zoom": 15,
+    "coords": [
+      -37.807889,
+      144.964443
+    ],
+    "source": "https://www.openstreetmap.org/way/26564413"
   }
 }

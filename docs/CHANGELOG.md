@@ -1,5 +1,12 @@
 # Changelog
 
+## V2.6.3 — 20 December 2026
+
+- Reconcile named S3B roadmap infrastructure against official sources: 95 directory records, still 45 physical fab groups (19 general, 26 specialised).
+- Add three related test/integration labs, a UTS shared-facility record, and one uncommissioned photonic-chip manufacturing project; no automatic Fab promotion.
+- Register 11 additional official discovery sources, policy/body-change watches and 10 monitoring contracts (new endpoints pending first bot reading). Fix candidate starvation by applying retry eligibility before the request limit; add directory-listing discovery.
+- Remove the remaining comparison link from generated facility pages. See [roadmap evidence review](../research/v2.6.3/README.md).
+
 ## V2.6.2 — 20 December 2026
 
 - Remove facility comparison, including the card controls, selections, modal/table, difference filter, dedicated CSV, URL state and unused styles. Old comparison URLs discard obsolete parameters while retaining supported filters and record links.

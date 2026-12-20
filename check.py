@@ -383,6 +383,7 @@ def compare(old,new,stamp):
         return {**old,'result':'deferred','checked':stamp},'deferred'
     record={**old,**new,'checked':stamp,'result':new['result'],'http':new.get('http')}
     record.pop('added',None); record.pop('removed',None)
+    if new['result']=='ok':record.pop('pendingContracts',None)
     if new['result']!='ok':
         return record,'missing' if new.get('http') in (404,410) else 'unconfirmed'
     changed=old.get('digest')!=new['digest']
@@ -692,7 +693,10 @@ def main():
     if guarded:
         from maintenance.discovery import Crawler,UA,origin
         policy={'maxRequests':40,'maxHostRequests':6,'maxSeconds':100}
-        robot=Crawler(policy,{})
+        # New endpoints must not use a different path to evade a recent origin denial.
+        blocked={origin(u):r.get('lastFailure') or r['result'] for u,r in last.items()
+                 if not engine.due(r,stamp) and (engine.denied(r) or r.get('lastFailure') in ('HTTP 401','HTTP 403','HTTP 429','HTTP 451','access check'))}
+        robot=Crawler(policy,blocked)
         allowed=set()
         for u in sorted(guarded):
             rules=robot.rules(origin(u))

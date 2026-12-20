@@ -1,0 +1,114 @@
+[
+  {
+    "item": "Future Qubit Foundry",
+    "decision": "Already represented",
+    "recordIds": [
+      "sydney-nano-foundry"
+    ],
+    "rationale": "2023 announcement identifies the shared research infrastructure; no separate physical fabrication group established.",
+    "officialSources": [
+      "https://www.sydney.edu.au/news-opinion/news/2023/02/21/future-qubit-foundry-at-forefront-quantum-technology.html"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "item": "Advanced Navigation photonic chip manufacturing project",
+    "decision": "Project",
+    "recordIds": [
+      "advanced-navigation-photonic-chip-project"
+    ],
+    "rationale": "2023 grant supports local photonic-chip manufacturing, but the independent chip fabrication site and present commissioning are not confirmed. Botany robotics/FOG manufacturing is not evidence of wafer fabrication.",
+    "officialSources": [
+      "https://www.advancednavigation.com/news/department-of-defence-awards-advanced-navigation-photonic-chip-grant/",
+      "https://www.advancednavigation.com/news/advanced-navigation-opens-high-tech-robotics-manufacturing-facility/",
+      "https://anff.org.au/news/moving-in-the-right-direction/"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "item": "Altum RF Sydney design and RF laboratory",
+    "decision": "Test/characterisation",
+    "recordIds": [
+      "altum-rf-sydney-lab"
+    ],
+    "rationale": "Operator announced ESD-safe RF characterisation laboratory, not wafer fabrication. The fabless model uses external manufacturing partners.",
+    "officialSources": [
+      "https://www.altumrf.com/altum-rf-opens-new-larger-office-for-sydney-design-center/",
+      "https://www.altumrf.com/contact/",
+      "https://www.altumrf.com/about-us/"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "item": "Macquarie Analog Devices Laboratory",
+    "decision": "Test/characterisation",
+    "recordIds": [
+      "macquarie-analog-devices-laboratory"
+    ],
+    "rationale": "Named laboratory and RF device measurement capabilities are listed; semiconductor wafer fabrication on site is not established.",
+    "officialSources": [
+      "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-engineering/our-research/advanced-analogue-integrated-circuit-design"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "item": "UTS Quantum Materials and Nanophotonics",
+    "decision": "Shared/possible duplicate",
+    "recordIds": [
+      "uts-quantum-materials-nanophotonics"
+    ],
+    "rationale": "Operator lists physics cleanroom etching and vacuum lab growth tools alongside shared MAU and UTS ANFF instruments. Physical independence from existing UTS infrastructure is not established; the UTS ANFF group is counted once.",
+    "officialSources": [
+      "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics",
+      "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics/facilities",
+      "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities/wide-bandgap-nanophotonicsfacilities"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "item": "RMIT COMBS photonic integration and measurement laboratories",
+    "decision": "Test/characterisation",
+    "recordIds": [
+      "rmit-combs-photonic-integration-labs"
+    ],
+    "rationale": "Six laboratory spaces opened 3 December 2026 including precision measurement and photonic chips/materials integration. No independent semiconductor wafer fabrication operation or separation from RMIT MNRF proved.",
+    "officialSources": [
+      "https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/combs-lab-launch",
+      "https://www.combs.org.au/rmit-news-article-new-high-spec-labs-to-support-next-generation-of-medical-and-technology-breakthroughs/"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "item": "UOW Centre for Medical Radiation Physics",
+    "decision": "Watch; no new record",
+    "recordIds": [],
+    "rationale": "Research and radiation-testing expertise confirmed; partner accelerators and off-site prototype production do not establish another local physical fabrication or radiation-test facility.",
+    "officialSources": [
+      "https://www.uow.edu.au/research/centre-for-medical-radiation-physics/space-radiation-capabilities-of-uow-physics/",
+      "https://www.uow.edu.au/research/centre-for-medical-radiation-physics/"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "item": "Macquarie Silicon Platforms Lab",
+    "decision": "Watch; no new record",
+    "recordIds": [],
+    "rationale": "SoC/SiP design initiative; no independently evidenced onsite process or packaging equipment.",
+    "officialSources": [
+      "https://www.mq.edu.au/faculty-of-science-and-engineering/our-research/silicon-platforms-lab",
+      "https://lighthouse.mq.edu.au/media-releases/macquarie-university-launches-major-semiconductor-initiative"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "item": "National translation centre and modular pilot fab",
+    "decision": "Policy watch; no new project",
+    "recordIds": [],
+    "rationale": "Roadmap recommendations are not committed, located or commissioned projects. Follow implementation announcements without promoting proposals.",
+    "officialSources": [
+      "https://s3b.au/national-semiconductor-roadmap/stay-informed/",
+      "https://s3b.au/2026/10/26/a-20-billion-choice-to-strengthen-australias-semiconductor-sector/"
+    ],
+    "reviewed": "2026-12-20"
+  }
+]

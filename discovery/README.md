@@ -14,3 +14,8 @@ Each Sunday and Wednesday run rotates oldest eligible sources by sector, checkin
 Run `python3 -B -m discovery` for a live scan and `python3 -B -m discovery.verify` to validate it. Offline mode is for tests only; it is labelled and never claims live reads. Unreadable/uncrawled sources remain visible. Review new sources and stale source results periodically; add evidence-linked seed sources via a registry commit. The bot links the queue in its single maintenance issue. See [census review](../census/README.md).
 
 V2.6.1 adds a Wednesday discovery-only rotation. It preserves the most recent Sunday facility audit rather than treating a no-due check as a fresh audit. On the same UTC day, candidate discovery passes share origin request budgets with the preceding maintenance and discovery pass; subsequent days rotate eligible sources normally.
+
+
+### Roadmap coverage (V2.6.3)
+
+The official source registry includes S3B implementation, network case studies, UTS, Macquarie, UOW, COMBS and industry sources. Directory fragments can surface a candidate even when no detail link exists; they require independent physical site evidence. Watch seeds fingerprint normalized readable page text and create an initial or changed-page review lead, never a body-supported Fab candidate. An unchanged watch does not create another lead. Retry eligibility is applied before the detail-request quota; budget-skipped candidates are not treated as checked. Existing host policies and human census decisions remain authoritative. Offline reconciliation retains the prior source-check snapshot and request accounting.

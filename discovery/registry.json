@@ -768,6 +768,138 @@
       "intervalDays": 7,
       "registered": "2026-12-20",
       "provenance": "V2.6.1 reviewed public evidence source; live accessibility not assumed"
+    },
+    {
+      "id": "s3b-roadmap-watch",
+      "sector": "network",
+      "region": "National",
+      "organisation": "S3B roadmap implementation",
+      "url": "https://s3b.au/national-semiconductor-roadmap/stay-informed/",
+      "kind": "watch",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.3 roadmap review; official public page, runtime access not assumed"
+    },
+    {
+      "id": "s3b-news",
+      "sector": "network",
+      "region": "National",
+      "organisation": "S3B",
+      "url": "https://s3b.au/news/",
+      "kind": "news",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.3 roadmap review; official public page, runtime access not assumed"
+    },
+    {
+      "id": "s3b-case-studies",
+      "sector": "network",
+      "region": "National",
+      "organisation": "S3B case studies",
+      "url": "https://s3b.au/national-semiconductor-roadmap/case-studies/",
+      "kind": "directory",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.3 roadmap review; official public page, runtime access not assumed"
+    },
+    {
+      "id": "micro-australia-contact",
+      "sector": "network",
+      "region": "National",
+      "organisation": "Microscopy Australia",
+      "url": "https://micro.org.au/contact/",
+      "kind": "directory",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.3 roadmap review; official public page, runtime access not assumed"
+    },
+    {
+      "id": "advanced-navigation-news",
+      "sector": "commercial",
+      "region": "NSW",
+      "organisation": "Advanced Navigation",
+      "url": "https://www.advancednavigation.com/news/",
+      "kind": "news",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.3 roadmap review; official public page, runtime access not assumed"
+    },
+    {
+      "id": "altum-rf-watch",
+      "sector": "commercial",
+      "region": "NSW",
+      "organisation": "Altum RF Sydney",
+      "url": "https://www.altumrf.com/altum-rf-opens-new-larger-office-for-sydney-design-center/",
+      "kind": "watch",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.3 roadmap review; official public page, runtime access not assumed"
+    },
+    {
+      "id": "macquarie-analog-devices",
+      "sector": "university",
+      "region": "NSW",
+      "organisation": "Macquarie Analog Devices Laboratory",
+      "url": "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-engineering/our-research/advanced-analogue-integrated-circuit-design",
+      "kind": "directory",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.3 roadmap review; official public page, runtime access not assumed"
+    },
+    {
+      "id": "macquarie-silicon-platforms",
+      "sector": "university",
+      "region": "NSW",
+      "organisation": "Macquarie Silicon Platforms Lab",
+      "url": "https://www.mq.edu.au/faculty-of-science-and-engineering/our-research/silicon-platforms-lab",
+      "kind": "watch",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.3 roadmap review; official public page, runtime access not assumed"
+    },
+    {
+      "id": "uow-radiation-watch",
+      "sector": "university",
+      "region": "NSW",
+      "organisation": "UOW radiation research",
+      "url": "https://www.uow.edu.au/research/centre-for-medical-radiation-physics/space-radiation-capabilities-of-uow-physics/",
+      "kind": "watch",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.3 roadmap review; official public page, runtime access not assumed"
+    },
+    {
+      "id": "uts-quantum-materials",
+      "sector": "university",
+      "region": "NSW",
+      "organisation": "UTS Quantum Materials",
+      "url": "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics/facilities",
+      "kind": "directory",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.3 roadmap review; official public page, runtime access not assumed"
+    },
+    {
+      "id": "combs-news",
+      "sector": "network",
+      "region": "National",
+      "organisation": "COMBS",
+      "url": "https://www.combs.org.au/news/",
+      "kind": "news",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.3 roadmap review; official public page, runtime access not assumed"
     }
   ]
 }

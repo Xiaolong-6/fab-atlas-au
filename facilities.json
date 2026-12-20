@@ -1135,7 +1135,7 @@
       "Fibre draw tower: Heathway, 6 m dual-sided"
     ],
     "access": "Enquire through ANFF for training or fee-for-service work. Confirm eligibility and tool availability with the hub.",
-    "overview": "Optical chips, electronics and photomask fabrication. Formerly Research and Prototype Foundry. Includes OptoFab Sydney fibre services under the same facility listing.",
+    "overview": "Optical chips, electronics and photomask fabrication. Formerly Research and Prototype Foundry. Includes OptoFab Sydney fibre services under the same facility listing. The Future Qubit Foundry announced in 2023 is a related quantum capability at the Sydney Nanoscience Hub; a separate independent fabrication operation is not established.",
     "sources": [
       "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry/our-capabilities.html",
       "https://anff.org.au/locations/nsw-node/",
@@ -1145,7 +1145,7 @@
       "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry.html",
       "https://www.sydney.edu.au/nano/about/facilities/sydney-nanoscience-hub/sydney-nano-core-research-facilities.html"
     ],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-20",
     "stage": "Existing",
     "hubs": [
       {
@@ -5064,5 +5064,189 @@
       "Research partnership"
     ],
     "reviewNote": "Specialised printed-device prototyping infrastructure; not a silicon wafer fab. The 10 µm positioning figure is not a minimum printable feature."
+  },
+  {
+    "id": "advanced-navigation-photonic-chip-project",
+    "city": "Sydney",
+    "name": "Advanced Navigation photonic chip manufacturing project",
+    "host": "Advanced Navigation",
+    "type": "Commercial",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "stage": "Funded project",
+    "overview": "Australian photonic-chip manufacturing grant announced in 2023. The stated target of up to 45,000 chips per year is a plan, not measured production. ANFF describes development using partner facilities; separate chip site unconfirmed.",
+    "access": "No access or commissioning confirmed.",
+    "sources": [
+      "https://www.advancednavigation.com/news/department-of-defence-awards-advanced-navigation-photonic-chip-grant/",
+      "https://www.advancednavigation.com/news/advanced-navigation-opens-high-tech-robotics-manufacturing-facility/",
+      "https://anff.org.au/news/moving-in-the-right-direction/"
+    ],
+    "reviewed": "2026-12-20",
+    "category": "Semiconductor fabrication",
+    "brand": "AdNav",
+    "address": {
+      "address": "Sydney region; chip facility site unconfirmed",
+      "level": "Region",
+      "url": "https://www.advancednavigation.com/news/department-of-defence-awards-advanced-navigation-photonic-chip-grant/"
+    },
+    "accessModes": [
+      "Project only"
+    ],
+    "planned": [
+      "Photonic chip manufacturing"
+    ],
+    "milestones": [
+      "2023 · Defence photonic-chip manufacturing grant announced",
+      "Commissioning and location · not independently established"
+    ],
+    "highlight": "2023 grant · chip production site unconfirmed"
+  },
+  {
+    "id": "altum-rf-sydney-lab",
+    "city": "Sydney",
+    "name": "Altum RF Sydney design and RF laboratory",
+    "host": "Altum RF",
+    "type": "Commercial",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [
+      "RF characterisation"
+    ],
+    "equipment": [],
+    "stage": "Existing",
+    "overview": "Sydney design centre and ESD-safe RF characterisation laboratory announced in 2025. No in-house wafer fabrication or public access demonstrated.",
+    "access": "Contact operator; external access not established.",
+    "sources": [
+      "https://www.altumrf.com/altum-rf-opens-new-larger-office-for-sydney-design-center/",
+      "https://www.altumrf.com/contact/",
+      "https://www.altumrf.com/about-us/"
+    ],
+    "reviewed": "2026-12-20",
+    "category": "Characterisation & device testing",
+    "brand": "AltumRF",
+    "address": {
+      "address": "Suite 86, 330 Wattle Street, Ultimo NSW 2007",
+      "level": "Office / lab contact",
+      "url": "https://www.altumrf.com/contact/"
+    },
+    "accessModes": [
+      "Contact for access"
+    ]
+  },
+  {
+    "id": "macquarie-analog-devices-laboratory",
+    "city": "Sydney",
+    "name": "Macquarie Analog Devices Laboratory",
+    "host": "Macquarie University",
+    "type": "University",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [
+      "Small-signal measurement",
+      "Noise measurement",
+      "Power and load-pull measurement"
+    ],
+    "equipment": [],
+    "stage": "Existing",
+    "overview": "Analogue integrated-circuit and device research covering GaN, GaAs and SiGe; published measurement capability extends to 120 GHz. No independent fabrication operation confirmed.",
+    "access": "Contact the research group; external access not established.",
+    "sources": [
+      "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-engineering/our-research/advanced-analogue-integrated-circuit-design"
+    ],
+    "reviewed": "2026-12-20",
+    "category": "Characterisation & device testing",
+    "brand": "MQ",
+    "address": {
+      "address": "Macquarie University; laboratory room not specified",
+      "level": "Campus",
+      "url": "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-engineering/our-research/advanced-analogue-integrated-circuit-design"
+    },
+    "accessModes": [
+      "Contact for access"
+    ],
+    "specs": [
+      {
+        "id": "macquarie-analog-devices-laboratory-spec-01",
+        "label": "RF measurement capability",
+        "detail": "Operator lists device measurements up to 120 GHz, including small-signal, noise, power and load-pull measurements. Confirm configuration and access.",
+        "url": "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-engineering/our-research/advanced-analogue-integrated-circuit-design",
+        "reviewed": "2026-12-20",
+        "evidenceLevel": "A"
+      }
+    ]
+  },
+  {
+    "id": "uts-quantum-materials-nanophotonics",
+    "city": "Sydney",
+    "name": "UTS Quantum Materials and Nanophotonics",
+    "host": "University of Technology Sydney",
+    "type": "University",
+    "fabrication": [
+      "Ion-beam etching",
+      "Furnace growth"
+    ],
+    "optical": [
+      "Micro-photoluminescence",
+      "Confocal microscopy",
+      "Femtosecond laser nonlinear optics",
+      "Hanbury Brown–Twiss correlation",
+      "Polarisation-resolved photoluminescence",
+      "Near-field scanning optical microscopy"
+    ],
+    "electrical": [],
+    "equipment": [
+      "Ion-beam etcher: Intlvac",
+      "Furnaces: Labec 1500 and STF1200"
+    ],
+    "stage": "Existing",
+    "overview": "The quantum-materials group lists optical characterisation, physics cleanroom ion-beam etching and vacuum-lab growth tools. Shared MAU lithography and microscopy, and the Seki CVD already listed under ANFF UTS, are not repeated. The contact location is not a verified tool-room address.",
+    "access": "Contact the research group; external access not established.",
+    "sources": [
+      "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics",
+      "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics/facilities",
+      "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities/wide-bandgap-nanophotonicsfacilities"
+    ],
+    "reviewed": "2026-12-20",
+    "category": "Semiconductor fabrication",
+    "brand": "UTS",
+    "address": {
+      "address": "Level 4, UTS Building 4, Ultimo NSW 2007 (group contact)",
+      "level": "Contact",
+      "url": "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics"
+    },
+    "accessModes": [
+      "Contact for access"
+    ]
+  },
+  {
+    "id": "rmit-combs-photonic-integration-labs",
+    "city": "Melbourne",
+    "name": "RMIT COMBS photonic integration and measurement laboratories",
+    "host": "RMIT University · COMBS",
+    "type": "University",
+    "fabrication": [],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "stage": "Existing",
+    "overview": "New COMBS research laboratory suite opened 3 December 2026, including precision measurement and photonic chips and materials integration. Specific fabrication processes and equipment inventory are not publicly established in the announcement.",
+    "access": "Contact COMBS; external access not established.",
+    "sources": [
+      "https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/combs-lab-launch",
+      "https://www.combs.org.au/rmit-news-article-new-high-spec-labs-to-support-next-generation-of-medical-and-technology-breakthroughs/"
+    ],
+    "reviewed": "2026-12-20",
+    "category": "Characterisation & device testing",
+    "brand": "RMIT",
+    "address": {
+      "address": "RMIT Melbourne City campus; laboratory rooms unconfirmed",
+      "level": "Campus",
+      "url": "https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/combs-lab-launch"
+    },
+    "accessModes": [
+      "Contact for access"
+    ]
   }
 ]

@@ -1,21 +1,22 @@
 {
   "version": "2.6.1",
-  "monitorAt": "2026-12-20T02:41:39+00:00",
-  "at": "2026-12-20T02:41:41+00:00",
+  "monitorAt": "2026-12-20T05:37:57+00:00",
+  "at": "2026-12-20T05:37:57+00:00",
   "mode": "offline triage",
   "summary": {
-    "facilityTasks": 50,
+    "facilityTasks": 55,
     "countedTasks": 23,
-    "coverageTasks": 23,
+    "coverageTasks": 28,
     "countedCoverageTasks": 8,
-    "sourceTasks": 60,
+    "sourceTasks": 72,
     "sourceResultCounts": {
       "HTTP 403": 43,
       "instrument rows absent": 1,
       "access check": 5,
       "other host": 2,
       "robots unavailable or disallowed": 1,
-      "TimeoutError": 8
+      "TimeoutError": 8,
+      "not yet checked": 12
     },
     "proposals": 5,
     "candidates": 18,
@@ -138,6 +139,76 @@
       "lastDiscovery": "2026-12-19T14:58:09+00:00",
       "lastAction": "no eligible readable seed; manual alternate source",
       "attempts": 1
+    },
+    {
+      "facilityId": "advanced-navigation-photonic-chip-project",
+      "name": "Advanced Navigation photonic chip manufacturing project",
+      "status": "unverified",
+      "effectiveStatus": "unverified",
+      "counted": false,
+      "priority": 3,
+      "reason": "coverage gap",
+      "incompletePrimary": 3,
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastDiscovery": null,
+      "lastAction": null,
+      "attempts": 0
+    },
+    {
+      "facilityId": "altum-rf-sydney-lab",
+      "name": "Altum RF Sydney design and RF laboratory",
+      "status": "unverified",
+      "effectiveStatus": "unverified",
+      "counted": false,
+      "priority": 3,
+      "reason": "coverage gap",
+      "incompletePrimary": 3,
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastDiscovery": null,
+      "lastAction": null,
+      "attempts": 0
+    },
+    {
+      "facilityId": "macquarie-analog-devices-laboratory",
+      "name": "Macquarie Analog Devices Laboratory",
+      "status": "unverified",
+      "effectiveStatus": "unverified",
+      "counted": false,
+      "priority": 3,
+      "reason": "coverage gap",
+      "incompletePrimary": 1,
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastDiscovery": null,
+      "lastAction": null,
+      "attempts": 0
+    },
+    {
+      "facilityId": "rmit-combs-photonic-integration-labs",
+      "name": "RMIT COMBS photonic integration and measurement laboratories",
+      "status": "unverified",
+      "effectiveStatus": "unverified",
+      "counted": false,
+      "priority": 3,
+      "reason": "coverage gap",
+      "incompletePrimary": 2,
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastDiscovery": null,
+      "lastAction": null,
+      "attempts": 0
+    },
+    {
+      "facilityId": "uts-quantum-materials-nanophotonics",
+      "name": "UTS Quantum Materials and Nanophotonics",
+      "status": "unverified",
+      "effectiveStatus": "unverified",
+      "counted": false,
+      "priority": 3,
+      "reason": "coverage gap",
+      "incompletePrimary": 3,
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastDiscovery": null,
+      "lastAction": null,
+      "attempts": 0
     },
     {
       "facilityId": "biomedical-materials-translational-facility",
@@ -1202,6 +1273,20 @@
       "failuresConsecutive": 1
     },
     {
+      "id": "e21dba016dedaa00d623",
+      "url": "https://anff.org.au/news/moving-in-the-right-direction/",
+      "facilityIds": [
+        "advanced-navigation-photonic-chip-project"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
+    },
+    {
       "id": "f968008807cc9e29f39e",
       "url": "https://buy.nsw.gov.au/supplier/profile/12462134",
       "facilityIds": [
@@ -1328,6 +1413,76 @@
       "failuresConsecutive": 1
     },
     {
+      "id": "f6e3d582bd29becfb46a",
+      "url": "https://www.advancednavigation.com/news/advanced-navigation-opens-high-tech-robotics-manufacturing-facility/",
+      "facilityIds": [
+        "advanced-navigation-photonic-chip-project"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
+    },
+    {
+      "id": "4965073eb6eeb19af484",
+      "url": "https://www.advancednavigation.com/news/department-of-defence-awards-advanced-navigation-photonic-chip-grant/",
+      "facilityIds": [
+        "advanced-navigation-photonic-chip-project"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
+    },
+    {
+      "id": "d7eaa87a121f559d1fa1",
+      "url": "https://www.altumrf.com/about-us/",
+      "facilityIds": [
+        "altum-rf-sydney-lab"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
+    },
+    {
+      "id": "704939c24976df3b8bae",
+      "url": "https://www.altumrf.com/altum-rf-opens-new-larger-office-for-sydney-design-center/",
+      "facilityIds": [
+        "altum-rf-sydney-lab"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
+    },
+    {
+      "id": "1d9f982f7d0fe9570063",
+      "url": "https://www.altumrf.com/contact/",
+      "facilityIds": [
+        "altum-rf-sydney-lab"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
+    },
+    {
       "id": "005abf53eb3ef3b00b87",
       "url": "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients",
       "facilityIds": [
@@ -1340,6 +1495,20 @@
       "lastAttempt": "2026-12-19T14:20:08+00:00",
       "nextAttempt": "2027-01-02T14:20:08+00:00",
       "failuresConsecutive": 1
+    },
+    {
+      "id": "b5ad9d1798b412220e00",
+      "url": "https://www.combs.org.au/rmit-news-article-new-high-spec-labs-to-support-next-generation-of-medical-and-technology-breakthroughs/",
+      "facilityIds": [
+        "rmit-combs-photonic-integration-labs"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
     },
     {
       "id": "dc270d0409369fe9a217",
@@ -1566,6 +1735,20 @@
       "failuresConsecutive": 1
     },
     {
+      "id": "6da5e9a973ad19eea1fc",
+      "url": "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-engineering/our-research/advanced-analogue-integrated-circuit-design",
+      "facilityIds": [
+        "macquarie-analog-devices-laboratory"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
+    },
+    {
       "id": "e92015b8fd926b3709ea",
       "url": "https://www.nzea.gov.au/new-manufacturing-facility-coming-hunter",
       "facilityIds": [
@@ -1578,6 +1761,62 @@
       "lastAttempt": "2026-12-19T14:35:22.6672779Z",
       "nextAttempt": "2027-01-02T14:35:22+00:00",
       "failuresConsecutive": 2
+    },
+    {
+      "id": "ce3f7b03247e97c1d5a2",
+      "url": "https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/combs-lab-launch",
+      "facilityIds": [
+        "rmit-combs-photonic-integration-labs"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
+    },
+    {
+      "id": "4884ae648aec1e4fddea",
+      "url": "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities/wide-bandgap-nanophotonicsfacilities",
+      "facilityIds": [
+        "uts-quantum-materials-nanophotonics"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
+    },
+    {
+      "id": "6ee9de58ef612dba801c",
+      "url": "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics",
+      "facilityIds": [
+        "uts-quantum-materials-nanophotonics"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
+    },
+    {
+      "id": "590457c090a4b2a6875d",
+      "url": "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics/facilities",
+      "facilityIds": [
+        "uts-quantum-materials-nanophotonics"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
     }
   ],
   "candidates": [
@@ -1660,7 +1899,7 @@
       "discoveredFrom": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3",
       "method": "page/query-scoped redirect review",
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastChecked": "2026-12-20T02:41:41+00:00",
+      "lastChecked": "2026-12-20T05:37:57+00:00",
       "result": "manual migration review",
       "matchedContracts": [],
       "requiredOriginalUrl": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3"

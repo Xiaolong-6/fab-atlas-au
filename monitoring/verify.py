@@ -40,6 +40,7 @@ def verify(data,facilities):
             r=readings[c['url']]
             matched=r['result']=='ok' and c['id'] in r.get('contractMatches',[])
             assert (e['result']=='matched')==matched
+            if c['id'] in r.get('pendingContracts',[]):assert e['result']=='not yet checked'
             if matched: scopes.add(c['scope'])
         assert row['status']==next((s for s in ('facility','project','documentary') if s in scopes),'unverified')
     assert seen==set(contracts)
