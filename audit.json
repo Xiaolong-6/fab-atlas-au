@@ -4936,10 +4936,25 @@
       "lastFailure": null
     },
     "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03135762-2A1697292#page=16": {
-      "result": "not yet checked",
-      "lastAttempt": null,
-      "checked": null,
-      "holdReason": "new source awaiting first eligible check; no page request"
+      "result": "ok",
+      "lastAttempt": "2026-12-20T07:22:42+00:00",
+      "checked": "2026-12-20T07:22:42+00:00",
+      "http": 200,
+      "digest": "9fbc3f578c6d96af9a7b6c2186a803c8c96c73d4c25d0f375b976b796d7a8d80",
+      "terms": [
+        "epitaxy",
+        "packaging"
+      ],
+      "method": "pdf-page",
+      "contractMatches": [
+        "epiblu-foundry:266-asx-2026-footprint"
+      ],
+      "supportMatches": [],
+      "finalUrl": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03135762-2A1697292#page=16",
+      "read": "2026-12-20T07:22:42+00:00",
+      "nextAttempt": "2026-12-26T07:22:42+00:00",
+      "failuresConsecutive": 0,
+      "lastFailure": null
     },
     "https://cmm.centre.uq.edu.au/article/2019/03/qut-and-uq-join-forces-optimise-research-efforts": {
       "result": "ok",
@@ -5022,7 +5037,8 @@
       "result": "not yet checked",
       "lastAttempt": null,
       "checked": null,
-      "holdReason": "new source awaiting first eligible check; no page request"
+      "holdReason": "HTTP 403; no page request",
+      "nextAttempt": "2027-01-03T07:22:41+00:00"
     },
     "https://go8.edu.au/wp-content/uploads/2019/10/Go8-Space-Capability-Statement.pdf#page=25": {
       "result": "ok",
@@ -5206,10 +5222,28 @@
       "lastFailure": null
     },
     "https://nmotta5.wixsite.com/ssqnano/uhv-scanning-probe-microscope": {
-      "result": "not yet checked",
-      "lastAttempt": null,
-      "checked": null,
-      "holdReason": "new source awaiting first eligible check; no page request"
+      "result": "ok",
+      "lastAttempt": "2026-12-20T07:22:42+00:00",
+      "checked": "2026-12-20T07:22:42+00:00",
+      "digest": "981a29bf098594b099ec194be16a6e09b3e7b050713a84603a3e42b36b16b382",
+      "terms": [
+        "AFM",
+        "Raman",
+        "SEM",
+        "TEM",
+        "microscope"
+      ],
+      "contractMatches": [
+        "central-analytical-research-facility:266-qut-group-facilities"
+      ],
+      "supportMatches": [],
+      "method": "html",
+      "http": 200,
+      "finalUrl": "https://nmotta5.wixsite.com/ssqnano/uhv-scanning-probe-microscope",
+      "read": "2026-12-20T07:22:42+00:00",
+      "nextAttempt": "2026-12-26T07:22:42+00:00",
+      "failuresConsecutive": 0,
+      "lastFailure": null
     },
     "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/": {
       "result": "ok",
@@ -5630,10 +5664,24 @@
       "lastFailure": null
     },
     "https://www.acap.org.au/post/unsw-and-monash-university-s-atmospherically-controlled-pv-processing-and-accelerated-testing-facili": {
-      "result": "not yet checked",
-      "lastAttempt": null,
-      "checked": null,
-      "holdReason": "new source awaiting first eligible check; no page request"
+      "result": "ok",
+      "lastAttempt": "2026-12-20T07:22:41+00:00",
+      "checked": "2026-12-20T07:22:41+00:00",
+      "digest": "960ea3a4dd8a042bb77cc2a2913474d1ac262883ed7d57c23eccabc5e7413803",
+      "terms": [
+        "deposition"
+      ],
+      "contractMatches": [
+        "renewable-energy-laboratory:266-acap-monash-processing"
+      ],
+      "supportMatches": [],
+      "method": "html",
+      "http": 200,
+      "finalUrl": "https://www.acap.org.au/post/unsw-and-monash-university-s-atmospherically-controlled-pv-processing-and-accelerated-testing-facili",
+      "read": "2026-12-20T07:22:41+00:00",
+      "nextAttempt": "2026-12-26T07:22:41+00:00",
+      "failuresConsecutive": 0,
+      "lastFailure": null
     },
     "https://www.adelaide.edu.au/ipas/ua/media/816/IPAS%20Annual%20Report%202020_resized.pdf#page=30": {
       "result": "non-PDF response",
@@ -5765,10 +5813,26 @@
       "lastFailure": null
     },
     "https://www.biontech.com/au/en/home/events/VIC_Bio_Briefing_with_La_Trobe_University.html": {
-      "result": "not yet checked",
-      "lastAttempt": null,
-      "checked": null,
-      "holdReason": "new source awaiting first eligible check; no page request"
+      "result": "ok",
+      "lastAttempt": "2026-12-20T07:22:42+00:00",
+      "checked": "2026-12-20T07:22:42+00:00",
+      "digest": "0f02892f43d02707b5c1f028819d05cf25a29030ced8792cc06c5abb0f141678",
+      "terms": [
+        "funding",
+        "industry",
+        "training"
+      ],
+      "contractMatches": [
+        "la-trobe-atom-scale-laboratory:266-diamond-group-laboratories"
+      ],
+      "supportMatches": [],
+      "method": "html",
+      "http": 200,
+      "finalUrl": "https://www.biontech.com/au/en/home/events/VIC_Bio_Briefing_with_La_Trobe_University.html",
+      "read": "2026-12-20T07:22:42+00:00",
+      "nextAttempt": "2026-12-26T07:22:42+00:00",
+      "failuresConsecutive": 0,
+      "lastFailure": null
     },
     "https://www.cefc.com.au/media/media-release/sundrive-solar-kickstarts-solar-efficiency-opens-sydney-pilot-plant/": {
       "result": "ok",
@@ -5917,10 +5981,25 @@
       "lastFailure": "HTTP 403"
     },
     "https://www.marketindex.com.au/data-api/api/v1/announcements/XASX%3ABLG%3A2A1666195/pdf/inline/capital-raise-presentation#page=5": {
-      "result": "not yet checked",
-      "lastAttempt": null,
-      "checked": null,
-      "holdReason": "new source awaiting first eligible check; no page request"
+      "result": "ok",
+      "lastAttempt": "2026-12-20T07:22:42+00:00",
+      "checked": "2026-12-20T07:22:42+00:00",
+      "http": 200,
+      "digest": "ed05ec9cf7edf809c55ad01f5831d0f59728ac34a1a906a9d0b6a0dcad28c4f2",
+      "terms": [
+        "epitaxy",
+        "packaging"
+      ],
+      "method": "pdf-page",
+      "contractMatches": [
+        "epiblu-foundry:266-marketindex-april-2026"
+      ],
+      "supportMatches": [],
+      "finalUrl": "https://www.marketindex.com.au/data-api/api/v1/announcements/XASX%3ABLG%3A2A1666195/pdf/inline/capital-raise-presentation#page=5",
+      "read": "2026-12-20T07:22:42+00:00",
+      "nextAttempt": "2026-12-26T07:22:42+00:00",
+      "failuresConsecutive": 0,
+      "lastFailure": null
     },
     "https://www.minister.defence.gov.au/media-releases/2024-02-06/more-than-34-million-grants-australian-defence-industry-manufacturing": {
       "result": "not yet checked",
@@ -6009,10 +6088,25 @@
       "lastAttempt": null
     },
     "https://www.pv-magazine-australia.com/2026/12/15/halocell-targets-space-with-lightweight-single-junction-perovskite-solar-modules/": {
-      "result": "not yet checked",
-      "lastAttempt": null,
-      "checked": null,
-      "holdReason": "new source awaiting first eligible check; no page request"
+      "result": "ok",
+      "lastAttempt": "2026-12-20T07:22:41+00:00",
+      "checked": "2026-12-20T07:22:41+00:00",
+      "digest": "6b42ce37f3cf03478430f8fae9c74a44f7fe657a7b8119f60237ddfd51ec67bb",
+      "terms": [
+        "funding",
+        "industry"
+      ],
+      "contractMatches": [
+        "halocell-perovskite-manufacturing:266-december-production"
+      ],
+      "supportMatches": [],
+      "method": "html",
+      "http": 200,
+      "finalUrl": "https://www.pv-magazine-australia.com/2026/12/15/halocell-targets-space-with-lightweight-single-junction-perovskite-solar-modules/",
+      "read": "2026-12-20T07:22:41+00:00",
+      "nextAttempt": "2026-12-26T07:22:41+00:00",
+      "failuresConsecutive": 0,
+      "lastFailure": null
     },
     "https://www.pv-magazine.com/2026/12/02/halocell-secures-federal-support-for-next-gen-solar-manufacturing-platform/": {
       "result": "ok",
@@ -6180,33 +6274,33 @@
   },
   "monitor": {
     "version": "2.6.6",
-    "at": "2026-12-20T07:18:11+00:00",
+    "at": "2026-12-20T07:22:43+00:00",
     "summary": {
       "records": 95,
       "coverage": {
-        "facility": 57,
-        "documentary": 27,
+        "facility": 62,
+        "documentary": 22,
         "project": 11
       },
       "documentedFabGroups": 45,
       "fabGroupCoverage": {
-        "facility": 37,
-        "documentary": 8
+        "facility": 42,
+        "documentary": 3
       },
       "failover": {
         "groupScopes": {
-          "facility": 37,
-          "documentary": 8
+          "facility": 42,
+          "documentary": 3
         },
         "groupRoutes": {
           "same-domain fallback": 3,
-          "primary": 34,
-          "distinct-domain fallback": 8
+          "primary": 32,
+          "distinct-domain fallback": 10
         },
         "groupsWithBlockedPrimary": 13,
-        "groupsWithFacilityFallback": 5,
-        "groupsWithDistinctDomainFacilityFallback": 2,
-        "groupsWithoutFreshFacility": 8
+        "groupsWithFacilityFallback": 10,
+        "groupsWithDistinctDomainFacilityFallback": 7,
+        "groupsWithoutFreshFacility": 3
       },
       "http403": {
         "primary": 42,
@@ -6217,17 +6311,17 @@
       "recordsWithReadablePrimary": 80,
       "recordsWithNoReadablePrimaryAndMatchedAlternative": 15,
       "supplementaryTotal": 86,
-      "supplementaryRead": 56,
+      "supplementaryRead": 62,
       "deferred": 6,
       "hostRateLimited": 0,
       "hostBudgetSkipped": 0,
       "recentCoverage": {
-        "facility": 57,
-        "documentary": 27,
+        "facility": 62,
+        "documentary": 22,
         "project": 11
       },
       "alerts": 60,
-      "pendingReview": 60
+      "pendingReview": 65
     },
     "facilities": [
       {
@@ -6847,11 +6941,11 @@
         "name": "Central Analytical Research Facility",
         "city": "Brisbane",
         "stage": "Existing",
-        "status": "documentary",
-        "recentStatus": "documentary",
+        "status": "facility",
+        "recentStatus": "facility",
         "primaryRead": 0,
         "primaryTotal": 3,
-        "alternativeMatches": 2,
+        "alternativeMatches": 3,
         "evidence": [
           {
             "contractId": "central-analytical-research-facility:1",
@@ -6938,8 +7032,8 @@
             "contractId": "central-analytical-research-facility:266-qut-group-facilities",
             "url": "https://nmotta5.wixsite.com/ssqnano/uhv-scanning-probe-microscope",
             "scope": "facility",
-            "recentMatch": false,
-            "result": "not yet checked",
+            "recentMatch": true,
+            "result": "matched",
             "anchorGroups": [
               [
                 "central analytical research facility"
@@ -6954,26 +7048,24 @@
                 "qut"
               ]
             ],
-            "lastRead": null,
-            "nextAttempt": null,
-            "method": null,
+            "lastRead": "2026-12-20T07:22:42+00:00",
+            "nextAttempt": "2026-12-26T07:22:42+00:00",
+            "method": "html",
             "failuresConsecutive": 0
           }
         ],
         "failover": {
           "route": "distinct-domain fallback",
-          "scope": "documentary",
+          "scope": "facility",
           "active": {
-            "contractId": "central-analytical-research-facility:261-8",
-            "url": "https://www.axt.com.au/qut-purchases-tescan-mira-feg-sem/",
-            "scope": "documentary",
-            "lastRead": "2026-12-20T02:38:13+00:00",
-            "nextAttempt": "2026-12-26T02:38:13+00:00",
-            "expiresAt": "2026-12-28T02:38:13+00:00"
+            "contractId": "central-analytical-research-facility:266-qut-group-facilities",
+            "url": "https://nmotta5.wixsite.com/ssqnano/uhv-scanning-probe-microscope",
+            "scope": "facility",
+            "lastRead": "2026-12-20T07:22:42+00:00",
+            "nextAttempt": "2026-12-26T07:22:42+00:00",
+            "expiresAt": "2026-12-28T07:22:42+00:00"
           },
-          "otherFreshSites": [
-            "uq.edu.au"
-          ],
+          "otherFreshSites": [],
           "blockedPrimary": [
             "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admt.202301786",
             "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant",
@@ -7419,11 +7511,11 @@
         "name": "EpiBlu Foundry",
         "city": "Sydney",
         "stage": "Existing",
-        "status": "documentary",
-        "recentStatus": "documentary",
+        "status": "facility",
+        "recentStatus": "facility",
         "primaryRead": 0,
         "primaryTotal": 1,
-        "alternativeMatches": 2,
+        "alternativeMatches": 4,
         "evidence": [
           {
             "contractId": "epiblu-foundry:1",
@@ -7499,8 +7591,8 @@
             "contractId": "epiblu-foundry:266-asx-2026-footprint",
             "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03135762-2A1697292#page=16",
             "scope": "facility",
-            "recentMatch": false,
-            "result": "not yet checked",
+            "recentMatch": true,
+            "result": "matched",
             "anchorGroups": [
               [
                 "sydney epitaxy fab"
@@ -7512,17 +7604,17 @@
                 "foundry services"
               ]
             ],
-            "lastRead": null,
-            "nextAttempt": null,
-            "method": null,
+            "lastRead": "2026-12-20T07:22:42+00:00",
+            "nextAttempt": "2026-12-26T07:22:42+00:00",
+            "method": "pdf-page",
             "failuresConsecutive": 0
           },
           {
             "contractId": "epiblu-foundry:266-marketindex-april-2026",
             "url": "https://www.marketindex.com.au/data-api/api/v1/announcements/XASX%3ABLG%3A2A1666195/pdf/inline/capital-raise-presentation#page=5",
             "scope": "facility",
-            "recentMatch": false,
-            "result": "not yet checked",
+            "recentMatch": true,
+            "result": "matched",
             "anchorGroups": [
               [
                 "sydney epitaxy fab"
@@ -7534,25 +7626,25 @@
                 "foundry services"
               ]
             ],
-            "lastRead": null,
-            "nextAttempt": null,
-            "method": null,
+            "lastRead": "2026-12-20T07:22:42+00:00",
+            "nextAttempt": "2026-12-26T07:22:42+00:00",
+            "method": "pdf-page",
             "failuresConsecutive": 0
           }
         ],
         "failover": {
           "route": "distinct-domain fallback",
-          "scope": "documentary",
+          "scope": "facility",
           "active": {
-            "contractId": "epiblu-foundry:253-17",
-            "url": "https://www.semiconductor-today.com/news_items/2018/apr/bluglass_060418.shtml",
-            "scope": "documentary",
-            "lastRead": "2026-12-19T14:57:40+00:00",
-            "nextAttempt": "2026-12-25T14:57:40+00:00",
-            "expiresAt": "2026-12-27T14:57:40+00:00"
+            "contractId": "epiblu-foundry:266-asx-2026-footprint",
+            "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03135762-2A1697292#page=16",
+            "scope": "facility",
+            "lastRead": "2026-12-20T07:22:42+00:00",
+            "nextAttempt": "2026-12-26T07:22:42+00:00",
+            "expiresAt": "2026-12-28T07:22:42+00:00"
           },
           "otherFreshSites": [
-            "asx.com.au"
+            "marketindex.com.au"
           ],
           "blockedPrimary": [
             "https://bluglass.com/foundry-services-by-epiblu/"
@@ -12236,11 +12328,11 @@
         "name": "Renewable Energy Laboratory",
         "city": "Melbourne",
         "stage": "Existing",
-        "status": "documentary",
-        "recentStatus": "documentary",
+        "status": "facility",
+        "recentStatus": "facility",
         "primaryRead": 0,
         "primaryTotal": 1,
-        "alternativeMatches": 1,
+        "alternativeMatches": 2,
         "evidence": [
           {
             "contractId": "renewable-energy-laboratory:1",
@@ -12306,8 +12398,8 @@
             "contractId": "renewable-energy-laboratory:266-acap-monash-processing",
             "url": "https://www.acap.org.au/post/unsw-and-monash-university-s-atmospherically-controlled-pv-processing-and-accelerated-testing-facili",
             "scope": "facility",
-            "recentMatch": false,
-            "result": "not yet checked",
+            "recentMatch": true,
+            "result": "matched",
             "anchorGroups": [
               [
                 "new horizon building",
@@ -12326,22 +12418,22 @@
                 "jacek jasieniak"
               ]
             ],
-            "lastRead": null,
-            "nextAttempt": null,
-            "method": null,
+            "lastRead": "2026-12-20T07:22:41+00:00",
+            "nextAttempt": "2026-12-26T07:22:41+00:00",
+            "method": "html",
             "failuresConsecutive": 0
           }
         ],
         "failover": {
           "route": "distinct-domain fallback",
-          "scope": "documentary",
+          "scope": "facility",
           "active": {
-            "contractId": "renewable-energy-laboratory:3",
-            "url": "https://arena.gov.au/assets/2024/07/ACAP-Australian-Centre-for-Advanced-Photovoltaics-Appendix-to-Annual-Report-2023.pdf#page=73",
-            "scope": "documentary",
-            "lastRead": "2026-12-19T14:20:08+00:00",
-            "nextAttempt": "2026-12-25T14:20:08+00:00",
-            "expiresAt": "2026-12-27T14:20:08+00:00"
+            "contractId": "renewable-energy-laboratory:266-acap-monash-processing",
+            "url": "https://www.acap.org.au/post/unsw-and-monash-university-s-atmospherically-controlled-pv-processing-and-accelerated-testing-facili",
+            "scope": "facility",
+            "lastRead": "2026-12-20T07:22:41+00:00",
+            "nextAttempt": "2026-12-26T07:22:41+00:00",
+            "expiresAt": "2026-12-28T07:22:41+00:00"
           },
           "otherFreshSites": [],
           "blockedPrimary": [
@@ -12754,11 +12846,11 @@
         "name": "Halocell · Perovskite manufacturing",
         "city": "Wagga Wagga",
         "stage": "Existing",
-        "status": "documentary",
-        "recentStatus": "documentary",
+        "status": "facility",
+        "recentStatus": "facility",
         "primaryRead": 3,
         "primaryTotal": 3,
-        "alternativeMatches": 2,
+        "alternativeMatches": 3,
         "evidence": [
           {
             "contractId": "halocell-perovskite-manufacturing:1",
@@ -12924,8 +13016,8 @@
             "contractId": "halocell-perovskite-manufacturing:266-december-production",
             "url": "https://www.pv-magazine-australia.com/2026/12/15/halocell-targets-space-with-lightweight-single-junction-perovskite-solar-modules/",
             "scope": "facility",
-            "recentMatch": false,
-            "result": "not yet checked",
+            "recentMatch": true,
+            "result": "matched",
             "anchorGroups": [
               [
                 "halocell"
@@ -12943,9 +13035,9 @@
                 "produces"
               ]
             ],
-            "lastRead": null,
-            "nextAttempt": null,
-            "method": null,
+            "lastRead": "2026-12-20T07:22:41+00:00",
+            "nextAttempt": "2026-12-26T07:22:41+00:00",
+            "method": "html",
             "failuresConsecutive": 0
           },
           {
@@ -12978,21 +13070,17 @@
           }
         ],
         "failover": {
-          "route": "primary",
-          "scope": "documentary",
+          "route": "distinct-domain fallback",
+          "scope": "facility",
           "active": {
-            "contractId": "halocell-perovskite-manufacturing:3",
-            "url": "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
-            "scope": "documentary",
-            "lastRead": "2026-12-19T14:41:15+00:00",
-            "nextAttempt": "2026-12-25T14:41:15+00:00",
-            "expiresAt": "2026-12-27T14:41:15+00:00"
+            "contractId": "halocell-perovskite-manufacturing:266-december-production",
+            "url": "https://www.pv-magazine-australia.com/2026/12/15/halocell-targets-space-with-lightweight-single-junction-perovskite-solar-modules/",
+            "scope": "facility",
+            "lastRead": "2026-12-20T07:22:41+00:00",
+            "nextAttempt": "2026-12-26T07:22:41+00:00",
+            "expiresAt": "2026-12-28T07:22:41+00:00"
           },
-          "otherFreshSites": [
-            "halocell.energy",
-            "infinitypv.com",
-            "pv-magazine.com"
-          ],
+          "otherFreshSites": [],
           "blockedPrimary": []
         }
       },
@@ -13288,11 +13376,11 @@
         "name": "La Trobe · Atom-Scale Laboratory",
         "city": "Melbourne",
         "stage": "Existing",
-        "status": "documentary",
-        "recentStatus": "documentary",
+        "status": "facility",
+        "recentStatus": "facility",
         "primaryRead": 1,
         "primaryTotal": 3,
-        "alternativeMatches": 0,
+        "alternativeMatches": 1,
         "evidence": [
           {
             "contractId": "la-trobe-atom-scale-laboratory:1",
@@ -13339,8 +13427,8 @@
             "contractId": "la-trobe-atom-scale-laboratory:266-diamond-group-laboratories",
             "url": "https://www.biontech.com/au/en/home/events/VIC_Bio_Briefing_with_La_Trobe_University.html",
             "scope": "facility",
-            "recentMatch": false,
-            "result": "not yet checked",
+            "recentMatch": true,
+            "result": "matched",
             "anchorGroups": [
               [
                 "la trobe university"
@@ -13358,9 +13446,9 @@
                 "surface engineering"
               ]
             ],
-            "lastRead": null,
-            "nextAttempt": null,
-            "method": null,
+            "lastRead": "2026-12-20T07:22:42+00:00",
+            "nextAttempt": "2026-12-26T07:22:42+00:00",
+            "method": "html",
             "failuresConsecutive": 0
           },
           {
@@ -13384,21 +13472,21 @@
               ]
             ],
             "lastRead": null,
-            "nextAttempt": null,
+            "nextAttempt": "2027-01-03T07:22:41+00:00",
             "method": null,
             "failuresConsecutive": 0
           }
         ],
         "failover": {
-          "route": "primary",
-          "scope": "documentary",
+          "route": "distinct-domain fallback",
+          "scope": "facility",
           "active": {
-            "contractId": "la-trobe-atom-scale-laboratory:2",
-            "url": "https://scholars.latrobe.edu.au/cpakes/grants",
-            "scope": "documentary",
-            "lastRead": "2026-12-19T14:41:15+00:00",
-            "nextAttempt": "2026-12-25T14:41:15+00:00",
-            "expiresAt": "2026-12-27T14:41:15+00:00"
+            "contractId": "la-trobe-atom-scale-laboratory:266-diamond-group-laboratories",
+            "url": "https://www.biontech.com/au/en/home/events/VIC_Bio_Briefing_with_La_Trobe_University.html",
+            "scope": "facility",
+            "lastRead": "2026-12-20T07:22:42+00:00",
+            "nextAttempt": "2026-12-26T07:22:42+00:00",
+            "expiresAt": "2026-12-28T07:22:42+00:00"
           },
           "otherFreshSites": [],
           "blockedPrimary": [
@@ -14250,6 +14338,46 @@
     ],
     "alerts": [
       {
+        "type": "coverage changed",
+        "facilityId": "central-analytical-research-facility",
+        "severity": "review",
+        "previous": "documentary",
+        "status": "facility",
+        "id": "46029fa6cc8e7c56b4f2"
+      },
+      {
+        "type": "coverage changed",
+        "facilityId": "epiblu-foundry",
+        "severity": "review",
+        "previous": "documentary",
+        "status": "facility",
+        "id": "d8d0364e783773345722"
+      },
+      {
+        "type": "coverage changed",
+        "facilityId": "halocell-perovskite-manufacturing",
+        "severity": "review",
+        "previous": "documentary",
+        "status": "facility",
+        "id": "c67d5ae43b0e8bb69b4c"
+      },
+      {
+        "type": "coverage changed",
+        "facilityId": "la-trobe-atom-scale-laboratory",
+        "severity": "review",
+        "previous": "documentary",
+        "status": "facility",
+        "id": "f71f9c511f252f757907"
+      },
+      {
+        "type": "coverage changed",
+        "facilityId": "renewable-energy-laboratory",
+        "severity": "review",
+        "previous": "documentary",
+        "status": "facility",
+        "id": "69f343c6f2bd7d6b04f0"
+      },
+      {
         "type": "documentary only",
         "facilityId": "across-microfluidic-chip-fabrication",
         "severity": "review",
@@ -14291,17 +14419,6 @@
       },
       {
         "type": "documentary only",
-        "facilityId": "central-analytical-research-facility",
-        "severity": "review",
-        "status": "documentary",
-        "urls": [
-          "https://cmm.centre.uq.edu.au/article/2019/03/qut-and-uq-join-forces-optimise-research-efforts",
-          "https://www.axt.com.au/qut-purchases-tescan-mira-feg-sem/"
-        ],
-        "id": "59cffeade3c7a9c5475d"
-      },
-      {
-        "type": "documentary only",
         "facilityId": "centre-for-atomaterials-and-nanomanufacturing",
         "severity": "review",
         "status": "documentary",
@@ -14333,17 +14450,6 @@
       },
       {
         "type": "documentary only",
-        "facilityId": "epiblu-foundry",
-        "severity": "review",
-        "status": "documentary",
-        "urls": [
-          "https://announcements.asx.com.au/asxpdf/20240827/pdf/067398t7dm4xmf.pdf",
-          "https://www.semiconductor-today.com/news_items/2018/apr/bluglass_060418.shtml"
-        ],
-        "id": "f19f3edd9932ff0c1edf"
-      },
-      {
-        "type": "documentary only",
         "facilityId": "finisar-australia-wavelength-management",
         "severity": "review",
         "status": "documentary",
@@ -14352,30 +14458,6 @@
           "https://modernslaveryregister.gov.au/statements/zVftZQ6d9qMhoKp/pdf/#page=3"
         ],
         "id": "f58593d493ba8a060d94"
-      },
-      {
-        "type": "documentary only",
-        "facilityId": "halocell-perovskite-manufacturing",
-        "severity": "review",
-        "status": "documentary",
-        "urls": [
-          "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy",
-          "https://www.pv-magazine.com/2026/06/08/halocell-energy-secures-grant-for-perovskite-pv-scale-up/",
-          "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
-          "https://www.halocell.energy/about",
-          "https://www.pv-magazine.com/2026/12/02/halocell-secures-federal-support-for-next-gen-solar-manufacturing-platform/"
-        ],
-        "id": "5fd12362cb2126a6eeab"
-      },
-      {
-        "type": "documentary only",
-        "facilityId": "la-trobe-atom-scale-laboratory",
-        "severity": "review",
-        "status": "documentary",
-        "urls": [
-          "https://scholars.latrobe.edu.au/cpakes/grants"
-        ],
-        "id": "c9e1c94410aad2abdb90"
       },
       {
         "type": "documentary only",
@@ -14493,16 +14575,6 @@
           "https://news.uq.edu.au/2024-10-04-uq-lead-quantum-evolution-29m-10-new-projects"
         ],
         "id": "aac11701f8a9886a1a35"
-      },
-      {
-        "type": "documentary only",
-        "facilityId": "renewable-energy-laboratory",
-        "severity": "review",
-        "status": "documentary",
-        "urls": [
-          "https://arena.gov.au/assets/2024/07/ACAP-Australian-Centre-for-Advanced-Photovoltaics-Appendix-to-Annual-Report-2023.pdf#page=73"
-        ],
-        "id": "65069fdb35ecb2bae154"
       },
       {
         "type": "documentary only",
@@ -14854,7 +14926,7 @@
         ],
         "id": "059249e468e06112c068",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "source changed",
@@ -14881,7 +14953,7 @@
         "result": "TimeoutError",
         "id": "100e1bf8a53b7ba6cc8d",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "repeated source failure",
@@ -14895,7 +14967,7 @@
         "result": "instrument rows absent",
         "id": "13a14bc5ad881ae9d7ed",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "source changed",
@@ -14918,7 +14990,7 @@
         "contractId": "hendon-semiconductors-hybrid-packaging:2",
         "id": "1b34a7c943e06946c873",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "source changed",
@@ -14945,7 +15017,7 @@
         "result": "TimeoutError",
         "id": "2771db7ecacc05470f85",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -14955,7 +15027,7 @@
         "contractId": "anff-south-australia-mawson-lakes:2",
         "id": "29e89b977ec70d2d9009",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "source changed",
@@ -14981,7 +15053,7 @@
         "contractId": "psiquantum-asia-pacific-test-validation-lab:2",
         "id": "349c1c682552b0473474",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -14991,7 +15063,7 @@
         "contractId": "sundrive-solar-pilot-production-facility:1",
         "id": "354e234fac930e65d997",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -15001,7 +15073,7 @@
         "contractId": "anff-south-australia-mawson-lakes:1",
         "id": "40c0fb32c8a79bc2225e",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "repeated source failure",
@@ -15013,7 +15085,7 @@
         "result": "TimeoutError",
         "id": "4a9f44570e6cd12c4e6d",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "redirect",
@@ -15026,7 +15098,7 @@
         ],
         "id": "55c63b9535bc94429fef",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -15036,7 +15108,7 @@
         "contractId": "school-of-physics-cleanrooms:3",
         "id": "5a43b3f66c30333335d0",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "source changed",
@@ -15074,7 +15146,7 @@
         ],
         "id": "6687bad047d019882208",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "repeated source failure",
@@ -15086,7 +15158,7 @@
         "result": "TimeoutError",
         "id": "67f8adc0b874bf8fd9a7",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "redirect",
@@ -15098,7 +15170,7 @@
         ],
         "id": "6ad859ce68065b4bbcac",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "redirect",
@@ -15110,7 +15182,7 @@
         ],
         "id": "771831947b34166c41f3",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "redirect",
@@ -15124,7 +15196,7 @@
         ],
         "id": "82c0df252e94aa31f832",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "source missing",
@@ -15173,7 +15245,7 @@
         "contractId": "quantum-device-packaging-laboratory:3",
         "id": "8d8334d89767a017ae96",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -15183,7 +15255,7 @@
         "contractId": "flinders-university-cleanroom:1",
         "id": "90b5918b773940764f6b",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "repeated source failure",
@@ -15195,7 +15267,7 @@
         "result": "TimeoutError",
         "id": "91fd9e819b9ebfc7d897",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "repeated source failure",
@@ -15207,7 +15279,7 @@
         "result": "TimeoutError",
         "id": "94b1f9994276e6431714",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -15217,7 +15289,7 @@
         "contractId": "silanna-picofab:2",
         "id": "a3858f40f49411e65ea9",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -15227,7 +15299,7 @@
         "contractId": "biomedical-materials-translational-facility:1",
         "id": "ac4923df5ab2f8e7fffd",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "repeated source failure",
@@ -15239,7 +15311,7 @@
         "result": "TimeoutError",
         "id": "b19f504fff80055565da",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -15249,7 +15321,7 @@
         "contractId": "microelectronics-research-group:1",
         "id": "b5451b7452c1087be9f1",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "redirect",
@@ -15261,7 +15333,7 @@
         ],
         "id": "c029361fe5cbc3cfc412",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -15271,7 +15343,7 @@
         "contractId": "silanna-picofab:1",
         "id": "c059ac50ee48544594fd",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "source changed",
@@ -15296,7 +15368,7 @@
         ],
         "id": "cd04c0f49b20f658a480",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "source changed",
@@ -15336,7 +15408,7 @@
         "result": "TimeoutError",
         "id": "dd0e968efbd180ca2f7c",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "source missing",
@@ -15360,7 +15432,7 @@
         ],
         "id": "f914342d203f312ae2ff",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "coverage changed",
@@ -15442,7 +15514,7 @@
         "contractId": "silex-quantum-silicon-production-plant:261-14",
         "id": "ab6ceb5d95c1fea65e68",
         "firstSeen": "2026-12-20T02:41:39+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "coverage changed",
@@ -15494,7 +15566,7 @@
         "contractId": "uts-quantum-materials-nanophotonics:265-tmos-annual",
         "id": "8d409a702478971ad077",
         "firstSeen": "2026-12-20T06:39:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       },
       {
         "type": "source missing",
@@ -15538,26 +15610,897 @@
         ],
         "id": "ef8f74521744181f94bc",
         "firstSeen": "2026-12-20T06:39:15+00:00",
-        "lastSeen": "2026-12-20T07:18:11+00:00"
+        "lastSeen": "2026-12-20T07:22:43+00:00"
+      },
+      {
+        "type": "coverage changed",
+        "facilityId": "central-analytical-research-facility",
+        "severity": "review",
+        "previous": "documentary",
+        "status": "facility",
+        "id": "46029fa6cc8e7c56b4f2",
+        "firstSeen": "2026-12-20T07:22:43+00:00",
+        "lastSeen": "2026-12-20T07:22:43+00:00"
+      },
+      {
+        "type": "coverage changed",
+        "facilityId": "renewable-energy-laboratory",
+        "severity": "review",
+        "previous": "documentary",
+        "status": "facility",
+        "id": "69f343c6f2bd7d6b04f0",
+        "firstSeen": "2026-12-20T07:22:43+00:00",
+        "lastSeen": "2026-12-20T07:22:43+00:00"
+      },
+      {
+        "type": "coverage changed",
+        "facilityId": "halocell-perovskite-manufacturing",
+        "severity": "review",
+        "previous": "documentary",
+        "status": "facility",
+        "id": "c67d5ae43b0e8bb69b4c",
+        "firstSeen": "2026-12-20T07:22:43+00:00",
+        "lastSeen": "2026-12-20T07:22:43+00:00"
+      },
+      {
+        "type": "coverage changed",
+        "facilityId": "epiblu-foundry",
+        "severity": "review",
+        "previous": "documentary",
+        "status": "facility",
+        "id": "d8d0364e783773345722",
+        "firstSeen": "2026-12-20T07:22:43+00:00",
+        "lastSeen": "2026-12-20T07:22:43+00:00"
+      },
+      {
+        "type": "coverage changed",
+        "facilityId": "la-trobe-atom-scale-laboratory",
+        "severity": "review",
+        "previous": "documentary",
+        "status": "facility",
+        "id": "f71f9c511f252f757907",
+        "firstSeen": "2026-12-20T07:22:43+00:00",
+        "lastSeen": "2026-12-20T07:22:43+00:00"
       }
     ],
-    "releaseProbe": {
-      "mode": "registry reconciliation",
-      "retainedAt": "2026-12-20T06:39:15+00:00",
-      "newEndpoints": [
-        "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03135762-2A1697292#page=16",
-        "https://eng.unimelb.edu.au/mric/about-us/steering-board",
-        "https://nmotta5.wixsite.com/ssqnano/uhv-scanning-probe-microscope",
-        "https://www.acap.org.au/post/unsw-and-monash-university-s-atmospherically-controlled-pv-processing-and-accelerated-testing-facili",
-        "https://www.biontech.com/au/en/home/events/VIC_Bio_Briefing_with_La_Trobe_University.html",
-        "https://www.marketindex.com.au/data-api/api/v1/announcements/XASX%3ABLG%3A2A1666195/pdf/inline/capital-raise-presentation#page=5",
-        "https://www.pv-magazine-australia.com/2026/12/15/halocell-targets-space-with-lightweight-single-junction-perovskite-solar-modules/"
+    "recovery": {
+      "mode": "targeted recovery",
+      "previousSnapshot": "2026-12-20T07:18:11+00:00",
+      "attempted": [
+        {
+          "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03135762-2A1697292#page=16",
+          "at": "2026-12-20T07:22:42+00:00",
+          "result": "ok",
+          "previous": "not yet checked",
+          "primary": false
+        },
+        {
+          "url": "https://nmotta5.wixsite.com/ssqnano/uhv-scanning-probe-microscope",
+          "at": "2026-12-20T07:22:42+00:00",
+          "result": "ok",
+          "previous": "not yet checked",
+          "primary": false
+        },
+        {
+          "url": "https://www.acap.org.au/post/unsw-and-monash-university-s-atmospherically-controlled-pv-processing-and-accelerated-testing-facili",
+          "at": "2026-12-20T07:22:41+00:00",
+          "result": "ok",
+          "previous": "not yet checked",
+          "primary": false
+        },
+        {
+          "url": "https://www.biontech.com/au/en/home/events/VIC_Bio_Briefing_with_La_Trobe_University.html",
+          "at": "2026-12-20T07:22:42+00:00",
+          "result": "ok",
+          "previous": "not yet checked",
+          "primary": false
+        },
+        {
+          "url": "https://www.marketindex.com.au/data-api/api/v1/announcements/XASX%3ABLG%3A2A1666195/pdf/inline/capital-raise-presentation#page=5",
+          "at": "2026-12-20T07:22:42+00:00",
+          "result": "ok",
+          "previous": "not yet checked",
+          "primary": false
+        },
+        {
+          "url": "https://www.pv-magazine-australia.com/2026/12/15/halocell-targets-space-with-lightweight-single-junction-perovskite-solar-modules/",
+          "at": "2026-12-20T07:22:41+00:00",
+          "result": "ok",
+          "previous": "not yet checked",
+          "primary": false
+        }
       ],
-      "retainedObservations": 321,
-      "attempted": 0
+      "held": [
+        {
+          "url": "https://eng.unimelb.edu.au/mric/about-us/steering-board",
+          "reason": "HTTP 403",
+          "at": "2026-12-20T07:22:41+00:00",
+          "nextAttempt": "2027-01-03T07:22:41+00:00"
+        }
+      ],
+      "retained": 322,
+      "primaryBefore": 172,
+      "primaryAfter": 172
     }
   },
   "runs": [
+    {
+      "at": "2026-12-20T07:22:43+00:00",
+      "read": 172,
+      "total": 242,
+      "events": {
+        "https://adelaide.edu.au/about/college/engineering-and-information-technology/": "retained",
+        "https://adelaide.edu.au/content/dam/adelaideuniversity/documents/life-at-adelaide/pdfs/mawson-lakes-campus-map.pdf": "retained",
+        "https://adelaide.edu.au/life-at-adelaide/campuses/mawson-lakes-campus/": "retained",
+        "https://adelaide.edu.au/research/adelaide-microscopy/facilities-and-services/": "retained",
+        "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/": "retained",
+        "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/": "retained",
+        "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/photonic-materials-optical-fibres/": "retained",
+        "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/quantum-nanophotonics/": "retained",
+        "https://adelaide.edu.au/research/optofab-adelaide/": "retained",
+        "https://adelaide.edu.au/research/optofab-adelaide/our-services/": "retained",
+        "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admt.202301786": "retained",
+        "https://am2d.org/printer/": "retained",
+        "https://amio.net.au/news/queensland-photon-detector-characterisation-facility/": "retained",
+        "https://anff-qld.org.au/access/inductions-and-training/": "retained",
+        "https://anff-qld.org.au/facilities/deposition/": "retained",
+        "https://anff-qld.org.au/facilities/device-testing/": "retained",
+        "https://anff-qld.org.au/facilities/etching/": "retained",
+        "https://anff-qld.org.au/facilities/imaging-surface-characterisation/": "retained",
+        "https://anff-qld.org.au/facilities/lithography/": "retained",
+        "https://anff-qld.org.au/facilities/synthesis/": "retained",
+        "https://anff-qld.org.au/instrument/": "retained",
+        "https://anff.org.au/equipment/computer-numerical-control-cnc-milling/": "retained",
+        "https://anff.org.au/equipment/electron-beam-lithography-ebl/": "retained",
+        "https://anff.org.au/equipment/fourier-transform-infrared-ftir-spectroscopy/": "retained",
+        "https://anff.org.au/equipment/hot-embossing/": "retained",
+        "https://anff.org.au/equipment/microwave-plasma-enhanced-chemical-vapour-deposition-mpcvd-2/": "retained",
+        "https://anff.org.au/equipment/molecular-beam-epitaxy-mbe/": "retained",
+        "https://anff.org.au/equipment/multi-material-printing/": "retained",
+        "https://anff.org.au/equipment/multiple-mask-lithography/": "retained",
+        "https://anff.org.au/equipment/nano-imprint-lithography/": "retained",
+        "https://anff.org.au/equipment/optical-microscopy/": "retained",
+        "https://anff.org.au/equipment/optical-profilometry/": "retained",
+        "https://anff.org.au/equipment/parylene-coating/": "retained",
+        "https://anff.org.au/equipment/reactive-ion-etching-rie/": "retained",
+        "https://anff.org.au/equipment/scanning-electron-microscopy-sem/": "retained",
+        "https://anff.org.au/equipment/sputtering/": "retained",
+        "https://anff.org.au/equipment/thermal-evaporation-2/": "retained",
+        "https://anff.org.au/equipment/wafer-dicing-2/": "retained",
+        "https://anff.org.au/locations/act-node/": "retained",
+        "https://anff.org.au/locations/materials-node/": "retained",
+        "https://anff.org.au/locations/nsw-node/": "retained",
+        "https://anff.org.au/locations/optofab-node/": "retained",
+        "https://anff.org.au/locations/qld-node/": "retained",
+        "https://anff.org.au/locations/sa-node/": "retained",
+        "https://anff.org.au/locations/vic-node/": "retained",
+        "https://anff.org.au/locations/wa-node/": "retained",
+        "https://anff.org.au/news/moving-in-the-right-direction/": "retained",
+        "https://anff.org.au/news/new-anff-act-facility-manager/": "retained",
+        "https://anff.org.au/services/": "retained",
+        "https://announcements.asx.com.au/asxpdf/20260629/pdf/0713j341mdv4h9.pdf": "retained",
+        "https://arena.gov.au/projects/sundrive-technology-development/": "retained",
+        "https://bluglass.com/foundry-services-by-epiblu/": "retained",
+        "https://breakthroughvictoria.com/stories/investment-update-quantum-brilliance-opens-worlds-first-quantum-diamond-foundry/": "retained",
+        "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients": "retained",
+        "https://buy.nsw.gov.au/supplier/profile/12462134": "retained",
+        "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability": "retained",
+        "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl": "retained",
+        "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication": "retained",
+        "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE200100168": "retained",
+        "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE260100016": "retained",
+        "https://dbis.vic.gov.au/news-and-articles/quantum-sensing-company-nomad-atomics-expands-in-victoria": "retained",
+        "https://defencesa.com/industry/industry-directory/hendon-semi-conductors/": "retained",
+        "https://djsir.vic.gov.au/news-and-articles/victorias-quantum-computing-shining-bright-like-a-diamond": "retained",
+        "https://dtb.solutions/news/announcement/trailblazer-boosts-defence-industry-manufacturing-capability-through-csiro-partnership/": "retained",
+        "https://eng.unimelb.edu.au/nanomaterials/access": "retained",
+        "https://iilab.edu.au/": "retained",
+        "https://innofocus.com.au/": "retained",
+        "https://innofocus.com.au/company/": "retained",
+        "https://innofocus.com.au/job-8/": "retained",
+        "https://innofocus.com.au/semiconductor-sector-service-bureau-s3b-director-dr-nadia-court-visited-innofocus/": "retained",
+        "https://innofocus.com.au/ufbg/": "retained",
+        "https://jdlc.curtin.edu.au/": "retained",
+        "https://jdlc.curtin.edu.au/contact/": "retained",
+        "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/": "retained",
+        "https://jobs.ashbyhq.com/syenta/da3ddd8d-41fd-4665-a169-488ab403cfef": "retained",
+        "https://modernslaveryregister.gov.au/statements/zVftZQ6d9qMhoKp/pdf/#page=3": "retained",
+        "https://nanomelbourne.com/about-us/governance-and-network/csiro/": "retained",
+        "https://nanomelbourne.com/about-us/governance-and-network/deakin-university/": "retained",
+        "https://nanomelbourne.com/about-us/governance-and-network/la-trobe-university/": "retained",
+        "https://nanomelbourne.com/about-us/governance-and-network/monash-university/": "retained",
+        "https://nanomelbourne.com/about-us/governance-and-network/swinburne-university/": "retained",
+        "https://nanomelbourne.com/about-us/governance-and-network/university-of-melbourne/": "retained",
+        "https://nanomelbourne.com/app/uploads/2025/05/PQMS1-MCN-POL-0027-V25-MCN-Access-and-Pricing-Policy.pdf#page=8": "retained",
+        "https://nanomelbourne.com/services/lithography/": "retained",
+        "https://napf.services/": "retained",
+        "https://neo-bionica.com/about-us": "retained",
+        "https://news.griffith.edu.au/2026/05/27/cutting-edge-quantum-lab-launches-at-griffith/": "retained",
+        "https://norseld.com/norseld-photonics/capabilities/": "retained",
+        "https://people.csiro.au/b/a/avi-bendavid": "retained",
+        "https://physics.anu.edu.au/news_events/?NewsID=436": "retained",
+        "https://physics.anu.edu.au/news_events/?NewsID=447": "retained",
+        "https://physics.anu.edu.au/research/facilities/": "retained",
+        "https://physics.unimelb.edu.au/research/facilities-and-services": "retained",
+        "https://pubmed.ncbi.nlm.nih.gov/42660191/": "retained",
+        "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/": "retained",
+        "https://quobasystems.com.au/": "retained",
+        "https://research-repository.uwa.edu.au/en/equipments/electron-microscopy-fei-helios-fib-sem/": "retained",
+        "https://research-repository.uwa.edu.au/en/organisations/electrical-electronic-and-computer-engineering/projects/": "retained",
+        "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/": "retained",
+        "https://research.uq.edu.au/facilities/nanofabrication": "retained",
+        "https://researchonline.jcu.edu.au/82317/1/82317.pdf": "retained",
+        "https://researchportalplus.anu.edu.au/en/projects/3d-nanofabrication-facility/": "retained",
+        "https://sasic.sa.gov.au/space-ecosystem/industry-directory/norseld-photonics/": "retained",
+        "https://scholars.latrobe.edu.au/cpakes/grants": "retained",
+        "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities": "retained",
+        "https://silanna.com/about-us/": "retained",
+        "https://silanna.com/silanna-to-accelerate-future-technology-advances-with-unification-of-semiconductor-and-uv-businesses-2/": "retained",
+        "https://silanna.com/silanna-uv/": "retained",
+        "https://solar.anu.edu.au/facilities": "retained",
+        "https://solar.anu.edu.au/kp-technology-f4-uhv-kelvin-probe": "retained",
+        "https://sqc.com/news/atomic-precision-experiments-redefine-our-understanding-of-quantum-tunnelling": "retained",
+        "https://sqc.com/news/silex-and-sqc-accelerate-production-of-quantum-silicon": "retained",
+        "https://sqc.com/news/silicon-quantum-computing-awarded-darpa-qbi-contract": "retained",
+        "https://sqc.com/news/sqc-maybell-partner-to-scale-cryogenic-infrastructure": "retained",
+        "https://techlab.uts.edu.au/lab/micro-nanomechatronic-systems/": "retained",
+        "https://wearoptimo.com/australian-manufacturing-technology-spotlights-wearoptimo-amf/": "retained",
+        "https://wearoptimo.com/our-platform/": "retained",
+        "https://www.advancednavigation.com/news/advanced-navigation-opens-high-tech-robotics-manufacturing-facility/": "retained",
+        "https://www.advancednavigation.com/news/department-of-defence-awards-advanced-navigation-photonic-chip-grant/": "retained",
+        "https://www.altumrf.com/about-us/": "retained",
+        "https://www.altumrf.com/altum-rf-opens-new-larger-office-for-sydney-design-center/": "retained",
+        "https://www.altumrf.com/contact/": "retained",
+        "https://www.amrf.sydney/explore-our-capabilities/semiconductor-technology": "retained",
+        "https://www.amrf.sydney/semiconductor-advanced-packaging-facility-rfi": "retained",
+        "https://www.anff-nsw.org/about-us/contact-us/": "retained",
+        "https://www.anff-sa.com/Instruments/deep-reactive-ion-etcher-%28drie%29": "retained",
+        "https://www.anff-sa.com/Instruments/mask-aligner": "retained",
+        "https://www.anff-sa.com/facilities": "retained",
+        "https://www.anff-sa.com/instrument-list-contacts": "retained",
+        "https://www.anff-sa.com/make-a-booking": "retained",
+        "https://www.anffmaterials.com.au/access-pricing": "retained",
+        "https://www.ansto.gov.au/facilities/centre-for-accelerator-science/expertise-and-infrastructure/accelerators-and-1": "retained",
+        "https://www.ansto.gov.au/facilities/opal-multi-purpose-reactor": "retained",
+        "https://www.ansto.gov.au/facilities/user-access": "retained",
+        "https://www.ansto.gov.au/media/9687/download": "retained",
+        "https://www.ansto.gov.au/our-science/capabilities/high-energy-heavy-ion-microbeam": "retained",
+        "https://www.ansto.gov.au/science/capabilities": "retained",
+        "https://www.ansto.gov.au/services/irradiation/silicon-irradiation": "retained",
+        "https://www.ansto.gov.au/x-ray-fluorescence-nanoprobe-beamline": "retained",
+        "https://www.bionicsinstitute.org/latest-news-newsletter/whats-the-connection-between-jewellery-and-electrodes/": "retained",
+        "https://www.breakthroughvictoria.com/stories/neo-bionica-media-release/": "retained",
+        "https://www.cdu.edu.au/eri/consultancy-services": "retained",
+        "https://www.cdu.edu.au/eri/consultancy-services/equipment-list": "retained",
+        "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients": "retained",
+        "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3": "retained",
+        "https://www.combs.org.au/rmit-news-article-new-high-spec-labs-to-support-next-generation-of-medical-and-technology-breakthroughs/": "retained",
+        "https://www.csiro.au/-/media/About/AnnualReport/Files/2024-25/25-00169_CORP_REPORT_AnnualReport2024-25_WEB_251022.pdf#page=101": "retained",
+        "https://www.csiro.au/-/media/About/AnnualReport/Files/2025-26/26-00132_CORP_REPORT_AnnualReport2025-26_WEB_261015.pdf#page=112": "retained",
+        "https://www.csiro.au/en/about/locations/state-locations/NSW": "retained",
+        "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world": "retained",
+        "https://www.csiro.au/en/news/all/news/2026/september/qapp-facility-launch": "retained",
+        "https://www.csiro.au/en/research/health-medical/biomedical/BMTF": "retained",
+        "https://www.csiro.au/en/research/production/materials/thin-film-coating-technologies": "retained",
+        "https://www.deakin.edu.au/frontier-materials": "retained",
+        "https://www.diraq.com/about": "retained",
+        "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing": "retained",
+        "https://www.directory.gov.au/portfolios/industry-science-and-resources/department-industry-science-and-resources/silicon-quantum-computing-pty-ltd": "retained",
+        "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility": "retained",
+        "https://www.flinders.edu.au/campus/tonsley/location-maps-customer-service": "retained",
+        "https://www.flinders.edu.au/medical-device-research-institute/facilities": "retained",
+        "https://www.halocell.energy/news": "retained",
+        "https://www.hendonsemiconductors.com.au/about-us": "retained",
+        "https://www.hendonsemiconductors.com.au/solutions/electronic-manufacturing-services": "retained",
+        "https://www.industry.gov.au/national-measurement-institute/about-us/locations": "retained",
+        "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services": "retained",
+        "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services/nanometrology-equipment": "retained",
+        "https://www.industry.gov.au/news/69-million-manufacturing-printed-solar-and-semiconductor-packaging-tool": "retained",
+        "https://www.industry.gov.au/publications/emissions-reduction-plan-update-2025-26": "retained",
+        "https://www.industry.gov.au/sites/default/files/aip/2026-03/sovereign-semiconductor-manufacturing-facility-aipp-summary.pdf": "retained",
+        "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy": "retained",
+        "https://www.jcu.edu.au/college-of-science-and-engineering/CSE-Research/engineering-research/electrical-and-electronic": "retained",
+        "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities": "retained",
+        "https://www.latrobe.edu.au/melbourne/contact": "retained",
+        "https://www.latrobe.edu.au/research/centres/surface/analytical-services": "retained",
+        "https://www.modularphotonics.com/about-us/": "retained",
+        "https://www.modularphotonics.com/contact-us/": "retained",
+        "https://www.modularphotonics.com/custompics/": "retained",
+        "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory": "retained",
+        "https://www.monash.edu/engineering/amblab": "retained",
+        "https://www.monash.edu/engineering/amblab/contact": "retained",
+        "https://www.monash.edu/engineering/amblab/facilities": "retained",
+        "https://www.monash.edu/mcmi/facility": "retained",
+        "https://www.monash.edu/researchinfrastructure/mcem/access": "retained",
+        "https://www.monash.edu/researchinfrastructure/mcem/facilities": "retained",
+        "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-engineering/our-research/advanced-analogue-integrated-circuit-design": "retained",
+        "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-mathematical-and-physical-sciences/our-research/facilities": "retained",
+        "https://www.newcastle.edu.au/__data/assets/pdf_file/0009/712278/Equipment-List-with-photos-1.pdf": "retained",
+        "https://www.newcastle.edu.au/research/centre/anff": "retained",
+        "https://www.nrf.gov.au/our-investments/diraq": "retained",
+        "https://www.nrf.gov.au/our-investments/silicon-quantum-computing": "retained",
+        "https://www.nrf.gov.au/our-investments/syenta": "retained",
+        "https://www.nsw.gov.au/ministerial-releases/new-bradfield-city-building-begins": "retained",
+        "https://www.nzea.gov.au/new-manufacturing-facility-coming-hunter": "retained",
+        "https://www.psiquantum.com/": "retained",
+        "https://www.psiquantum.com/about": "retained",
+        "https://www.psiquantum.com/australia": "retained",
+        "https://www.pv-magazine.com/2026/06/08/halocell-energy-secures-grant-for-perovskite-pv-scale-up/": "retained",
+        "https://www.qld-semi.com/": "retained",
+        "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant": "retained",
+        "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility": "retained",
+        "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities/micronano-research-facility/complete-equipment-list": "retained",
+        "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing": "retained",
+        "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/medtech-hub/facilities": "retained",
+        "https://www.rmit.edu.au/news/all-news/2026/apr/d2d-facility": "retained",
+        "https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/combs-lab-launch": "retained",
+        "https://www.schott.com/en-au/minifab": "retained",
+        "https://www.schott.com/en-ie/about-us/company/regions-and-locations/melbourne": "retained",
+        "https://www.silex.com.au/investors/announcements/": "retained",
+        "https://www.silex.com.au/silex-technology/silex-zs-si-production-for-quantum-computing/": "retained",
+        "https://www.statedevelopment.qld.gov.au/news-and-events/queensland-leading-the-charge-in-biomedical-innovation": "retained",
+        "https://www.sundrivesolar.com/news-page-posts/today-the-prime-minister-the-hon-anthony-albanese-mp-and-minister-for-climate-change-and-energy-the-hon-chris-bowen-mp-officially-opened-sundrives-solar-manufacturing-pilot-production-and-commercialisation-facility-in-kurnell-nsw-today": "retained",
+        "https://www.sundrivesolar.com/space": "retained",
+        "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/": "retained",
+        "https://www.swinburne.edu.au/research/facilities-equipment/anff-vic-biointerface-engineering-hub/": "retained",
+        "https://www.swinburne.edu.au/research/facilities-equipment/nano-lab/": "retained",
+        "https://www.swinburne.edu.au/research/strengths-achievements/specialist-facilities/anff-vic-biointerface-engineering-hub/": "retained",
+        "https://www.sydney.edu.au/nano/about/facilities/sydney-nanoscience-hub/sydney-nano-core-research-facilities.html": "retained",
+        "https://www.sydney.edu.au/news-opinion/news/2023/02/21/future-qubit-foundry-at-forefront-quantum-technology.html": "retained",
+        "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry.html": "retained",
+        "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry/our-capabilities.html": "retained",
+        "https://www.syenta.com/careers": "retained",
+        "https://www.syenta.com/news-and-research/pat-gelsinger-joins-syentas-board-as-playground-global-and-nrf-lead-a-37m-raise": "retained",
+        "https://www.syenta.com/news-and-research/syenta-awarded-grant-to-advance-semiconductor-manufacturing": "retained",
+        "https://www.unisq.edu.au/news/2026/04/cryo-lab": "retained",
+        "https://www.unisq.edu.au/news/2026/05/dorothy-mringie": "retained",
+        "https://www.unsw.edu.au/content/dam/images/research-and-enterprise/2024-09-dri/2024-10%20Future%20Defence%20Booklet.pdf#page=44": "retained",
+        "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/about-us/contact-us": "retained",
+        "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities": "retained",
+        "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities/advanced-manufacturing--electronics-and-medical-device-prototypi": "retained",
+        "https://www.unsw.edu.au/engineering/our-schools/photovoltaic-and-renewable-energy-engineering/our-research/facilities-spaces": "retained",
+        "https://www.unsw.edu.au/research/energy/capabilities/renewable-generation-at-unsw": "retained",
+        "https://www.unsw.edu.au/research/fqt/about-us/nanofabrication-facilities": "retained",
+        "https://www.utas.edu.au/across/about": "retained",
+        "https://www.utas.edu.au/across/resources": "retained",
+        "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities": "retained",
+        "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities/wide-bandgap-nanophotonicsfacilities": "retained",
+        "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics": "retained",
+        "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics/facilities": "retained",
+        "https://www.uts.edu.au/for-industry/tech-central": "retained",
+        "https://www.uwa.edu.au/cmca/microscopy-and-analysis/sem": "retained",
+        "https://www.uwa.edu.au/facilities/microelectronic-clean-room": "retained",
+        "https://www.uwa.edu.au/schools/engineering/microelectronics-research-group": "retained"
+      },
+      "results": {
+        "https://adelaide.edu.au/about/college/engineering-and-information-technology/": "ok",
+        "https://adelaide.edu.au/content/dam/adelaideuniversity/documents/life-at-adelaide/pdfs/mawson-lakes-campus-map.pdf": "ok",
+        "https://adelaide.edu.au/life-at-adelaide/campuses/mawson-lakes-campus/": "ok",
+        "https://adelaide.edu.au/research/adelaide-microscopy/facilities-and-services/": "ok",
+        "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/": "ok",
+        "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/": "ok",
+        "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/photonic-materials-optical-fibres/": "ok",
+        "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/quantum-nanophotonics/": "ok",
+        "https://adelaide.edu.au/research/optofab-adelaide/": "ok",
+        "https://adelaide.edu.au/research/optofab-adelaide/our-services/": "ok",
+        "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admt.202301786": "HTTP 403",
+        "https://am2d.org/printer/": "ok",
+        "https://amio.net.au/news/queensland-photon-detector-characterisation-facility/": "ok",
+        "https://anff-qld.org.au/access/inductions-and-training/": "ok",
+        "https://anff-qld.org.au/facilities/deposition/": "ok",
+        "https://anff-qld.org.au/facilities/device-testing/": "ok",
+        "https://anff-qld.org.au/facilities/etching/": "ok",
+        "https://anff-qld.org.au/facilities/imaging-surface-characterisation/": "ok",
+        "https://anff-qld.org.au/facilities/lithography/": "ok",
+        "https://anff-qld.org.au/facilities/synthesis/": "ok",
+        "https://anff-qld.org.au/instrument/": "instrument rows absent",
+        "https://anff.org.au/equipment/computer-numerical-control-cnc-milling/": "access check",
+        "https://anff.org.au/equipment/electron-beam-lithography-ebl/": "access check",
+        "https://anff.org.au/equipment/fourier-transform-infrared-ftir-spectroscopy/": "access check",
+        "https://anff.org.au/equipment/hot-embossing/": "ok",
+        "https://anff.org.au/equipment/microwave-plasma-enhanced-chemical-vapour-deposition-mpcvd-2/": "ok",
+        "https://anff.org.au/equipment/molecular-beam-epitaxy-mbe/": "ok",
+        "https://anff.org.au/equipment/multi-material-printing/": "ok",
+        "https://anff.org.au/equipment/multiple-mask-lithography/": "ok",
+        "https://anff.org.au/equipment/nano-imprint-lithography/": "ok",
+        "https://anff.org.au/equipment/optical-microscopy/": "ok",
+        "https://anff.org.au/equipment/optical-profilometry/": "ok",
+        "https://anff.org.au/equipment/parylene-coating/": "ok",
+        "https://anff.org.au/equipment/reactive-ion-etching-rie/": "ok",
+        "https://anff.org.au/equipment/scanning-electron-microscopy-sem/": "ok",
+        "https://anff.org.au/equipment/sputtering/": "ok",
+        "https://anff.org.au/equipment/thermal-evaporation-2/": "ok",
+        "https://anff.org.au/equipment/wafer-dicing-2/": "ok",
+        "https://anff.org.au/locations/act-node/": "ok",
+        "https://anff.org.au/locations/materials-node/": "ok",
+        "https://anff.org.au/locations/nsw-node/": "ok",
+        "https://anff.org.au/locations/optofab-node/": "ok",
+        "https://anff.org.au/locations/qld-node/": "ok",
+        "https://anff.org.au/locations/sa-node/": "ok",
+        "https://anff.org.au/locations/vic-node/": "ok",
+        "https://anff.org.au/locations/wa-node/": "ok",
+        "https://anff.org.au/news/moving-in-the-right-direction/": "not yet checked",
+        "https://anff.org.au/news/new-anff-act-facility-manager/": "ok",
+        "https://anff.org.au/services/": "ok",
+        "https://announcements.asx.com.au/asxpdf/20260629/pdf/0713j341mdv4h9.pdf": "ok",
+        "https://arena.gov.au/projects/sundrive-technology-development/": "ok",
+        "https://bluglass.com/foundry-services-by-epiblu/": "HTTP 403",
+        "https://breakthroughvictoria.com/stories/investment-update-quantum-brilliance-opens-worlds-first-quantum-diamond-foundry/": "other host",
+        "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients": "ok",
+        "https://buy.nsw.gov.au/supplier/profile/12462134": "HTTP 403",
+        "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability": "ok",
+        "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl": "ok",
+        "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication": "ok",
+        "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE200100168": "deferred",
+        "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE260100016": "ok",
+        "https://dbis.vic.gov.au/news-and-articles/quantum-sensing-company-nomad-atomics-expands-in-victoria": "HTTP 403",
+        "https://defencesa.com/industry/industry-directory/hendon-semi-conductors/": "HTTP 403",
+        "https://djsir.vic.gov.au/news-and-articles/victorias-quantum-computing-shining-bright-like-a-diamond": "HTTP 403",
+        "https://dtb.solutions/news/announcement/trailblazer-boosts-defence-industry-manufacturing-capability-through-csiro-partnership/": "ok",
+        "https://eng.unimelb.edu.au/nanomaterials/access": "HTTP 403",
+        "https://iilab.edu.au/": "ok",
+        "https://innofocus.com.au/": "ok",
+        "https://innofocus.com.au/company/": "ok",
+        "https://innofocus.com.au/job-8/": "ok",
+        "https://innofocus.com.au/semiconductor-sector-service-bureau-s3b-director-dr-nadia-court-visited-innofocus/": "ok",
+        "https://innofocus.com.au/ufbg/": "ok",
+        "https://jdlc.curtin.edu.au/": "ok",
+        "https://jdlc.curtin.edu.au/contact/": "ok",
+        "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/": "ok",
+        "https://jobs.ashbyhq.com/syenta/da3ddd8d-41fd-4665-a169-488ab403cfef": "ok",
+        "https://modernslaveryregister.gov.au/statements/zVftZQ6d9qMhoKp/pdf/#page=3": "ok",
+        "https://nanomelbourne.com/about-us/governance-and-network/csiro/": "ok",
+        "https://nanomelbourne.com/about-us/governance-and-network/deakin-university/": "ok",
+        "https://nanomelbourne.com/about-us/governance-and-network/la-trobe-university/": "ok",
+        "https://nanomelbourne.com/about-us/governance-and-network/monash-university/": "ok",
+        "https://nanomelbourne.com/about-us/governance-and-network/swinburne-university/": "ok",
+        "https://nanomelbourne.com/about-us/governance-and-network/university-of-melbourne/": "ok",
+        "https://nanomelbourne.com/app/uploads/2025/05/PQMS1-MCN-POL-0027-V25-MCN-Access-and-Pricing-Policy.pdf#page=8": "ok",
+        "https://nanomelbourne.com/services/lithography/": "ok",
+        "https://napf.services/": "ok",
+        "https://neo-bionica.com/about-us": "ok",
+        "https://news.griffith.edu.au/2026/05/27/cutting-edge-quantum-lab-launches-at-griffith/": "ok",
+        "https://norseld.com/norseld-photonics/capabilities/": "access check",
+        "https://people.csiro.au/b/a/avi-bendavid": "ok",
+        "https://physics.anu.edu.au/news_events/?NewsID=436": "ok",
+        "https://physics.anu.edu.au/news_events/?NewsID=447": "ok",
+        "https://physics.anu.edu.au/research/facilities/": "ok",
+        "https://physics.unimelb.edu.au/research/facilities-and-services": "HTTP 403",
+        "https://pubmed.ncbi.nlm.nih.gov/42660191/": "access check",
+        "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/": "ok",
+        "https://quobasystems.com.au/": "ok",
+        "https://research-repository.uwa.edu.au/en/equipments/electron-microscopy-fei-helios-fib-sem/": "HTTP 403",
+        "https://research-repository.uwa.edu.au/en/organisations/electrical-electronic-and-computer-engineering/projects/": "HTTP 403",
+        "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/": "HTTP 403",
+        "https://research.uq.edu.au/facilities/nanofabrication": "ok",
+        "https://researchonline.jcu.edu.au/82317/1/82317.pdf": "ok",
+        "https://researchportalplus.anu.edu.au/en/projects/3d-nanofabrication-facility/": "HTTP 403",
+        "https://sasic.sa.gov.au/space-ecosystem/industry-directory/norseld-photonics/": "HTTP 403",
+        "https://scholars.latrobe.edu.au/cpakes/grants": "ok",
+        "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities": "HTTP 403",
+        "https://silanna.com/about-us/": "ok",
+        "https://silanna.com/silanna-to-accelerate-future-technology-advances-with-unification-of-semiconductor-and-uv-businesses-2/": "ok",
+        "https://silanna.com/silanna-uv/": "ok",
+        "https://solar.anu.edu.au/facilities": "ok",
+        "https://solar.anu.edu.au/kp-technology-f4-uhv-kelvin-probe": "ok",
+        "https://sqc.com/news/atomic-precision-experiments-redefine-our-understanding-of-quantum-tunnelling": "ok",
+        "https://sqc.com/news/silex-and-sqc-accelerate-production-of-quantum-silicon": "ok",
+        "https://sqc.com/news/silicon-quantum-computing-awarded-darpa-qbi-contract": "ok",
+        "https://sqc.com/news/sqc-maybell-partner-to-scale-cryogenic-infrastructure": "ok",
+        "https://techlab.uts.edu.au/lab/micro-nanomechatronic-systems/": "ok",
+        "https://wearoptimo.com/australian-manufacturing-technology-spotlights-wearoptimo-amf/": "ok",
+        "https://wearoptimo.com/our-platform/": "ok",
+        "https://www.advancednavigation.com/news/advanced-navigation-opens-high-tech-robotics-manufacturing-facility/": "not yet checked",
+        "https://www.advancednavigation.com/news/department-of-defence-awards-advanced-navigation-photonic-chip-grant/": "not yet checked",
+        "https://www.altumrf.com/about-us/": "ok",
+        "https://www.altumrf.com/altum-rf-opens-new-larger-office-for-sydney-design-center/": "ok",
+        "https://www.altumrf.com/contact/": "ok",
+        "https://www.amrf.sydney/explore-our-capabilities/semiconductor-technology": "ok",
+        "https://www.amrf.sydney/semiconductor-advanced-packaging-facility-rfi": "ok",
+        "https://www.anff-nsw.org/about-us/contact-us/": "ok",
+        "https://www.anff-sa.com/Instruments/deep-reactive-ion-etcher-%28drie%29": "ok",
+        "https://www.anff-sa.com/Instruments/mask-aligner": "ok",
+        "https://www.anff-sa.com/facilities": "ok",
+        "https://www.anff-sa.com/instrument-list-contacts": "ok",
+        "https://www.anff-sa.com/make-a-booking": "ok",
+        "https://www.anffmaterials.com.au/access-pricing": "ok",
+        "https://www.ansto.gov.au/facilities/centre-for-accelerator-science/expertise-and-infrastructure/accelerators-and-1": "ok",
+        "https://www.ansto.gov.au/facilities/opal-multi-purpose-reactor": "ok",
+        "https://www.ansto.gov.au/facilities/user-access": "ok",
+        "https://www.ansto.gov.au/media/9687/download": "ok",
+        "https://www.ansto.gov.au/our-science/capabilities/high-energy-heavy-ion-microbeam": "ok",
+        "https://www.ansto.gov.au/science/capabilities": "ok",
+        "https://www.ansto.gov.au/services/irradiation/silicon-irradiation": "ok",
+        "https://www.ansto.gov.au/x-ray-fluorescence-nanoprobe-beamline": "ok",
+        "https://www.bionicsinstitute.org/latest-news-newsletter/whats-the-connection-between-jewellery-and-electrodes/": "ok",
+        "https://www.breakthroughvictoria.com/stories/neo-bionica-media-release/": "other host",
+        "https://www.cdu.edu.au/eri/consultancy-services": "ok",
+        "https://www.cdu.edu.au/eri/consultancy-services/equipment-list": "ok",
+        "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients": "HTTP 403",
+        "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3": "ok",
+        "https://www.combs.org.au/rmit-news-article-new-high-spec-labs-to-support-next-generation-of-medical-and-technology-breakthroughs/": "ok",
+        "https://www.csiro.au/-/media/About/AnnualReport/Files/2024-25/25-00169_CORP_REPORT_AnnualReport2024-25_WEB_251022.pdf#page=101": "HTTP 403",
+        "https://www.csiro.au/-/media/About/AnnualReport/Files/2025-26/26-00132_CORP_REPORT_AnnualReport2025-26_WEB_261015.pdf#page=112": "HTTP 403",
+        "https://www.csiro.au/en/about/locations/state-locations/NSW": "HTTP 403",
+        "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world": "HTTP 403",
+        "https://www.csiro.au/en/news/all/news/2026/september/qapp-facility-launch": "HTTP 403",
+        "https://www.csiro.au/en/research/health-medical/biomedical/BMTF": "HTTP 403",
+        "https://www.csiro.au/en/research/production/materials/thin-film-coating-technologies": "HTTP 403",
+        "https://www.deakin.edu.au/frontier-materials": "HTTP 403",
+        "https://www.diraq.com/about": "ok",
+        "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing": "ok",
+        "https://www.directory.gov.au/portfolios/industry-science-and-resources/department-industry-science-and-resources/silicon-quantum-computing-pty-ltd": "TimeoutError",
+        "https://www.ecu.edu.au/schools/science/research/research-facilities/spectroscopy-and-surface-science-researchfacility": "ok",
+        "https://www.flinders.edu.au/campus/tonsley/location-maps-customer-service": "ok",
+        "https://www.flinders.edu.au/medical-device-research-institute/facilities": "ok",
+        "https://www.halocell.energy/news": "ok",
+        "https://www.hendonsemiconductors.com.au/about-us": "ok",
+        "https://www.hendonsemiconductors.com.au/solutions/electronic-manufacturing-services": "ok",
+        "https://www.industry.gov.au/national-measurement-institute/about-us/locations": "TimeoutError",
+        "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services": "TimeoutError",
+        "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services/nanometrology-equipment": "TimeoutError",
+        "https://www.industry.gov.au/news/69-million-manufacturing-printed-solar-and-semiconductor-packaging-tool": "TimeoutError",
+        "https://www.industry.gov.au/publications/emissions-reduction-plan-update-2025-26": "TimeoutError",
+        "https://www.industry.gov.au/sites/default/files/aip/2026-03/sovereign-semiconductor-manufacturing-facility-aipp-summary.pdf": "TimeoutError",
+        "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy": "ok",
+        "https://www.jcu.edu.au/college-of-science-and-engineering/CSE-Research/engineering-research/electrical-and-electronic": "HTTP 403",
+        "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities": "HTTP 403",
+        "https://www.latrobe.edu.au/melbourne/contact": "HTTP 403",
+        "https://www.latrobe.edu.au/research/centres/surface/analytical-services": "HTTP 403",
+        "https://www.modularphotonics.com/about-us/": "HTTP 403",
+        "https://www.modularphotonics.com/contact-us/": "HTTP 403",
+        "https://www.modularphotonics.com/custompics/": "HTTP 403",
+        "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory": "HTTP 403",
+        "https://www.monash.edu/engineering/amblab": "HTTP 403",
+        "https://www.monash.edu/engineering/amblab/contact": "HTTP 403",
+        "https://www.monash.edu/engineering/amblab/facilities": "HTTP 403",
+        "https://www.monash.edu/mcmi/facility": "deferred",
+        "https://www.monash.edu/researchinfrastructure/mcem/access": "HTTP 403",
+        "https://www.monash.edu/researchinfrastructure/mcem/facilities": "HTTP 403",
+        "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-engineering/our-research/advanced-analogue-integrated-circuit-design": "not yet checked",
+        "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-mathematical-and-physical-sciences/our-research/facilities": "HTTP 403",
+        "https://www.newcastle.edu.au/__data/assets/pdf_file/0009/712278/Equipment-List-with-photos-1.pdf": "ok",
+        "https://www.newcastle.edu.au/research/centre/anff": "ok",
+        "https://www.nrf.gov.au/our-investments/diraq": "not yet checked",
+        "https://www.nrf.gov.au/our-investments/silicon-quantum-computing": "not yet checked",
+        "https://www.nrf.gov.au/our-investments/syenta": "not yet checked",
+        "https://www.nsw.gov.au/ministerial-releases/new-bradfield-city-building-begins": "ok",
+        "https://www.nzea.gov.au/new-manufacturing-facility-coming-hunter": "TimeoutError",
+        "https://www.psiquantum.com/": "ok",
+        "https://www.psiquantum.com/about": "ok",
+        "https://www.psiquantum.com/australia": "ok",
+        "https://www.pv-magazine.com/2026/06/08/halocell-energy-secures-grant-for-perovskite-pv-scale-up/": "ok",
+        "https://www.qld-semi.com/": "ok",
+        "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant": "HTTP 403",
+        "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility": "HTTP 403",
+        "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities/micronano-research-facility/complete-equipment-list": "ok",
+        "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/leading-research-centres/centre-for-atomaterials-nanomanufacturing": "ok",
+        "https://www.rmit.edu.au/about/schools-colleges/stem-college/research/medtech-hub/facilities": "ok",
+        "https://www.rmit.edu.au/news/all-news/2026/apr/d2d-facility": "ok",
+        "https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/combs-lab-launch": "ok",
+        "https://www.schott.com/en-au/minifab": "ok",
+        "https://www.schott.com/en-ie/about-us/company/regions-and-locations/melbourne": "ok",
+        "https://www.silex.com.au/investors/announcements/": "ok",
+        "https://www.silex.com.au/silex-technology/silex-zs-si-production-for-quantum-computing/": "ok",
+        "https://www.statedevelopment.qld.gov.au/news-and-events/queensland-leading-the-charge-in-biomedical-innovation": "HTTP 403",
+        "https://www.sundrivesolar.com/news-page-posts/today-the-prime-minister-the-hon-anthony-albanese-mp-and-minister-for-climate-change-and-energy-the-hon-chris-bowen-mp-officially-opened-sundrives-solar-manufacturing-pilot-production-and-commercialisation-facility-in-kurnell-nsw-today": "ok",
+        "https://www.sundrivesolar.com/space": "ok",
+        "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/": "ok",
+        "https://www.swinburne.edu.au/research/facilities-equipment/anff-vic-biointerface-engineering-hub/": "ok",
+        "https://www.swinburne.edu.au/research/facilities-equipment/nano-lab/": "ok",
+        "https://www.swinburne.edu.au/research/strengths-achievements/specialist-facilities/anff-vic-biointerface-engineering-hub/": "ok",
+        "https://www.sydney.edu.au/nano/about/facilities/sydney-nanoscience-hub/sydney-nano-core-research-facilities.html": "ok",
+        "https://www.sydney.edu.au/news-opinion/news/2023/02/21/future-qubit-foundry-at-forefront-quantum-technology.html": "ok",
+        "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry.html": "ok",
+        "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry/our-capabilities.html": "ok",
+        "https://www.syenta.com/careers": "ok",
+        "https://www.syenta.com/news-and-research/pat-gelsinger-joins-syentas-board-as-playground-global-and-nrf-lead-a-37m-raise": "ok",
+        "https://www.syenta.com/news-and-research/syenta-awarded-grant-to-advance-semiconductor-manufacturing": "ok",
+        "https://www.unisq.edu.au/news/2026/04/cryo-lab": "ok",
+        "https://www.unisq.edu.au/news/2026/05/dorothy-mringie": "ok",
+        "https://www.unsw.edu.au/content/dam/images/research-and-enterprise/2024-09-dri/2024-10%20Future%20Defence%20Booklet.pdf#page=44": "ok",
+        "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/about-us/contact-us": "ok",
+        "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities": "ok",
+        "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities/advanced-manufacturing--electronics-and-medical-device-prototypi": "ok",
+        "https://www.unsw.edu.au/engineering/our-schools/photovoltaic-and-renewable-energy-engineering/our-research/facilities-spaces": "ok",
+        "https://www.unsw.edu.au/research/energy/capabilities/renewable-generation-at-unsw": "ok",
+        "https://www.unsw.edu.au/research/fqt/about-us/nanofabrication-facilities": "ok",
+        "https://www.utas.edu.au/across/about": "HTTP 403",
+        "https://www.utas.edu.au/across/resources": "HTTP 403",
+        "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities": "ok",
+        "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities/wide-bandgap-nanophotonicsfacilities": "HTTP 404",
+        "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics": "redirect content unconfirmed",
+        "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics/facilities": "HTTP 404",
+        "https://www.uts.edu.au/for-industry/tech-central": "ok",
+        "https://www.uwa.edu.au/cmca/microscopy-and-analysis/sem": "ok",
+        "https://www.uwa.edu.au/facilities/microelectronic-clean-room": "ok",
+        "https://www.uwa.edu.au/schools/engineering/microelectronics-research-group": "ok"
+      },
+      "support": {
+        "https://www.csiro.au/en/news/all/news/2024/october/new-csiro-facility-takes-printed-flexible-solar-tech-from-lab-to-real-world": {
+          "url": "https://arena.gov.au/projects/printed-perovskite-pv-modules/",
+          "label": "ARENA · CSIRO printed perovskite project",
+          "status": "readable",
+          "digest": "257a35e0c5c4cf04ee9c1367d7b9151c43033f8cd942265cd6d6b325d709c6e0"
+        },
+        "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility": {
+          "url": "https://science.qld.gov.au/research/capability-directory/central-analytical-research-facility",
+          "label": "Queensland Government · CARF facility and equipment directory",
+          "status": "HTTP 403",
+          "digest": null
+        },
+        "https://bluglass.com/foundry-services-by-epiblu/": {
+          "url": "https://announcements.asx.com.au/asxpdf/20240827/pdf/067398t7dm4xmf.pdf",
+          "label": "BluGlass · ASX foundry disclosure (2024)",
+          "status": "readable",
+          "digest": "e724f9f2591f100e3fbafde31b974c9840721869b5319a7679200b76711519ef"
+        },
+        "https://www.industry.gov.au/national-measurement-institute/about-us/locations": {
+          "url": "https://nata.com.au/accredited-organisation/length-and-dimensional-standards-project-1-14319/",
+          "label": "NATA · Lindfield dimensional calibration accreditation",
+          "status": "readable",
+          "digest": "4f8435a9a9835d858b140c65d620e65347380ad6f6c7ba2b655283449f6084ce"
+        },
+        "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services": {
+          "url": "https://nata.com.au/accredited-organisation/length-and-dimensional-standards-project-1-14319/",
+          "label": "NATA · Lindfield dimensional calibration accreditation",
+          "status": "readable",
+          "digest": "4f8435a9a9835d858b140c65d620e65347380ad6f6c7ba2b655283449f6084ce"
+        },
+        "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services/nanometrology-equipment": {
+          "url": "https://nata.com.au/accredited-organisation/length-and-dimensional-standards-project-1-14319/",
+          "label": "NATA · Lindfield dimensional calibration accreditation",
+          "status": "readable",
+          "digest": "4f8435a9a9835d858b140c65d620e65347380ad6f6c7ba2b655283449f6084ce"
+        },
+        "https://www.industry.gov.au/news/69-million-manufacturing-printed-solar-and-semiconductor-packaging-tool": {
+          "url": "https://kardiniaenergy.com/",
+          "label": "Kardinia · PRINCEPS demonstration manufacturing",
+          "status": "readable",
+          "digest": "1ed5971958ca0a63c564085ef0b50eb3737e01e06a23b1a361a246195140662a"
+        },
+        "https://www.nzea.gov.au/new-manufacturing-facility-coming-hunter": {
+          "url": "https://kardiniaenergy.com/",
+          "label": "Kardinia · PRINCEPS demonstration manufacturing",
+          "status": "readable",
+          "digest": "1ed5971958ca0a63c564085ef0b50eb3737e01e06a23b1a361a246195140662a"
+        },
+        "https://www.csiro.au/en/news/all/news/2026/september/qapp-facility-launch": {
+          "url": "https://statements.qld.gov.au/statements/101515",
+          "label": "Queensland · photonic packaging investment",
+          "status": "readable",
+          "digest": "e5ec0cc69f8394b90aa98a26e44c0a9c219d0556b94596d5ba7792d1317684f3"
+        },
+        "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities": {
+          "url": "https://statements.qld.gov.au/statements/101515",
+          "label": "Queensland · photonic packaging investment",
+          "status": "readable",
+          "digest": "e5ec0cc69f8394b90aa98a26e44c0a9c219d0556b94596d5ba7792d1317684f3"
+        },
+        "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory": {
+          "url": "https://arena.gov.au/assets/2024/07/ACAP-Australian-Centre-for-Advanced-Photovoltaics-Appendix-to-Annual-Report-2023.pdf#page=73",
+          "label": "ARENA · ACAP report, Monash laboratory (2023)",
+          "status": "readable",
+          "digest": "e25a39c057ea822d2c8cc43987fbfdde2a9c9b374760ee3eb1e2131a7b8c77e9"
+        },
+        "https://www.utas.edu.au/across/about": {
+          "url": "https://electromaterials.edu.au/wp-content/uploads/2020/09/ACES-Symposium-Booklet-2021_REDUCED.pdf#page=44",
+          "label": "ACES · ACROSS microfluidics research (2021)",
+          "status": "readable",
+          "digest": "c44e99045fc2b35dc5d042e1e1e8c29cfd5514e29a4633a12e3f87d625aed331"
+        },
+        "https://www.utas.edu.au/across/resources": {
+          "url": "https://electromaterials.edu.au/wp-content/uploads/2020/09/ACES-Symposium-Booklet-2021_REDUCED.pdf#page=44",
+          "label": "ACES · ACROSS microfluidics research (2021)",
+          "status": "readable",
+          "digest": "c44e99045fc2b35dc5d042e1e1e8c29cfd5514e29a4633a12e3f87d625aed331"
+        },
+        "https://researchportalplus.anu.edu.au/en/projects/3d-nanofabrication-facility/": {
+          "url": "https://www.unsw.edu.au/content/dam/pdfs/science/materials-science-engineering/research-reports/2026-06-MSE-AnnualReport-2025.pdf#page=20",
+          "label": "UNSW · UTS-led 3D nanofabrication award (LE260100016)",
+          "status": "readable",
+          "digest": "6eb9a75a938abd48ab12c5a3ee238ecacf7e554a945edb4e978e25da79568f83"
+        },
+        "https://dbis.vic.gov.au/news-and-articles/quantum-sensing-company-nomad-atomics-expands-in-victoria": {
+          "url": "https://www.nomadatomics.com/contact-us",
+          "label": "Nomad Atomics · Richmond contact, not a factory address",
+          "status": "readable",
+          "digest": "5669bbc84891983836cb1096e3930b47eaef208c8aa1197659c3898f2ed6a5a5"
+        },
+        "https://buy.nsw.gov.au/supplier/profile/12462134": {
+          "url": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3",
+          "label": "Coherent · Finisar photonics manufacturing certificate",
+          "status": "readable",
+          "digest": "91fd6b1b6c10ee2f15aa7d8d7d941b99136315eea4cf5f6d7c1a90ec5eaebb0b"
+        },
+        "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients": {
+          "url": "https://www.nsw.gov.au/grants-and-funding/tech-central-research-and-innovation-infrastructure-fund/recipients",
+          "label": "NSW · Tech Central funding recipients",
+          "status": "readable",
+          "digest": "097fa1eadaf017e3380d8041b892623751431e39a9cc8eb2d1856025462b9afd"
+        },
+        "https://www.industry.gov.au/sites/default/files/aip/2026-03/sovereign-semiconductor-manufacturing-facility-aipp-summary.pdf": {
+          "url": "https://www.qld-semi.com/",
+          "label": "QSi · project website",
+          "status": "readable",
+          "digest": "0b02d38ec589a56fe67805489d9156a90eb8172959c41c9689477956b167167b"
+        },
+        "https://www.csiro.au/en/research/health-medical/biomedical/BMTF": {
+          "url": "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
+          "label": "MCN · CSIRO facilities",
+          "status": "readable",
+          "digest": "043ddd6b26abe54dfc1c80055ebd9f7b7b143326e3dec43c7419a1d8489db0a7"
+        },
+        "https://www.csiro.au/en/research/production/materials/thin-film-coating-technologies": {
+          "url": "https://people.csiro.au/b/a/avi-bendavid",
+          "label": "CSIRO · thin films researcher profile",
+          "status": "readable",
+          "digest": "94a35c3ba288e94ca02a3228c1b589d79dd8323237e921ce1f87119331725a4e"
+        },
+        "https://www.monash.edu/researchinfrastructure/mcem/access": {
+          "url": "https://nanomelbourne.com/about-us/governance-and-network/monash-university/",
+          "label": "MCN · Monash microscopy",
+          "status": "readable",
+          "digest": "e58e678f8d3dc9ad1bd4742af14677933ebe1cd052cb8dd385ca09d45ae9d269"
+        },
+        "https://www.monash.edu/researchinfrastructure/mcem/facilities": {
+          "url": "https://nanomelbourne.com/about-us/governance-and-network/monash-university/",
+          "label": "MCN · Monash microscopy",
+          "status": "readable",
+          "digest": "e58e678f8d3dc9ad1bd4742af14677933ebe1cd052cb8dd385ca09d45ae9d269"
+        },
+        "https://eng.unimelb.edu.au/nanomaterials/access": {
+          "url": "https://nanomelbourne.com/about-us/governance-and-network/university-of-melbourne/",
+          "label": "MCN · University of Melbourne",
+          "status": "readable",
+          "digest": "43ee50ebf47813b3d940a956b0c8eed412ce7872b98e49a464fa0b098651c139"
+        },
+        "https://www.latrobe.edu.au/research/centres/surface/analytical-services": {
+          "url": "https://nanomelbourne.com/about-us/governance-and-network/la-trobe-university/",
+          "label": "MCN · La Trobe",
+          "status": "readable",
+          "digest": "435335d6cfa96ea21aa369f60ffb490293d81254392626617105022ab9746da9"
+        },
+        "https://sasic.sa.gov.au/space-ecosystem/industry-directory/norseld-photonics/": {
+          "url": "https://norseld.com/norseld-photonics/capabilities/",
+          "label": "Norseld · manufacturing capabilities",
+          "status": "access check",
+          "digest": null
+        },
+        "https://research-repository.uwa.edu.au/en/equipments/electron-microscopy-fei-helios-fib-sem/": {
+          "url": "https://www.uwa.edu.au/cmca/microscopy-and-analysis/sem",
+          "label": "UWA · CMCA microscopy",
+          "status": "readable",
+          "digest": "71688e4e25353e31cf884a0a46582e829bca52f492e60b19e019b9f130b851f6"
+        },
+        "https://www.jcu.edu.au/college-of-science-and-engineering/CSE-Research/engineering-research/electrical-and-electronic": {
+          "url": "https://researchonline.jcu.edu.au/82317/1/82317.pdf",
+          "label": "JCU · research publication",
+          "status": "readable",
+          "digest": "a3d7d16aa9b17891b196989be88aa4a452a90a87cb1a15bdab88643ba45a572c"
+        },
+        "https://research.csiro.au/iphd-opportunities/on-chip-quantum-light-sources/": {
+          "url": "https://dtb.solutions/news/announcement/trailblazer-boosts-defence-industry-manufacturing-capability-through-csiro-partnership/",
+          "label": "Defence Trailblazer · CSIRO partnership",
+          "status": "readable",
+          "digest": "1fa5e016d34001f80e06fb904d5cf9c62592ae7180ea7016579d81fcd8d5722b"
+        },
+        "https://physics.unimelb.edu.au/research/facilities-and-services": {
+          "url": "https://go8.edu.au/wp-content/uploads/2019/10/Go8-Space-Capability-Statement.pdf#page=25",
+          "label": "Group of Eight · Melbourne clean room and materials fabrication (2019)",
+          "status": "content unconfirmed",
+          "digest": null
+        }
+      },
+      "diffs": {},
+      "monitorSummary": {
+        "records": 95,
+        "coverage": {
+          "facility": 62,
+          "documentary": 22,
+          "project": 11
+        },
+        "documentedFabGroups": 45,
+        "fabGroupCoverage": {
+          "facility": 42,
+          "documentary": 3
+        },
+        "failover": {
+          "groupScopes": {
+            "facility": 42,
+            "documentary": 3
+          },
+          "groupRoutes": {
+            "same-domain fallback": 3,
+            "primary": 32,
+            "distinct-domain fallback": 10
+          },
+          "groupsWithBlockedPrimary": 13,
+          "groupsWithFacilityFallback": 10,
+          "groupsWithDistinctDomainFacilityFallback": 7,
+          "groupsWithoutFreshFacility": 3
+        },
+        "http403": {
+          "primary": 42,
+          "supplementary": 7
+        },
+        "primaryTotal": 242,
+        "primaryRead": 172,
+        "recordsWithReadablePrimary": 80,
+        "recordsWithNoReadablePrimaryAndMatchedAlternative": 15,
+        "supplementaryTotal": 86,
+        "supplementaryRead": 62,
+        "deferred": 6,
+        "hostRateLimited": 0,
+        "hostBudgetSkipped": 0,
+        "recentCoverage": {
+          "facility": 62,
+          "documentary": 22,
+          "project": 11
+        },
+        "alerts": 60,
+        "pendingReview": 65
+      },
+      "recovery": {
+        "mode": "targeted recovery",
+        "previousSnapshot": "2026-12-20T07:18:11+00:00",
+        "attempted": [
+          {
+            "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03135762-2A1697292#page=16",
+            "at": "2026-12-20T07:22:42+00:00",
+            "result": "ok",
+            "previous": "not yet checked",
+            "primary": false
+          },
+          {
+            "url": "https://nmotta5.wixsite.com/ssqnano/uhv-scanning-probe-microscope",
+            "at": "2026-12-20T07:22:42+00:00",
+            "result": "ok",
+            "previous": "not yet checked",
+            "primary": false
+          },
+          {
+            "url": "https://www.acap.org.au/post/unsw-and-monash-university-s-atmospherically-controlled-pv-processing-and-accelerated-testing-facili",
+            "at": "2026-12-20T07:22:41+00:00",
+            "result": "ok",
+            "previous": "not yet checked",
+            "primary": false
+          },
+          {
+            "url": "https://www.biontech.com/au/en/home/events/VIC_Bio_Briefing_with_La_Trobe_University.html",
+            "at": "2026-12-20T07:22:42+00:00",
+            "result": "ok",
+            "previous": "not yet checked",
+            "primary": false
+          },
+          {
+            "url": "https://www.marketindex.com.au/data-api/api/v1/announcements/XASX%3ABLG%3A2A1666195/pdf/inline/capital-raise-presentation#page=5",
+            "at": "2026-12-20T07:22:42+00:00",
+            "result": "ok",
+            "previous": "not yet checked",
+            "primary": false
+          },
+          {
+            "url": "https://www.pv-magazine-australia.com/2026/12/15/halocell-targets-space-with-lightweight-single-junction-perovskite-solar-modules/",
+            "at": "2026-12-20T07:22:41+00:00",
+            "result": "ok",
+            "previous": "not yet checked",
+            "primary": false
+          }
+        ],
+        "held": [
+          {
+            "url": "https://eng.unimelb.edu.au/mric/about-us/steering-board",
+            "reason": "HTTP 403",
+            "at": "2026-12-20T07:22:41+00:00",
+            "nextAttempt": "2027-01-03T07:22:41+00:00"
+          }
+        ],
+        "retained": 322,
+        "primaryBefore": 172,
+        "primaryAfter": 172
+      }
+    },
     {
       "at": "2026-12-20T07:18:11+00:00",
       "read": 172,
