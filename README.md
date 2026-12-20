@@ -16,7 +16,7 @@ Fab Atlas focuses on **where physical fabrication takes place** — in companies
 | **Documented physical fab groups** | **45** |
 | Total directory records, including non-fab facilities and projects | 95 |
 
-*V2.9.0 · 2026-12-20 · Verified discovery repair queue, financing observation identity and resilient monitoring.*
+*V2.9.1 · 2026-12-20 · Strict zero-price OpenRouter discovery, health-ranked failover and live classification gate.*
 <!-- END GENERATED COVERAGE -->
 
 The census groups shared infrastructure and possible duplicates conservatively. Standalone testing, packaging, process services and planned facilities are tracked separately and do not inflate the fab count. The totals are provisional, not a count of CMOS foundries or a guarantee of current operation. See the [counting methodology](docs/CENSUS.md).

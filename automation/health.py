@@ -33,7 +33,7 @@ def run(lane,cmd):
         elif lane=='index' and not os.getenv('TAVILY_API_KEY'):
             status='not configured'
         else:
-            code=subprocess.run(cmd,timeout=780 if lane=='audit' else 210 if lane=='repair' else 360).returncode
+            code=subprocess.run(cmd,timeout=780 if lane=='audit' else 210 if lane=='repair' else 720 if lane=='index' else 360).returncode
             status='ok' if code==0 else 'failed'
             if code:reason=f'exit {code}'
             if status=='ok' and lane=='index':

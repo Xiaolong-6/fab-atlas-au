@@ -45,15 +45,13 @@ class V29(unittest.TestCase):
         q=a.plan(self.f,self.audit,a.empty(),NOW,3,'mixed')
         self.assertEqual({x['kind'] for x in q},{'index fallback','facility','funding'})
     def test_triage_fenced_json_and_provider_failure(self):
+        from discovery import free_models as f
         items=[({'id':'one'},'Australian semiconductor fabrication')]
-        logs=[]
-        def fenced(*args):
-            return {'choices':[{'message':{'content':'```json\n'+json.dumps([{'id':'one','label':'facility evidence candidate','quote':'Australian semiconductor fabrication'}])+'\n```'}}]}
-        self.assertEqual(a.triage('fake',items,fenced,logs),{'one':'facility evidence candidate'})
-        self.assertEqual(logs,['classified'])
-        def refused(*args):raise a.ProviderFailure('HTTP 429')
-        self.assertEqual(a.triage('fake',items,refused,logs),{})
-        self.assertEqual(logs[-1],'HTTP 429')
+        model='example/safe:free'
+        response={'model':model,'usage':{'cost':'0'},'choices':[{'message':{'content':'```json\n'+json.dumps([{'id':'one','label':'facility evidence candidate','quote':'Australian semiconductor fabrication'}])+'\n```'}}]}
+        self.assertEqual(f.validate_response(response,model,items),{'one':'facility evidence candidate'})
+        response['usage']['cost']=0.01
+        with self.assertRaisesRegex(f.Failure,'zero cost not confirmed'):f.validate_response(response,model,items)
     def test_provider_reader_has_deadline(self):
         class Response:
             def __enter__(self):return self
@@ -63,7 +61,7 @@ class V29(unittest.TestCase):
             def open(self,*args,**kwargs):return Response()
         with patch.object(a,'build_opener',return_value=Opener()),patch.object(a.time,'monotonic',side_effect=[0,36]):
             with self.assertRaisesRegex(a.ProviderFailure,'response deadline exceeded'):
-                a.post(a.OPENROUTER,'fake',{})
+                a.post(a.TAVILY,'fake',{})
     def test_ops_integrity(self):
         raw=ops_store.encode({p:'{}' for p in ops_store.FILES});m=ops_store.metadata(raw)
         self.assertEqual(set(ops_store.validate(raw,m)),set(ops_store.FILES))

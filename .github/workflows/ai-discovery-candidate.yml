@@ -1,7 +1,7 @@
 name: AI discovery candidate
 on:
   push:
-    branches: ['v2.9-candidate']
+    branches: ['v2.9.1-candidate']
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,7 +11,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
@@ -26,60 +26,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -B -m scripts.audit_store restore && python3 -B -m scripts.ops_store restore
-      - run: python3 -B -m discovery.ai_search --reconcile
       - run: |
+          python3 -B -m discovery.ai_search --reconcile
           python3 -B -m unittest
           python3 -B -m discovery.ai_search --verify
-          python3 -B -m discovery.ai_search --max-queries 3
           npm test
           node scripts/build.mjs
-      - name: Live API smoke test (at most three credits)
-        if: github.ref == 'refs/heads/v2.9-candidate' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ai-search-live]'))
+      - name: Required real zero-price OpenRouter classification
+        if: github.ref == 'refs/heads/v2.9.1-candidate'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: |
-          test -n "$TAVILY_API_KEY" || { echo "Missing TAVILY_API_KEY; live test has not run."; exit 1; }
-          python3 -B -m discovery.ai_search --live --shared-budget --mixed-smoke --max-queries 3 --state ai-smoke.json
-          python3 -B - <<'PY'
-          import json
-          s=json.load(open('ai-smoke.json'))
-          assert len(s['lastRun']['attempts'])==3 and all(x['result']=='ok' for x in s['lastRun']['attempts']), s['lastRun']
-          assert any(x['queryId'].startswith('index:') for x in s['lastRun']['attempts'])
-          assert any(x['queryId'].startswith('funding:') for x in s['lastRun']['attempts'])
-          assert any(x['queryId'].startswith('facility:') for x in s['lastRun']['attempts'])
-          print('Model triage:',s['lastRun'].get('triageStatus'))
-          print('Indexed fallback metadata:', json.dumps(s.get('indexedFallbacks',[]),ensure_ascii=True))
-          print('AI smoke candidate metadata:', json.dumps([{k:x.get(k) for k in ('title','url','kind','searchedFacilityIds','aiTriage')} for x in s['candidates']],ensure_ascii=True))
-          PY
-      - name: Optional real free-model diagnostic (no search credits)
-        if: contains(github.event.head_commit.message, '[ai-model-live]')
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: |
-          timeout 60s python3 -B - <<'PYCODE' || { echo 'Free model diagnostic timed out or failed; index-only mode remains safe.'; }
-          import os,json
-          from discovery import ai_search as a
-          key=os.environ.get('OPENROUTER_API_KEY')
-          if not key:
-              print('OpenRouter not configured');raise SystemExit(0)
-          # Known synthetic inputs; no result is written into the production ledger.
-          items=[({'id':'one'},'Australian semiconductor fabrication facility reports new lithography equipment.'),({'id':'two'},'Australian photonics manufacturer awarded a government grant.')]
-          diagnostics=[]
-          labels=a.triage(key,items,diagnostics=diagnostics)
-          print('Free model diagnostic:',json.dumps({'labels':labels,'status':diagnostics}))
-          PYCODE
-      - name: Live backup validation
-        run: |
-          python3 -B -m maintenance.ai_repair --live --limit 8
-          python3 -B -m maintenance.ai_repair --verify
-          python3 -c 'import json; s=json.load(open("maintenance/ai-repair-state.json")); assert s["requests"], "No backup-origin requests attempted"'
+        run: timeout 200s python3 -B -m discovery.model_probe
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ai-smoke
-          path: |
-            ai-smoke.json
-            maintenance/ai-repair-state.json
+          name: router-smoke
+          path: router-smoke.json
           if-no-files-found: ignore

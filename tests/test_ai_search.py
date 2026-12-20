@@ -89,10 +89,10 @@ class AiSearchTests(TestCase):
         verified_query_hit=dict(url='https://example.org/amb',title='Applied Microfluidics and Bioengineering Monash Australia',content='Monash AMB lab microfabrication facility equipment.')
         self.assertIsNotNone(a.candidate(verified_query_hit,monash,self.facilities,set(),NOW))
     def test_model_only_returns_valid_exact_quotes(self):
+        from discovery import free_models as f
         items=[({'id':'one'},'Australian semiconductor fabrication facility.')]
-        def mock(endpoint,key,payload):
-            self.assertEqual(endpoint,a.OPENROUTER);self.assertEqual(payload['model'],'openrouter/free')
-            return {'choices':[{'message':{'content':json.dumps([{'id':'one','label':'facility evidence candidate','quote':'Australian semiconductor fabrication'},{'id':'made-up','label':'funding lead','quote':'not in input'}])}}]}
-        self.assertEqual(a.triage('fake',items,mock),{'one':'facility evidence candidate'})
-        def false_quote(*args):return {'choices':[{'message':{'content':'[{"id":"one","label":"facility evidence candidate","quote":"operating since 2024"}]'}}]}
-        self.assertEqual(a.triage('fake',items,false_quote),{})
+        model='example/safe:free'
+        response={'model':model,'usage':{'cost':0},'choices':[{'message':{'content':json.dumps([{'id':'one','label':'facility evidence candidate','quote':'Australian semiconductor fabrication'},{'id':'made-up','label':'funding lead','quote':'not in input'}])}}]}
+        self.assertEqual(f.validate_response(response,model,items),{'one':'facility evidence candidate'})
+        response['choices'][0]['message']['content']='[{"id":"one","label":"facility evidence candidate","quote":"operating since 2024"}]'
+        self.assertEqual(f.validate_response(response,model,items),{})
