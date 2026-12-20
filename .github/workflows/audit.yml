@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 50
     permissions:
       contents: write
+      actions: read
     outputs:
       snapshot: ${{ steps.save.outputs.snapshot }}
     steps:

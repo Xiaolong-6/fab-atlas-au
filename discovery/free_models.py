@@ -102,7 +102,7 @@ def payload(row,items):
           '. Use funding lead for financing awards or rounds; project or announcement for planned not operating infrastructure; facility evidence candidate for physical fabrication capability; otherwise irrelevant or uncertain. '
           'Return JSON object {"items":[{"id":"...","label":"...","quote":"..."}]}. Include each input ID once and copy a short exact contiguous quote (1–12 words) from its text. No tools, outside facts or extra text.')},
         {'role':'user','content':json.dumps([{'id':x['id'],'text':body[:800]} for x,body in items],ensure_ascii=False)}],
-        'max_tokens':min(800,160+145*len(items)), 'stream':False,'provider':{'max_price':dict(CAP),'allow_fallbacks':False,'sort':'latency'},
+        'max_tokens':min(2400,600+260*len(items)), 'stream':False,'provider':{'max_price':dict(CAP),'allow_fallbacks':False,'sort':'latency'},
         'usage':{'include':True},'plugins':[]}
     if 'temperature' in params:p['temperature']=0
     if 'response_format' in params:p['response_format']={'type':'json_object'}
@@ -214,7 +214,7 @@ class Router:
                 usage=response.get('usage',{})
                 zero_cost=isinstance(usage,dict) and zero(usage.get('cost')) and usage.get('is_byok') is not True and response.get('model')==model
                 got=validate_response(response,model,pending)
-                if expected is not None:got={k:v for k,v in got.items() if expected.get(k)==v}
+                if expected is not None:got={k:v for k,v in got.items() if k not in expected or expected[k]==v}
                 status='classified' if len(got)==len(pending) else 'partial labels' if got else 'no validated labels'
             except Failure as e:status=e.status;fatal=e.global_stop
             attempt=record(self.health,model,self.now(),status,(self.clock()-t)*1000,len(got),len(pending),zero_cost)

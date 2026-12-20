@@ -114,3 +114,48 @@ class FreeModelsTests(unittest.TestCase):
         self.assertEqual(n,2);self.assertEqual(new['dayReserved'],40)
         self.assertEqual(quota.allocate(new,NOW,'b',2,quota.MODEL_DAY,quota.MODEL_MONTH)[1],0)
         self.assertEqual(quota.allocate(new,'2026-12-21T00:00:00+00:00','b',8,quota.MODEL_DAY,quota.MODEL_MONTH)[1],8)
+
+    def test_partial_expected_labels_allow_real_candidates(self):
+        def transport(e,k,p):
+            if e==f.CATALOG:return {'data':[model(A)]}
+            return response(A)
+        r=router(transport)
+        self.assertEqual(r.classify(ITEMS,expected={'one':LABELS['one']}),LABELS)
+        self.assertEqual(r.attempts[0]['accepted'],2)
+        r=router(transport)
+        self.assertEqual(r.classify(ITEMS,expected={'one':'irrelevant or uncertain'}),{'two':LABELS['two']})
+
+    def test_probe_combines_examples_and_real_titles(self):
+        from discovery.model_probe import classify_probe,FIXTURES,EXPECTED
+        class MockRouter:
+            def classify(self,items,max_tries,expected):
+                self.items=items;self.max_tries=max_tries;self.expected=expected
+                return dict(EXPECTED,**LABELS)
+        r=MockRouter()
+        self.assertEqual(classify_probe(r,ITEMS),(EXPECTED,LABELS))
+        self.assertEqual(r.items,FIXTURES+ITEMS)
+        self.assertEqual(r.max_tries,f.MAX_CALLS)
+
+    def test_bootstrap_only_recent_verified_ancestor(self):
+        from discovery.model_probe import bootstrap_health, EXPECTED
+        from pathlib import Path
+        from types import SimpleNamespace
+        health=f.empty()
+        f.record(health,A,NOW,'classified',1000,2,2,True)
+        report={'at':NOW,'passed':True,'fixtureLabels':EXPECTED,'realCandidateLabels':LABELS,'modelHealth':health}
+        def mock_run(args,**kwargs):
+            if args[:3]==['gh','run','list']:
+                return SimpleNamespace(stdout=json.dumps([{'databaseId':123,'headSha':'abc'}]))
+            if args[0]=='git':
+                return SimpleNamespace(returncode=0)
+            if args[:3]==['gh','run','download']:
+                Path(args[-1],'router-smoke.json').write_text(json.dumps(report))
+                return SimpleNamespace(returncode=0)
+            raise AssertionError(args)
+        with patch('discovery.model_probe.subprocess.run',side_effect=mock_run):
+            now=datetime.fromisoformat(NOW)
+            self.assertEqual(bootstrap_health(f.empty(),now),health)
+            self.assertEqual(bootstrap_health(f.empty(),now+timedelta(days=2)),f.empty())
+            report['passed']=False
+            self.assertEqual(bootstrap_health(f.empty(),now),f.empty())
+            self.assertEqual(bootstrap_health(health,now),health)
