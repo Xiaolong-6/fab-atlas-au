@@ -5,4 +5,6 @@ User-agent: Claude-SearchBot
 User-agent: anthropic-ai
 Disallow: /fab-atlas-au/
 
+# Install only at https://xiaolong-6.github.io/robots.txt, not inside /fab-atlas-au/.
 # Merge with the existing host-root robots.txt; preserve unrelated rules.
+Sitemap: https://xiaolong-6.github.io/fab-atlas-au/sitemap.xml

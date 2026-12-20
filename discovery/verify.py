@@ -1,6 +1,7 @@
 """Validate source provenance, identity, scope and non-promotion."""
 import json,re
 from pathlib import Path
+from scripts.versioning import verify_schema
 from collections import Counter
 from .engine import STATE,ROOT,POLICY,load_registry,stamp_key
 from . import funding
@@ -10,7 +11,8 @@ from census import registry as census_registry
 
 def verify(state,audit,facilities):
     reg={r['id']:r for r in load_registry()};s=state['summary']
-    assert state['version']=='2.6.1' and state['monitorAt']==audit['monitor']['at']
+    verify_schema(state, 'discovery')
+    assert state['monitorAt']==audit['monitor']['at']
     assert s['registeredSources']==len(reg) and s['registeredBySector']==dict(Counter(r['sector'] for r in reg.values()))
     assert s['registeredByRegion']==dict(Counter(r['region'] for r in reg.values()))
     assert s['fundingSources']==sum(r['kind']=='funding' for r in reg.values())

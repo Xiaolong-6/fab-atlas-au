@@ -1,5 +1,12 @@
 # Changelog
 
+## V2.8.1 — 20 December 2026
+
+- Separate release metadata and schema versions in census, discovery and maintenance; tests reject incompatible schemas, not newer release strings.
+- Publish the sitemap and an explicitly named origin-root robots example, not a misleading project-path policy. Host administration is still required.
+- Restore the Advanced Navigation reviewed official logo and pin its source (PR #2).
+- No changes to the Fab census, financing evidence or monitoring observations; the large audit snapshot remains tracked.
+
 ## V2.8.0 — 20 December 2026
 
 - Consolidate source, data, scripts and tests; preserve public paths and stable records.

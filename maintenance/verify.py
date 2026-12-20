@@ -1,13 +1,15 @@
 """Reconcile the public repair queue to audit data; reject automatic source promotion."""
 import json,re
 from pathlib import Path
+from scripts.versioning import verify_schema
 from collections import Counter
 from .state import STATE,queues,canonical,origin
 from .discovery import safe_link
 from monitoring import engine
 
 def verify(state,audit,facilities):
-    assert state['version']=='2.6.1' and state['monitorAt']==audit['monitor']['at']
+    verify_schema(state, 'maintenance')
+    assert state['monitorAt']==audit['monitor']['at']
     tasks,sources=queues(audit,facilities,state,state['at'])
     assert tasks==state['tasks']
     assert len(tasks)==len(state['tasks'])

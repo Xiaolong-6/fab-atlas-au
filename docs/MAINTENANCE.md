@@ -14,7 +14,7 @@
 | `docs/`, `research/` | Current methodology versus immutable historical evidence. Historical scripts use the checkout of their original version. |
 | `public/` | Generated output only, not committed. Legacy hosted URL paths unchanged. |
 
-`version.json` is the release metadata source. Run `python3 -B -m scripts.release_meta` after updating it or census counts; CI rejects stale README and citation content.
+`version.json` is the release metadata source. Its numeric `schemas` entries separately describe the census export, discovery state and maintenance state. Generators set `version` from the release metadata; validators check `schemaVersion`, not the release string. Changing the release version alone does not require migrating data. The V2.8 state-envelope migration preserved observation timestamps and evidence. Run `python3 -B -m scripts.release_meta` after updating it or census counts; CI rejects stale README and citation content.
 
 ## Architecture
 
@@ -196,6 +196,6 @@ Production checks are independent of PR CI. Candidate branches cannot write the 
 
 The full audit is loaded only when Source updates is opened; a small status projection is used at startup. Marks are loaded after the first render. Git retains prior snapshots for auditability and the report keeps a bounded 52-run rolling history; do not rewrite historical Git objects or migrate to an external store without first evaluating retention requirements.
 
-GitHub Pages project paths cannot provide a host-root robots.txt. Project-level file is a voluntary signal only; the custom source-available license remains unchanged. Do not claim that crawler exclusion is enforced. Submit the full sitemap URL through your verified search-console property if desired. The existing OSM attribution and modest interactive use remain; if traffic grows, evaluate tile-provider policy and costs before deploying an API-key-backed provider.
+GitHub Pages project paths cannot provide a host-root robots.txt ([RFC 9309 §2.3](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.3)). Do not publish a misleading project-level robots.txt. The build publishes [a host-root example](robots-host-root.example.txt) under a distinct filename; a host administrator must merge its scoped rules into `https://xiaolong-6.github.io/robots.txt`, preserving unrelated rules, or use an independently controlled domain. The custom source-available license remains unchanged; no crawler exclusion is claimed. The [sitemap](https://xiaolong-6.github.io/fab-atlas-au/sitemap.xml) remains public and is linked on the license page; submit that exact URL through a verified Search Console property. A host-root policy can also advertise it. The existing OSM attribution and modest interactive use remain; if traffic grows, evaluate tile-provider policy and costs before deploying an API-key-backed provider.
 
 A marked release push triggers the release job only after production deployment and the bot-owned queue update succeed. It tags the exact deployed snapshot with the version in version.json. Existing tags/releases are not overwritten.

@@ -3,11 +3,23 @@ from pathlib import Path
 from census import registry,summary
 from discovery import ai_search as a, events
 from monitoring import engine
+from scripts.versioning import META, snapshot_fields, verify_schema
 
 def read(p):return json.loads(Path(p).read_text())
 class V28Core(unittest.TestCase):
     def setUp(self):
         self.f=read('data/facilities.json');self.audit=read('data/audit.json')
+    def test_schema_is_independent_of_release_version(self):
+        for kind in ('discovery','maintenance'):
+            with self.subTest(kind=kind):
+                fields=snapshot_fields(kind)
+                self.assertEqual(fields['version'],META['version'])
+                self.assertEqual(fields['schemaVersion'],META['schemas'][kind])
+                old=read(f'{kind}/state.json')
+                verify_schema({**old,'version':'99.0.0'},kind)
+                for invalid in (None,True,999,'1'):
+                    with self.assertRaises(AssertionError):
+                        verify_schema({**old,'schemaVersion':invalid},kind)
     def test_geography_complete(self):
         geo=read('data/geography.json');self.assertEqual(geo['schemaVersion'],1)
         self.assertEqual(set(geo['cities']),{f['city'] for f in self.f})
