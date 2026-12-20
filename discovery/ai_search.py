@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import re
+import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
@@ -186,9 +187,16 @@ def post(endpoint,key,payload):
     req=Request(endpoint,data=json.dumps(payload).encode(),
         headers={'Authorization':'Bearer '+key,'Content-Type':'application/json','Accept':'application/json'},method='POST')
     try:
-        with build_opener(NoRedirect()).open(req,timeout=25) as resp:
-            body=resp.read(MAX_BODY+1)
-            if len(body)>MAX_BODY:raise ProviderFailure('response too large')
+        # Socket timeouts alone do not bound slow responses that send keepalive bytes.
+        deadline=time.monotonic()+35
+        with build_opener(NoRedirect()).open(req,timeout=15) as resp:
+            body=bytearray()
+            while True:
+                if time.monotonic()>=deadline:raise ProviderFailure('response deadline exceeded')
+                chunk=resp.read1(min(65536,MAX_BODY+1-len(body)))
+                if not chunk:break
+                body.extend(chunk)
+                if len(body)>MAX_BODY:raise ProviderFailure('response too large')
             value=json.loads(body)
             if not isinstance(value,dict):raise ProviderFailure('invalid response')
             return value

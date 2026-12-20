@@ -54,6 +54,16 @@ class V29(unittest.TestCase):
         def refused(*args):raise a.ProviderFailure('HTTP 429')
         self.assertEqual(a.triage('fake',items,refused,logs),{})
         self.assertEqual(logs[-1],'HTTP 429')
+    def test_provider_reader_has_deadline(self):
+        class Response:
+            def __enter__(self):return self
+            def __exit__(self,*args):pass
+            def read1(self,n):return b' '
+        class Opener:
+            def open(self,*args,**kwargs):return Response()
+        with patch.object(a,'build_opener',return_value=Opener()),patch.object(a.time,'monotonic',side_effect=[0,36]):
+            with self.assertRaisesRegex(a.ProviderFailure,'response deadline exceeded'):
+                a.post(a.OPENROUTER,'fake',{})
     def test_ops_integrity(self):
         raw=ops_store.encode({p:'{}' for p in ops_store.FILES});m=ops_store.metadata(raw)
         self.assertEqual(set(ops_store.validate(raw,m)),set(ops_store.FILES))

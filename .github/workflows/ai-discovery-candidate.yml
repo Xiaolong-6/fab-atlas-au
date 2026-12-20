@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: fab-ai-candidate
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -58,7 +58,7 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
-          python3 -B - <<'PYCODE'
+          timeout 60s python3 -B - <<'PYCODE' || { echo 'Free model diagnostic timed out or failed; index-only mode remains safe.'; }
           import os,json
           from discovery import ai_search as a
           key=os.environ.get('OPENROUTER_API_KEY')
