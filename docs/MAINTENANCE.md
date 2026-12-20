@@ -91,7 +91,7 @@ This example illustrates the existing Griffith reactor entry. Keep the equipment
 
 ## Candidate verification
 
-On `v2.6.3-roadmap` and the earlier named release branches, [census-audit.yml](../.github/workflows/census-audit.yml) runs browser checks at 1440, 1366, 1120, 768, 390 and 360 px, builds the full static site, and verifies the generated summary matches Git. A push with `[audit]` also collects external sources and uploads a read-only candidate audit artifact; no Pages or production audit write. A completed workflow can contain incomplete source reads, so inspect the artifact and retain a compact pinned result under `research/v2.5/verification/`. This is separate from the production audit.
+On `v2.6.4-funding` and the earlier named release branches, [census-audit.yml](../.github/workflows/census-audit.yml) runs browser checks at 1440, 1366, 1120, 768, 390 and 360 px, builds the full static site, and verifies the generated summary matches Git. A push with `[audit]` also collects external sources and uploads a read-only candidate audit artifact; no Pages or production audit write. A completed workflow can contain incomplete source reads, so inspect the artifact and retain a compact pinned result under `research/v2.5/verification/`. This is separate from the production audit.
 
 ## Source monitoring
 
@@ -173,3 +173,5 @@ Validate the active registry (`python3 -B -m census`), discovery state (`python3
 
 
 V2.6.1 preserves the Sunday full audit and adds a Wednesday discovery-only rotation. Midweek discovery reuses the most recent validated facility evidence snapshot; no premature source retries or dummy full-audit run. Explorer build places the JavaScript modules and matching data snapshot at one content-addressed release path to avoid stale mixed-release counts.
+
+Funding-specific discovery and numeric pagination remain within the robots-aware crawler; see [V2.6.4 funding review](../research/v2.6.4/README.md). No source-list registration represents a successful automatic read.

@@ -18,11 +18,11 @@ def body(report,discovery=None):
     lines=[MARKER,'## Monitoring and repair queue','This issue is maintained by GitHub Actions. Use comments for discussion; review/approval lives in the repository. No discovered link is automatically counted as facility evidence.',
            '',f"- {s['facilityTasks']} facility tasks ({s['coverageTasks']} evidence gaps; {s['countedCoverageTasks']} counted Fab evidence gaps)",f"- {s['sourceTasks']} unresolved primary endpoints",
            f"- {s['proposals']} anchor-matched proposals (not approved)",f"- {s['pendingReview']} persistent evidence review alerts",
-           f"- {discovery['summary']['pendingLeads'] if discovery else s['newFabLeads']} unreviewed Fab discovery leads · [Discovery dashboard](https://xiaolong-6.github.io/fab-atlas-au/discovery/)",'',f'[Full maintenance dashboard]({DASH}) · [Monitor](https://xiaolong-6.github.io/fab-atlas-au/monitor/)','',
+           f"- {discovery['summary']['pendingLeads'] if discovery else s['newFabLeads']} unreviewed discovery leads (not confirmed Fabs) · [Discovery dashboard](https://xiaolong-6.github.io/fab-atlas-au/discovery/)",'',f'[Full maintenance dashboard]({DASH}) · [Monitor](https://xiaolong-6.github.io/fab-atlas-au/monitor/)','',
            '### Facility priorities','| Priority | Record | Evidence status | Last discovery disposition |','|---:|---|---|---|']
     if discovery:
         d=discovery['summary']
-        lines.insert(8,f"- {d['sourcesEverReadable']}/{d['registeredSources']} discovery sources ever readable; {d['bodySupported']} body-supported candidates pending review")
+        lines.insert(8,f"- {d['sourcesEverReadable']}/{d['registeredSources']} discovery sources ever readable; {d['bodySupported']} body-supported candidates; {d.get('pendingFundingLeads',0)} financing leads pending review")
     for t in sorted(report['tasks'],key=lambda t:(t['priority'],t['facilityId'])):
         lines.append(f"| {t['priority']} | [{clean(t['name'])}]({DASH}#{t['facilityId']}) | {clean(t['effectiveStatus']+' · '+t['reason'])} | {clean(t.get('lastAction') or 'not yet attempted')} |")
     lines+=['','### Primary-source failures']

@@ -15,7 +15,7 @@ Fab Atlas focuses on **where physical fabrication takes place** — in companies
 | **Documented physical fab groups** | **45** |
 | Total directory records, including non-fab facilities and projects | 95 |
 
-*V2.6.3 · S3B roadmap reconciliation, 20 December 2026. No increase in physical fab groups.*
+*V2.6.4 · funding-led discovery, 20 December 2026. No increase in physical fab groups.*
 
 The census groups shared infrastructure and possible duplicates conservatively. Standalone testing, packaging, process services and planned facilities are tracked separately and do not inflate the fab count. The totals are provisional, not a count of CMOS foundries or a guarantee of current operation. See the [counting methodology](docs/CENSUS.md).
 
@@ -32,7 +32,7 @@ The census groups shared infrastructure and possible duplicates conservatively. 
 
 Records cite public sources from facility operators, universities, government agencies and ANFF. Missing specifications remain unknown. Evidence for a facility's existence is distinguished from evidence for its present operation.
 
-GitHub Actions runs weekly source checks, proposes alternate sources and independently scans public official sources for new Fabs twice a week. New facilities, technical claims and changes to census groupings require explicit review. [Roadmap evidence review](research/v2.6.3/README.md).
+GitHub Actions runs weekly source checks, proposes alternate sources and independently scans public official sources for new Fabs three times a week. New facilities, technical claims and changes to census groupings require explicit review. [Roadmap evidence review](research/v2.6.3/README.md) · [Funding evidence review](research/v2.6.4/README.md).
 
 [Monitoring report](https://xiaolong-6.github.io/fab-atlas-au/monitor/) · [Discovery queue](https://xiaolong-6.github.io/fab-atlas-au/discovery/) · [Maintenance dashboard](https://xiaolong-6.github.io/fab-atlas-au/maintenance/) · [Bot review queue](https://github.com/Xiaolong-6/fab-atlas-au/issues/1)
 

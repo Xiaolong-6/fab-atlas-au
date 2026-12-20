@@ -1,14 +1,14 @@
 {
   "version": "2.6.1",
-  "monitorAt": "2026-12-20T05:37:57+00:00",
-  "at": "2026-12-20T05:37:57+00:00",
+  "monitorAt": "2026-12-20T05:52:32+00:00",
+  "at": "2026-12-20T05:52:32+00:00",
   "mode": "offline triage",
   "summary": {
-    "facilityTasks": 55,
+    "facilityTasks": 56,
     "countedTasks": 23,
     "coverageTasks": 28,
     "countedCoverageTasks": 8,
-    "sourceTasks": 72,
+    "sourceTasks": 76,
     "sourceResultCounts": {
       "HTTP 403": 43,
       "instrument rows absent": 1,
@@ -16,7 +16,7 @@
       "other host": 2,
       "robots unavailable or disallowed": 1,
       "TimeoutError": 8,
-      "not yet checked": 12
+      "not yet checked": 16
     },
     "proposals": 5,
     "candidates": 18,
@@ -246,7 +246,7 @@
       "counted": false,
       "priority": 4,
       "reason": "documentary only",
-      "incompletePrimary": 0,
+      "incompletePrimary": 1,
       "firstSeen": "2026-12-19T14:54:00+00:00",
       "lastDiscovery": "2026-12-19T14:58:09+00:00",
       "lastAction": "no matched proposal",
@@ -624,7 +624,7 @@
       "counted": true,
       "priority": 6,
       "reason": "incomplete primary sources",
-      "incompletePrimary": 1,
+      "incompletePrimary": 2,
       "firstSeen": "2026-12-19T14:54:00+00:00",
       "lastDiscovery": "2026-12-19T15:03:09+00:00",
       "lastAction": "matched proposal",
@@ -794,6 +794,20 @@
       "reason": "incomplete primary sources",
       "incompletePrimary": 1,
       "firstSeen": "2026-12-19T14:55:05+00:00",
+      "lastDiscovery": null,
+      "lastAction": null,
+      "attempts": 0
+    },
+    {
+      "facilityId": "syenta-semiconductor-cleanroom",
+      "name": "Syenta · Semiconductor cleanroom",
+      "status": "project",
+      "effectiveStatus": "project",
+      "counted": false,
+      "priority": 9,
+      "reason": "incomplete primary sources",
+      "incompletePrimary": 2,
+      "firstSeen": "2026-12-20T05:52:32+00:00",
       "lastDiscovery": null,
       "lastAction": null,
       "attempts": 0
@@ -1201,6 +1215,20 @@
       "lastAttempt": "2026-12-19T14:20:08+00:00",
       "nextAttempt": "2027-01-02T14:20:08+00:00",
       "failuresConsecutive": 1
+    },
+    {
+      "id": "04920fb62ea26a2468c4",
+      "url": "https://www.nrf.gov.au/our-investments/silicon-quantum-computing",
+      "facilityIds": [
+        "sqc-silicon-quantum-chip-manufacturing"
+      ],
+      "counted": true,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:52:32+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
     },
     {
       "id": "216a741a143a4821a7e8",
@@ -1749,6 +1777,34 @@
       "failuresConsecutive": 0
     },
     {
+      "id": "e93c7a8e681e3dcbe6a3",
+      "url": "https://www.nrf.gov.au/our-investments/diraq",
+      "facilityIds": [
+        "diraq-commercial-quantum-laboratory"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:52:32+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
+    },
+    {
+      "id": "7570b602b743778089a1",
+      "url": "https://www.nrf.gov.au/our-investments/syenta",
+      "facilityIds": [
+        "syenta-semiconductor-cleanroom"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:52:32+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
+    },
+    {
       "id": "e92015b8fd926b3709ea",
       "url": "https://www.nzea.gov.au/new-manufacturing-facility-coming-hunter",
       "facilityIds": [
@@ -1772,6 +1828,20 @@
       "result": "not yet checked",
       "observedResult": "not yet checked",
       "firstSeen": "2026-12-20T05:37:57+00:00",
+      "lastAttempt": null,
+      "nextAttempt": null,
+      "failuresConsecutive": 0
+    },
+    {
+      "id": "75cba1fd7ceeb489376c",
+      "url": "https://www.syenta.com/news-and-research/pat-gelsinger-joins-syentas-board-as-playground-global-and-nrf-lead-a-37m-raise",
+      "facilityIds": [
+        "syenta-semiconductor-cleanroom"
+      ],
+      "counted": false,
+      "result": "not yet checked",
+      "observedResult": "not yet checked",
+      "firstSeen": "2026-12-20T05:52:32+00:00",
       "lastAttempt": null,
       "nextAttempt": null,
       "failuresConsecutive": 0
@@ -1899,7 +1969,7 @@
       "discoveredFrom": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3",
       "method": "page/query-scoped redirect review",
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastChecked": "2026-12-20T05:37:57+00:00",
+      "lastChecked": "2026-12-20T05:52:32+00:00",
       "result": "manual migration review",
       "matchedContracts": [],
       "requiredOriginalUrl": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3"

@@ -1,5 +1,12 @@
 # Changelog
 
+## V2.6.4 — 20 December 2026
+
+- Add 32 public financing/project sources and migrate seven existing feeds to funding-specific discovery; distinguish dynamic portals from readable award/project listings.
+- Rotate bounded same-origin portfolio detail links and explicitly linked numeric listing pages; retain attempted detail history, merge unambiguous award IDs and keep corroborating links.
+- Distinguish debt facilities, grant awards, equity rounds and planned projects from operational fabrication. Apply independent documentary rules for SQC, Diraq and Syenta, without counting another Fab or summing co-investments.
+- Add a third weekly discovery rotation without changing the weekly known-facility monitor. Census remains 45 groups / 95 records. See [funding review](../research/v2.6.4/README.md).
+
 ## V2.6.3 — 20 December 2026
 
 - Reconcile named S3B roadmap infrastructure against official sources: 95 directory records, still 45 physical fab groups (19 general, 26 specialised).

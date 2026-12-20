@@ -1,0 +1,181 @@
+[
+  {
+    "eventId": "sqc-nrfc-initial-2026",
+    "recipient": "Silicon Quantum Computing",
+    "announced": "2026-03-24",
+    "amountAUD": 20000000,
+    "amountBasis": "NRFC investment",
+    "fundingType": "equity",
+    "facilityIds": [
+      "sqc-silicon-quantum-chip-manufacturing"
+    ],
+    "decision": "Existing group; development and expansion of manufacturing process; no additional physical site verified.",
+    "officialSources": [
+      "https://www.nrf.gov.au/our-investments/silicon-quantum-computing"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "eventId": "sqc-nrfc-follow-on-2026-06-11",
+    "recipient": "Silicon Quantum Computing",
+    "announced": "2026-06-11",
+    "amountAUD": 40000000,
+    "amountBasis": "Additional NRFC investment, not the cumulative A$60m",
+    "fundingType": "equity",
+    "facilityIds": [
+      "sqc-silicon-quantum-chip-manufacturing"
+    ],
+    "decision": "Existing group expansion; distinct follow-on, not a second Fab.",
+    "officialSources": [
+      "https://www.nrf.gov.au/our-investments/silicon-quantum-computing"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "eventId": "diraq-nrfc-2026-02-03",
+    "recipient": "Diraq",
+    "announced": "2026-02-03",
+    "amountAUD": 20000000,
+    "amountBasis": "NRFC equity investment",
+    "fundingType": "equity",
+    "facilityIds": [
+      "diraq-commercial-quantum-laboratory"
+    ],
+    "decision": "Research, product development and commercialisation; partner foundries; no independent CMOS Fab.",
+    "officialSources": [
+      "https://www.nrf.gov.au/our-investments/diraq"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "eventId": "syenta-series-a-2026-04-21",
+    "recipient": "Syenta",
+    "announced": "2026-04-21",
+    "amountAUD": 37000000,
+    "amountBasis": "Total Series A round",
+    "fundingType": "equity",
+    "facilityIds": [
+      "syenta-semiconductor-cleanroom"
+    ],
+    "decision": "Existing cleanroom project; no commissioning claim. NRFC amount is included in round.",
+    "officialSources": [
+      "https://www.nrf.gov.au/our-investments/syenta",
+      "https://www.syenta.com/news-and-research/pat-gelsinger-joins-syentas-board-as-playground-global-and-nrf-lead-a-37m-raise"
+    ],
+    "reviewed": "2026-12-20",
+    "includedContributions": [
+      {
+        "investor": "National Reconstruction Fund Corporation",
+        "amountAUD": 10100000,
+        "relationship": "included in total round"
+      }
+    ]
+  },
+  {
+    "eventId": "qb-bv-followon-2024-12-10",
+    "recipient": "Quantum Brilliance",
+    "announced": "2024-12-10",
+    "amountAUD": 10000000,
+    "amountBasis": "Breakthrough Victoria follow-on investment",
+    "fundingType": "equity",
+    "facilityIds": [
+      "quantum-diamond-foundry"
+    ],
+    "decision": "Existing diamond foundry group; 2025 opening separately established, not counted again.",
+    "officialSources": [
+      "https://breakthroughvictoria.com/stories/investment-update-quantum-brilliance-opens-worlds-first-quantum-diamond-foundry/",
+      "https://breakthroughvictoria.com/stories/investment-update-quantum-brilliance-follow-on/"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "eventId": "bluglass-rd-credit-2026-09-23",
+    "recipient": "BluGlass",
+    "announced": "2026-09-23",
+    "amountAUD": 8000000,
+    "amountBasis": "Loan facility limit, not facility CAPEX or cash paid",
+    "fundingType": "debt",
+    "facilityIds": [
+      "epiblu-foundry"
+    ],
+    "decision": "Corporate R&D credit facility replaces earlier loan. No evidence that it creates or enlarges Australian EpiBlu physical site. Not a new Fab.",
+    "officialSources": [
+      "https://bluglass.com/bluglass-secures-a8-0-million-rd-funding-facility/"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "eventId": "advanced-navigation-nrf-2026-03-18",
+    "recipient": "Advanced Navigation",
+    "announced": "2026-03-18",
+    "amountAUD": 50000000,
+    "amountBasis": "NRFC preferred equity investment",
+    "fundingType": "equity",
+    "facilityIds": [
+      "advanced-navigation-photonic-chip-project"
+    ],
+    "decision": "Company-wide capital for navigation technology; no evidence entire investment is committed to Australian chip fab. Existing grant project remains unconfirmed.",
+    "officialSources": [
+      "https://www.nrf.gov.au/our-investments/advanced-navigation"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "eventId": "morse-micro-series-c-2025-09-23",
+    "recipient": "Morse Micro",
+    "announced": "2025-09-23",
+    "amountAUD": 88000000,
+    "amountBasis": "Total Series C round",
+    "fundingType": "equity",
+    "facilityIds": [],
+    "decision": "Chip design and scale-up announced; no Australian physical wafer manufacturing demonstrated; no directory addition.",
+    "officialSources": [
+      "https://uniseed.com/wp-content/uploads/2025/09/Morse-Micro-Secures-88-Million-AUD-Series-C-Funding-to-Lead-the-Next-Era-of-IoT-2-2.pdf"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "eventId": "tindo-mawson-lakes-upgrade",
+    "recipient": "Tindo",
+    "announced": null,
+    "amountAUD": null,
+    "amountBasis": "Not entered; module assembly upgrade",
+    "fundingType": "grant",
+    "facilityIds": [],
+    "decision": "Solar PV module production at existing Mawson Lakes site; no wafer/cell fabrication demonstrated. Outside physical Fab count.",
+    "officialSources": [
+      "https://arena.gov.au/projects/tindo-mawson-lakes-facility-upgrade/"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "eventId": "anu-perovskite-tandem-2026",
+    "recipient": "Australian National University",
+    "announced": "2026-08-14",
+    "amountAUD": null,
+    "amountBasis": "Project start date; no claimed grant value",
+    "fundingType": "grant",
+    "facilityIds": [],
+    "decision": "Research project and partners; no separately evidenced physical Fab.",
+    "officialSources": [
+      "https://arena.gov.au/projects/low-cost-parallel-connected-perovskite-silicon-tandems/"
+    ],
+    "reviewed": "2026-12-20"
+  },
+  {
+    "eventId": "syenta-industry-growth-program",
+    "recipient": "Syenta",
+    "announced": null,
+    "amountAUD": 4800000,
+    "amountBasis": "IGP grant announced by company; separate from Series A",
+    "fundingType": "grant",
+    "facilityIds": [
+      "syenta-semiconductor-cleanroom"
+    ],
+    "decision": "Supports commercialisation of LEM packaging technology; commissioning not established.",
+    "officialSources": [
+      "https://www.syenta.com/news-and-research/syenta-awarded-grant-to-advance-semiconductor-manufacturing"
+    ],
+    "reviewed": "2026-12-20"
+  }
+]

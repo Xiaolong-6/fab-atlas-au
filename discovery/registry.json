@@ -19,11 +19,13 @@
       "region": "National",
       "organisation": "ARC LIEF 2027",
       "url": "https://www.arc.gov.au/news-and-publications/media/announcement-grants-linkage-infrastructure-equipment-and-facilities-2027",
-      "kind": "grant",
+      "kind": "funding",
       "priority": 2,
       "intervalDays": 21,
       "registered": "2026-12-20",
-      "provenance": "Official page found in public search or existing reviewed operator/government evidence; runtime access not assumed"
+      "provenance": "Official page found in public search or existing reviewed operator/government evidence; runtime access not assumed",
+      "fundingType": "grant",
+      "coverageMode": "announcement"
     },
     {
       "id": "igp",
@@ -31,11 +33,13 @@
       "region": "National",
       "organisation": "Industry Growth Program recipients",
       "url": "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
-      "kind": "grant",
+      "kind": "funding",
       "priority": 1,
       "intervalDays": 21,
       "registered": "2026-12-20",
-      "provenance": "Official page found in public search or existing reviewed operator/government evidence; runtime access not assumed"
+      "provenance": "Official page found in public search or existing reviewed operator/government evidence; runtime access not assumed",
+      "fundingType": "grant",
+      "coverageMode": "listing"
     },
     {
       "id": "csiro",
@@ -79,11 +83,13 @@
       "region": "QLD",
       "organisation": "Queensland quantum infrastructure",
       "url": "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
-      "kind": "grant",
+      "kind": "funding",
       "priority": 2,
       "intervalDays": 21,
       "registered": "2026-12-20",
-      "provenance": "Official page found in public search or existing reviewed operator/government evidence; runtime access not assumed"
+      "provenance": "Official page found in public search or existing reviewed operator/government evidence; runtime access not assumed",
+      "fundingType": "grant",
+      "coverageMode": "listing"
     },
     {
       "id": "nsw-infra",
@@ -91,11 +97,13 @@
       "region": "NSW",
       "organisation": "NSW Chief Scientist infrastructure recipients",
       "url": "https://www.chiefscientist.nsw.gov.au/research-support/infrastructure-support/tech-central-research-and-innovation-infrastructure-fund/tech-central-research-and-innovation-infrastructure-fund-recipients",
-      "kind": "grant",
+      "kind": "funding",
       "priority": 1,
       "intervalDays": 21,
       "registered": "2026-12-20",
-      "provenance": "Official page found in public search or existing reviewed operator/government evidence; runtime access not assumed"
+      "provenance": "Official page found in public search or existing reviewed operator/government evidence; runtime access not assumed",
+      "fundingType": "grant",
+      "coverageMode": "listing"
     },
     {
       "id": "vic-investment",
@@ -391,11 +399,13 @@
       "region": "SA",
       "organisation": "Flinders University",
       "url": "https://news.flinders.edu.au/blog/2026/12/10/major-boost-for-arc-research-at-flinders/",
-      "kind": "grant",
+      "kind": "funding",
       "priority": 2,
       "intervalDays": 21,
       "registered": "2026-12-20",
-      "provenance": "Official page found in public search or existing reviewed operator/government evidence; runtime access not assumed"
+      "provenance": "Official page found in public search or existing reviewed operator/government evidence; runtime access not assumed",
+      "fundingType": "grant",
+      "coverageMode": "announcement"
     },
     {
       "id": "syenta",
@@ -403,11 +413,16 @@
       "region": "NSW",
       "organisation": "Syenta",
       "url": "https://www.syenta.com/news",
-      "kind": "news",
+      "kind": "funding",
       "priority": 1,
       "intervalDays": 7,
       "registered": "2026-12-20",
-      "provenance": "Official page found in public search or existing reviewed operator/government evidence; runtime access not assumed"
+      "provenance": "Official page found in public search or existing reviewed operator/government evidence; runtime access not assumed",
+      "fundingType": "mixed",
+      "coverageMode": "announcement",
+      "detailPrefixes": [
+        "/news-and-research/"
+      ]
     },
     {
       "id": "sundrive",
@@ -679,11 +694,13 @@
       "region": "National",
       "organisation": "CRC Projects outcomes",
       "url": "https://business.gov.au/grants-and-programs/cooperative-research-centres-projects-crcp-grants/crc-projects-selection-round-outcomes",
-      "kind": "grant",
+      "kind": "funding",
       "priority": 1,
       "intervalDays": 21,
       "registered": "2026-12-20",
-      "provenance": "V2.6.1 reviewed public evidence source; live accessibility not assumed"
+      "provenance": "V2.6.1 reviewed public evidence source; live accessibility not assumed",
+      "fundingType": "grant",
+      "coverageMode": "listing"
     },
     {
       "id": "acap-facilities",
@@ -900,6 +917,490 @@
       "intervalDays": 7,
       "registered": "2026-12-20",
       "provenance": "V2.6.3 roadmap review; official public page, runtime access not assumed"
+    },
+    {
+      "id": "nrf-investments",
+      "organisation": "National Reconstruction Fund investments",
+      "url": "https://www.nrf.gov.au/our-investments",
+      "kind": "funding",
+      "fundingType": "mixed",
+      "coverageMode": "listing",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
+      "detailPrefixes": [
+        "/our-investments/"
+      ],
+      "pagination": true
+    },
+    {
+      "id": "nrf-news",
+      "organisation": "National Reconstruction Fund news",
+      "url": "https://www.nrf.gov.au/news-and-media",
+      "kind": "funding",
+      "fundingType": "mixed",
+      "coverageMode": "announcement",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
+      "detailPrefixes": [
+        "/news-and-media-releases/"
+      ]
+    },
+    {
+      "id": "grantconnect",
+      "organisation": "GrantConnect public portal",
+      "url": "https://www.grants.gov.au/",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "portal",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Department of Finance confirms the award portal. Interactive/export access not established; no login or scraping workaround."
+    },
+    {
+      "id": "grantconnect-guidance",
+      "organisation": "Department of Finance GrantConnect guidance",
+      "url": "https://www.finance.gov.au/procurement-and-grants/commonwealth-grants/find-grant-grantconnect",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "portal",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 30,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "arc-grants-data",
+      "organisation": "ARC Grants Data Portal",
+      "url": "https://dataportal.arc.gov.au/ncgp/web/grant/grants",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "portal",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Dynamic grants search; no claim of full result extraction."
+    },
+    {
+      "id": "arc-rms-outcomes",
+      "organisation": "ARC public RMS awards",
+      "url": "https://rms.arc.gov.au/RMS/Report/Download/Report/c1d284de-3f2a-410d-8cc4-71daf59bfef2/0",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "portal",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "aea-funded-projects",
+      "organisation": "AEA funded projects",
+      "url": "https://www.aea.gov.au/funded-projects",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "listing",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Historical awarded projects continue; new project funding discontinued after FY2025–26.",
+      "pagination": true
+    },
+    {
+      "id": "aea-program-status",
+      "organisation": "AEA program transition",
+      "url": "https://www.education.gov.au/australias-economic-accelerator",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "portal",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 30,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "arena-projects",
+      "organisation": "ARENA awarded project register",
+      "url": "https://arena.gov.au/projects/",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "listing",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
+      "detailPrefixes": [
+        "/projects/"
+      ]
+    },
+    {
+      "id": "solar-sunshot",
+      "organisation": "ARENA Solar Sunshot",
+      "url": "https://arena.gov.au/funding/solar-sunshot/",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "announcement",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "aip-major-projects",
+      "organisation": "Australian Industry Participation major project plans",
+      "url": "https://www.industry.gov.au/major-projects-and-procurement/australian-industry-participation/major-projects-establish-or-upgrade-australian-facilities/major-project-aip-plan-summaries",
+      "kind": "funding",
+      "fundingType": "procurement",
+      "coverageMode": "listing",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Approval of an AIP plan is not a funding award or construction approval.",
+      "pagination": true
+    },
+    {
+      "id": "innovation-vic",
+      "organisation": "Innovation Victoria news and media",
+      "url": "https://www.innovationvictoria.com/news-media",
+      "kind": "funding",
+      "fundingType": "mixed",
+      "coverageMode": "announcement",
+      "sector": "government",
+      "region": "VIC",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
+      "detailPrefixes": [
+        "/news-media/"
+      ]
+    },
+    {
+      "id": "mvp-ventures",
+      "organisation": "NSW MVP Ventures recipients",
+      "url": "https://www.nsw.gov.au/business-and-economy/innovation/grants-and-programs/mvp-ventures-program",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "listing",
+      "sector": "government",
+      "region": "NSW",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "nsw-manufacturing",
+      "organisation": "NSW Innovative Manufacturing Adoption Fund recipients",
+      "url": "https://www.nsw.gov.au/grants-and-funding/innovative-manufacturing-adoption-fund-stage-1/recipients",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "listing",
+      "sector": "government",
+      "region": "NSW",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "qld-transform-manufacturing",
+      "organisation": "Transforming Queensland Manufacturing Grants",
+      "url": "https://www.business.qld.gov.au/industries/manufacturing-retail/manufacturing/grant-programs/transforming",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "announcement",
+      "sector": "government",
+      "region": "QLD",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "qld-ipp",
+      "organisation": "Queensland Industry Partnership Program awarded projects",
+      "url": "https://www.statedevelopment.qld.gov.au/queensland-jobs-fund/industry-partnership-program",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "listing",
+      "sector": "government",
+      "region": "QLD",
+      "priority": 1,
+      "intervalDays": 30,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Closed scheme; historical recipients retained."
+    },
+    {
+      "id": "sa-seed-start",
+      "organisation": "South Australia Seed-Start",
+      "url": "https://statedevelopment.sa.gov.au/science-and-research-excellence/rif/stream-2/seed-start",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "announcement",
+      "sector": "government",
+      "region": "SA",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "wa-iaf-recipients",
+      "organisation": "WA Investment Attraction Fund recipients",
+      "url": "https://www.investandtrade.wa.gov.au/opportunities/investment-attraction-fund/investment-attraction-fund-recipients",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "listing",
+      "sector": "government",
+      "region": "WA",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "main-sequence",
+      "organisation": "Main Sequence investment portfolio",
+      "url": "https://www.mseq.vc/portfolio",
+      "kind": "funding",
+      "fundingType": "equity",
+      "coverageMode": "listing",
+      "sector": "commercial",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
+      "detailPrefixes": [
+        "/portfolio/"
+      ]
+    },
+    {
+      "id": "blackbird",
+      "organisation": "Blackbird investment portfolio",
+      "url": "https://www.blackbird.vc/portfolio",
+      "kind": "funding",
+      "fundingType": "equity",
+      "coverageMode": "listing",
+      "sector": "commercial",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
+      "detailPrefixes": [
+        "/portfolio/"
+      ]
+    },
+    {
+      "id": "uniseed",
+      "organisation": "Uniseed investment portfolio",
+      "url": "https://www.uniseed.com/portfolio",
+      "kind": "funding",
+      "fundingType": "equity",
+      "coverageMode": "listing",
+      "sector": "commercial",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
+      "detailPrefixes": [
+        "/portfolio/"
+      ]
+    },
+    {
+      "id": "playground",
+      "organisation": "Playground Global investment portfolio",
+      "url": "https://www.playground.vc/portfolio",
+      "kind": "funding",
+      "fundingType": "equity",
+      "coverageMode": "listing",
+      "sector": "commercial",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
+      "detailPrefixes": [
+        "/portfolio/"
+      ]
+    },
+    {
+      "id": "ipgroup",
+      "organisation": "IP Group Australia portfolio",
+      "url": "https://www.ipgroupanz.com/our-portfolio",
+      "kind": "funding",
+      "fundingType": "equity",
+      "coverageMode": "listing",
+      "sector": "commercial",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "asx-announcements",
+      "organisation": "ASX market announcements",
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements",
+      "kind": "funding",
+      "fundingType": "market",
+      "coverageMode": "portal",
+      "sector": "commercial",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "asx-blg",
+      "organisation": "ASX BluGlass announcements",
+      "url": "https://www.asx.com.au/markets/company/BLG",
+      "kind": "funding",
+      "fundingType": "market",
+      "coverageMode": "portal",
+      "sector": "commercial",
+      "region": "NSW",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "silex-announcements",
+      "organisation": "Silex investor announcements",
+      "url": "https://www.silex.com.au/investors/announcements/",
+      "kind": "funding",
+      "fundingType": "market",
+      "coverageMode": "announcement",
+      "sector": "commercial",
+      "region": "NSW",
+      "priority": 1,
+      "intervalDays": 7,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "defence-grants",
+      "organisation": "Defence Industry Development Grants",
+      "url": "https://business.gov.au/grants-and-programs/defence-industry-development-grants-program",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "announcement",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "ctcp-stage2",
+      "organisation": "Critical Technologies Challenge Program Round 1 Stage 2 grants",
+      "url": "https://business.gov.au/grants-and-programs/critical-technologies-challenge-program/grant-recipients-stage-2",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "listing",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "ctcp-round2",
+      "organisation": "Critical Technologies Challenge Program Round 2 grant recipients",
+      "url": "https://business.gov.au/grants-and-programs/critical-technologies-challenge-program-round-2/grant-recipients",
+      "kind": "funding",
+      "fundingType": "grant",
+      "coverageMode": "listing",
+      "sector": "government",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed"
+    },
+    {
+      "id": "cefc-case-studies",
+      "organisation": "Clean Energy Finance Corporation investments",
+      "url": "https://www.cefc.com.au/case-studies/",
+      "kind": "funding",
+      "fundingType": "debt",
+      "coverageMode": "listing",
+      "sector": "government",
+      "region": "National",
+      "priority": 2,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
+      "detailPrefixes": [
+        "/case-studies/"
+      ]
+    },
+    {
+      "id": "efa-news",
+      "organisation": "Export Finance Australia newsroom",
+      "url": "https://www.exportfinance.gov.au/newsroom",
+      "kind": "funding",
+      "fundingType": "debt",
+      "coverageMode": "announcement",
+      "sector": "government",
+      "region": "National",
+      "priority": 2,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 funding review. Official public source; runtime readability and coverage not assumed",
+      "detailPrefixes": [
+        "/newsroom/"
+      ]
+    },
+    {
+      "id": "ipgroup-news",
+      "organisation": "IP Group Australia current news",
+      "url": "https://www.ipgroupanz.com/news/2026",
+      "kind": "funding",
+      "fundingType": "equity",
+      "coverageMode": "announcement",
+      "detailPrefixes": [
+        "/news/2026/"
+      ],
+      "sector": "commercial",
+      "region": "National",
+      "priority": 1,
+      "intervalDays": 14,
+      "registered": "2026-12-20",
+      "provenance": "V2.6.4 official dated news index. Review year rollover; portfolio remains separately registered."
     }
   ]
 }

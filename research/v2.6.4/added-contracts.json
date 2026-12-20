@@ -1,0 +1,74 @@
+[
+  {
+    "id": "sqc-silicon-quantum-chip-manufacturing:3",
+    "facilityId": "sqc-silicon-quantum-chip-manufacturing",
+    "url": "https://www.nrf.gov.au/our-investments/silicon-quantum-computing",
+    "scope": "documentary",
+    "anchors": [
+      [
+        "silicon quantum computing"
+      ],
+      [
+        "40 million",
+        "60 million"
+      ],
+      [
+        "manufacturing capability",
+        "chip manufacturing"
+      ]
+    ]
+  },
+  {
+    "id": "diraq-commercial-quantum-laboratory:2",
+    "facilityId": "diraq-commercial-quantum-laboratory",
+    "url": "https://www.nrf.gov.au/our-investments/diraq",
+    "scope": "documentary",
+    "anchors": [
+      [
+        "diraq"
+      ],
+      [
+        "20 million"
+      ],
+      [
+        "research",
+        "commercialisation"
+      ]
+    ]
+  },
+  {
+    "id": "syenta-semiconductor-cleanroom:3",
+    "facilityId": "syenta-semiconductor-cleanroom",
+    "url": "https://www.nrf.gov.au/our-investments/syenta",
+    "scope": "documentary",
+    "anchors": [
+      [
+        "syenta"
+      ],
+      [
+        "10.1 million"
+      ],
+      [
+        "semiconductor"
+      ]
+    ]
+  },
+  {
+    "id": "syenta-semiconductor-cleanroom:4",
+    "facilityId": "syenta-semiconductor-cleanroom",
+    "url": "https://www.syenta.com/news-and-research/pat-gelsinger-joins-syentas-board-as-playground-global-and-nrf-lead-a-37m-raise",
+    "scope": "documentary",
+    "anchors": [
+      [
+        "syenta"
+      ],
+      [
+        "37 million",
+        "37m"
+      ],
+      [
+        "series a"
+      ]
+    ]
+  }
+]

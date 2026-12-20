@@ -1320,6 +1320,10 @@
         "id": "epiblu-foundry-spec-01",
         "evidenceLevel": "A"
       }
+    ],
+    "fundingAliases": [
+      "BluGlass",
+      "EpiBlu"
     ]
   },
   {
@@ -1620,7 +1624,10 @@
     "accessModes": [
       "Access unconfirmed"
     ],
-    "reviewNote": "The operator confirms a commercial quantum diamond foundry. Growth, implantation and testing tools are not identified in the launch announcement."
+    "reviewNote": "The operator confirms a commercial quantum diamond foundry. Growth, implantation and testing tools are not identified in the launch announcement.",
+    "fundingAliases": [
+      "Quantum Brilliance"
+    ]
   },
   {
     "id": "amrf-semiconductor-advanced-packaging-facility",
@@ -1664,6 +1671,10 @@
     },
     "accessModes": [
       "Project only"
+    ],
+    "fundingAliases": [
+      "Bradfield Advanced Packaging",
+      "AMRF"
     ]
   },
   {
@@ -1707,6 +1718,10 @@
     },
     "accessModes": [
       "Project only"
+    ],
+    "fundingAliases": [
+      "Queensland Semiconductor Initiative",
+      "QSi Fab 1"
     ]
   },
   {
@@ -1825,6 +1840,9 @@
     },
     "accessModes": [
       "Project only"
+    ],
+    "fundingAliases": [
+      "Silex"
     ]
   },
   {
@@ -2987,15 +3005,16 @@
     "electrical": [],
     "equipment": [],
     "access": "Commercial R&D. External fabrication and equipment access unknown.",
-    "overview": "In-house atomic-precision chip fabrication and measurement. The December 2026 Maybell agreement describes a cooling expansion, with installation status unconfirmed. Distinct from Silex silicon material supply. In 2023 SQC described STM inspection of patterned qubits and gates with sub-nanometre precision. Present tool configuration is unconfirmed.",
+    "overview": "In-house atomic-precision chip fabrication and measurement. The December 2026 Maybell agreement describes a cooling expansion, with installation status unconfirmed. Distinct from Silex silicon material supply. In 2023 SQC described STM inspection of patterned qubits and gates with sub-nanometre precision. Present tool configuration is unconfirmed. NRFC reports A$20m initial investment and a further A$40m announced 11 June 2026 for quantum-chip manufacturing development and expansion; not a new independent site.",
     "sources": [
       "https://sqc.com/news/silicon-quantum-computing-awarded-darpa-qbi-contract",
       "https://sqc.com/news/sqc-maybell-partner-to-scale-cryogenic-infrastructure",
       "https://sqc.com/news/atomic-precision-experiments-redefine-our-understanding-of-quantum-tunnelling",
       "https://www.unsw.edu.au/content/dam/images/research-and-enterprise/2024-09-dri/2024-10%20Future%20Defence%20Booklet.pdf#page=44",
-      "https://www.directory.gov.au/portfolios/industry-science-and-resources/department-industry-science-and-resources/silicon-quantum-computing-pty-ltd"
+      "https://www.directory.gov.au/portfolios/industry-science-and-resources/department-industry-science-and-resources/silicon-quantum-computing-pty-ltd",
+      "https://www.nrf.gov.au/our-investments/silicon-quantum-computing"
     ],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-20",
     "stage": "Existing",
     "category": "Semiconductor fabrication",
     "brand": "SQC",
@@ -3007,7 +3026,11 @@
     "accessModes": [
       "Access unconfirmed"
     ],
-    "reviewNote": "SQC reported scanning tunnelling microscopy in a 2023 experiment. The installed model, present configuration and outside access remain unconfirmed."
+    "reviewNote": "SQC reported scanning tunnelling microscopy in a 2023 experiment. The installed model, present configuration and outside access remain unconfirmed.",
+    "fundingAliases": [
+      "Silicon Quantum Computing",
+      "SQC"
+    ]
   },
   {
     "id": "diraq-commercial-quantum-laboratory",
@@ -3022,12 +3045,13 @@
     ],
     "equipment": [],
     "access": "Commercial R&D. Third-party bookings unconfirmed.",
-    "overview": "A 200 m² low-vibration lab for silicon quantum devices. Diraq uses partner foundries. This record covers measurement rather than an independent CMOS line.",
+    "overview": "A 200 m² low-vibration lab for silicon quantum devices. Diraq uses partner foundries. This record covers measurement rather than an independent CMOS line. NRFC reports A$20m in equity for research, product development and commercialisation; no independent CMOS fabrication established.",
     "sources": [
       "https://www.diraq.com/newsdesk/diraq-opens-new-commercial-laboratory-in-sydney-to-propel-era-of-fault-tolerant-quantum-computing",
-      "https://www.diraq.com/about"
+      "https://www.diraq.com/about",
+      "https://www.nrf.gov.au/our-investments/diraq"
     ],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-20",
     "stage": "Existing",
     "category": "Characterisation & device testing",
     "brand": "DQ",
@@ -3051,6 +3075,9 @@
         "id": "diraq-commercial-quantum-laboratory-spec-01",
         "evidenceLevel": "A"
       }
+    ],
+    "fundingAliases": [
+      "Diraq"
     ]
   },
   {
@@ -3132,13 +3159,15 @@
     "electrical": [],
     "equipment": [],
     "access": "Internal and external users mentioned. Eligibility, fees and general availability unknown.",
-    "overview": "Syenta describes a new Sydney cleanroom in its recruitment material for process development. Commissioning, individual tools and production readiness remain unverified.",
+    "overview": "Syenta describes a new Sydney cleanroom in its recruitment material for process development. Commissioning, individual tools and production readiness remain unverified. A$37m Series A announced 21 April 2026 includes the A$10.1m NRFC investment; neither confirms the Sydney cleanroom has been commissioned.",
     "sources": [
       "https://www.syenta.com/careers",
       "https://jobs.ashbyhq.com/syenta/da3ddd8d-41fd-4665-a169-488ab403cfef",
-      "https://www.syenta.com/news-and-research/syenta-awarded-grant-to-advance-semiconductor-manufacturing"
+      "https://www.syenta.com/news-and-research/syenta-awarded-grant-to-advance-semiconductor-manufacturing",
+      "https://www.nrf.gov.au/our-investments/syenta",
+      "https://www.syenta.com/news-and-research/pat-gelsinger-joins-syentas-board-as-playground-global-and-nrf-lead-a-37m-raise"
     ],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-20",
     "stage": "Active project",
     "planned": [
       "Localised electrochemical manufacturing",
@@ -3159,6 +3188,9 @@
     },
     "accessModes": [
       "Project only"
+    ],
+    "fundingAliases": [
+      "Syenta"
     ]
   },
   {
@@ -5101,7 +5133,10 @@
       "2023 · Defence photonic-chip manufacturing grant announced",
       "Commissioning and location · not independently established"
     ],
-    "highlight": "2023 grant · chip production site unconfirmed"
+    "highlight": "2023 grant · chip production site unconfirmed",
+    "fundingAliases": [
+      "Advanced Navigation"
+    ]
   },
   {
     "id": "altum-rf-sydney-lab",

@@ -1,9 +1,11 @@
 {
-  "maxRequests": 96,
+  "maxRequests": 112,
   "maxHostRequests": 6,
-  "maxSeconds": 240,
-  "maxSeeds": 24,
+  "maxSeconds": 300,
+  "maxSeeds": 32,
   "maxCandidatesPerSeed": 2,
   "maxLeads": 300,
-  "candidateRetryDays": 21
+  "candidateRetryDays": 21,
+  "maxFundingFragments": 3,
+  "maxFundingDetailHistory": 2500
 }

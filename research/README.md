@@ -4,6 +4,7 @@ Versioned documentary evidence and investigation history for Fab Atlas Australia
 
 | Path | Purpose |
 |---|---|
+| [v2.6.4/](v2.6.4/README.md) | Funding source review, independently reviewed financing records and new evidence contracts. |
 | [v2.6.3/](v2.6.3/README.md) | S3B roadmap decisions, new monitoring contracts and discovery coverage. |
 | [v2.5.2/](v2.5.2/README.md) | Facility monitoring baseline, policy and release verification. |
 | [v2.4/](v2.4/README.md) | Historical baseline, facility/hub/source review, release status and unresolved issues. Preserve as a snapshot. |
