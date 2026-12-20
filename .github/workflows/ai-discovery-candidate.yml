@@ -53,6 +53,23 @@ jobs:
           print('Indexed fallback metadata:', json.dumps(s.get('indexedFallbacks',[]),ensure_ascii=True))
           print('AI smoke candidate metadata:', json.dumps([{k:x.get(k) for k in ('title','url','kind','searchedFacilityIds','aiTriage')} for x in s['candidates']],ensure_ascii=True))
           PY
+      - name: Optional real free-model diagnostic (no search credits)
+        if: contains(github.event.head_commit.message, '[ai-model-live]')
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          python3 -B - <<'PYCODE'
+          import os,json
+          from discovery import ai_search as a
+          key=os.environ.get('OPENROUTER_API_KEY')
+          if not key:
+              print('OpenRouter not configured');raise SystemExit(0)
+          # Known synthetic inputs; no result is written into the production ledger.
+          items=[({'id':'one'},'Australian semiconductor fabrication facility reports new lithography equipment.'),({'id':'two'},'Australian photonics manufacturer awarded a government grant.')]
+          diagnostics=[]
+          labels=a.triage(key,items,diagnostics=diagnostics)
+          print('Free model diagnostic:',json.dumps({'labels':labels,'status':diagnostics}))
+          PYCODE
       - name: Live backup validation
         run: |
           python3 -B -m maintenance.ai_repair --live --limit 8
