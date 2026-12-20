@@ -4568,14 +4568,24 @@
       "lastFailure": null
     },
     "https://announcements.asx.com.au/asxpdf/20260827/pdf/0739cqyqk94kz0.pdf#page=5": {
-      "result": "FileNotFoundError",
+      "result": "ok",
       "observedAt": "2026-12-20T02:38:11+00:00",
-      "checked": "2026-12-20T02:38:11+00:00",
-      "http": null,
-      "lastAttempt": "2026-12-20T02:38:11+00:00",
-      "nextAttempt": "2026-12-27T02:38:11+00:00",
-      "failuresConsecutive": 1,
-      "lastFailure": "FileNotFoundError"
+      "checked": "2026-12-20T02:41:39+00:00",
+      "http": 200,
+      "lastAttempt": "2026-12-20T02:41:39+00:00",
+      "nextAttempt": "2026-12-26T02:41:39+00:00",
+      "failuresConsecutive": 0,
+      "lastFailure": null,
+      "digest": "bde23735a7d861eca48aac633595fccdec62a0821f9816d62a084bd300cd8d4d",
+      "terms": [
+        "commissioning",
+        "construction"
+      ],
+      "method": "pdf-page",
+      "contractMatches": [],
+      "supportMatches": [],
+      "finalUrl": "https://announcements.asx.com.au/asxpdf/20260827/pdf/0739cqyqk94kz0.pdf#page=5",
+      "read": "2026-12-20T02:41:39+00:00"
     },
     "https://announcements.asx.com.au/asxpdf/20260831/pdf/073hn1fvbtk7wz.pdf#page=11": {
       "result": "ok",
@@ -5772,7 +5782,7 @@
   },
   "monitor": {
     "version": "2.6.1",
-    "at": "2026-12-20T02:38:18+00:00",
+    "at": "2026-12-20T02:41:39+00:00",
     "summary": {
       "records": 90,
       "coverage": {
@@ -5790,7 +5800,7 @@
       "recordsWithReadablePrimary": 78,
       "recordsWithNoReadablePrimaryAndMatchedAlternative": 12,
       "supplementaryTotal": 73,
-      "supplementaryRead": 50,
+      "supplementaryRead": 51,
       "deferred": 6,
       "hostRateLimited": 0,
       "hostBudgetSkipped": 0,
@@ -5799,8 +5809,8 @@
         "documentary": 23,
         "project": 11
       },
-      "alerts": 53,
-      "pendingReview": 50
+      "alerts": 54,
+      "pendingReview": 51
     },
     "facilities": [
       {
@@ -7539,7 +7549,7 @@
             "url": "https://announcements.asx.com.au/asxpdf/20260827/pdf/0739cqyqk94kz0.pdf#page=5",
             "scope": "project",
             "recentMatch": false,
-            "result": "FileNotFoundError",
+            "result": "anchor mismatch",
             "anchorGroups": [
               [
                 "q si production plant"
@@ -7551,10 +7561,10 @@
                 "2027"
               ]
             ],
-            "lastRead": null,
-            "nextAttempt": "2026-12-27T02:38:11+00:00",
-            "method": null,
-            "failuresConsecutive": 1
+            "lastRead": "2026-12-20T02:41:39+00:00",
+            "nextAttempt": "2026-12-26T02:41:39+00:00",
+            "method": "pdf-page",
+            "failuresConsecutive": 0
           }
         ]
       },
@@ -11939,6 +11949,14 @@
       },
       {
         "type": "expected evidence absent",
+        "facilityId": "silex-quantum-silicon-production-plant",
+        "severity": "review",
+        "url": "https://announcements.asx.com.au/asxpdf/20260827/pdf/0739cqyqk94kz0.pdf#page=5",
+        "contractId": "silex-quantum-silicon-production-plant:261-14",
+        "id": "ab6ceb5d95c1fea65e68"
+      },
+      {
+        "type": "expected evidence absent",
         "facilityId": "sundrive-solar-pilot-production-facility",
         "severity": "review",
         "url": "https://www.sundrivesolar.com/news-page-posts/today-the-prime-minister-the-hon-anthony-albanese-mp-and-minister-for-climate-change-and-energy-the-hon-chris-bowen-mp-officially-opened-sundrives-solar-manufacturing-pilot-production-and-commercialisation-facility-in-kurnell-nsw-today",
@@ -12142,7 +12160,7 @@
         ],
         "id": "059249e468e06112c068",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "source changed",
@@ -12169,7 +12187,7 @@
         "result": "TimeoutError",
         "id": "100e1bf8a53b7ba6cc8d",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "repeated source failure",
@@ -12183,7 +12201,7 @@
         "result": "instrument rows absent",
         "id": "13a14bc5ad881ae9d7ed",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "source changed",
@@ -12206,7 +12224,7 @@
         "contractId": "hendon-semiconductors-hybrid-packaging:2",
         "id": "1b34a7c943e06946c873",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "source changed",
@@ -12233,7 +12251,7 @@
         "result": "TimeoutError",
         "id": "2771db7ecacc05470f85",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -12243,7 +12261,7 @@
         "contractId": "anff-south-australia-mawson-lakes:2",
         "id": "29e89b977ec70d2d9009",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "source changed",
@@ -12269,7 +12287,7 @@
         "contractId": "psiquantum-asia-pacific-test-validation-lab:2",
         "id": "349c1c682552b0473474",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -12279,7 +12297,7 @@
         "contractId": "sundrive-solar-pilot-production-facility:1",
         "id": "354e234fac930e65d997",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -12289,7 +12307,7 @@
         "contractId": "anff-south-australia-mawson-lakes:1",
         "id": "40c0fb32c8a79bc2225e",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "repeated source failure",
@@ -12301,7 +12319,7 @@
         "result": "TimeoutError",
         "id": "4a9f44570e6cd12c4e6d",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "redirect",
@@ -12314,7 +12332,7 @@
         ],
         "id": "55c63b9535bc94429fef",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -12324,7 +12342,7 @@
         "contractId": "school-of-physics-cleanrooms:3",
         "id": "5a43b3f66c30333335d0",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "source changed",
@@ -12362,7 +12380,7 @@
         ],
         "id": "6687bad047d019882208",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "repeated source failure",
@@ -12374,7 +12392,7 @@
         "result": "TimeoutError",
         "id": "67f8adc0b874bf8fd9a7",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "redirect",
@@ -12386,7 +12404,7 @@
         ],
         "id": "6ad859ce68065b4bbcac",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "redirect",
@@ -12398,7 +12416,7 @@
         ],
         "id": "771831947b34166c41f3",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "redirect",
@@ -12412,7 +12430,7 @@
         ],
         "id": "82c0df252e94aa31f832",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "source missing",
@@ -12461,7 +12479,7 @@
         "contractId": "quantum-device-packaging-laboratory:3",
         "id": "8d8334d89767a017ae96",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -12471,7 +12489,7 @@
         "contractId": "flinders-university-cleanroom:1",
         "id": "90b5918b773940764f6b",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "repeated source failure",
@@ -12483,7 +12501,7 @@
         "result": "TimeoutError",
         "id": "91fd9e819b9ebfc7d897",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "repeated source failure",
@@ -12495,7 +12513,7 @@
         "result": "TimeoutError",
         "id": "94b1f9994276e6431714",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -12505,7 +12523,7 @@
         "contractId": "silanna-picofab:2",
         "id": "a3858f40f49411e65ea9",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -12515,7 +12533,7 @@
         "contractId": "biomedical-materials-translational-facility:1",
         "id": "ac4923df5ab2f8e7fffd",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "repeated source failure",
@@ -12527,7 +12545,7 @@
         "result": "TimeoutError",
         "id": "b19f504fff80055565da",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -12537,7 +12555,7 @@
         "contractId": "microelectronics-research-group:1",
         "id": "b5451b7452c1087be9f1",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "redirect",
@@ -12549,7 +12567,7 @@
         ],
         "id": "c029361fe5cbc3cfc412",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "expected evidence absent",
@@ -12559,7 +12577,7 @@
         "contractId": "silanna-picofab:1",
         "id": "c059ac50ee48544594fd",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "source changed",
@@ -12584,7 +12602,7 @@
         ],
         "id": "cd04c0f49b20f658a480",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "source changed",
@@ -12624,7 +12642,7 @@
         "result": "TimeoutError",
         "id": "dd0e968efbd180ca2f7c",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "source missing",
@@ -12648,7 +12666,7 @@
         ],
         "id": "f914342d203f312ae2ff",
         "firstSeen": "2026-12-19T14:41:15+00:00",
-        "lastSeen": "2026-12-20T02:38:18+00:00"
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       },
       {
         "type": "coverage changed",
@@ -12721,6 +12739,16 @@
         "id": "0ff438bce9c93d56a35c",
         "firstSeen": "2026-12-19T15:03:06+00:00",
         "lastSeen": "2026-12-19T15:03:06+00:00"
+      },
+      {
+        "type": "expected evidence absent",
+        "facilityId": "silex-quantum-silicon-production-plant",
+        "severity": "review",
+        "url": "https://announcements.asx.com.au/asxpdf/20260827/pdf/0739cqyqk94kz0.pdf#page=5",
+        "contractId": "silex-quantum-silicon-production-plant:261-14",
+        "id": "ab6ceb5d95c1fea65e68",
+        "firstSeen": "2026-12-20T02:41:39+00:00",
+        "lastSeen": "2026-12-20T02:41:39+00:00"
       }
     ],
     "releaseProbe": {
@@ -12741,12 +12769,17 @@
         "https://www.pv-magazine.com/2026/12/02/halocell-secures-federal-support-for-next-gen-solar-manufacturing-platform/"
       ],
       "retainedObservations": 286,
-      "attempted": 9
+      "attempted": 10,
+      "localToolRetry": {
+        "url": "https://announcements.asx.com.au/asxpdf/20260827/pdf/0739cqyqk94kz0.pdf#page=5",
+        "at": "2026-12-20T02:41:39+00:00",
+        "result": "ok"
+      }
     }
   },
   "runs": [
     {
-      "at": "2026-12-20T02:38:18+00:00",
+      "at": "2026-12-20T02:41:39+00:00",
       "read": 166,
       "total": 226,
       "events": {
@@ -12761,7 +12794,7 @@
         "https://adelaide.edu.au/research/optofab-adelaide/": "unchanged",
         "https://adelaide.edu.au/research/optofab-adelaide/our-services/": "unchanged",
         "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admt.202301786": "unconfirmed",
-        "https://am2d.org/printer/": "baseline",
+        "https://am2d.org/printer/": "unchanged",
         "https://amio.net.au/news/queensland-photon-detector-characterisation-facility/": "unchanged",
         "https://anff-qld.org.au/access/inductions-and-training/": "unchanged",
         "https://anff-qld.org.au/facilities/deposition/": "unchanged",
@@ -12807,7 +12840,7 @@
         "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability": "unchanged",
         "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl": "unchanged",
         "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication": "unchanged",
-        "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE200100168": "deferred",
+        "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE200100168": "unconfirmed",
         "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE260100016": "unchanged",
         "https://dbis.vic.gov.au/news-and-articles/quantum-sensing-company-nomad-atomics-expands-in-victoria": "unconfirmed",
         "https://defencesa.com/industry/industry-directory/hendon-semi-conductors/": "unconfirmed",
@@ -12924,7 +12957,7 @@
         "https://www.monash.edu/engineering/amblab": "unconfirmed",
         "https://www.monash.edu/engineering/amblab/contact": "unconfirmed",
         "https://www.monash.edu/engineering/amblab/facilities": "unconfirmed",
-        "https://www.monash.edu/mcmi/facility": "deferred",
+        "https://www.monash.edu/mcmi/facility": "unconfirmed",
         "https://www.monash.edu/researchinfrastructure/mcem/access": "unconfirmed",
         "https://www.monash.edu/researchinfrastructure/mcem/facilities": "unconfirmed",
         "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-mathematical-and-physical-sciences/our-research/facilities": "unconfirmed",
@@ -13399,7 +13432,7 @@
         "recordsWithReadablePrimary": 78,
         "recordsWithNoReadablePrimaryAndMatchedAlternative": 12,
         "supplementaryTotal": 73,
-        "supplementaryRead": 50,
+        "supplementaryRead": 51,
         "deferred": 6,
         "hostRateLimited": 0,
         "hostBudgetSkipped": 0,
@@ -13408,8 +13441,8 @@
           "documentary": 23,
           "project": 11
         },
-        "alerts": 53,
-        "pendingReview": 50
+        "alerts": 54,
+        "pendingReview": 51
       },
       "releaseProbe": {
         "retainedAt": "2026-12-19T15:03:06+00:00",
@@ -13429,7 +13462,12 @@
           "https://www.pv-magazine.com/2026/12/02/halocell-secures-federal-support-for-next-gen-solar-manufacturing-platform/"
         ],
         "retainedObservations": 286,
-        "attempted": 9
+        "attempted": 10,
+        "localToolRetry": {
+          "url": "https://announcements.asx.com.au/asxpdf/20260827/pdf/0739cqyqk94kz0.pdf#page=5",
+          "at": "2026-12-20T02:41:39+00:00",
+          "result": "ok"
+        }
       }
     },
     {
