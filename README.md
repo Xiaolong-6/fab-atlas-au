@@ -4,6 +4,10 @@ Find Australian semiconductor cleanrooms, micro/nanofabrication facilities, char
 
 **[Explore the directory](https://xiaolong-6.github.io/fab-atlas-au/)** · [User guide](https://xiaolong-6.github.io/fab-atlas-au/guide/) · [Equipment](https://xiaolong-6.github.io/fab-atlas-au/equipment/) · [Downloads](https://xiaolong-6.github.io/fab-atlas-au/?panel=data&tab=Downloads)
 
+## License
+
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) · SPDX: `LicenseRef-MITNC-1.0`. Applies only to project-owned original code, documentation and original database compilation, to the extent rights are held by the copyright holder. See [Third-party notices](THIRD_PARTY_NOTICES.md) and the [published license](https://xiaolong-6.github.io/fab-atlas-au/license/). This is a source-available custom license, not an OSI-approved open-source license. Third-party material and factual source citations retain their respective status. The license text is adapted from [the-shop/mitnc](https://github.com/the-shop/mitnc), with only the copyright holder changed.
+
 ## V2.5.3
 
 [Automated maintenance dashboard](https://xiaolong-6.github.io/fab-atlas-au/maintenance/) · [Bot methodology](maintenance/README.md) · [Release dossier](research/v2.5.3/README.md). Every incomplete primary URL and facility evidence gap has a persistent, prioritised repair queue. Bounded robots-aware link/sitemap discovery produces reviewable proposals, not automatic evidence promotions. An isolated GitHub Actions job synchronises one bot-owned tracking issue after validated deployment. No GPT API or paid AI credentials are required. Verified release: 204 contracts, 89/89 records with matching evidence, 36/44 counted representatives with facility-specific evidence. 58 unresolved primary endpoints remain tracked.

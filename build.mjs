@@ -24,7 +24,7 @@ function write(name,content){
 function meta(path,title,description){
   const url=base+path
   urls.push(url)
-  return `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">
+  return `<link rel="license" href="${base}LICENSE.txt"><link rel="canonical" href="${url}"><meta property="og:url" content="${url}">
   <meta property="og:type" content="website"><meta property="og:site_name" content="Fab Atlas Australia">
   <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
   <meta property="og:image" content="${base}share.png"><meta property="og:image:alt" content="Fab Atlas Australia · Semiconductor cleanrooms and micro/nanofabrication">
@@ -138,12 +138,15 @@ page('sources/','Source verification · V2.5.1','Source-by-source review of the 
     (r.activeReplacementUrls.length?'<div class="actions">'+r.activeReplacementUrls.map((u,i)=>link(u,'Active replacement '+(i+1)+' ↗')).join('')+'</div>':'')+
     '<div class="actions">'+[...new Set([...r.affectedFacilityIds,...(r.relatedFacilityIds||[])])].map(id=>link('../facilities/'+id+'/',sourceById.get(id)?.name||id)).join('')+'</div><small>'+esc(r.countEffect)+'</small></details>').join('')
 )
-page('guide/','User guide','Find fabrication tools, check specifications and access, compare facilities and download evidence.',readFileSync('docs/guide.html','utf8'))
+page('guide/','User guide','Find fabrication tools, check specifications and access, compare facilities and download evidence.',readFileSync('docs/guide.html','utf8')+'<p class="hint">'+link('../license/','License and third-party rights')+'</p>')
+page('license/','License and third-party rights','MITNC-1.0 license and third-party rights for Fab Atlas Australia.',`<h1>License and third-party rights</h1><p>Fab Atlas Australia original material is distributed under MITNC-1.0, to the extent the copyright holder holds those rights. Third-party content retains its own rights and licenses.</p><div class="actions">${link('../LICENSE.txt','Full MITNC-1.0 license')}${link('../THIRD_PARTY_NOTICES.txt','Third-party notices')}${link('../assets/leaflet/LICENSE','Leaflet BSD 2-Clause license')}</div><p>This is a custom source-available license, not an OSI-approved open-source license. The reservation of rights and crawler directives are distinct from technical access control.</p>`)
+write('LICENSE.txt',readFileSync('LICENSE','utf8'))
+write('THIRD_PARTY_NOTICES.txt',readFileSync('THIRD_PARTY_NOTICES.md','utf8'))
 const title='Australian Semiconductor Cleanrooms & Micro/Nanofabrication Facilities'
 const description='Explore Australian fabrication, optical and electrical characterisation, external access and planned projects.'
 write('index.html',html.replace('<body>',meta('',title,description)+'<body>').replace('<div id=cards></div>','<div id=cards>'+list(records,'')+'</div>').replace('<noscript>','<noscript><style>.toolbar,#stages,#filterSlot,#mapPanel,.bar,#share,nav button{display:none!important}#workspace{display:block}</style>'))
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'</urlset>')
-write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
+write('robots.txt','User-agent: ClaudeBot\nUser-agent: Claude-Web\nUser-agent: Claude-User\nUser-agent: Claude-SearchBot\nUser-agent: anthropic-ai\nDisallow: /fab-atlas-au/\n\nUser-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
 for(const d of records)if(!existsSync('public/facilities/'+d.id+'/index.html'))throw Error(d.id)
 console.log('Built',records.length,'profiles and',urls.length,'sitemap URLs')
 const mark=html.match(/<nav>(<svg.*?<\/svg>)/)[1]

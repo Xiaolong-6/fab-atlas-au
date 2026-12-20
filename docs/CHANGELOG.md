@@ -2,6 +2,11 @@
 
 Released versions and candidate checkpoints. Counts describe directory rows unless explicitly qualified as fab groups.
 
+## V2.5.3 — licensing notice (20 December 2026)
+
+- Adopt MITNC-1.0 for project-owned original material; retain bundled Leaflet's BSD 2-Clause license and third-party rights.
+- Publish the license, third-party notices and a scoped crawler-reservation example. Project-path robots.txt is not the GitHub Pages host-root policy. No changes to census, data, monitoring or Bot.
+
 ## V2.5.3 — 19 December 2026
 
 - Prioritised facility and per-primary-URL maintenance ledger, rotating discovery, bounded public HTML/sitemap checks and official news leads.
