@@ -28,7 +28,7 @@ V2.8 separates authoritative JSON from projections. `data/geography.json` contai
 | [equipment.json](https://xiaolong-6.github.io/fab-atlas-au/equipment.json) and [CSV](https://xiaolong-6.github.io/fab-atlas-au/equipment.csv) | One inventory entry or one cited specification | Join `facilityId` to `facilities.id`. A single tool may have several entries. |
 | [history.json](https://xiaolong-6.github.io/fab-atlas-au/history.json) | One Git revision containing record edits | `sha`, `at`, `subject` and `edits[]` with record ID, name, action and changed field names. |
 | [census-review.json](../research/v2.5/census-review.json) | One census decision per facility ID | Classification, count group, count flag, rationale and cited evidence. Historical decisions; current exports use census/registry.json. |
-| [audit.json](../data/audit.json) | Source readings and recent runs | URL keys. A reading can apply to several records. |
+| [audit.json](https://xiaolong-6.github.io/fab-atlas-au/audit.json) | Source readings and recent runs | URL keys. A reading can apply to several records. The tracked [manifest](../data/audit-manifest.json) pins the authenticated-by-hash snapshot; restore locally before building. |
 
 The full facility JSON keeps the curated fields. The explorer’s filtered JSON also adds a derived state or territory code in `region`. Download the facility CSV if you need coordinates without importing the JavaScript lookup. CSV files are UTF-8 with a byte order mark. Treat blanks, absent optional fields and empty capability arrays as unconfirmed or inapplicable. They do not establish that a capability is unavailable.
 

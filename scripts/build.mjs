@@ -19,6 +19,7 @@ const censusData=census(records)
 const censusRows=censusData.records,censusSummary=censusData.summary
 const censusById=new Map(censusRows.map(r=>[r.facilityId,r]))
 const recordById=new Map(records.map(r=>[r.id,r]))
+if(!existsSync('data/audit.json'))throw Error('Missing audit snapshot: run python3 -B -m scripts.audit_store restore')
 const rawAudit=JSON.parse(readFileSync('data/audit.json'))
 const monitorByFacility=new Map((rawAudit.monitor?.facilities||[]).map(r=>[r.facilityId,r]))
 const moduleFiles=['app.js','data.js','search.js','state.js','catalog.js','insights.js','records.js','map.js','locations.js','ui.js','exports.js','inventory.js','text.js']

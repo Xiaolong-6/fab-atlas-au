@@ -41,6 +41,7 @@ Use a full Git checkout, Node.js 24 and Python 3. Run commands from the reposito
 ```sh
 git clone https://github.com/Xiaolong-6/fab-atlas-au.git
 cd fab-atlas-au
+python3 -B -m scripts.audit_store restore
 python3 -B -m unittest
 node --test tests/explorer.test.mjs
 ```
@@ -114,11 +115,12 @@ The checker deduplicates URLs from `sources`, groups by hostname and uses HTML r
 For a local network audit use a disposable checkout, Chrome, curl, Poppler (`pdftotext`, `pdftoppm`) and Tesseract. This command can update the checkout’s `data/audit.json`.
 
 ```sh
+python3 -B -m scripts.audit_store restore
 python3 -m venv .venv
 .venv/bin/python -m pip install playwright==1.56.0
 .venv/bin/python -m monitoring.reader
 python3 -B -m monitoring.verify
-git diff --stat -- audit.json
+sha256sum data/audit.json  # Compare with data/audit-manifest.json; local changes are not pushed.
 ```
 
 See [the monitoring method](../monitoring/README.md) for anchors, independent evidence scope, backoff, OCR limits, output schema and review workflow.
@@ -136,7 +138,23 @@ See [the monitoring method](../monitoring/README.md) for anchors, independent ev
 | `missing` | HTTP 404 or 410. Look for an official replacement and check whether it supports the same claim. |
 | `unconfirmed` | A timeout, inaccessible document, content mismatch or another unsuccessful check. Keep the last evidence and investigate. |
 
-If no source is readable the checker raises an error and keeps the previous audit. Partial success can still publish. `data/audit.json` retains up to 52 runs and successful fingerprints. **History** uses up to 100 revisions of `data/facilities.json` with a stable-ID baseline. Code-only changes, standalone pin edits and source observations are separate. Use the Git log for the full repository history.
+If no source is readable the checker raises an error and keeps the previous audit. Partial success can still publish. The materialised `data/audit.json` retains up to 52 runs and successful fingerprints. Each archived snapshot remains recoverable outside that rolling window. **History** uses up to 100 revisions of `data/facilities.json` with a stable-ID baseline. Code-only changes, standalone pin edits and source observations are separate. Use the Git log for the full repository history.
+
+## Monitoring snapshot storage
+
+The tracked [audit-manifest.json](../data/audit-manifest.json) is a small, versioned pointer to the exact snapshot. `data/audit.json` is an ignored, locally materialised file, not a second curated data source. Restore with:
+
+```sh
+python3 -B -m scripts.audit_store restore
+```
+
+A full clone can restore the original V2.8.1 migration snapshot directly from its pinned Git blob; a shallow or source-archive checkout can retrieve it from the pinned commit. After the first production archive, the manifest names a content-addressed `audit-<sha256>.json.gz` asset in an annual `audit-archive-YYYY` GitHub prerelease (never marked Latest). If immutable-release settings prevent appending assets or the annual archive approaches its asset limit, an individual digest-suffixed prerelease is used. No existing asset is overwritten. No account or API key is required for public downloads; Actions uses its built-in read or write token for the appropriate operation.
+
+The archive contains the complete lossless JSON, including source digests, failures, next retry dates, monitoring evidence, review queue and all retained runs. The production workflow restores the manifest before polling, runs the existing validations and browser tests, verifies the built public audit is identical, uploads a new asset only when content changes, and downloads/decompresses it to verify SHA-256 and size before committing the new manifest and related state. A failed transfer or verification leaves the previous pointer intact and blocks deployment. The Issue job restores the exact newly committed snapshot in a clean checkout.
+
+The public `/audit.json`, content-addressed explorer resources, monitor pages and all download interfaces remain unchanged. The 52-run live window remains unchanged; every distinct published full snapshot is retained in the archive and can be retrieved by checking out its manifest revision and restoring. Existing Git commits and historical snapshots are preserved (no history rewrite or force-push). The prior large Git objects remain in full-history clones; future automatic snapshot updates add only the manifest, not another full audit blob. The release assets themselves consume separate storage. Avoid deleting archival releases or assets.
+
+If storage is unavailable or a checksum fails, do not run a fresh audit from empty data. Retry the restore, inspect the exact manifest and referenced release, or check out a known historical manifest and restore it to a disposable checkout. A differing local audit is never silently overwritten; save it first or explicitly use `restore --replace`. Do not manually edit the manifest or use `gh release upload --clobber`.
 
 ## Deployment and recovery
 

@@ -1,9 +1,9 @@
-# Fab Atlas Australia V2.8.1
+# Fab Atlas Australia V2.8.2
 
-- Centralise release metadata and numeric census, discovery and maintenance schema versions in `version.json`. Update only the state envelopes; all evidence and observation timestamps are unchanged.
-- Replace project-path `robots.txt` with an explicitly named host-root template; keep the sitemap accessible. Applying crawler directives at the origin root requires host administration. License unchanged.
-- Retain the Advanced Navigation official mark from PR #2, including its pinned refresh source.
-- No changes to the 45 documented physical Fab groups or 95 directory records, financing event identities, or monitoring evidence.
-- The large audit snapshot remains in Git; moving its history requires a separate storage migration.
+- Remove the repeatedly rewritten full audit JSON from the active Git tree. Pin the exact monitoring snapshot using a small SHA-256 manifest and a lossless gzip Release archive.
+- Restore before all monitoring, CI, browser, deployment and bot-issue consumers; archive only after verification, then verify the uploaded bytes before advancing the manifest.
+- Keep the existing source readings, retry state, review queue, rolling 52-run history and public audit JSON unchanged. Archived complete snapshots remain recoverable after their runs age out of the live window.
+- Preserve all historical Git commits; no history rewrite or force-push. Prior Git objects remain in full clones. Future audit snapshot growth is outside Git.
+- No changes to the 45 documented physical Fab groups, 95 directory records, financing event identities, or scope.
 
-See the [changelog](CHANGELOG.md) and [maintenance guide](MAINTENANCE.md).
+See [storage and recovery](MAINTENANCE.md#monitoring-snapshot-storage).
