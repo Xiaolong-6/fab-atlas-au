@@ -18,7 +18,7 @@ V2.5 introduces a separate physical-operation census. The classification and gro
 
 ## Which file should I use?
 
-V2.8 separates authoritative JSON from projections. `data/geography.json` contains city-to-state mapping and cited coordinates; `src/locations.js` only exposes the projection. Census schema version is independent of release version. Financing events are separately reviewed and do not enter the Fab census.
+V2.8 separates authoritative JSON from projections. `data/geography.json` contains city-to-state mapping and cited coordinates; `src/locations.js` only exposes the projection. Census, discovery and maintenance exports use separate numeric `schemaVersion` fields and a release `version` derived from [version.json](../version.json). Consumers should check the supported schema and not a specific release string. Census review dates, audit timestamps and version metadata have distinct meanings. Financing events are separately reviewed and do not enter the Fab census.
 
 | Resource | Unit of observation | Key and purpose |
 | --- | --- | --- |

@@ -1,5 +1,6 @@
 {
-  "version": "2.6.1",
+  "version": "2.8.1",
+  "schemaVersion": 1,
   "at": "2026-12-20T05:56:03+00:00",
   "mode": "registry reconciliation",
   "monitorAt": "2026-12-20T07:22:43+00:00",

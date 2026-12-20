@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
 import hashlib,json,re
 from pathlib import Path
+from scripts.versioning import snapshot_fields
 from urllib.parse import urldefrag,urlsplit
 from monitoring import engine
 from .discovery import Crawler, origin, safe_link, discover_links, link_score
@@ -181,6 +182,6 @@ def build(data,facilities,old,now,crawler=None):
         requests=sum(crawler.counts.values()) if crawler else 0,discoveryTasks=len(attempts),feedChecks=len(feed_runs),omittedCandidateHistory=omitted)
     holds={h:v for h,v in old.get('discoveryHolds',{}).items() if utc(v['until'])>utc(now)}
     if crawler:holds.update(crawler.holds)
-    return dict(version='2.6.1',monitorAt=data['monitor']['at'],at=now,mode='live' if crawler else 'offline triage',
+    return dict(**snapshot_fields('maintenance'),monitorAt=data['monitor']['at'],at=now,mode='live' if crawler else 'offline triage',
                 summary=summary,tasks=tasks,sourceQueue=sources,candidates=items,proposedContracts=patches,feedCandidates=feeds,discoveryAttempts=attempts,feedChecks=feed_runs,feedHistory=feed_history,
                 requests=crawler.log if crawler else [],discoveryHolds=holds,heldHosts=dict(sorted(crawler.blocked.items())) if crawler else blocked_hosts(data,now,old))

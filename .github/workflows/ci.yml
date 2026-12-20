@@ -27,4 +27,7 @@ jobs:
           python3 -B -m monitoring.verify
           npm test
           npm run build
+          test ! -e public/robots.txt
+          test -s public/robots-host-root.example.txt
+          test -s public/sitemap.xml
           npm run history

@@ -8,7 +8,11 @@ import {encode} from '../src/state.js'
 test('release revision is separate from supported census schema',()=>{
   const records=JSON.parse(readFileSync('data/facilities.json'))
   const geo=JSON.parse(readFileSync('data/geography.json'))
-  const value=census(records);value.version='9.0.0'
+  const release=JSON.parse(readFileSync('version.json'))
+  const value=census(records)
+  assert.equal(value.version,release.version)
+  assert.equal(value.schemaVersion,release.schemas.census)
+  value.version='9.0.0'
   assert.equal(validateDirectory(records,value,geo).size,95)
   value.schemaVersion=99;assert.throws(()=>validateDirectory(records,value,geo))
 })

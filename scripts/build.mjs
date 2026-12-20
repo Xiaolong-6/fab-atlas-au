@@ -29,7 +29,7 @@ mkdirSync('public')
 cpSync('assets','public/assets',{recursive:true})
 for(const file of [...moduleFiles,'atlas.css','facilities.json','audit.json','marks.json','independent.json','geography.json','reviewed-sources.json'])cpSync(sourcePath(file),'public/'+file)
 const releaseMeta=JSON.parse(readFileSync('version.json'))
-const revision=createHash('sha256').update([...moduleFiles,'index.html','atlas.css','facilities.json','census/registry.json','audit.json','marks.json','independent.json','geography.json','reviewed-sources.json','version.json','src/text.js'].map(f=>readFileSync(sourcePath(f))).reduce((a,b)=>Buffer.concat([a,b]),Buffer.alloc(0))).digest('hex').slice(0,16)
+const revision=createHash('sha256').update([...moduleFiles,'index.html','atlas.css','facilities.json','census/registry.json','audit.json','marks.json','independent.json','geography.json','reviewed-sources.json','version.json','src/text.js','census/build.mjs','scripts/build.mjs'].map(f=>readFileSync(sourcePath(f))).reduce((a,b)=>Buffer.concat([a,b]),Buffer.alloc(0))).digest('hex').slice(0,16)
 const releaseDir='release/'+revision+'/'
 const versioned=f=>releaseDir+f
 const html=readFileSync('src/index.html','utf8').replace('href="atlas.css"','href="'+versioned('atlas.css')+'"').replace('src="app.js"','src="'+versioned('app.js')+'"')
@@ -121,7 +121,7 @@ const groupRows=countedGroups.map(g=>{
 })
 write('census.json',JSON.stringify(censusData,null,2))
 write('census.csv',csv(censusRows.map(r=>({...r,evidenceUrls:r.evidenceUrls.join(' | ')}))))
-write('fab-groups.json',JSON.stringify({version:censusData.version,reviewedAt:censusData.reviewedAt,groups:groupRows},null,2))
+write('fab-groups.json',JSON.stringify({schemaVersion:censusData.schemaVersion,version:censusData.version,reviewedAt:censusData.reviewedAt,groups:groupRows},null,2))
 write('fab-groups.csv',csv(groupRows.map(g=>({...g,memberIds:g.memberIds.join(' | ')}))))
 for(const g of groupRows){
  const members=g.memberIds.map(id=>recordById.get(id))
@@ -141,7 +141,7 @@ const latestAudit=rawAudit.runs[0]
 const auditBrief=Object.fromEntries(['at','events','read','total','recovery','releaseProbe'].filter(k=>latestAudit[k]!==undefined).map(k=>[k,latestAudit[k]]))
 write(releaseDir+'audit-summary.json',JSON.stringify(auditBrief))
 buildMonitor({monitor:rawAudit.monitor,aiState:JSON.parse(readFileSync('discovery/ai-state.json')),write,page,esc,link,csv})
-buildMaintenance({state:existsSync('maintenance/state.json')?JSON.parse(readFileSync('maintenance/state.json')):null,write,page,esc,link,csv})
+buildMaintenance({releaseMeta,state:existsSync('maintenance/state.json')?JSON.parse(readFileSync('maintenance/state.json')):null,write,page,esc,link,csv})
 const fundingEvents=JSON.parse(execFileSync('python3',['-B','-m','discovery.events','--json'],{encoding:'utf8'}))
 write('funding-events.json',JSON.stringify(fundingEvents,null,2))
 buildDiscovery({fundingEvents,aiState:existsSync('discovery/ai-state.json')?JSON.parse(readFileSync('discovery/ai-state.json')):null,state:JSON.parse(readFileSync('discovery/state.json')),registry:JSON.parse(readFileSync('discovery/registry.json')),write,page,esc,link,csv})
@@ -162,14 +162,15 @@ page('sources/','Source verification · V2.5.1','Source-by-source review of the 
     '<div class="actions">'+[...new Set([...r.affectedFacilityIds,...(r.relatedFacilityIds||[])])].map(id=>link('../facilities/'+id+'/',sourceById.get(id)?.name||id)).join('')+'</div><small>'+esc(r.countEffect)+'</small></details>').join('')
 )
 page('guide/','User guide','Browse the census, find facilities, check evidence and download data.',readFileSync('docs/guide.html','utf8')+'<p class="hint">'+link('../license/','License and third-party rights')+'</p>')
-page('license/','License and third-party rights','MITNC-1.0 license and third-party rights for Fab Atlas Australia.',`<h1>License and third-party rights</h1><p>Fab Atlas Australia original material is distributed under MITNC-1.0, to the extent the copyright holder holds those rights. Third-party content retains its own rights and licenses.</p><div class="actions">${link('../LICENSE.txt','Full MITNC-1.0 license')}${link('../THIRD_PARTY_NOTICES.txt','Third-party notices')}${link('../assets/leaflet/LICENSE','Leaflet BSD 2-Clause license')}</div><p>This is a custom source-available license, not an OSI-approved open-source license. The reservation of rights and crawler directives are distinct from technical access control.</p>`)
+page('license/','License and third-party rights','MITNC-1.0 license and third-party rights for Fab Atlas Australia.',`<h1>License and third-party rights</h1><p>Fab Atlas Australia original material is distributed under MITNC-1.0, to the extent the copyright holder holds those rights. Third-party content retains its own rights and licenses.</p><div class="actions">${link('../LICENSE.txt','Full MITNC-1.0 license')}${link('../THIRD_PARTY_NOTICES.txt','Third-party notices')}${link('../assets/leaflet/LICENSE','Leaflet BSD 2-Clause license')}</div><p>This is a custom source-available license, not an OSI-approved open-source license. The reservation of rights and crawler directives are distinct from technical access control. This project has no host-root robots.txt policy under its control.</p><p>${link('../robots-host-root.example.txt','Host-root robots.txt example')} · ${link('../sitemap.xml','Sitemap')}</p>`)
 write('LICENSE.txt',readFileSync('LICENSE','utf8'))
 write('THIRD_PARTY_NOTICES.txt',readFileSync('THIRD_PARTY_NOTICES.md','utf8'))
 const title='Australian Semiconductor Cleanrooms & Micro/Nanofabrication Facilities'
 const description='Explore Australian fabrication, optical and electrical characterisation, external access and planned projects.'
 write('index.html',html.replace('<body>',meta('',title,description)+'<body>').replace('<div id=cards></div>','<div id=cards>'+list(groupRows.map(g=>recordById.get(g.representativeId)),'')+'</div>').replace('Documented Fab groups, other records and projects across Australia.',censusSummary.documentedFabGroups+' documented Fab groups · '+censusSummary.otherRecords+' other records · '+censusSummary.projectRecords+' projects').replace('<noscript>','<noscript><style>.toolbar,#stages,#filterSlot,#mapPanel,.bar,nav button{display:none!important}#workspace{display:block}</style>'))
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'</urlset>')
-write('robots.txt','User-agent: ClaudeBot\nUser-agent: Claude-Web\nUser-agent: Claude-User\nUser-agent: Claude-SearchBot\nUser-agent: anthropic-ai\nDisallow: /fab-atlas-au/\n\nUser-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
+// A project-path robots.txt is not an origin-level policy. Publish a clearly named template instead.
+write('robots-host-root.example.txt',readFileSync('docs/robots-host-root.example.txt','utf8'))
 for(const d of records)if(!existsSync('public/facilities/'+d.id+'/index.html'))throw Error(d.id)
 console.log('Built',records.length,'profiles and',urls.length,'sitemap URLs')
 const mark=html.match(/<nav>(<svg.*?<\/svg>)/)[1]

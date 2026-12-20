@@ -1,5 +1,6 @@
 // Cross-language projection of the validated active registry; no research paths.
 import {readFileSync} from 'node:fs'
+const releaseMeta=JSON.parse(readFileSync(new URL('../version.json',import.meta.url)))
 export function census(facilities,registry=JSON.parse(readFileSync('census/registry.json','utf8'))){
   const groups=registry.groups, decisions=registry.decisions
   const byId=new Map(facilities.map(f=>[f.id,f]))
@@ -21,5 +22,5 @@ export function census(facilities,registry=JSON.parse(readFileSync('census/regis
     return {facilityId:f.id,name:f.name,city:f.city,stage:f.stage,classification:d.classification,countGroup:d.groupId,representativeId:d.groupId?byGroup.get(d.groupId).representativeId:null,countsTowardDocumentedFab:representatives.has(f.id),rationale:d.rationale,evidenceUrls:d.evidenceUrls,reviewed:d.reviewed,basis:d.basis}
   })
   const fabs=facilities.filter(f=>representatives.has(f.id)),projects=facilities.filter(f=>f.stage!=='Existing').length
-  return {schemaVersion:1,version:'2.6.1',censusRevision:registry.censusRevision,reviewedAt:registry.reviewedAt,groups,records,summary:{directoryRecords:facilities.length,documentedFabGroups:fabs.length,otherRecords:facilities.length-fabs.length-projects,projectRecords:projects,existingRecords:facilities.length-projects,classes:tally(records,r=>r.classification),byCity:tally(fabs,r=>r.city),byOperatorType:tally(fabs,r=>r.type)}}
+  return {schemaVersion:releaseMeta.schemas.census,version:releaseMeta.version,censusRevision:registry.censusRevision,reviewedAt:registry.reviewedAt,groups,records,summary:{directoryRecords:facilities.length,documentedFabGroups:fabs.length,otherRecords:facilities.length-fabs.length-projects,projectRecords:projects,existingRecords:facilities.length-projects,classes:tally(records,r=>r.classification),byCity:tally(fabs,r=>r.city),byOperatorType:tally(fabs,r=>r.type)}}
 }
