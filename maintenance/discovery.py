@@ -17,7 +17,7 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.robotparser import RobotFileParser
 import xml.etree.ElementTree as ET
 from monitoring import engine
-from check import Text, parse
+from monitoring.reader import Text, parse
 
 UA='FabAtlasAU'
 USER_AGENT=UA+'/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'

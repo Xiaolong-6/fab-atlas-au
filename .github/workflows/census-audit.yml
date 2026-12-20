@@ -1,91 +1,12 @@
 name: Fab census candidate
 on:
-  workflow_dispatch:
   push:
-    branches: ['v2.5-national-fab-census', 'v2.5.1-source-repair', 'v2.5.2-monitoring', 'v2.5.3-maintenance', 'v2.6-fab-first', 'v2.6.1-coverage', 'v2.6.2-simplify', 'v2.6.3-roadmap', 'v2.6.4-funding', 'v2.6.5-source-recovery', 'v2.6.6-failover', 'v2.7-ai-discovery']
+    branches: [v2.8-core]
+  pull_request:
 permissions:
   contents: read
 jobs:
-  verify:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[audit]') || contains(github.event.head_commit.message, '[maintenance]') || contains(github.event.head_commit.message, '[maintenance-refine]')
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - run: |
-          python3 -B -m unittest
-          node --test explorer.test.mjs
-      - name: Read official sources without publishing
-        env:
-          FAB_MAINTENANCE_RELEASE: ${{ contains(github.event.head_commit.message, '[maintenance]') }}
-          FAB_MAINTENANCE_REFINE: ${{ contains(github.event.head_commit.message, '[maintenance-refine]') }}
-          FAB_CANDIDATE_REFINE: ${{ contains(github.event.head_commit.message, '[refine]') }}
-        run: |
-          (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
-          python3 -m venv "$RUNNER_TEMP/monitor"
-          "$RUNNER_TEMP/monitor/bin/pip" install --quiet playwright==1.56.0
-          if [ "$FAB_MAINTENANCE_REFINE" = true ]; then
-            "$RUNNER_TEMP/monitor/bin/python" -m maintenance.release_probe --continue
-          elif [ "$FAB_MAINTENANCE_RELEASE" = true ]; then
-            "$RUNNER_TEMP/monitor/bin/python" -m maintenance.release_probe
-          elif [ "$FAB_CANDIDATE_REFINE" = true ]; then
-            "$RUNNER_TEMP/monitor/bin/python" -m monitoring.refine research/v2.5.2/verification/initial-contracts.json
-          else
-            "$RUNNER_TEMP/monitor/bin/python" check.py
-          fi
-      - name: Preserve targeted readings even if report validation fails
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: refinement-readings
-          path: refinement-readings.json
-          if-no-files-found: ignore
-          retention-days: 14
-      - name: Preserve new source readings
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-readings
-          path: release-readings.json
-          if-no-files-found: ignore
-      - name: Preserve generated release audit
-        if: contains(github.event.head_commit.message, '[maintenance]') || contains(github.event.head_commit.message, '[maintenance-refine]')
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-audit-checkpoint
-          path: audit.json
-      - name: Discover alternatives without publishing
-        run: if [ -f maintenance/state.json ]; then python3 -B -m maintenance; fi
-      - name: Preserve maintenance snapshot
-        if: contains(github.event.head_commit.message, '[maintenance]') || contains(github.event.head_commit.message, '[maintenance-refine]')
-        uses: actions/upload-artifact@v4
-        with:
-          name: candidate-maintenance
-          path: maintenance/state.json
-      - name: Validate generated report and site
-        run: |
-          python3 -B -m unittest
-          python3 -B -m monitoring.verify
-          if [ -f maintenance/state.json ]; then python3 -B -m maintenance.verify && python3 -B -m maintenance.issues > maintenance-issue-preview.md; fi
-          node build.mjs
-          cp index.html exports.js insights.js catalog.js inventory.js atlas.css search.js ui.js state.js records.js map.js locations.js app.js data.js facilities.json audit.json marks.json independent.json public/
-          cp -r assets public/
-          node build.mjs
-          node history.mjs
-          npm install --prefix "$RUNNER_TEMP/map" --no-save --ignore-scripts playwright@1.56.0
-          python3 -m http.server 8760 --bind 127.0.0.1 --directory public >/dev/null 2>&1 &
-          trap 'kill $!' EXIT
-          NODE_PATH="$RUNNER_TEMP/map/node_modules" FAB_WIDTHS=1440,1366,1120,768,390,360 node map_smoke.cjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: candidate-audit
-          path: audit.json
-          retention-days: 14
   explorer:
-    if: github.event_name != 'push' || (!contains(github.event.head_commit.message, '[coverage]') && !contains(github.event.head_commit.message, '[pdf-check]'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -97,128 +18,20 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: |
           python3 -B -m unittest
           python3 -B -m census
           python3 -B -m discovery.verify
-          node --test explorer.test.mjs
-          mkdir public
-          cp index.html exports.js insights.js catalog.js inventory.js atlas.css search.js ui.js state.js records.js map.js locations.js app.js data.js facilities.json audit.json marks.json independent.json public/
-          cp -r assets public/
-          node build.mjs
-          node history.mjs
+          npm test
+          npm run build
+          npm run history
           npm install --prefix "$RUNNER_TEMP/map" --no-save --ignore-scripts playwright@1.56.0
           python3 -m http.server 8760 --bind 127.0.0.1 --directory public >/dev/null 2>&1 &
           trap 'kill $!' EXIT
-          NODE_PATH="$RUNNER_TEMP/map/node_modules" FAB_WIDTHS="${{ matrix.widths }}" node map_smoke.cjs
-
-  marks:
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[marks]')
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - run: |
-          python3 -m venv "$RUNNER_TEMP/marks"
-          "$RUNNER_TEMP/marks/bin/pip" install --quiet Pillow
-          "$RUNNER_TEMP/marks/bin/python" refresh_marks.py --only FIN NMI WearOptimo MP Hendon Neo-Bionica Innofocus
-      - uses: actions/upload-artifact@v4
-        with:
-          name: candidate-marks
-          path: marks.json
-          retention-days: 14
-
-
-  fab-discovery:
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[discovery]')
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - run: |
-          python3 -B -m discovery
-          python3 -B -m discovery.verify
-          node build.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: candidate-discovery
-          path: discovery/state.json
-          retention-days: 14
-
-  coverage:
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[coverage]')
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - run: |
-          (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
-          PYTHONPATH=. python3 -B research/v2.6.1/probe.py
-          python3 -B -m maintenance --offline
-          python3 -B -m discovery
-          cp discovery/state.json discovery-pass-1.json
-          python3 -B -m discovery
-          python3 -B -m unittest
-          python3 -B -m census
-          python3 -B -m monitoring.verify
-          python3 -B -m maintenance.verify
-          python3 -B -m discovery.verify
-          node --test explorer.test.mjs
-          node build.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: coverage-snapshot
-          path: |
-            audit.json
-            maintenance/state.json
-            discovery/state.json
-            discovery-pass-1.json
-            release-readings.json
-          retention-days: 14
-
-  coverage-pdf:
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[pdf-check]')
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - run: |
-          (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
-          PYTHONPATH=. python3 -B research/v2.6.1/retry-pdf.py
-          python3 -B -m maintenance --offline
-          python3 -B -m unittest
-          python3 -B -m census
-          python3 -B -m monitoring.verify
-          python3 -B -m maintenance.verify
-          python3 -B -m discovery.verify
-          node --test explorer.test.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: coverage-final
-          path: |
-            audit.json
-            maintenance/state.json
-            discovery/state.json
-            pdf-retry-reading.json
-          retention-days: 14
-      - run: |
-          mkdir public
-          cp index.html exports.js insights.js catalog.js inventory.js atlas.css search.js ui.js state.js records.js map.js locations.js app.js data.js facilities.json audit.json marks.json independent.json public/
-          cp -r assets public/
-          node build.mjs
-          node history.mjs
-          npm install --prefix "$RUNNER_TEMP/map" --no-save --ignore-scripts playwright@1.56.0
-          python3 -m http.server 8760 --bind 127.0.0.1 --directory public >/dev/null 2>&1 &
-          trap 'kill $!' EXIT
-          NODE_PATH="$RUNNER_TEMP/map/node_modules" FAB_WIDTHS=1440,1366,1120,768,390,360 node map_smoke.cjs
+          NODE_PATH="$RUNNER_TEMP/map/node_modules" FAB_WIDTHS="${{ matrix.widths }}" npm run smoke

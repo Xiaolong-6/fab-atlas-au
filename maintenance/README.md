@@ -36,7 +36,7 @@ Every missing primary endpoint is represented once in `state.json` with its exac
 - `python3 -B -m maintenance` discovers eligible candidate URLs with bounded HTTP requests.
 - `python3 -B -m maintenance.verify` verifies state against the audit.
 - `python3 -B -m maintenance.issues` prints a preview without writing to GitHub. `--apply` is limited to the main GitHub Actions environment and requires its scoped token.
-- `python3 -B -m unittest`, `node --test explorer.test.mjs`, `node build.mjs` and the existing desktop/mobile browser test must pass before publishing.
+- `python3 -B -m unittest`, `node --test tests/explorer.test.mjs`, `node scripts/build.mjs` and the existing desktop/mobile browser test must pass before publishing.
 - For durable repairs, manually confirm the exact origin, source relevance, site and scope. Add a new independent rule to `monitoring/contracts.json` (do not delete a primary solely to make the success metric higher). Retest the source and build. A persistent review item closes only via the explicit dispositions ledger. New facility leads must undergo the normal census and duplicate review.
 
 Public outputs: `maintenance/`, `maintenance.json`, `maintenance-sources.csv`, `maintenance-proposals.csv`, `maintenance-contract-proposals.json`. The current evidence count comes only from the verified audit, not this discovery queue.

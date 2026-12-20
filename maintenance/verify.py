@@ -44,4 +44,4 @@ def verify(state,audit,facilities):
         assert origin(c['url']) and origin(c['url'])==origin(c['feed']) and canonical(c['url']) not in known
     print('Maintenance report verified:',s)
 
-if __name__=='__main__':verify(json.loads(STATE.read_text()),json.loads(Path('audit.json').read_text()),json.loads(Path('facilities.json').read_text()))
+if __name__=='__main__':verify(json.loads(STATE.read_text()),json.loads(Path('data/audit.json').read_text()),json.loads(Path('data/facilities.json').read_text()))

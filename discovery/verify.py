@@ -75,4 +75,4 @@ def verify(state,audit,facilities):
     assert s['bodySupported']==sum(x['reviewRequired'] and x['status'].startswith('body-supported') for x in leads)
     assert s['possibleDuplicates']==sum(x['reviewRequired'] and bool(x['possibleDuplicates']) for x in leads)
     print('Discovery verified:',s)
-if __name__=='__main__':verify(json.loads(STATE.read_text()),json.loads(Path('audit.json').read_text()),json.loads(Path('facilities.json').read_text()))
+if __name__=='__main__':verify(json.loads(STATE.read_text()),json.loads(Path('data/audit.json').read_text()),json.loads(Path('data/facilities.json').read_text()))

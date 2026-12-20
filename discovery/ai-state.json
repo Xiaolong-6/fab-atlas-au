@@ -148,39 +148,6 @@
   },
   "candidates": [
     {
-      "id": "ff89bb3ad662510395a12e86",
-      "url": "https://bluglass.com/our-products",
-      "urlKey": "https://bluglass.com/our-products",
-      "title": "https://bluglass.com/our-products/",
-      "kind": "facility or project lead",
-      "source": "Tavily search index",
-      "status": "unverified search candidate",
-      "reviewRequired": true,
-      "firstSeen": "2026-12-20T07:35:26+00:00",
-      "lastSeen": "2026-12-20T07:35:26+00:00",
-      "queryIds": [
-        "facility:epiblu-foundry"
-      ],
-      "searchedFacilityIds": [
-        "epiblu-foundry"
-      ],
-      "possibleDuplicates": [
-        {
-          "facilityId": "altum-rf-sydney-lab",
-          "groupId": null,
-          "overlapTokens": 2
-        }
-      ],
-      "signals": [
-        "fabrication",
-        "facility",
-        "change",
-        "australian context"
-      ],
-      "awardId": null,
-      "snippetSha256": "9caea973a76ab413ea55a5e1031393ab0bc06009426c428cf1a9f9e6a8f5b799"
-    },
-    {
       "id": "fc825c341923e4c87d31f270",
       "url": "https://anff.org.au?p=19529",
       "urlKey": "https://anff.org.au/?p=19529",
@@ -276,39 +243,6 @@
       "snippetSha256": "8f9223333a7c8303809afa60a812640154392648c67b989cf13777856d07a548"
     },
     {
-      "id": "ea978570711b58b7e7e45eb3",
-      "url": "https://research.monash.edu/en/equipments/melbourne-centre-for-nanofabrication-mcn",
-      "urlKey": "https://research.monash.edu/en/equipments/melbourne-centre-for-nanofabrication-mcn",
-      "title": "Melbourne Centre for Nanofabrication (MCN) - Monash University",
-      "kind": "funding lead",
-      "source": "Tavily search index",
-      "status": "unverified search candidate",
-      "reviewRequired": true,
-      "firstSeen": "2026-12-20T07:35:26+00:00",
-      "lastSeen": "2026-12-20T07:35:26+00:00",
-      "queryIds": [
-        "facility:melbourne-centre-for-nanofabrication"
-      ],
-      "searchedFacilityIds": [
-        "melbourne-centre-for-nanofabrication"
-      ],
-      "possibleDuplicates": [
-        {
-          "facilityId": "melbourne-centre-for-nanofabrication",
-          "groupId": "melbourne-centre-for-nanofabrication",
-          "overlapTokens": 2
-        }
-      ],
-      "signals": [
-        "fabrication",
-        "facility",
-        "change",
-        "australian context"
-      ],
-      "awardId": null,
-      "snippetSha256": "a081af68aebb59b4e1c813fc3bfe7a82243c55eb6a2f9280820ce2ccaad7b8e5"
-    },
-    {
       "id": "df4ba12145822f6ba5d20197",
       "url": "https://www.biochips.com.au/australian-capabilities?capability=micro-injection-moulding",
       "urlKey": "https://biochips.com.au/australian-capabilities?capability=micro-injection-moulding",
@@ -371,35 +305,6 @@
       ],
       "awardId": null,
       "snippetSha256": "dc4d58f13354cce9c2a390ea1129702b14187945a09024e0d5ad3a0430712f35"
-    },
-    {
-      "id": "dcd01e2f7e22c83a0b483354",
-      "url": "https://muckrack.com/media-outlet/greenreview",
-      "urlKey": "https://muckrack.com/media-outlet/greenreview",
-      "title": "Green Review: Contact Information, Journalists, and Overview | Muck Rack",
-      "kind": "funding lead",
-      "source": "Tavily search index",
-      "status": "unverified search candidate",
-      "reviewRequired": true,
-      "firstSeen": "2026-12-20T07:35:26+00:00",
-      "lastSeen": "2026-12-20T07:35:26+00:00",
-      "queryIds": [
-        "fab-vic"
-      ],
-      "searchedFacilityIds": [],
-      "possibleDuplicates": [
-        {
-          "facilityId": "halocell-perovskite-manufacturing",
-          "groupId": "halocell-perovskite-manufacturing",
-          "overlapTokens": 2
-        }
-      ],
-      "signals": [
-        "change",
-        "australian context"
-      ],
-      "awardId": null,
-      "snippetSha256": "cf2aa1f3fdaaf083a7624a9baf7e9b11e2a784f09af59ec5415f00afb7b7a1b7"
     },
     {
       "id": "dc0859d52f3e4f706d76a2fe",
@@ -565,77 +470,6 @@
       ],
       "awardId": null,
       "snippetSha256": "0125bf34686a12109959b886755f05d484d9a6cf141c11980ba93ede1ded1283"
-    },
-    {
-      "id": "997503e721db8b1394e64296",
-      "url": "https://tavily.com/knowledge/company/WTBHMUBxWzC2",
-      "urlKey": "https://tavily.com/knowledge/company/WTBHMUBxWzC2",
-      "title": "Melbourne Centre for Nanofabrication",
-      "kind": "facility or project lead",
-      "source": "Tavily search index",
-      "status": "unverified search candidate",
-      "reviewRequired": true,
-      "firstSeen": "2026-12-20T07:35:26+00:00",
-      "lastSeen": "2026-12-20T07:35:26+00:00",
-      "queryIds": [
-        "facility:melbourne-centre-for-nanofabrication"
-      ],
-      "searchedFacilityIds": [
-        "melbourne-centre-for-nanofabrication"
-      ],
-      "possibleDuplicates": [
-        {
-          "facilityId": "melbourne-centre-for-nanofabrication",
-          "groupId": "melbourne-centre-for-nanofabrication",
-          "overlapTokens": 2
-        },
-        {
-          "facilityId": "optofab-adelaide",
-          "groupId": "optofab-adelaide",
-          "overlapTokens": 2
-        }
-      ],
-      "signals": [
-        "fabrication",
-        "facility",
-        "change",
-        "australian context"
-      ],
-      "awardId": null,
-      "snippetSha256": "17126344fab94edc07324d1bfa32049908a86a744018349cabcbda87f174f7f1"
-    },
-    {
-      "id": "75c0d5cddc2bddb665258bc2",
-      "url": "https://e-architect.com/melbourne/melbourne-centre-nanofabrication",
-      "urlKey": "https://e-architect.com/melbourne/melbourne-centre-nanofabrication",
-      "title": "Melbourne Centre of Nanofabrication: Clayton - e-architect",
-      "kind": "facility or project lead",
-      "source": "Tavily search index",
-      "status": "unverified search candidate",
-      "reviewRequired": true,
-      "firstSeen": "2026-12-20T07:35:26+00:00",
-      "lastSeen": "2026-12-20T07:35:26+00:00",
-      "queryIds": [
-        "facility:melbourne-centre-for-nanofabrication"
-      ],
-      "searchedFacilityIds": [
-        "melbourne-centre-for-nanofabrication"
-      ],
-      "possibleDuplicates": [
-        {
-          "facilityId": "melbourne-centre-for-nanofabrication",
-          "groupId": "melbourne-centre-for-nanofabrication",
-          "overlapTokens": 2
-        }
-      ],
-      "signals": [
-        "fabrication",
-        "facility",
-        "change",
-        "australian context"
-      ],
-      "awardId": null,
-      "snippetSha256": "de22e678e8e195e0115a7426f08f9976a4b38326cee8799072a24df1d2a3a7ef"
     },
     {
       "id": "71d2c1d05abdc610056de222",
@@ -922,62 +756,6 @@
       ],
       "awardId": null,
       "snippetSha256": "bf2446f11fa5bdb6b98162fed2ee0c1b1865b85b6571cb80dd08fc2d00339f7b"
-    },
-    {
-      "id": "3e3b5b3cf979d5a6fd9d033c",
-      "url": "https://en-academic.com/dic.nsf/enwiki/11723111",
-      "urlKey": "https://en-academic.com/dic.nsf/enwiki/11723111",
-      "title": "Melbourne Centre for Nanofabrication",
-      "kind": "facility or project lead",
-      "source": "Tavily search index",
-      "status": "unverified search candidate",
-      "reviewRequired": true,
-      "firstSeen": "2026-12-20T07:35:26+00:00",
-      "lastSeen": "2026-12-20T07:35:26+00:00",
-      "queryIds": [
-        "facility:melbourne-centre-for-nanofabrication"
-      ],
-      "searchedFacilityIds": [
-        "melbourne-centre-for-nanofabrication"
-      ],
-      "possibleDuplicates": [
-        {
-          "facilityId": "melbourne-centre-for-nanofabrication",
-          "groupId": "melbourne-centre-for-nanofabrication",
-          "overlapTokens": 2
-        }
-      ],
-      "signals": [
-        "fabrication",
-        "facility",
-        "australian context"
-      ],
-      "awardId": null,
-      "snippetSha256": "4d399f262d19aa69032fa6071a81fe3ac8180e9d4c49bd3bf824f98a890858b6"
-    },
-    {
-      "id": "2da756247b36972dab77dfb2",
-      "url": "https://www.nrf.gov.au/news-and-media-releases/insight-snapshot-turning-australias-quantum-strength-new-industry",
-      "urlKey": "https://nrf.gov.au/news-and-media-releases/insight-snapshot-turning-australias-quantum-strength-new-industry",
-      "title": "Insight Snapshot: Turning Australia's Quantum Strength into a New Industry | National Reconstruction Fund Corporation",
-      "kind": "funding lead",
-      "source": "Tavily search index",
-      "status": "unverified search candidate",
-      "reviewRequired": true,
-      "firstSeen": "2026-12-20T07:35:26+00:00",
-      "lastSeen": "2026-12-20T07:35:26+00:00",
-      "queryIds": [
-        "debt"
-      ],
-      "searchedFacilityIds": [],
-      "possibleDuplicates": [],
-      "signals": [
-        "fabrication",
-        "change",
-        "australian context"
-      ],
-      "awardId": null,
-      "snippetSha256": "07ff9f0d5bc008bd2b68814df29ff0e61a8927efae3c0ae814c201df03693d83"
     },
     {
       "id": "27d2837aede9a59dc89d451e",
@@ -1427,5 +1205,31 @@
     ],
     "halt": null,
     "triageCalls": 0
-  }
+  },
+  "indexedFallbacks": [
+    {
+      "id": "5306f1ba4be67c82c2aa1255",
+      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+      "url": "https://www.monash.edu/engineering/amblab/contact",
+      "contractIds": [
+        "monash-applied-microfluidics-bioengineering-lab:2"
+      ],
+      "lastSeen": "2026-12-20T07:46:16+00:00",
+      "status": "indexed anchors only — no direct reading",
+      "snippetSha256": "af150cf4d0b863258e63873d641d74df48b6da27d60cdcba80f9905beb75eb95",
+      "sourceRun": "50598093719"
+    },
+    {
+      "id": "d0dac6346f8ccdd2b4245012",
+      "facilityId": "across-microfluidic-chip-fabrication",
+      "url": "https://www.utas.edu.au/across/resources",
+      "contractIds": [
+        "across-microfluidic-chip-fabrication:1"
+      ],
+      "lastSeen": "2026-12-20T07:46:16+00:00",
+      "status": "indexed anchors only — no direct reading",
+      "snippetSha256": "c97f2a7d569ec73eaacbc2bec27405895cf0104e1a3fc51b5616e7af38b49c60",
+      "sourceRun": "50598093719"
+    }
+  ]
 }

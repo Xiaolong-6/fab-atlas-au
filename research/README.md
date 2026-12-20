@@ -21,7 +21,7 @@ Versioned documentary evidence and investigation history for Fab Atlas Australia
 | [v2.5/batches/](v2.5/batches/) | Incremental research decisions and supporting evidence. |
 | [v2.5/verification/](v2.5/verification/) | Compact verification results pinned to specific candidate commits. |
 
-The stable data source is [facilities.json](../facilities.json). Project-wide policies are in [docs/CENSUS.md](../docs/CENSUS.md), [docs/DATA.md](../docs/DATA.md) and [docs/MAINTENANCE.md](../docs/MAINTENANCE.md). Do not duplicate full live records within the research archive. Record changes in Git and keep batch evidence review within the active version.
+The stable data source is [facilities.json](../data/facilities.json). Project-wide policies are in [docs/CENSUS.md](../docs/CENSUS.md), [docs/DATA.md](../docs/DATA.md) and [docs/MAINTENANCE.md](../docs/MAINTENANCE.md). Do not duplicate full live records within the research archive. Record changes in Git and keep batch evidence review within the active version.
 
 - [V2.6.0](v2.6.0/README.md): active registry migration, independent discovery and release verification.
 
@@ -30,3 +30,5 @@ The stable data source is [facilities.json](../facilities.json). Project-wide po
 - [V2.6.5 source recovery](v2.6.5/README.md): 76 pre-release incomplete primary URLs, independent evidence rules and targeted recovery.
 
 - [V2.6.6 verified failover](v2.6.6/README.md): frozen review of all 49 HTTP 403 endpoints, eight Fab coverage gaps and fallback evidence.
+
+- [V2.8 core review and index fallback evidence](v2.8/README.md)

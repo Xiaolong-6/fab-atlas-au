@@ -8,7 +8,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--offline',action='store_true',help='Only compute review queues; no network or Issue changes')
     args=parser.parse_args()
-    audit=json.loads(Path('audit.json').read_text()); facilities=json.loads(Path('facilities.json').read_text())
+    audit=json.loads(Path('data/audit.json').read_text()); facilities=json.loads(Path('data/facilities.json').read_text())
     old=json.loads(STATE.read_text()) if STATE.exists() else {}
     now=stamp()
     discovery=Path('discovery/state.json')

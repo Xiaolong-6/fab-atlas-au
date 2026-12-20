@@ -1,0 +1,8 @@
+/public/
+__pycache__/
+*.py[cod]
+*.tmp
+/ai-smoke.json
+/maintenance-issue-preview.md
+/release-readings.json
+/refinement-readings.json

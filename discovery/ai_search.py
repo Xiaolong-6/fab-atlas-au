@@ -17,9 +17,9 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 from census import counted_ids, registry
-from discovery import funding
+from discovery import funding,events
 from discovery.engine import signals, duplicate_hints, clip, words
-from monitoring.engine import normalise
+from monitoring.engine import normalise,registry as contract_registry,matches
 
 ROOT=Path(__file__).resolve().parent
 STATE=ROOT/'ai-state.json'
@@ -58,7 +58,7 @@ def financing_event(body):
         if MONEY.search(context) and (FINANCE_EVENT.search(context) or (FINANCE_AMOUNT.search(context) and re.search(r'\b(?:funding|investment|grant|capital|loan)\b',context,re.I))):
             return True
     return False
-NON_SOURCE_DOMAINS={'youtube.com','youtu.be','linkedin.com','facebook.com','instagram.com','tiktok.com','x.com','twitter.com','reddit.com'}
+NON_SOURCE_DOMAINS={'youtube.com','youtu.be','linkedin.com','facebook.com','instagram.com','tiktok.com','x.com','twitter.com','reddit.com','muckrack.com','en-academic.com','tavily.com','e-architect.com'}
 # Explicit reviewed search names for the remaining three documentary-level groups.
 TARGETS={
  'across-microfluidic-chip-fabrication':('Australian Centre for Research on Separation Science University of Tasmania microchip fabrication facility equipment Hobart',('australian centre for research on separation science','across'),('university of tasmania','utas','hobart')),
@@ -109,15 +109,17 @@ def query_catalog(facilities):
         facility_query=TARGETS[fid][0] if fid in TARGETS else who+' fabrication equipment facility'
         out.extend([dict(id=f'facility:{fid}',kind='facility',facilityId=fid,query=facility_query),
                     dict(id=f'funding:{fid}',kind='funding',facilityId=fid,query=who+' announced awarded grant investment funding procurement')])
+    for fid,(query,_,_) in TARGETS.items():
+        out.append(dict(id=f'index:{fid}',kind='index fallback',facilityId=fid,query=query+' official source'))
     for key,q in NATIONAL.items():
         out.append(dict(id=key,kind='funding' if not key.startswith('fab-') else 'discovery',facilityId=None,query=q))
     return out
 
-def plan(facilities,audit,old,now,limit=MAX_DAY):
+def plan(facilities,audit,old,now,limit=MAX_DAY,only_index=False):
     b=budget(old,now);n=min(MAX_DAY-b['dayAttempts'],MAX_MONTH-b['monthAttempts'],max(0,limit))
     history=old.get('queryHistory',{})
     rows={r['facilityId']:r for r in audit['monitor']['facilities']}
-    gaps={fid for fid,r in rows.items() if r.get('failover',{}).get('scope',r['recentStatus'])!='facility'}
+    gaps={fid for fid,r in rows.items() if r.get('failover',{}).get('scope',r['recentStatus'])!='facility' or (r.get('failover',{}).get('active') and datetime.fromisoformat(r['failover']['active']['expiresAt'])<=datetime.fromisoformat(now))}
     def due(q):
         last=history.get(q['id'],{}).get('lastAttempt')
         return not last or datetime.fromisoformat(last)<=datetime.fromisoformat(now)-timedelta(days=6)
@@ -125,7 +127,7 @@ def plan(facilities,audit,old,now,limit=MAX_DAY):
         last=history.get(q['id'],{}).get('lastAttempt') or ''
         # Oldest first guarantees rotation; uncovered groups first among same age.
         return (last,q['facilityId'] not in gaps,q['id'])
-    qs=[q for q in query_catalog(facilities) if due(q)]
+    qs=[q for q in query_catalog(facilities) if due(q) and (not only_index or q['kind']=='index fallback')]
     national=sorted((q for q in qs if q['facilityId'] is None),key=rank)[:min(6,max(1,n//3),n)]
     local=sorted((q for q in qs if q['facilityId'] is not None),key=rank)
     chosen=(national+local)[:max(0,n)]
@@ -134,6 +136,10 @@ def plan(facilities,audit,old,now,limit=MAX_DAY):
             blocked=rows[q['facilityId']].get('failover',{}).get('blockedPrimary',[])
             domains=sorted({urlsplit(u).hostname.removeprefix('www.') for u in blocked if urlsplit(u).hostname})
             if domains:q['excludeDomains']=domains[:10]
+        elif q['kind']=='index fallback':
+            blocked=rows[q['facilityId']].get('failover',{}).get('blockedPrimary',[])
+            domains=sorted({urlsplit(u).hostname.removeprefix('www.') for u in blocked if urlsplit(u).hostname})
+            if domains:q['includeDomains']=domains[:10]
     return chosen
 
 class NoRedirect(HTTPRedirectHandler):
@@ -162,6 +168,7 @@ def search(key,q,transport=post):
         max_results=5,topic='general',include_answer=False,include_raw_content=False,include_images=False)
     if q['kind']=='funding' or q['kind']=='discovery':payload['time_range']='month'
     if q.get('excludeDomains'):payload['exclude_domains']=q['excludeDomains']
+    if q.get('includeDomains'):payload['include_domains']=q['includeDomains']
     result=transport(TAVILY,key,payload)
     if not isinstance(result.get('results'),list):raise ProviderFailure('invalid search response')
     return result['results'][:5]
@@ -203,10 +210,14 @@ def candidate(result,q,facilities,known,now):
     title=result.get('title');content=result.get('content')
     if not isinstance(title,str) or not isinstance(content,str):return None
     title=clip(title,140)
+    if re.match(r'^https?://',title,re.I):return None
     if not title:return None
     # Search excerpts are untrusted index text; no site download or attempted 403 bypass.
     body=clip(title+' '+content,1200);sig=signals(body)
     isfund=financing_event(body)
+    # Ignore incidental funding in equipment, staff profiles and generic sector commentary.
+    if re.search(r'/(?:en/)?(?:equipments?|people|staff|media-outlet)/',urlsplit(original).path,re.I) or re.match(r'Insight Snapshot:',title,re.I):isfund=False
+    if q['kind']=='facility' and not FINANCE_EVENT.search(title):isfund=False
     country='australian context' in sig or urlsplit(url).hostname.endswith('.au')
     if not country or not match_target(body,q,facilities):return None
     if not isfund and not {'fabrication','facility'}<=set(sig):return None
@@ -215,11 +226,24 @@ def candidate(result,q,facilities,known,now):
     group_ids={fid:d['groupId'] for fid,d in registry()['decisions'].items()}
     # Record overlap as a hint only; query target itself is never proof of a match.
     hints=duplicate_hints(body,original,facilities,group_ids)
-    aid=funding.award_id(body)
+    aid=funding.award_id(body) if isfund else None
+    event_hint=events.hint(body) if isfund else None
     return (dict(id=identity(url),url=original,urlKey=url,title=title,kind='funding lead' if isfund else 'facility or project lead',
                  source='Tavily search index',status='unverified search candidate',reviewRequired=True,
                  firstSeen=now,lastSeen=now,queryIds=[q['id']],searchedFacilityIds=[q['facilityId']] if q['facilityId'] else [],
-                 possibleDuplicates=hints,signals=sig,awardId=aid,snippetSha256=hashlib.sha256(body.encode()).hexdigest()),body)
+                 possibleDuplicates=hints,signals=sig,awardId=aid,eventHint=event_hint,snippetSha256=hashlib.sha256(body.encode()).hexdigest()),body)
+
+def indexed_fallback(result,q,audit,now):
+    if not isinstance(result,dict) or not q.get('facilityId'):return None
+    url=canonical(result.get('url'))
+    if not url or not isinstance(result.get('content'),str):return None
+    records={**audit['sources'],**audit.get('supplementarySources',{})}
+    contracts=[c for c in contract_registry() if c['facilityId']==q['facilityId'] and canonical(c['url'])==url]
+    matching=[c for c in contracts if records.get(c['url'],{}).get('result')!='ok' and matches(result['content'],c['anchors'])]
+    if not matching:return None
+    return dict(id=identity(q['facilityId']+'|'+url),facilityId=q['facilityId'],url=matching[0]['url'],
+                contractIds=sorted(c['id'] for c in matching),lastSeen=now,
+                status='indexed anchors only — no direct reading',snippetSha256=hashlib.sha256(result['content'].encode()).hexdigest())
 
 def triage(key,items,transport=post):
     """Classify supplied snippets only; reject unknown IDs, invented quotes and labels."""
@@ -253,22 +277,26 @@ def merge(candidates,new):
         new={**old,**new,'firstSeen':old['firstSeen'],
              'queryIds':sorted(set(old['queryIds'])|set(new['queryIds'])),
              'searchedFacilityIds':sorted(set(old['searchedFacilityIds'])|set(new['searchedFacilityIds']))}
+    if old and old['snippetSha256']==new['snippetSha256'] and old['kind']=='funding lead' and new['kind']!='funding lead':
+        for k in ('kind','awardId','eventHint'):new[k]=old.get(k)
     if old and old['snippetSha256']!=new['snippetSha256']:new.pop('aiTriage',None)
     candidates[new['id']]=new
 
-def run(facilities,audit,old,now,key,router_key=None,limit=MAX_DAY,transport=post,checkpoint=None,other_leads=()):
+def run(facilities,audit,old,now,key,router_key=None,limit=MAX_DAY,transport=post,checkpoint=None,other_leads=(),only_index=False):
     if not key:return old
-    queries=plan(facilities,audit,old,now,limit)
+    queries=plan(facilities,audit,old,now,limit,only_index)
+    if not queries:return old  # quota or freshness hold: retain the last real run
     b=budget(old,now);history=dict(old.get('queryHistory',{}));known=known_sources(audit,other_leads);closed=dispositions()
     candidates={x['id']:x for x in old.get('candidates',[]) if x['urlKey'] not in known and x['id'] not in closed}
     # Bound query ID history to current catalog. Historical candidates remain reviewable.
     allowed={q['id'] for q in query_catalog(facilities)}
     history={k:v for k,v in history.items() if k in allowed}
+    fallbacks={x['id']:x for x in old.get('indexedFallbacks',[])}
     attempts=[];batch={};halt=None
     def snapshot():
         kept=sorted(candidates.values(),key=lambda x:(x['lastSeen'],x['id']),reverse=True)[:MAX_CANDIDATES]
         return dict(schemaVersion=1,queryHistory=history,candidates=kept,budget=b,mode='search index only',
-                    omittedCandidates=max(0,len(candidates)-len(kept)),lastRun=dict(at=now,attempts=attempts,halt=halt,triageCalls=0))
+                    indexedFallbacks=sorted(fallbacks.values(),key=lambda x:x['id']),omittedCandidates=max(0,len(candidates)-len(kept)),lastRun=dict(at=now,attempts=attempts,halt=halt,triageCalls=0))
     for q in queries:
         b['monthAttempts']+=1;b['dayAttempts']+=1
         attempt=dict(queryId=q['id'],result='reserved before API request',results=0)
@@ -279,6 +307,9 @@ def run(facilities,audit,old,now,key,router_key=None,limit=MAX_DAY,transport=pos
             results=search(key,q,transport)
             attempt.update(result='ok',results=len(results))
             for result in results:
+                fallback=indexed_fallback(result,q,audit,now)
+                if fallback:fallbacks[fallback['id']]=fallback
+                if q['kind']=='index fallback':continue
                 item=candidate(result,q,facilities,known,now)
                 if item:
                     x,body=item
@@ -318,6 +349,17 @@ def verify(state,facilities):
         assert set(x['searchedFacilityIds'])<=ids and len(set(x['queryIds']))==len(x['queryIds'])
         assert all(m['facilityId'] in ids and (m['groupId'] is None or m['groupId'] in groups) for m in x['possibleDuplicates'])
         assert not x.get('aiTriage') or x['aiTriage'] in LABELS
+        assert not x.get('eventHint') or x['eventHint'] in {e['eventId'] for e in events.reviewed_events()}
+        assert datetime.fromisoformat(x['firstSeen'])<=datetime.fromisoformat(x['lastSeen'])
+    fallbacks=state.get('indexedFallbacks',[])
+    assert len({x['id'] for x in fallbacks})==len(fallbacks)
+    contracts={c['id']:c for c in contract_registry()}
+    for x in fallbacks:
+        assert x['facilityId'] in ids and x['status']=='indexed anchors only — no direct reading'
+        assert x['id']==identity(x['facilityId']+'|'+canonical(x['url']))
+        assert x['contractIds'] and all(i in contracts and contracts[i]['facilityId']==x['facilityId'] and canonical(contracts[i]['url'])==canonical(x['url']) for i in x['contractIds'])
+        assert re.fullmatch('[a-f0-9]{64}',x['snippetSha256'])
+        datetime.fromisoformat(x['lastSeen'])
     last=state['lastRun']
     if last:
         assert len(last['attempts'])<=MAX_DAY and len({a['queryId'] for a in last['attempts']})==len(last['attempts'])
@@ -326,9 +368,15 @@ def verify(state,facilities):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--live',action='store_true');p.add_argument('--verify',action='store_true')
-    p.add_argument('--max-queries',type=int,default=MAX_DAY);p.add_argument('--state',type=Path,default=STATE)
-    args=p.parse_args();facilities=read('facilities.json');audit=read('audit.json');old=read(args.state) if args.state.exists() else empty()
+    p.add_argument('--reconcile',action='store_true');p.add_argument('--index-smoke',action='store_true');p.add_argument('--max-queries',type=int,default=MAX_DAY);p.add_argument('--state',type=Path,default=STATE)
+    args=p.parse_args();
+    if args.index_smoke and (args.state.resolve()==STATE.resolve() or args.max_queries>3):p.error('index smoke requires separate state and <=3 queries')
+    facilities=read('data/facilities.json');audit=read('data/audit.json');old=read(args.state) if args.state.exists() else empty()
     verify(old,facilities);now=now_stamp()
+    if args.reconcile:
+        known=known_sources(audit,read(ROOT/'state.json').get('leads',[])); closed=dispositions()
+        old['candidates']=[x for x in old['candidates'] if x['id'] not in closed and x['urlKey'] not in known]
+        verify(old,facilities);write(args.state,old);return
     if args.verify:print('AI discovery state verified');return
     if not args.live:
         print(json.dumps(plan(facilities,audit,old,now,args.max_queries),indent=2));return
@@ -336,7 +384,7 @@ def main():
     if not key:
         print('Tavily not configured; no external request or state change.');return
     other_leads=read(ROOT/'state.json').get('leads',[])
-    out=run(facilities,audit,old,now,key,os.environ.get('OPENROUTER_API_KEY'),args.max_queries,checkpoint=lambda s:write(args.state,s),other_leads=other_leads)
+    out=run(facilities,audit,old,now,key,os.environ.get('OPENROUTER_API_KEY'),args.max_queries,checkpoint=lambda s:write(args.state,s),other_leads=other_leads,only_index=args.index_smoke)
     print(json.dumps(dict(mode=out['mode'],budget=out['budget'],count=len(out['candidates']),lastRun=out['lastRun']),ensure_ascii=False))
 
 if __name__=='__main__':main()

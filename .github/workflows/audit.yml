@@ -25,30 +25,27 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
       - name: Test change detection
-        run: python3 -B -m unittest && node --check app.js && node --check data.js && node --check locations.js && node --check map.js
+        run: python3 -B -m unittest && node --check src/app.js && node --check src/data.js && node --check src/locations.js && node --check src/map.js
       - name: Check official sources
         if: (github.event_name != 'push' && github.event.schedule != '17 22 * * 3' && github.event.schedule != '17 22 * * 5') || contains(github.event.head_commit.message, '[audit]')
         run: |
           (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
           python3 -m venv "$RUNNER_TEMP/monitor"
           "$RUNNER_TEMP/monitor/bin/pip" install --quiet playwright==1.56.0
-          "$RUNNER_TEMP/monitor/bin/python" check.py
+          "$RUNNER_TEMP/monitor/bin/python" -m monitoring.reader
       - name: Collect institution icons for review
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[marks]')
         run: |
           python3 -m venv "$RUNNER_TEMP/marks"
           "$RUNNER_TEMP/marks/bin/pip" install --quiet Pillow
-          "$RUNNER_TEMP/marks/bin/python" refresh_marks.py
-          git add marks.json
+          "$RUNNER_TEMP/marks/bin/python" -m scripts.refresh_marks
+          git add data/marks.json
       - name: Verify monitoring report
         run: python3 -B -m monitoring.verify
-      - name: Search indexed public information for Fab and funding leads
-        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ai-search-release]')) && vars.FAB_AI_SEARCH_ENABLED != 'false'
-        env:
-          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python3 -B -m discovery.ai_search --live
       - name: Discover and prioritise source repairs
         if: (github.event_name != 'push' && github.event.schedule != '17 22 * * 3' && github.event.schedule != '17 22 * * 5') || contains(github.event.head_commit.message, '[audit]')
         run: python3 -B -m maintenance && python3 -B -m discovery
@@ -63,17 +60,36 @@ jobs:
       - name: Rotate discovery sources without full audit
         if: (github.event_name == 'schedule' && (github.event.schedule == '17 22 * * 3' || github.event.schedule == '17 22 * * 5')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[funding-release]'))
         run: python3 -B -m discovery
+      - name: Search indexed public information for Fab and funding leads
+        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ai-search-release]')) && vars.FAB_AI_SEARCH_ENABLED != 'false'
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 -B -m discovery.ai_search --live
+      - name: Reconcile indexed candidate dispositions and financing ledger
+        run: |
+          python3 -B -m discovery.ai_search --reconcile
+          python3 -B -m discovery.events
+          python3 -B -m scripts.release_meta --check
+      - name: Persist validated search reservations
+        run: |
+          python3 -B -m discovery.ai_search --verify
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add discovery/ai-state.json
+          if ! git diff --cached --quiet -- discovery/ai-state.json; then
+            git commit -m "Update indexed discovery state and API budget" -- discovery/ai-state.json
+            git push origin HEAD:main
+          fi
       - name: Verify maintenance ledger
         run: python3 -B -m census && python3 -B -m maintenance.verify && python3 -B -m discovery.verify && python3 -B -m discovery.ai_search --verify && python3 -B -m maintenance.issues > maintenance-issue-preview.md
       - name: Verify permanent IDs, professional search and shareable filters
-        run: node --test explorer.test.mjs
+        run: npm test
       - name: Prepare public site
         run: |
-          mkdir public
-          cp index.html exports.js insights.js catalog.js inventory.js atlas.css search.js ui.js state.js records.js map.js locations.js app.js data.js facilities.json audit.json marks.json independent.json public/
-          cp -r assets public/
-          node build.mjs
-          node history.mjs
+
+          node scripts/build.mjs
+          node scripts/history.mjs
           google-chrome --headless --disable-gpu --no-sandbox --hide-scrollbars --window-size=1200,630 --screenshot="$PWD/public/share.png" "file://$PWD/public/social.html"
           test -s public/share.png
           rm public/social.html
@@ -82,13 +98,13 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/map" --no-save --ignore-scripts playwright@1.56.0
           python3 -m http.server 8760 --bind 127.0.0.1 --directory public &
           trap 'kill $!' EXIT
-          NODE_PATH="$RUNNER_TEMP/map/node_modules" node map_smoke.cjs
+          NODE_PATH="$RUNNER_TEMP/map/node_modules" node tests/map_smoke.cjs
       - name: Save audit history
         id: save
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add audit.json maintenance/state.json discovery/state.json discovery/ai-state.json
+          git add data/audit.json maintenance/state.json discovery/state.json discovery/ai-state.json
           if ! git diff --cached --quiet; then
             git commit -m "Update generated directory assets"
             git push origin HEAD:main
@@ -124,7 +140,30 @@ jobs:
         with:
           ref: ${{ needs.audit.outputs.snapshot }}
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
       - name: Update the single bot-owned maintenance issue
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -B -m maintenance.issues --apply
+
+  release:
+    needs: [audit, deploy, maintenance-issue]
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-v2.8]') && needs.deploy.result == 'success' && needs.maintenance-issue.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.audit.outputs.snapshot }}
+          persist-credentials: false
+      - name: Publish reviewed release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(python3 -c 'import json;print(json.load(open("version.json"))["version"])')"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "${{ needs.audit.outputs.snapshot }}" --title "Fab Atlas Australia $tag" --notes-file docs/RELEASE.md
+          fi

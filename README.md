@@ -8,6 +8,7 @@ Fab Atlas focuses on **where physical fabrication takes place** — in companies
 
 ## National coverage
 
+<!-- BEGIN GENERATED COVERAGE -->
 | Census category | Count |
 | :--- | ---: |
 | Semiconductor and general micro/nanofabrication | 19 |
@@ -15,9 +16,12 @@ Fab Atlas focuses on **where physical fabrication takes place** — in companies
 | **Documented physical fab groups** | **45** |
 | Total directory records, including non-fab facilities and projects | 95 |
 
-*V2.7.0 · index-first AI discovery, 20 December 2026. No increase in physical fab groups.*
+*V2.8.0 · 2026-12-20 · Funding event reconciliation, index-first discovery and repository consolidation.*
+<!-- END GENERATED COVERAGE -->
 
 The census groups shared infrastructure and possible duplicates conservatively. Standalone testing, packaging, process services and planned facilities are tracked separately and do not inflate the fab count. The totals are provisional, not a count of CMOS foundries or a guarantee of current operation. See the [counting methodology](docs/CENSUS.md).
+
+[Reviewed financing events](https://xiaolong-6.github.io/fab-atlas-au/discovery/) are separate from physical fabrication counts.
 
 The optional [AI-assisted discovery pipeline](discovery/README.md) searches indexed public information for fabrication and financing leads while keeping verified facility evidence separate.
 
@@ -48,7 +52,7 @@ GitHub Actions runs weekly source checks, proposes alternate sources and indepen
 | Equipment and specifications | [CSV](https://xiaolong-6.github.io/fab-atlas-au/equipment.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/equipment.json) |
 | Source monitoring | [CSV](https://xiaolong-6.github.io/fab-atlas-au/monitor.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/monitor.json) |
 
-Data reuse is subject to the [project license](LICENSE) and applicable third-party rights.
+Original material is distributed under a custom source-available license with exclusions; third-party facts, marks and sources retain their respective rights. See [license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Contributing
 
@@ -60,15 +64,15 @@ Know of a missing fab, a duplicate, a relocated facility or an inaccurate capabi
 - [Physical Fab registry](census/README.md) · [Discovery](discovery/README.md) · [Monitoring](monitoring/README.md) · [Maintenance](maintenance/README.md)
 - [Development and deployment](docs/MAINTENANCE.md) · [Research archive](research/README.md) · [Changelog](docs/CHANGELOG.md)
 
-Built with native JavaScript, Leaflet and Python; hosted on GitHub Pages. No account or API key is required to use the directory. Run the tests from a repository checkout:
+Built with native JavaScript, bundled Leaflet and Python; hosted on GitHub Pages. No account or API key is required to use the directory. Run the tests from a repository checkout:
 
 ```sh
 python3 -B -m unittest
-node --test explorer.test.mjs
+npm test
 ```
 
-See the [build and preview instructions](docs/MAINTENANCE.md#build-and-preview) for the full local site.
+Cite using [CITATION.cff](CITATION.cff). See the [build and preview instructions](docs/MAINTENANCE.md#build-and-preview) for the full local site.
 
 ## License
 
-[MITNC-1.0 (MIT + NO CLAUDE)](LICENSE) applies to project-owned original material. This is a custom source-available license. [Third-party notices](THIRD_PARTY_NOTICES.md) preserve the rights of external content owners and bundled dependencies.
+[MITNC-1.0 custom source-available license](LICENSE) applies to project-owned original material. This is a custom source-available license. [Third-party notices](THIRD_PARTY_NOTICES.md) preserve the rights of external content owners and bundled dependencies.

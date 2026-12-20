@@ -28,6 +28,10 @@ def body(report,discovery=None,ai=None):
         prior={canonical(x['url']) for x in (discovery or {}).get('leads',[])}
         n=sum(x['urlKey'] not in prior for x in ai['candidates'])
         lines.insert(8,f"- {n} indexed AI candidate URLs outside the direct discovery queue (unverified) · [AI review queue](https://xiaolong-6.github.io/fab-atlas-au/discovery/)")
+    if discovery and ai:
+        from discovery.events import reconcile
+        fs=reconcile(discovery,ai)['summary']
+        lines.insert(8,f"- {fs['reviewedEvents']} reviewed financing events; {fs['pendingClusters']} unresolved source clusters (not confirmed events); {fs['linkedCandidateSources']} reports linked to existing events")
     for t in sorted(report['tasks'],key=lambda t:(t['priority'],t['facilityId'])):
         lines.append(f"| {t['priority']} | [{clean(t['name'])}]({DASH}#{t['facilityId']}) | {clean(t['effectiveStatus']+' · '+t['reason'])} | {clean(t.get('lastAction') or 'not yet attempted')} |")
     lines+=['','### Primary-source failures']
@@ -83,7 +87,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--apply',action='store_true',help='Only production GitHub Actions job has issues:write')
     args=parser.parse_args()
-    state=json.loads(STATE.read_text()); verify(state,json.loads(Path('audit.json').read_text()),json.loads(Path('facilities.json').read_text()))
+    state=json.loads(STATE.read_text()); verify(state,json.loads(Path('data/audit.json').read_text()),json.loads(Path('data/facilities.json').read_text()))
     discovery=json.loads(Path('discovery/state.json').read_text())
     ai=json.loads(Path('discovery/ai-state.json').read_text()) if Path('discovery/ai-state.json').exists() else None
     if args.apply:

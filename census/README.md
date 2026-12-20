@@ -4,4 +4,4 @@ The authoritative census is `registry.json`: one persistent group ID per provisi
 
 Update the facility record and this registry together. A merge/split must cite site, equipment and operator evidence; preserve the rationale and record the changed identifiers in a dated research dossier. Projects, test, packaging, process services and unresolved sites never create a Fab group implicitly. An accepted discovery lead must be reviewed against existing groups before adding it.
 
-`python3 -B -m census` validates every classification and computes the counts. `build.mjs` generates group pages and `fab-groups.csv/json`, decision-level `census.csv/json`, and the default explorer view. The historic `research/v2.5*` data is archival, not a live input. See [methodology](../docs/CENSUS.md).
+`python3 -B -m census` validates every classification and computes the counts. `scripts/build.mjs` generates group pages and `fab-groups.csv/json`, decision-level `census.csv/json`, and the default explorer view. The historic `research/v2.5*` data is archival, not a live input. See [methodology](../docs/CENSUS.md).

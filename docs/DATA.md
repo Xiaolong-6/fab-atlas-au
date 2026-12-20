@@ -18,15 +18,17 @@ V2.5 introduces a separate physical-operation census. The classification and gro
 
 ## Which file should I use?
 
+V2.8 separates authoritative JSON from projections. `data/geography.json` contains city-to-state mapping and cited coordinates; `src/locations.js` only exposes the projection. Census schema version is independent of release version. Financing events are separately reviewed and do not enter the Fab census.
+
 | Resource | Unit of observation | Key and purpose |
 | --- | --- | --- |
-| [facilities.json](../facilities.json) | One curated service, facility or project | Permanent `id`. Richest form of the curated record, including nested specifications. |
-| [locations.js](../locations.js) | One mapped record | `places[id]`. Holds coordinates, precision and pin evidence. Unmapped records are absent. |
+| [facilities.json](../data/facilities.json) | One curated service, facility or project | Permanent `id`. Richest form of the curated record, including nested specifications. |
+| [geography.json](../data/geography.json) | One mapped record | `places[id]`. Holds city-to-state mapping, coordinates, precision and pin evidence. Unmapped records are absent. |
 | [facilities.csv](https://xiaolong-6.github.io/fab-atlas-au/facilities.csv) | One record | Includes coordinates and pin qualifiers from the location lookup. Repeated values use a space-padded vertical bar as the separator. |
 | [equipment.json](https://xiaolong-6.github.io/fab-atlas-au/equipment.json) and [CSV](https://xiaolong-6.github.io/fab-atlas-au/equipment.csv) | One inventory entry or one cited specification | Join `facilityId` to `facilities.id`. A single tool may have several entries. |
 | [history.json](https://xiaolong-6.github.io/fab-atlas-au/history.json) | One Git revision containing record edits | `sha`, `at`, `subject` and `edits[]` with record ID, name, action and changed field names. |
 | [census-review.json](../research/v2.5/census-review.json) | One census decision per facility ID | Classification, count group, count flag, rationale and cited evidence. Historical decisions; current exports use census/registry.json. |
-| [audit.json](../audit.json) | Source readings and recent runs | URL keys. A reading can apply to several records. |
+| [audit.json](../data/audit.json) | Source readings and recent runs | URL keys. A reading can apply to several records. |
 
 The full facility JSON keeps the curated fields. The explorer’s filtered JSON also adds a derived state or territory code in `region`. Download the facility CSV if you need coordinates without importing the JavaScript lookup. CSV files are UTF-8 with a byte order mark. Treat blanks, absent optional fields and empty capability arrays as unconfirmed or inapplicable. They do not establish that a capability is unavailable.
 
