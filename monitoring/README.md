@@ -50,3 +50,7 @@ The separately versioned [maintenance bot](../maintenance/README.md) derives tas
 
 
 V2.6.3 registry reconciliation retains previous bot observations and marks newly registered endpoints or untested anchor contracts “not yet checked”. No new HTTP reads are inferred from manual official-source research. New URLs use robots-aware first checks and respect unexpired origin denials; successful body extraction evaluates all registered contracts. See `research/v2.6.3/`.
+
+## V2.6.5 targeted source recovery
+
+The same production workflow now runs `python3 -B -m monitoring.refresh` on Wednesday and Friday UTC, before existing discovery rotation, and on an explicit recovery release. It prioritises eligible pending and non-denial failure endpoints, especially records with no matched evidence. Up to 32 page endpoints per pass, at most four per host plus robots checks; eight independent host workers, 105-second host selection deadline (an in-flight request may finish later). Explicit access denials are not retried by recovery; normal official audit retains the existing backoff. The reader does not bypass origin holds or robots, and redirects are restricted to permitted same-origin destinations. No false successful observation is written for a held or unrequested URL. A recovery report retains the original timestamps and marks which observations were actual new attempts; rolling coverage requires a read within eight days. Supplementary sources are never counted as a successful read of the original primary URL.

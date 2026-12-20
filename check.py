@@ -288,19 +288,24 @@ class AccessInterstitial(Exception):
     pass
 
 class PublicRedirect(HTTPRedirectHandler):
+    def __init__(self, redirect_allowed=None):
+        self.redirect_allowed=redirect_allowed
+
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         old,new=urlsplit(req.full_url),urlsplit(newurl)
         if challenge_url(newurl):
             raise AccessInterstitial(safe_final(newurl,req.full_url))
         if new.scheme!='https' or new.hostname is None or new.hostname.removeprefix('www.')!=old.hostname.removeprefix('www.') or new.username or new.password:
             raise HTTPError(req.full_url,code,'Unverified redirect',headers,fp)
+        if self.redirect_allowed is not None and not self.redirect_allowed(newurl):
+            raise HTTPError(req.full_url,code,'Redirect not authorised by robots policy',headers,fp)
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 
-def fetch(url):
+def fetch(url, redirect_allowed=None):
     try:
         req = Request(url,headers={'User-Agent':'FabAtlasAU/1.0 (+https://github.com/Xiaolong-6/fab-atlas-au)'})
         pdf=urlsplit(url).path.lower().endswith(('.pdf','/download'))
-        with build_opener(PublicRedirect()).open(req, timeout=50 if pdf else 24) as res:
+        with build_opener(PublicRedirect(redirect_allowed)).open(req, timeout=50 if pdf else 24) as res:
             final=res.geturl()
             if challenge_url(final):
                 return {'result':'access check','http':res.status,'finalUrl':safe_final(final,url)}

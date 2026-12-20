@@ -46,6 +46,14 @@ jobs:
       - name: Discover and prioritise source repairs
         if: (github.event_name != 'push' && github.event.schedule != '17 22 * * 3' && github.event.schedule != '17 22 * * 5') || contains(github.event.head_commit.message, '[audit]')
         run: python3 -B -m maintenance && python3 -B -m discovery
+      - name: Recover pending and temporarily failed sources
+        if: (github.event_name == 'schedule' && (github.event.schedule == '17 22 * * 3' || github.event.schedule == '17 22 * * 5')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[source-recovery]'))
+        run: |
+          (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
+          python3 -B -m monitoring.refresh
+          python3 -B -m monitoring.verify
+          python3 -B -m maintenance --offline
+          python3 -B -m discovery --offline
       - name: Rotate discovery sources without full audit
         if: (github.event_name == 'schedule' && (github.event.schedule == '17 22 * * 3' || github.event.schedule == '17 22 * * 5')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[funding-release]'))
         run: python3 -B -m discovery

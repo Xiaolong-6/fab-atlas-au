@@ -26,3 +26,5 @@ The stable data source is [facilities.json](../facilities.json). Project-wide po
 - [V2.6.0](v2.6.0/README.md): active registry migration, independent discovery and release verification.
 
 - [V2.6.1 — coverage and omission review](v2.6.1/README.md)
+
+- [V2.6.5 source recovery](v2.6.5/README.md): 76 pre-release incomplete primary URLs, independent evidence rules and targeted recovery.

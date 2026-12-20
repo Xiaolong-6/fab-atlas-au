@@ -175,3 +175,5 @@ Validate the active registry (`python3 -B -m census`), discovery state (`python3
 V2.6.1 preserves the Sunday full audit and adds a Wednesday discovery-only rotation. Midweek discovery reuses the most recent validated facility evidence snapshot; no premature source retries or dummy full-audit run. Explorer build places the JavaScript modules and matching data snapshot at one content-addressed release path to avoid stale mixed-release counts.
 
 Funding-specific discovery and numeric pagination remain within the robots-aware crawler; see [V2.6.4 funding review](../research/v2.6.4/README.md). No source-list registration represents a successful automatic read.
+
+V2.6.5: Wednesday and Friday source-recovery scans prioritise pending and due non-denial failures, independently of discovery. The Sunday full audit retains explicit-denial backoff; midweek repair does not retry such denials. See monitoring/README.md and research/v2.6.5/README.md.

@@ -24,6 +24,30 @@ def verify(data,facilities):
     assert set(data['sources']).isdisjoint(data['supplementarySources'])
     assert monitor['summary']['supplementaryTotal']==len(data['supplementarySources'])
     assert monitor['summary']['supplementaryRead']==sum(r['result']=='ok' for r in data['supplementarySources'].values())
+    if 'recovery' in monitor:
+        from datetime import datetime
+        rec=monitor['recovery']
+        assert run['recovery']==rec
+        assert rec['mode']=='targeted recovery'
+        assert rec['primaryAfter']==run['read']
+        assert rec['retained']+len(rec['attempted'])==len(readings)
+        attempted={a['url']:a for a in rec['attempted']}
+        held={h['url']:h for h in rec['held']}
+        assert len(attempted)==len(rec['attempted']) and len(held)==len(rec['held'])
+        assert not set(attempted)&set(held)
+        assert set(attempted)|set(held)<=set(readings)
+        assert len(attempted)+len(held)<=32
+        assert 0<=rec['primaryBefore']<=len(primary)
+        for u,a in attempted.items():
+            assert readings[u]['result']==a['result'] and readings[u]['lastAttempt']==a['at']
+            assert a['primary']==(u in primary)
+            assert datetime.fromisoformat(a['at'])<=datetime.fromisoformat(monitor['at'])
+        for u,h in held.items():
+            assert readings[u]['nextAttempt']==h['nextAttempt']
+            assert readings[u]['holdReason'].endswith('no page request')
+            assert readings[u].get('lastAttempt')!=h['at']
+        assert rec['primaryAfter']==rec['primaryBefore']+sum(
+            (a['result']=='ok')-(a['previous']=='ok') for a in attempted.values() if a['primary'])
     facilities_by_id={f['id']:f for f in facilities}
     seen=set()
     for row in monitor['facilities']:

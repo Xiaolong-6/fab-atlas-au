@@ -1,7 +1,7 @@
 {
   "version": "2.6.1",
-  "monitorAt": "2026-12-20T05:52:32+00:00",
-  "at": "2026-12-20T05:52:32+00:00",
+  "monitorAt": "2026-12-20T06:35:31+00:00",
+  "at": "2026-12-20T06:35:31+00:00",
   "mode": "offline triage",
   "summary": {
     "facilityTasks": 56,
@@ -1969,7 +1969,7 @@
       "discoveredFrom": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3",
       "method": "page/query-scoped redirect review",
       "firstSeen": "2026-12-19T14:54:00+00:00",
-      "lastChecked": "2026-12-20T05:52:32+00:00",
+      "lastChecked": "2026-12-20T06:35:31+00:00",
       "result": "manual migration review",
       "matchedContracts": [],
       "requiredOriginalUrl": "https://www.coherent.com/content/dam/coherent/site/en/resources/legal/quality-management-documentation/iso-9001/qm15-10014370-qm15-en.pdf#page=3"

@@ -1,0 +1,9 @@
+# V2.6.5 — Source recovery
+Baseline 20 December 2026: 166/242 primary URLs readable (68.6%). 76 incomplete:
+42 HTTP 403, 16 never checked, 8 timeouts, 5 access checks, 2 other-host redirects, 2 deferred, 1 incomplete instrument list. See [the complete baseline queue](baseline.json) for each original URL and next eligible check, not just percentages.
+
+The previous funding and roadmap releases registered new sources without actual first checks. This release adds targeted midweek recovery, prioritising pending sources and records with no matched evidence before due temporary failures. Explicit denials remain under existing scheduled audit backoff. No new request is sent when robots is unavailable/disallows the page or a prior origin hold applies. Retained observations preserve their dates and are not represented as a new read. No historical/source URL is removed or swapped to improve the denominator.
+
+Six supplementary rules, independently reviewed against official records: [contracts](added-contracts.json) and [scope rationale](source-review.json). RMIT and Defence document Advanced Navigation research/assembly, not a confirmed new fab or the same financing event; City of Ryde and S3B document Macquarie design/testing; TMOS identifies UTS equipment and historical facilities, shared with the existing UTS group. All require actual bot extraction and matched anchors, not search snippets. Norseld, CARF and Monash already have multiple independent rules; denied sources remain unresolved rather than using another path to evade access restrictions. Altum RF and RMIT COMBS already have relevant pending operator/partner URLs.
+
+The 45 physical Fab groups, 95 original directory records, all 242 primary source URLs, and financing identities are unchanged. Latest actual recovery results are in audit.json, not a claimed count in this research note.

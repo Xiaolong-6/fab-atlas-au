@@ -1,5 +1,11 @@
 # Changelog
 
+## V2.6.5 — 20 December 2026
+
+- Add bounded source recovery on Wednesday and Friday and on explicit recovery release. First check previously pending endpoints and retry eligible non-denial failures, with individual timestamps and origin/robots holds.
+- Retain all 242 primary URL identities; add six independent supplementary contracts for existing records, with no Fab promotion. Separate newly requested URLs, held URLs and retained observations.
+- See [recovery review](../research/v2.6.5/README.md).
+
 ## V2.6.4 — 20 December 2026
 
 - Add 32 public financing/project sources and migrate seven existing feeds to funding-specific discovery; distinguish dynamic portals from readable award/project listings.

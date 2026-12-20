@@ -120,7 +120,7 @@ def report(facilities, readings, previous, stamp, events):
         r=readings[c['url']]
         state='matched' if r['result']=='ok' and c['id'] in r.get('contractMatches',[]) else 'anchor mismatch' if r['result']=='ok' else r['result']
         if c['id'] in r.get('pendingContracts',[]):state='not yet checked'
-        recent=state=='matched' or (r['result']=='deferred' and r.get('read') and not r.get('lastFailure') and c['id'] in r.get('contractMatches',[]) and datetime.fromisoformat(r['read'])>=datetime.fromisoformat(stamp)-timedelta(days=8))
+        recent=(state=='matched' or (r['result']=='deferred' and not r.get('lastFailure') and c['id'] in r.get('contractMatches',[]) and c['id'] not in r.get('pendingContracts',[]))) and r.get('read') and datetime.fromisoformat(r['read'])>=datetime.fromisoformat(stamp)-timedelta(days=8)
         by_facility[c['facilityId']].append(dict(contractId=c['id'],url=c['url'],scope=c['scope'],recentMatch=bool(recent),
           result=state,anchorGroups=c['anchors'],lastRead=r.get('read'),nextAttempt=r.get('nextAttempt'),method=r.get('method'),
           failuresConsecutive=r.get('failuresConsecutive',0)))

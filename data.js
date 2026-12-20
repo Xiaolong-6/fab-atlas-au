@@ -29,14 +29,14 @@ export async function loadRecords(onReady){
   $('updates').onclick=reportView
 }
 const dateLabel=s=>s?new Date(s).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Pending'
-const states={deferred:'Deferred (retry policy)','extractor changed':'Extraction changed',baseline:'First reading',missing:'Link missing',unconfirmed:'Check incomplete',changed:'Text changed',restored:'Access restored',unchanged:'No change'}
+const states={retained:'Prior reading retained','not yet checked':'First check pending',deferred:'Deferred (retry policy)','extractor changed':'Extraction changed',baseline:'First reading',missing:'Link missing',unconfirmed:'Check incomplete',changed:'Text changed',restored:'Access restored',unchanged:'No change'}
 export function summary(facility){
   const run=audit.runs[0]
   let msg='Record reviewed '+dateLabel(facility.reviewed)
   if(run){
     const affected=facility.sources.filter(url=>['missing','unconfirmed','changed'].includes(run.events[url]))
     if(facility.sources.some(url=>!run.events[url]||run.events[url]==='not yet checked'))return msg+' · New source check pending'
-    msg+=' · '+(run.releaseProbe?.mode==='registry reconciliation'?'Prior source snapshot ':'Checked ')+dateLabel(run.releaseProbe?.mode==='registry reconciliation'?run.releaseProbe.retainedAt:run.at)
+    msg+=' · '+(run.recovery?'Targeted recovery snapshot ':run.releaseProbe?.mode==='registry reconciliation'?'Prior source snapshot ':'Checked ')+dateLabel(run.releaseProbe?.mode==='registry reconciliation'?run.releaseProbe.retainedAt:run.at)
     if(affected.length)msg+=' · '+affected.length+' to review'
   }
   return msg
@@ -252,7 +252,7 @@ function reportView(){
     const entries=Object.entries(run.events)
     const supported=entries.filter(([url,state])=>['missing','unconfirmed'].includes(state)&&run.support?.[url]?.digest).length
     const changes=entries.filter(([,state])=>state==='changed').length
-    return '<details '+(i===0?'open':'')+'><summary>'+dateLabel(run.at)+' · '+run.at.slice(11,16)+' UTC · '+(run.releaseProbe?.mode==='registry reconciliation'?'Registry reconciliation · ':'')+run.read+'/'+run.total+' readable · '+changes+' changed</summary>'+(supported?'<p class=small>'+supported+' incomplete checks have readable supporting material. These are excluded from the primary success count.</p>':'')+
+    return '<details '+(i===0?'open':'')+'><summary>'+dateLabel(run.at)+' · '+run.at.slice(11,16)+' UTC · '+(run.recovery?'Targeted recovery · ':run.releaseProbe?.mode==='registry reconciliation'?'Registry reconciliation · ':'')+run.read+'/'+run.total+' readable · '+changes+' changed</summary>'+ (run.recovery?'<p class=small>'+run.recovery.attempted.length+' URLs requested; '+run.recovery.held.length+' held without page request; '+run.recovery.retained+' prior observations retained. Underlying dates are unchanged.</p>':'')+(supported?'<p class=small>'+supported+' incomplete checks have readable supporting material. These are excluded from the primary success count.</p>':'')+
       independentSummary(run)+entries.sort((a,b)=>['missing','unconfirmed','deferred','extractor changed','changed','restored','baseline','unchanged'].indexOf(a[1])-['missing','unconfirmed','deferred','extractor changed','changed','restored','baseline','unchanged'].indexOf(b[1])).map(([url,state])=>{
         const rec=audit.sources[url]||{}
         const names=facilities.filter(f=>f.sources.includes(url)).map(f=>f.name)
@@ -264,7 +264,7 @@ function reportView(){
         (independentStatus(run,url)?'<p class=small>Independent review · '+readingLabels.get(independentStatus(run,url))+'</p>':'')+
         reviewNote(url,run,state)+(doc?'<p class=small>Supplementary source · '+doc.status+'</p><a href="'+doc.url+'" target="_blank" rel="noopener">'+doc.label+'</a><small>Background only. This does not confirm the current equipment list.</small>':'')+
         (diff?'<p>'+['added','removed'].map(k=>diff[k].length?k+' terms: '+diff[k].join(', '):'').filter(Boolean).join(' · ')+'</p>':'')+
-        (!i&&rec.result!=='ok'?'<p class=small>Last readable by GitHub: '+(rec.read?dateLabel(rec.read):'No successful reading')+'</p>':'')+'</div>'
+        (!i?'<p class=small>Last readable by GitHub: '+(rec.read?dateLabel(rec.read):'No successful reading')+' · Next eligible check: '+(rec.nextAttempt?dateLabel(rec.nextAttempt):'Pending')+(rec.holdReason?' · '+rec.holdReason:'')+'</p>':'')+'</div>'
       }).join('')+'</details>'
   })
   show('Source updates',intro+(panels.join('')||'<h3>First check pending</h3>')+'<a href="https://github.com/Xiaolong-6/fab-atlas-au/actions" target="_blank" rel="noopener">View GitHub Actions history</a>')

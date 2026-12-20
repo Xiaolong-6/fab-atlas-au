@@ -1,8 +1,8 @@
 {
   "version": "2.6.1",
   "at": "2026-12-20T05:56:03+00:00",
-  "mode": "live",
-  "monitorAt": "2026-12-20T05:52:32+00:00",
+  "mode": "registry reconciliation",
+  "monitorAt": "2026-12-20T06:35:31+00:00",
   "summary": {
     "fundingSources": 39,
     "fundingSourcesEverReadable": 18,
@@ -39,7 +39,7 @@
     "bodySupported": 0,
     "possibleDuplicates": 3,
     "requests": 48,
-    "newOrRefreshed": 10,
+    "newOrRefreshed": 0,
     "omittedLeadHistory": 0
   },
   "checks": [
