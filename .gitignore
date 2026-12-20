@@ -6,3 +6,6 @@ __pycache__/
 /maintenance-issue-preview.md
 /release-readings.json
 /refinement-readings.json
+
+# Materialised monitoring snapshot; the manifest is the tracked pointer.
+/data/audit.json

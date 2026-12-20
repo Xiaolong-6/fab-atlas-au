@@ -16,7 +16,7 @@ Fab Atlas focuses on **where physical fabrication takes place** — in companies
 | **Documented physical fab groups** | **45** |
 | Total directory records, including non-fab facilities and projects | 95 |
 
-*V2.8.1 · 2026-12-20 · Versioned schemas, reviewed logo and host-root crawler policy guidance.*
+*V2.8.2 · 2026-12-20 · Content-addressed monitoring archive and verified snapshot restoration.*
 <!-- END GENERATED COVERAGE -->
 
 The census groups shared infrastructure and possible duplicates conservatively. Standalone testing, packaging, process services and planned facilities are tracked separately and do not inflate the fab count. The totals are provisional, not a count of CMOS foundries or a guarantee of current operation. See the [counting methodology](docs/CENSUS.md).
@@ -67,6 +67,7 @@ Know of a missing fab, a duplicate, a relocated facility or an inaccurate capabi
 Built with native JavaScript, bundled Leaflet and Python; hosted on GitHub Pages. No account or API key is required to use the directory. Run the tests from a repository checkout:
 
 ```sh
+python3 -B -m scripts.audit_store restore
 python3 -B -m unittest
 npm test
 ```

@@ -1,7 +1,7 @@
 {
-  "version": "2.8.1",
+  "version": "2.8.2",
   "date": "2026-12-20",
-  "summary": "Versioned schemas, reviewed logo and host-root crawler policy guidance",
+  "summary": "Content-addressed monitoring archive and verified snapshot restoration",
   "schemas": {
     "census": 1,
     "discovery": 1,

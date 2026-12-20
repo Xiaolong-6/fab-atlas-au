@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "sha256": "1745993fe25450b15c3f5d1720c70ed246f00305df57e3d5e94d7be5e044de50",
+  "bytes": 1631977,
+  "monitorAt": "2026-12-20T07:22:43+00:00",
+  "runs": 31,
+  "storage": {
+    "kind": "git",
+    "commit": "4e5724381c405b6e328b6099b5690e23e8b20ecc",
+    "blob": "5b2b0824b4ff16b9f2e59356d3f02742188b988b"
+  }
+}

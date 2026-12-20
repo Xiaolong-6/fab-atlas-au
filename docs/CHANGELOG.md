@@ -1,5 +1,11 @@
 # Changelog
 
+## V2.8.2 — 20 December 2026
+
+- Move recurrent monitoring snapshots out of the Git tree into checksummed, content-addressed gzip Release assets; keep a small manifest and exact bootstrap Git reference.
+- Restore and verify before every consumer workflow; archive and verify only after production tests and before the bot commit or deployment.
+- Preserve the complete prior snapshot, 52-run monitoring window, existing historical Git commits, public downloads, Fab census and financing evidence.
+
 ## V2.8.1 — 20 December 2026
 
 - Separate release metadata and schema versions in census, discovery and maintenance; tests reject incompatible schemas, not newer release strings.

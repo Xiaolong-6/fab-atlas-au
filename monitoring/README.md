@@ -13,7 +13,8 @@ The monitor covers every permanent record ID, not just URLs. This is a risk-base
 | `page.mjs` | Static dashboard and downloadable reports. |
 | `../monitoring/reader.py` | Host-grouped HTTPS fetch, public Chrome rendering, PDF extraction, history. |
 | `../test_monitoring.py` | Regression tests for independent contracts, access policy, PDF fallback and coverage. |
-| `../data/audit.json` | Latest evidence report, source states and bounded 52-run primary history. |
+| [audit manifest](../data/audit-manifest.json) | SHA-256, byte length, timestamp, run count and immutable archive asset identity. |
+| `data/audit.json` (materialised, ignored by Git) | Latest exact evidence report, source states and bounded 52-run primary history; unchanged public download shape. |
 
 ## Contracts
 
@@ -40,7 +41,7 @@ PDF text extraction is bounded to 64 MB. Explicit #page fragments use the design
 - Inspect unverified records, evidence-anchor mismatches, changes, repeated failures and redirects in `monitor-alerts.json`. Content and source-change alerts persist in the review queue even after later unchanged checks. Close by adding the alert ID to `dispositions.json` with review date, evidence URL and rationale. Current coverage gaps and documentary-only reminders are recalculated each run. An alert is a review task, not a proposed automatic amendment. Source text and equipment keyword differences may be unrelated to operations. Previously unlisted or private sites are outside the monitor.
 - No model API, token budget or secrets are required for scheduled checks. Manual research is still needed for new sources and meaningful data amendments. For this release only, the read-only candidate workflow can refine a same-day first pass using `refine.py` and the archived initial contract registry. It retains unchanged observations, rechecks new/changed rules and makes one standard direct attempt for prior non-denial temporary/empty responses. Explicit denials are not rechecked. This is not a scheduled retry override. Candidate report serialization failure recovery archives negative states from verified runner logs only, with their actual timestamps and explicit provenance; successful readings must be re-materialized, never inferred from logs. A separate generated checkpoint artifact protects completed reads if report validation later fails.
 
-Public outputs: `monitor/`, `monitor.json`, `monitor.csv` (one row per evidence contract), `monitor-alerts.json`. The output is generated, not committed. `data/audit.json` is the canonical snapshot: `sources` primary records, `supplementarySources` separately registered alternate endpoints, `monitor` current facility status and review queue, `runs` historical primary status and monitor summaries.
+Public outputs: `monitor/`, `monitor.json`, `monitor.csv` (one row per evidence contract), `monitor-alerts.json`. The output is generated, not committed. `data/audit.json` is the materialised canonical snapshot: `sources` primary records, `supplementarySources` separately registered alternate endpoints, `monitor` current facility status and review queue, `runs` historical primary status and monitor summaries.
 
 Run `python3 -B -m unittest`, `python3 -B -m monitoring.verify`, `node --test tests/explorer.test.mjs`, `node scripts/build.mjs`. Real-network candidate checks are non-publishing; production validates and builds before writing/deploying the snapshot.
 
@@ -77,3 +78,7 @@ read of a blocked URL is attributed to its fallback. An empty recovery pass
 recalculates ageing if coverage changes. Newly approved contracts on already
 read endpoints are pending until the next eligible read. The weekly audit
 and maintenance/discovery rotation are unchanged.
+
+## Snapshot persistence
+
+Before tests, local builds or source collection, run `python3 -B -m scripts.audit_store restore`. This restores the exact manifest-pinned snapshot and verifies its SHA-256, uncompressed size, monitor timestamp and run count. No missing or corrupt asset is replaced by an empty or older report. The live checker, retry policy and 52-run window are unchanged. Production archives the complete validated snapshot as a lossless, content-addressed gzip Release asset; the manifest is advanced only after download and verification. Every distinct snapshot remains recoverable even after a run ages out of the rolling window. See [storage and recovery](../docs/MAINTENANCE.md#monitoring-snapshot-storage).
