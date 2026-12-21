@@ -27,7 +27,13 @@ jobs:
       - name: Restore checksummed audit snapshot
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -B -m scripts.audit_store restore && python3 -B -m scripts.ops_store restore
+        run: |
+          python3 -B -m scripts.audit_store restore && python3 -B -m scripts.ops_store restore
+          cp data/audit.json "$RUNNER_TEMP/pinned-audit.json"
+          echo "FAB_PINNED_AUDIT=$RUNNER_TEMP/pinned-audit.json" >> "$GITHUB_ENV"
+          python3 -B -m monitoring.contract_sync
+          python3 -B -m maintenance --offline
+          python3 -B -m discovery --offline
       - run: python3 -B -m discovery.ai_search --reconcile
       - run: |
           python3 -B -m unittest

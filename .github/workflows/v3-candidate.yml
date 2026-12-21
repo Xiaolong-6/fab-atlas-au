@@ -1,0 +1,78 @@
+name: V3.0 candidate
+on:
+  push:
+    branches: [v3.0-candidate]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Hydrate previous audit and operational history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B -m scripts.audit_store restore && python3 -B -m scripts.ops_store restore
+          cp data/audit.json "$RUNNER_TEMP/pinned-audit.json"
+          echo "FAB_PINNED_AUDIT=$RUNNER_TEMP/pinned-audit.json" >> "$GITHUB_ENV"
+          python3 -B -m monitoring.contract_sync
+          python3 -B -m maintenance --offline
+          python3 -B -m discovery --offline
+      - name: Full regression and scope tests
+        run: |
+          python3 -B -m unittest
+          python3 -B -m discovery.ai_search --reconcile
+          python3 -B -m discovery.events
+          npm test
+      - name: Actual reviewed alternate check
+        run: python3 -B -m monitoring.gap_probe
+      - name: Actual direct funding and discovery rotation
+        run: |
+          python3 -B -m maintenance --offline
+          python3 -B -m discovery
+          python3 -B -m discovery.verify
+          npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3-direct-report
+          path: |
+            public/discovery.json
+            public/funding-events.json
+            public/audit.json
+  free-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Restore checksummed audit and state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B -m scripts.audit_store restore && python3 -B -m scripts.ops_store restore
+          python3 -B -m monitoring.contract_sync
+      - name: Actual index and free model acceptance (must pass before merge)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: timeout 360s python3 -B -m discovery.release_acceptance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-live-report
+          path: v3-live-report.json
+          if-no-files-found: ignore

@@ -18,7 +18,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 from census import counted_ids, registry
-from discovery import funding,events,free_models,revalidation
+from discovery import funding,events,free_models,revalidation,quality
 from discovery.engine import signals, duplicate_hints, clip, words
 from monitoring.engine import normalise,registry as contract_registry,matches
 
@@ -42,6 +42,12 @@ NATIONAL={
     'capital':'Australian semiconductor photonic chip manufacturing startup raised capital secured funding investment round',
     'debt':'Australia semiconductor photonics advanced manufacturing facility debt funding loan Export Finance Australia National Reconstruction Fund investment',
     'procurement':'Australia semiconductor photonics cleanroom microfabrication facility equipment tender procurement contract award fabrication infrastructure',
+    'finance-medtech':'Australia microfluidic biosensor photonic device manufacturing grant award NHMRC MRFF AEA commercialisation',
+    'finance-operator':'Australian semiconductor fabrication photonics perovskite company ASX investor announcement capital placement grant funding facility',
+    'finance-investor':'Australian semiconductor photonics microelectronics microfluidic manufacturing venture capital investor Series grant investment announced',
+    'finance-procurement':'Australia semiconductor wafer cleanroom photonics equipment fabrication award AusTender contract notice CN',
+    'fab-methods':'Australian research laboratory Methods in-house fabricated microfluidic chips photolithography sputtering cleanroom equipment new pilot facility',
+    'fab-lifecycle':'Australia semiconductor microfabrication photonics cleanroom facility relocation repurposed new line acquired commissioned manufacturing',
 }
 MONEY=re.compile(r'\b(?:grant\w*|fund\w*|invest\w*|equity|capital raising|venture capital|seed round|series [a-e]|loan\w*|debt|procurement|tender|contract award|financ\w*)\b',re.I)
 # Generic investor conferences, corporate profiles and "interested in investing" are not financing events.
@@ -94,7 +100,7 @@ def identity(url):return hashlib.sha256(url.encode()).hexdigest()[:24]
 
 def observation_id(x):
     if x['kind']!='funding lead':return identity(x['urlKey'])
-    return identity('funding|'+x['urlKey']+'|'+('award:'+x['awardId'] if x.get('awardId') else 'snippet:'+x['snippetSha256']))
+    return identity('funding|'+x['urlKey']+'|'+('award:'+x['awardId'] if x.get('awardId') else 'headline:'+x['eventHeadline'] if x.get('eventHeadline') else 'snippet:'+x['snippetSha256']))
 
 def migrate(state,audit,now):
     # Preserve old explicit review associations; never reuse a URL disposition for a new award.
@@ -163,6 +169,12 @@ def plan(facilities,audit,old,now,limit=MAX_DAY,only_index=False):
         high=sorted((q for q in rq if q['priority']==0),key=rank)[:2]
         rest=sorted((q for q in rq if q not in high),key=rank)
         review=(high+rest)[:4]
+    available=max(0,n-len(national)-len(review))
+    if n>=12:
+        # Force at least a third of local slots toward financing (if due), so
+        # alphabetical facility IDs cannot push all finance to the last run.
+        fund=sorted((q for q in local if q['kind']=='funding'),key=rank)[:available//3]
+        local=fund+[q for q in local if q not in fund]
     chosen=(national+review+local)[:max(0,n)]
     if only_index=='mixed':
         chosen=[]
@@ -272,6 +284,7 @@ def candidate(result,q,facilities,known,now):
     if not country or not match_target(body,q,facilities):return None
     if not isfund and not {'fabrication','facility'}<=set(sig):return None
     if q['kind']=='funding' and not isfund:return None
+    if q['kind']=='discovery' and not isfund and not quality.physical_change(body):return None
     if q['kind']=='facility' and not {'fabrication','facility'}<=set(sig):return None
     group_ids={fid:d['groupId'] for fid,d in registry()['decisions'].items()}
     # Record overlap as a hint only; query target itself is never proof of a match.
@@ -282,6 +295,9 @@ def candidate(result,q,facilities,known,now):
                  source='Tavily search index',status='unverified search candidate',reviewRequired=True,
                  firstSeen=now,lastSeen=now,queryIds=[q['id']],searchedFacilityIds=[q['facilityId']] if q['facilityId'] else [],
                  possibleDuplicates=hints,signals=sig,awardId=aid,eventHint=event_hint,snippetSha256=hashlib.sha256(body.encode()).hexdigest())
+    row['purpose']='financing' if isfund else 'source repair' if q['kind']=='facility' else 'physical change review'
+    if isfund and not aid and (headline:=quality.event_headline(title,original)):
+        row['legacyIds']=[observation_id(row)];row['eventHeadline']=headline
     row['id']=observation_id(row)
     return row,body
 
@@ -304,7 +320,8 @@ def merge(candidates,new):
         new={**old,**new,'firstSeen':old['firstSeen'],
              'queryIds':sorted(set(old['queryIds'])|set(new['queryIds'])),
              'searchedFacilityIds':sorted(set(old['searchedFacilityIds'])|set(new['searchedFacilityIds'])),
-             'legacyIds':sorted(set(old.get('legacyIds',[]))|set(new.get('legacyIds',[])))}
+             'legacyIds':sorted(set(old.get('legacyIds',[]))|set(new.get('legacyIds',[]))),
+             'snippetDigests':sorted(set(old.get('snippetDigests',[old['snippetSha256']]))|set(new.get('snippetDigests',[new['snippetSha256']])))}
     if old and old['snippetSha256']==new['snippetSha256'] and old['kind']=='funding lead' and new['kind']!='funding lead':
         for k in ('kind','awardId','eventHint'):new[k]=old.get(k)
     if old and old['snippetSha256']!=new['snippetSha256']:
@@ -339,7 +356,7 @@ def run(facilities,audit,old,now,key,router_key=None,limit=MAX_DAY,transport=pos
         if checkpoint:checkpoint(snapshot())  # quota reservation survives a local failure
         try:
             results=search(key,q,transport)
-            attempt.update(result='ok',results=len(results))
+            attempt.update(result='ok',results=len(results),accepted=0)
             if q['kind']=='revalidation':
                 attempt['reviewMatches']=sum(revalidation.index_observation(watch,watch_targets[q['watchId']],r,now) for r in results)
                 target=revalidation.observations(watch,q['watchId'])
@@ -352,8 +369,14 @@ def run(facilities,audit,old,now,key,router_key=None,limit=MAX_DAY,transport=pos
                 item=candidate(result,q,facilities,known,now)
                 if item:
                     x,body=item
-                    if x['id'] not in closed:
-                        merge(candidates,x);batch[x['id']]=(x,body)
+                    if not closed_candidate(x,closed):
+                        if x.get('eventHeadline'):
+                            legacy=[v for v in candidates.values() if v['id']!=x['id'] and v['kind']=='funding lead' and not v.get('awardId') and v['urlKey']==x['urlKey'] and quality.event_headline(v['title'],v['url'])==x['eventHeadline']]
+                            if len(legacy)==1:
+                                v=legacy[0];candidates.pop(v['id']);v={**v,'id':x['id'],'eventHeadline':x['eventHeadline'],'legacyIds':sorted(set(v.get('legacyIds',[]))|{v['id']})};merge(candidates,v)
+                        merge(candidates,x)
+                        attempt['accepted']+=1
+                        if not candidates[x['id']].get('aiTriage'):batch[x['id']]=(x,body)
         except ProviderFailure as e:
             attempt['result']=e.status
             # Never keep retrying invalid keys, rate/credit limits or unexpected API errors.
@@ -364,7 +387,7 @@ def run(facilities,audit,old,now,key,router_key=None,limit=MAX_DAY,transport=pos
     if router_key and batch:
         router=free_models.Router(router_key,router_health,transport=router_transport,reserve=router_reserve,
                                   checkpoint=(lambda:checkpoint(snapshot())) if checkpoint else None)
-        values=list(batch.values())[:32]
+        values=sorted(batch.values(),key=lambda z:quality.priority(*z))[:32]
         for i in range(0,len(values),free_models.BATCH_SIZE):
             labels=router.classify(values[i:i+free_models.BATCH_SIZE])
             new_labels.update(labels)
@@ -398,6 +421,8 @@ def verify(state,facilities):
         assert x['status']=='unverified search candidate' and x['reviewRequired'] is True
         assert x['source']=='Tavily search index' and x['kind'] in ('funding lead','facility or project lead')
         assert len(x['title'])<=140 and re.fullmatch('[a-f0-9]{64}',x['snippetSha256'])
+        if 'eventHeadline' in x:assert x['kind']=='funding lead' and not x.get('awardId') and x['eventHeadline']==quality.event_headline(x['title'],x['url'])
+        if 'snippetDigests' in x:assert x['snippetSha256'] in x['snippetDigests'] and all(re.fullmatch('[a-f0-9]{64}',d) for d in x['snippetDigests'])
         assert set(x['searchedFacilityIds'])<=ids and len(set(x['queryIds']))==len(x['queryIds'])
         assert all(m['facilityId'] in ids and (m['groupId'] is None or m['groupId'] in groups) for m in x['possibleDuplicates'])
         assert not x.get('aiTriage') or x['aiTriage'] in LABELS

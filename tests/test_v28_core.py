@@ -49,8 +49,9 @@ class V28Core(unittest.TestCase):
         body=' '.join(g[0] for g in c['anchors'])
         result=dict(url=c['url'],content=body)
         q=dict(facilityId=c['facilityId'])
-        found=a.indexed_fallback(result,q,self.audit,'2026-12-20T08:00:00+00:00')
+        blocked=copy.deepcopy(self.audit);blocked['sources'][c['url']]['result']='HTTP 403'
+        found=a.indexed_fallback(result,q,blocked,'2026-12-20T08:00:00+00:00')
         self.assertIsNotNone(found);self.assertEqual(found['contractIds'],[c['id']])
         fresh=copy.deepcopy(self.audit);fresh['sources'][c['url']]['result']='ok'
         self.assertIsNone(a.indexed_fallback(result,q,fresh,'2026-12-20T08:00:00+00:00'))
-        self.assertEqual(self.audit['monitor']['summary']['failover']['groupScopes']['facility'],42)
+        self.assertEqual(sum(self.audit['monitor']['summary']['failover']['groupScopes'].values()),45)

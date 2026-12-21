@@ -4094,6 +4094,31 @@
           "magnetotransport"
         ]
       ]
+    },
+    {
+      "id": "printed-photovoltaics-facility:300-acap-physical-modules",
+      "facilityId": "printed-photovoltaics-facility",
+      "url": "https://www.acap.org.au/post/acap-and-csiro-lead-global-progress-in-printed-photovoltaics",
+      "scope": "facility",
+      "anchors": [
+        [
+          "printed photovoltaics facility"
+        ],
+        [
+          "csiro"
+        ],
+        [
+          "successfully fabricated",
+          "modules can be produced reliably"
+        ],
+        [
+          "pilot line"
+        ],
+        [
+          "perovskite modules",
+          "perovskite solar modules"
+        ]
+      ]
     }
   ]
 }

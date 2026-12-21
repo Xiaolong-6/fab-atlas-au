@@ -10,13 +10,13 @@ FINANCIAL_FACILITY=re.compile(r'\b(?:funding|financing|finance|credit|debt|loan|
 TOPIC=re.compile(r'\b(?:semiconductor\w*|microelectronics|micro\s*fabricat\w*|nano\s*fabricat\w*|clean\s*room|wafer\w*|photonics?|optoelectronic\w*|integrated circuits?|chiplets?|quantum\s*(?:chips?|devices?|computing|technology|hardware)|perovskite\w*|photovoltaic\w*|solar\s*(?:cells?|modules?|pv)|electron\s*beam\s*lithograph\w*|nanolithograph\w*|chip\s*(?:packaging|manufactur\w*|fabricat\w*|production))\b',re.I)
 MONEY=re.compile(r'\b(?:fund\w*|financ\w*|grant\w*|invest\w*|equity|capital raising|series [a-e]|seed round|loan\w*|award\w*|procurement|contract\w*|aip plan|manufactur\w*|pilot|scale up|scaleup|commercialis\w*|commercializ\w*)\b',re.I)
 # IDs are explicitly printed government award numbers, not inferred fund/recipient names.
-PROJECT_ID=re.compile(r'\b(?:GA\d{5,9}|(?:LE|LP|DP|CE|IC|DE|FT|FL|IH|IE|LA|CIEF)\d{9})\b',re.I)
+PROJECT_ID=re.compile(r'\b(?:GA\d{5,9}|CN\d{5,12}(?:-[AV]\d+)?|(?:LE|LP|DP|CE|IC|DE|FT|FL|IH|IE|LA|CIEF)\d{9})\b',re.I)
 
 def relevant(value):return bool(TOPIC.search(normalise(value)))
 def indicative(value):return bool(MONEY.search(normalise(value)))
 def physical_text(value):return FINANCIAL_FACILITY.sub(' financial arrangement ',value)
 def award_id(value):
-    ids=set(x.upper() for x in PROJECT_ID.findall(value))
+    ids=set(re.sub(r'-[AV]\d+$','',x.upper()) for x in PROJECT_ID.findall(value))
     return next(iter(ids)) if len(ids)==1 else None
 
 def page_url(base,href,enabled):
