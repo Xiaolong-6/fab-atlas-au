@@ -1,5 +1,10 @@
 # Changelog
 
+## V3.0.1 (2026-12-22)
+
+- Correct technical-filter semantics and Fab group member matching; keep original cited evidence, 45 groups and 95 records.
+- Improve source traceability, project review reminders, reproducible setup and explicit dispatch-based release controls.
+
 ## V2.8.2 — 20 December 2026
 
 - Move recurrent monitoring snapshots out of the Git tree into checksummed, content-addressed gzip Release assets; keep a small manifest and exact bootstrap Git reference.

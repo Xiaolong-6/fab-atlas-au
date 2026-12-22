@@ -65,21 +65,34 @@
           "ISO 6"
         ],
         "id": "anff-south-australia-mawson-lakes-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "site-unconfirmed",
+        "capabilityRefs": []
       },
       {
         "label": "EVG 620 · ANFF-SA inventory",
-        "detail": "6-inch wafers, double-sided mask alignment and UV nanoimprint. Confirm campus.",
+        "detail": "6-inch wafers, double-sided mask alignment and UV nanoimprint. Operator lists semiconductor materials in general, not specific silicon compatibility. Confirm campus and substrate.",
         "url": "https://www.anff-sa.com/Instruments/mask-aligner",
-        "reviewed": "2026-12-19",
+        "reviewed": "2026-12-22",
         "diameter": 150,
         "material": [
           "Glass",
           "Polymers",
-          "Metal"
+          "Metal",
+          "Ceramics",
+          "Semiconductors"
         ],
         "id": "anff-south-australia-mawson-lakes-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "site-unconfirmed",
+        "diameterKind": "process",
+        "materialRole": "unspecified",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Photolithography"
+          }
+        ]
       },
       {
         "label": "ULVAC NLD-570 · ANFF-SA inventory",
@@ -93,7 +106,16 @@
           "Polymers"
         ],
         "id": "anff-south-australia-mawson-lakes-spec-03",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "site-unconfirmed",
+        "diameterKind": "process",
+        "materialRole": "substrate",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Deep reactive ion etching (DRIE)"
+          }
+        ]
       },
       {
         "label": "LynceeTec T1001",
@@ -101,7 +123,9 @@
         "url": "https://www.anff-sa.com/instrument-list-contacts",
         "reviewed": "2026-12-19",
         "id": "anff-south-australia-mawson-lakes-spec-04",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "site-unconfirmed",
+        "capabilityRefs": []
       }
     ],
     "accessModes": [
@@ -172,7 +196,15 @@
         "reviewed": "2026-12-19",
         "diameter": 150,
         "id": "queensland-microtechnology-facility-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "process",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Photolithography"
+          }
+        ]
       },
       {
         "label": "SPT EpiFlx · SiC epitaxy",
@@ -186,7 +218,16 @@
           "AlN"
         ],
         "id": "queensland-microtechnology-facility-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "chamber",
+        "materialRole": "mixed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "SiC epitaxy"
+          }
+        ]
       },
       {
         "label": "HiTech LPCVD furnace",
@@ -199,7 +240,16 @@
           "SiO₂"
         ],
         "id": "queensland-microtechnology-facility-spec-03",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "process",
+        "materialRole": "mixed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "LPCVD"
+          }
+        ]
       },
       {
         "label": "STS Multiplex · ICP etching",
@@ -214,7 +264,16 @@
           "Quartz"
         ],
         "id": "queensland-microtechnology-facility-spec-04",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "process",
+        "materialRole": "substrate",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "ICP etching"
+          }
+        ]
       },
       {
         "label": "HHV ATS500",
@@ -223,7 +282,10 @@
         "reviewed": "2026-12-19",
         "diameter": 150,
         "id": "queensland-microtechnology-facility-spec-05",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "process",
+        "capabilityRefs": []
       },
       {
         "label": "Filmetrics F40-NSR",
@@ -236,7 +298,10 @@
         ],
         "diameter": 200,
         "id": "queensland-microtechnology-facility-spec-06",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "metrology",
+        "capabilityRefs": []
       },
       {
         "label": "J.A. Woollam VUV-VASE GEN-II",
@@ -245,7 +310,10 @@
         "reviewed": "2026-12-19",
         "diameter": 300,
         "id": "queensland-microtechnology-facility-spec-07",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "metrology",
+        "capabilityRefs": []
       }
     ],
     "accessModes": [
@@ -315,7 +383,10 @@
           "HgCdTe"
         ],
         "id": "microelectronics-research-group-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "materialRole": "device",
+        "capabilityRefs": []
       },
       {
         "label": "Riber 32P",
@@ -323,7 +394,14 @@
         "url": "https://anff.org.au/equipment/molecular-beam-epitaxy-mbe/",
         "reviewed": "2026-12-19",
         "id": "microelectronics-research-group-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Molecular beam epitaxy"
+          }
+        ]
       },
       {
         "label": "Riber MBE412 Cluster",
@@ -331,7 +409,14 @@
         "url": "https://anff.org.au/equipment/molecular-beam-epitaxy-mbe/",
         "reviewed": "2026-12-19",
         "id": "microelectronics-research-group-spec-03",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Molecular beam epitaxy"
+          }
+        ]
       }
     ],
     "accessModes": [
@@ -404,7 +489,9 @@
           "https://www.flinders.edu.au/medical-device-research-institute/facilities"
         ],
         "id": "flinders-university-cleanroom-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "Nanonics–Horiba AFM-Raman",
@@ -412,7 +499,9 @@
         "url": "https://www.anff-sa.com/make-a-booking",
         "reviewed": "2026-12-19",
         "id": "flinders-university-cleanroom-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "High-temperature furnace",
@@ -420,7 +509,9 @@
         "url": "https://www.flinders.edu.au/medical-device-research-institute/facilities",
         "reviewed": "2026-12-19",
         "id": "flinders-university-cleanroom-spec-03",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -478,8 +569,10 @@
         "additionalUrls": [
           "https://adelaide.edu.au/research/optofab-adelaide/our-services/"
         ],
-        "evidenceLevel": "Shared",
-        "id": "optofab-adelaide-spec-01"
+        "evidenceLevel": "A",
+        "id": "optofab-adelaide-spec-01",
+        "scope": "partner",
+        "capabilityRefs": []
       }
     ],
     "accessModes": [
@@ -563,7 +656,15 @@
           "Class 1,000"
         ],
         "id": "anff-queensland-st-lucia-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "process",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Photolithography"
+          }
+        ]
       },
       {
         "label": "Heidelberg MLA150",
@@ -579,7 +680,15 @@
           405
         ],
         "id": "anff-queensland-st-lucia-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "featureKind": "reported-feature",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Photolithography"
+          }
+        ]
       },
       {
         "label": "Picosun R200 Advanced · ALD",
@@ -598,7 +707,16 @@
           "SiON"
         ],
         "id": "anff-queensland-st-lucia-spec-03",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "process",
+        "materialRole": "film",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Atomic layer deposition (ALD)"
+          }
+        ]
       },
       {
         "label": "Plasma-Therm Versaline · DRIE",
@@ -613,7 +731,16 @@
           "Class 10,000"
         ],
         "id": "anff-queensland-st-lucia-spec-04",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "process",
+        "materialRole": "substrate",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Deep reactive ion etching (DRIE)"
+          }
+        ]
       },
       {
         "label": "Semiprobe SA-6 · COPE shared tool",
@@ -622,7 +749,10 @@
         "reviewed": "2026-12-19",
         "diameter": 150,
         "id": "anff-queensland-st-lucia-spec-05",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "shared",
+        "diameterKind": "metrology",
+        "capabilityRefs": []
       },
       {
         "label": "J.A. Woollam RC2",
@@ -634,7 +764,11 @@
           2500
         ],
         "id": "anff-queensland-st-lucia-spec-06",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [],
+        "diameter": 200,
+        "diameterKind": "metrology"
       },
       {
         "label": "WITec alpha300 RA+S",
@@ -646,7 +780,9 @@
           633
         ],
         "id": "anff-queensland-st-lucia-spec-07",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "Oxford PlasmaPro 80",
@@ -661,7 +797,11 @@
           "Class 10,000"
         ],
         "id": "anff-queensland-st-lucia-spec-08",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "process",
+        "materialRole": "unspecified",
+        "capabilityRefs": []
       },
       {
         "label": "TPT HB16",
@@ -669,7 +809,9 @@
         "url": "https://anff-qld.org.au/facilities/device-testing/",
         "reviewed": "2026-12-19",
         "id": "anff-queensland-st-lucia-spec-09",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "Agilent B1500A · Parnell",
@@ -680,7 +822,9 @@
           "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication"
         ],
         "id": "anff-queensland-st-lucia-spec-10",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "site-unconfirmed",
+        "capabilityRefs": []
       }
     ],
     "accessModes": [
@@ -754,7 +898,10 @@
           "Class 10,000"
         ],
         "id": "anff-queensland-long-pocket-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "materialRole": "substrate",
+        "capabilityRefs": []
       },
       {
         "label": "HiTech benchtop oxidation furnace",
@@ -768,7 +915,15 @@
           "Class 10,000"
         ],
         "id": "anff-queensland-long-pocket-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "materialRole": "substrate",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Silicon oxidation"
+          }
+        ]
       },
       {
         "label": "Prog 200",
@@ -784,7 +939,16 @@
           "Class 10,000"
         ],
         "id": "anff-queensland-long-pocket-spec-03",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "process",
+        "materialRole": "substrate",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Reactive ion etching (RIE)"
+          }
+        ]
       },
       {
         "label": "Trotec Speedy 360",
@@ -795,7 +959,14 @@
           "Class 10,000"
         ],
         "id": "anff-queensland-long-pocket-spec-04",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Laser engraving"
+          }
+        ]
       },
       {
         "label": "Zeiss AxioLab.A1",
@@ -807,7 +978,10 @@
           "Class 10,000"
         ],
         "id": "anff-queensland-long-pocket-spec-05",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "metrology",
+        "capabilityRefs": []
       }
     ],
     "accessModes": [
@@ -872,7 +1046,9 @@
           785
         ],
         "id": "central-analytical-research-facility-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ],
     "accessModes": [
@@ -954,7 +1130,18 @@
         "url": "https://jdlc.curtin.edu.au/facilities/focused-ion-beam-facility/",
         "reviewed": "2026-12-19",
         "id": "focused-ion-beam-facility-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Focused ion beam (FIB)"
+          },
+          {
+            "field": "fabrication",
+            "label": "Platinum deposition"
+          }
+        ]
       }
     ],
     "accessModes": [
@@ -1014,7 +1201,9 @@
         ],
         "pulseWidthNs": 5,
         "linewidthCmInverse": 0.04,
-        "id": "spectroscopy-and-surface-science-research-facility-spec-01"
+        "id": "spectroscopy-and-surface-science-research-facility-spec-01",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ],
     "accessModes": [
@@ -1076,7 +1265,14 @@
         "url": "https://anff.org.au/equipment/electron-beam-lithography-ebl/",
         "reviewed": "2026-12-19",
         "id": "anff-act-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Electron beam lithography (EBL)"
+          }
+        ]
       },
       {
         "label": "Elionix Boden ELS 125",
@@ -1084,7 +1280,14 @@
         "url": "https://anff.org.au/equipment/electron-beam-lithography-ebl/",
         "reviewed": "2026-12-19",
         "id": "anff-act-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Electron beam lithography (EBL)"
+          }
+        ]
       },
       {
         "label": "III–V epitaxy",
@@ -1096,7 +1299,10 @@
           "InP"
         ],
         "id": "anff-act-spec-03",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "partner",
+        "materialRole": "unspecified",
+        "capabilityRefs": []
       }
     ]
   },
@@ -1172,7 +1378,10 @@
         "reviewed": "2026-12-19",
         "diameter": 150,
         "id": "sydney-nano-foundry-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "metrology",
+        "capabilityRefs": []
       },
       {
         "label": "Keithley parametric analyser",
@@ -1180,7 +1389,9 @@
         "url": "https://www.sydney.edu.au/research/facilities/sydney-nano-foundry/our-capabilities.html",
         "reviewed": "2026-12-19",
         "id": "sydney-nano-foundry-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ],
     "accessModes": [
@@ -1247,7 +1458,9 @@
           "ISO 7"
         ],
         "id": "anff-nsw-unsw-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "Electron beam lithography",
@@ -1260,7 +1473,16 @@
           "GaAs"
         ],
         "id": "anff-nsw-unsw-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "featureKind": "reported-feature",
+        "materialRole": "device",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Electron beam lithography (EBL)"
+          }
+        ]
       },
       {
         "label": "Veeco Gen930",
@@ -1268,7 +1490,9 @@
         "url": "https://anff.org.au/equipment/molecular-beam-epitaxy-mbe/",
         "reviewed": "2026-12-19",
         "id": "anff-nsw-unsw-spec-03",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ],
     "accessModes": [
@@ -1318,7 +1542,23 @@
           "GaN"
         ],
         "id": "epiblu-foundry-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "materialRole": "unspecified",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "MOCVD"
+          },
+          {
+            "field": "fabrication",
+            "label": "RPCVD"
+          },
+          {
+            "field": "fabrication",
+            "label": "GaN epitaxy"
+          }
+        ]
       }
     ],
     "fundingAliases": [
@@ -1374,7 +1614,9 @@
         "url": "https://www.ansto.gov.au/our-science/capabilities/high-energy-heavy-ion-microbeam",
         "reviewed": "2026-12-19",
         "id": "centre-for-accelerator-science-sirius-and-antares-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "SIRIUS tandem accelerator",
@@ -1382,7 +1624,9 @@
         "url": "https://www.ansto.gov.au/facilities/centre-for-accelerator-science/expertise-and-infrastructure/accelerators-and-1",
         "reviewed": "2026-12-19",
         "id": "centre-for-accelerator-science-sirius-and-antares-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -1443,7 +1687,9 @@
           "Class 10,000"
         ],
         "id": "melbourne-centre-for-nanofabrication-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "Raith EBPG5000plusES",
@@ -1453,7 +1699,16 @@
         "diameter": 150,
         "feature": 10,
         "id": "melbourne-centre-for-nanofabrication-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "process",
+        "featureKind": "process-resolution",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Electron beam lithography (EBL)"
+          }
+        ]
       },
       {
         "label": "EVG 520 IS · hot embossing",
@@ -1462,7 +1717,10 @@
         "reviewed": "2026-12-19",
         "feature": 50,
         "id": "melbourne-centre-for-nanofabrication-spec-03",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "featureKind": "reported-feature",
+        "capabilityRefs": []
       }
     ],
     "accessModes": [
@@ -1533,7 +1791,14 @@
         "url": "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities/micronano-research-facility/complete-equipment-list",
         "reviewed": "2026-12-19",
         "id": "micronano-research-facility-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "CVD"
+          }
+        ]
       },
       {
         "label": "CRAIC Technologies 20/30 PV",
@@ -1541,7 +1806,9 @@
         "url": "https://www.rmit.edu.au/about/our-locations-and-facilities/facilities/research-facilities/micronano-research-facility/complete-equipment-list",
         "reviewed": "2026-12-19",
         "id": "micronano-research-facility-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -1588,7 +1855,10 @@
           "Perovskite"
         ],
         "id": "printed-photovoltaics-facility-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "materialRole": "unspecified",
+        "capabilityRefs": []
       }
     ]
   },
@@ -1722,7 +1992,8 @@
     "fundingAliases": [
       "Queensland Semiconductor Initiative",
       "QSi Fab 1"
-    ]
+    ],
+    "milestoneReviewDue": "2026-12-31"
   },
   {
     "id": "halocell-perovskite-line-upgrade",
@@ -1731,11 +2002,12 @@
     "host": "Halocell Energy · Existing factory",
     "type": "Commercial",
     "stage": "Funded upgrade",
-    "overview": "Federal Industry Growth Program grant recipients identify the planned Wagga Wagga R2R upgrade and a target increase from 7,000 to 100,000 modules per year. Installation and achieved output are unconfirmed. A December 2026 CRC-P award supports lead-free perovskite module scale-up; no additional physical fab is established by the award.",
+    "overview": "Federal Industry Growth Program grant recipients identify the planned Wagga Wagga R2R upgrade and a target increase from 7,000 to 100,000 modules per year. Installation and achieved output are unconfirmed. A CRC-P Round 19 award supports lead-free perovskite module scale-up; no additional physical fab is established by the award.",
     "access": "External equipment access unknown.",
     "sources": [
       "https://www.halocell.energy/news",
-      "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients"
+      "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
+      "https://business.gov.au/grants-and-programs/cooperative-research-centres-projects-crcp-grants/crc-projects-selection-round-outcomes"
     ],
     "planned": [
       "Roll-to-roll equipment",
@@ -1800,7 +2072,8 @@
     },
     "accessModes": [
       "Project only"
-    ]
+    ],
+    "milestoneReviewDue": "2026-12-31"
   },
   {
     "id": "silex-quantum-silicon-production-plant",
@@ -1809,13 +2082,15 @@
     "host": "Silex Systems · Semiconductor materials",
     "type": "Commercial",
     "stage": "Commissioning",
-    "overview": "Upstream material supply for quantum chips, separate from Queensland’s QSi Fab 1. Silex reported hot commissioning in its 14 December 2026 ASX update. Routine production remains unconfirmed. SQC’s 15 December 2026 update confirms construction complete, with production expected to begin in 2027; remains a materials project.",
+    "overview": "Upstream material supply for quantum chips, separate from Queensland’s QSi Fab 1. Silex reported hot commissioning in its 14 December 2026 filed announcement (Market Index copy; Defence Trailblazer corroboration). Routine production remains unconfirmed. SQC’s 15 December 2026 update confirms construction complete, with production expected to begin in 2027; remains a materials project.",
     "access": "Commercial partner project with SQC and UNSW. No public tool access confirmed.",
     "sources": [
       "https://www.silex.com.au/silex-technology/silex-zs-si-production-for-quantum-computing/",
       "https://sqc.com/news/silex-and-sqc-accelerate-production-of-quantum-silicon",
       "https://announcements.asx.com.au/asxpdf/20260629/pdf/0713j341mdv4h9.pdf",
-      "https://www.silex.com.au/investors/announcements/"
+      "https://www.silex.com.au/investors/announcements/",
+      "https://www.marketindex.com.au/asx/slx/announcements/q-si-laser-enrichment-production-project-update-2A1716786",
+      "https://dtb.solutions/news/media-release/silex-and-silicon-quantum-computing-accelerate-production-of-quantum-silicon-with-the-help-of-defence-trailblazer/"
     ],
     "planned": [
       "Quantum-grade silicon supply"
@@ -1924,7 +2199,9 @@
         "url": "https://amio.net.au/news/queensland-photon-detector-characterisation-facility/",
         "reviewed": "2026-12-19",
         "id": "queensland-photon-detector-characterisation-facility-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -2005,7 +2282,14 @@
         "url": "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability",
         "reviewed": "2026-12-19",
         "id": "national-advanced-photonics-facility-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "shared",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Electron beam lithography (EBL)"
+          }
+        ]
       }
     ],
     "accessModes": [
@@ -2053,7 +2337,9 @@
         "url": "https://www.unisq.edu.au/news/2026/05/dorothy-mringie",
         "reviewed": "2026-12-19",
         "id": "quantum-cryo-lab-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -2110,7 +2396,14 @@
         "url": "https://anff.org.au/equipment/microwave-plasma-enhanced-chemical-vapour-deposition-mpcvd-2/",
         "reviewed": "2026-12-19",
         "id": "anff-nsw-uts-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Microwave plasma CVD"
+          }
+        ]
       },
       {
         "label": "Thermo Fisher Phenom Pharos",
@@ -2118,7 +2411,9 @@
         "url": "https://anff.org.au/equipment/scanning-electron-microscopy-sem/",
         "reviewed": "2026-12-19",
         "id": "anff-nsw-uts-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -2141,7 +2436,7 @@
       "Microwave plasma CVD system: Seki AX6300",
       "SEM: Hitachi TM3030 and JEOL JSM 7100F"
     ],
-    "access": "Request rapid prototyping or laser machining via the OptoFab node at benjamin.johnston@mq.edu.au.",
+    "access": "Request rapid prototyping or laser machining via the OptoFab node at mqphotonics@mq.edu.au.",
     "overview": "OptoFab headquarters at the Australian Hearing Hub. Laser machining, rapid prototyping and wafer processing.",
     "sources": [
       "https://anff.org.au/locations/optofab-node/",
@@ -2150,7 +2445,8 @@
       "https://anff.org.au/equipment/computer-numerical-control-cnc-milling/",
       "https://anff.org.au/equipment/microwave-plasma-enhanced-chemical-vapour-deposition-mpcvd-2/",
       "https://anff.org.au/equipment/scanning-electron-microscopy-sem/",
-      "https://anff.org.au/services/"
+      "https://anff.org.au/services/",
+      "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-mathematical-and-physical-sciences/our-research/mq-photonics/our-people"
     ],
     "reviewed": "2026-12-19",
     "stage": "Existing",
@@ -2177,7 +2473,14 @@
         "url": "https://anff.org.au/equipment/wafer-dicing-2/",
         "reviewed": "2026-12-19",
         "id": "optofab-macquarie-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Dicing"
+          }
+        ]
       },
       {
         "label": "Pulsar Photonics RDX800",
@@ -2185,7 +2488,14 @@
         "url": "https://anff.org.au/equipment/computer-numerical-control-cnc-milling/",
         "reviewed": "2026-12-19",
         "id": "optofab-macquarie-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Laser micromachining"
+          }
+        ]
       }
     ]
   },
@@ -2249,7 +2559,14 @@
         "url": "https://anff.org.au/equipment/sputtering/",
         "reviewed": "2026-12-19",
         "id": "optofab-anu-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Sputtering"
+          }
+        ]
       },
       {
         "label": "Angstrom Engineering Evovac",
@@ -2257,7 +2574,18 @@
         "url": "https://anff.org.au/equipment/thermal-evaporation-2/",
         "reviewed": "2026-12-19",
         "id": "optofab-anu-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Thermal evaporation"
+          },
+          {
+            "field": "fabrication",
+            "label": "Sputtering"
+          }
+        ]
       }
     ]
   },
@@ -2324,7 +2652,18 @@
         "url": "https://www.newcastle.edu.au/__data/assets/pdf_file/0009/712278/Equipment-List-with-photos-1.pdf",
         "reviewed": "2026-12-19",
         "id": "anff-materials-newcastle-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Roll-to-roll printing"
+          },
+          {
+            "field": "fabrication",
+            "label": "Slot-die coating"
+          }
+        ]
       },
       {
         "label": "Roll-to-roll sputter coater",
@@ -2332,7 +2671,14 @@
         "url": "https://www.newcastle.edu.au/__data/assets/pdf_file/0009/712278/Equipment-List-with-photos-1.pdf",
         "reviewed": "2026-12-19",
         "id": "anff-materials-newcastle-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Sputtering"
+          }
+        ]
       },
       {
         "label": "Thin-film photovoltaic testing",
@@ -2340,7 +2686,9 @@
         "url": "https://www.newcastle.edu.au/__data/assets/pdf_file/0009/712278/Equipment-List-with-photos-1.pdf",
         "reviewed": "2026-12-19",
         "id": "anff-materials-newcastle-spec-03",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -2401,7 +2749,14 @@
         "url": "https://anff.org.au/equipment/multi-material-printing/",
         "reviewed": "2026-12-19",
         "id": "anff-materials-wollongong-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "3D printing"
+          }
+        ]
       },
       {
         "label": "Carver hot press",
@@ -2409,7 +2764,14 @@
         "url": "https://anff.org.au/equipment/hot-embossing/",
         "reviewed": "2026-12-19",
         "id": "anff-materials-wollongong-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Hot embossing"
+          }
+        ]
       }
     ]
   },
@@ -2477,7 +2839,9 @@
         "url": "https://nanomelbourne.com/about-us/governance-and-network/university-of-melbourne/",
         "reviewed": "2026-12-19",
         "id": "materials-characterisation-and-fabrication-platform-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "Olympus confocal spectroscopy",
@@ -2485,7 +2849,9 @@
         "url": "https://nanomelbourne.com/about-us/governance-and-network/university-of-melbourne/",
         "reviewed": "2026-12-19",
         "id": "materials-characterisation-and-fabrication-platform-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -2542,7 +2908,9 @@
         "url": "https://nanomelbourne.com/about-us/governance-and-network/deakin-university/",
         "reviewed": "2026-12-19",
         "id": "institute-for-frontier-materials-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "FEI Quanta 3D",
@@ -2550,7 +2918,9 @@
         "url": "https://nanomelbourne.com/about-us/governance-and-network/deakin-university/",
         "reviewed": "2026-12-19",
         "id": "institute-for-frontier-materials-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -2603,7 +2973,9 @@
         "url": "https://nanomelbourne.com/about-us/governance-and-network/la-trobe-university/",
         "reviewed": "2026-12-19",
         "id": "centre-for-materials-and-surface-science-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "ToF-SIMS",
@@ -2611,7 +2983,9 @@
         "url": "https://nanomelbourne.com/about-us/governance-and-network/la-trobe-university/",
         "reviewed": "2026-12-19",
         "id": "centre-for-materials-and-surface-science-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -2685,7 +3059,19 @@
         "reviewed": "2026-12-19",
         "feature": 10,
         "id": "biointerface-engineering-hub-and-nano-lab-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "featureKind": "process-resolution",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Electron beam lithography (EBL)"
+          },
+          {
+            "field": "fabrication",
+            "label": "Ion beam lithography"
+          }
+        ]
       },
       {
         "label": "J.A. Woollam M2000-XI",
@@ -2697,7 +3083,9 @@
           1690
         ],
         "id": "biointerface-engineering-hub-and-nano-lab-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "WoP FemtoLAB",
@@ -2705,7 +3093,14 @@
         "url": "https://www.swinburne.edu.au/research/facilities-equipment/nano-lab/",
         "reviewed": "2026-12-19",
         "id": "biointerface-engineering-hub-and-nano-lab-spec-03",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Femtosecond laser micromachining"
+          }
+        ]
       }
     ],
     "accessModes": [
@@ -2772,14 +3167,16 @@
           "ISO 7"
         ],
         "id": "biomedical-materials-translational-facility-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ],
     "accessModes": [
       "Staff service",
       "Research partnership"
     ],
-    "reviewNote": "V2.9.2 official BMTF research-site and equipment pages corroborate prototype/coating capability; local microdevice structure formation and independent site identity remain unresolved. Alternate sources are in the revalidation watch."
+    "reviewNote": "Operator research and equipment pages support prototyping and coating. Local device-structure formation and an independent physical fabrication operation remain unconfirmed."
   },
   {
     "id": "monash-centre-for-electron-microscopy",
@@ -2825,7 +3222,14 @@
         "url": "https://www.monash.edu/researchinfrastructure/mcem/facilities",
         "reviewed": "2026-12-19",
         "id": "monash-centre-for-electron-microscopy-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Focused ion beam (FIB)"
+          }
+        ]
       }
     ]
   },
@@ -2876,7 +3280,9 @@
         "url": "https://norseld.com/norseld-photonics/capabilities/",
         "reviewed": "2026-12-19",
         "id": "norseld-photonics-thin-film-cleanroom-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "Precitech Nanoform 250 Ultra",
@@ -2884,7 +3290,9 @@
         "url": "https://norseld.com/norseld-photonics/capabilities/",
         "reviewed": "2026-12-19",
         "id": "norseld-photonics-thin-film-cleanroom-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -3006,7 +3414,7 @@
     "electrical": [],
     "equipment": [],
     "access": "Commercial R&D. External fabrication and equipment access unknown.",
-    "overview": "In-house atomic-precision chip fabrication and measurement. The December 2026 Maybell agreement describes a cooling expansion, with installation status unconfirmed. Distinct from Silex silicon material supply. In 2023 SQC described STM inspection of patterned qubits and gates with sub-nanometre precision. Present tool configuration is unconfirmed. NRFC reports A$20m initial investment and a further A$40m announced 11 June 2026 for quantum-chip manufacturing development and expansion; not a new independent site.",
+    "overview": "In-house atomic-precision chip fabrication and measurement. Distinct from Silex silicon material supply. Present tool configuration and external access are unconfirmed.",
     "sources": [
       "https://sqc.com/news/silicon-quantum-computing-awarded-darpa-qbi-contract",
       "https://sqc.com/news/sqc-maybell-partner-to-scale-cryogenic-infrastructure",
@@ -3031,6 +3439,11 @@
     "fundingAliases": [
       "Silicon Quantum Computing",
       "SQC"
+    ],
+    "updates": [
+      "December 2026: Maybell agreement describes cooling expansion; installation unconfirmed.",
+      "2023: SQC reported STM inspection of patterned qubits and gates with sub-nanometre precision.",
+      "11 June 2026: NRFC announced a further A$40m investment after an initial A$20m; expansion, not a new independent site."
     ]
   },
   {
@@ -3074,7 +3487,10 @@
           "Silicon"
         ],
         "id": "diraq-commercial-quantum-laboratory-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "materialRole": "device",
+        "capabilityRefs": []
       }
     ],
     "fundingAliases": [
@@ -3147,7 +3563,7 @@
     "accessModes": [
       "Access unconfirmed"
     ],
-    "reviewNote": "V2.9.2 process-location review: retain as related packaging/assembly, not a counted Fab. See census evidence and revalidation watch for alternate sources."
+    "reviewNote": "Local module integration and assembly are documented; local LCoS chip fabrication is unconfirmed. Not counted as a physical Fab."
   },
   {
     "id": "syenta-semiconductor-cleanroom",
@@ -3304,7 +3720,9 @@
           "Class 10,000"
         ],
         "id": "centre-for-quantum-materials-and-quantum-technologies-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "Lithography",
@@ -3313,7 +3731,15 @@
         "reviewed": "2026-12-19",
         "feature": 10,
         "id": "centre-for-quantum-materials-and-quantum-technologies-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "featureKind": "process-resolution",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Lithography"
+          }
+        ]
       },
       {
         "label": "Hall characterisation",
@@ -3321,7 +3747,9 @@
         "url": "https://adelaide.edu.au/research/centre-for-quantum-materials-and-quantum-technologies/",
         "reviewed": "2026-12-19",
         "id": "centre-for-quantum-materials-and-quantum-technologies-spec-03",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ],
     "accessModes": [
@@ -3411,7 +3839,14 @@
         "url": "https://research-repository.uwa.edu.au/en/equipments/electron-microscopy-fei-helios-fib-sem/",
         "reviewed": "2026-12-19",
         "evidenceLevel": "Indexed",
-        "id": "cmca-fib-nanofabrication-spec-01"
+        "id": "cmca-fib-nanofabrication-spec-01",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Focused ion beam (FIB)"
+          }
+        ]
       }
     ],
     "accessModes": [
@@ -3480,10 +3915,13 @@
           "Class 1,000"
         ],
         "material": [
-          "Perovskites"
+          "Perovskite"
         ],
         "id": "cope-device-fabrication-cleanroom-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "materialRole": "unspecified",
+        "capabilityRefs": []
       },
       {
         "label": "Hamamatsu C9920-12 · OLED EQE",
@@ -3495,7 +3933,9 @@
           950
         ],
         "id": "cope-device-fabrication-cleanroom-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "Semiprobe SA-6 · ANFF-Q shared tool",
@@ -3504,7 +3944,10 @@
         "reviewed": "2026-12-19",
         "diameter": 150,
         "id": "cope-device-fabrication-cleanroom-spec-03",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "shared",
+        "diameterKind": "metrology",
+        "capabilityRefs": []
       },
       {
         "label": "PV Measurements QEX7",
@@ -3516,7 +3959,9 @@
           1100
         ],
         "id": "cope-device-fabrication-cleanroom-spec-04",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "Newport 94043A Sol3A",
@@ -3524,7 +3969,9 @@
         "url": "https://anff-qld.org.au/facilities/device-testing/",
         "reviewed": "2026-12-19",
         "id": "cope-device-fabrication-cleanroom-spec-05",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "Keithlink four-point probe",
@@ -3532,7 +3979,9 @@
         "url": "https://anff-qld.org.au/facilities/device-testing/",
         "reviewed": "2026-12-19",
         "id": "cope-device-fabrication-cleanroom-spec-06",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ],
     "accessModes": [
@@ -3545,7 +3994,7 @@
     "name": "CMM · Electron Beam Lithography Cleanroom",
     "host": "University of Queensland · St Lucia",
     "overview": "Hawken Engineering building, 100 m² Class 10,000 cleanroom. The EBPG 5150 also supports the National Advanced Photonics Facility.",
-    "access": "CMM offers electron beam lithography as a service and fabrication consultation. Contact h.cheng@uq.edu.au.",
+    "access": "CMM offers electron beam lithography as a service and fabrication consultation. Contact cmm@uq.edu.au.",
     "fabrication": [
       "Electron beam lithography (EBL)",
       "Spin coating",
@@ -3564,7 +4013,8 @@
     "sources": [
       "https://research.uq.edu.au/facilities/nanofabrication",
       "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability",
-      "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl"
+      "https://cmm.centre.uq.edu.au/raith-ebpg5150-ebl",
+      "https://cmm.centre.uq.edu.au/contact"
     ],
     "type": "University",
     "stage": "Existing",
@@ -3587,7 +4037,9 @@
         ],
         "area": 100,
         "id": "cmm-electron-beam-lithography-cleanroom-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "Raith EBPG 5150",
@@ -3600,7 +4052,15 @@
           "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability",
           "https://research.uq.edu.au/facilities/nanofabrication"
         ],
-        "id": "cmm-electron-beam-lithography-cleanroom-spec-02"
+        "id": "cmm-electron-beam-lithography-cleanroom-spec-02",
+        "scope": "attributed",
+        "diameterKind": "process",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Electron beam lithography (EBL)"
+          }
+        ]
       },
       {
         "label": "Raith eLINE Plus",
@@ -3609,7 +4069,15 @@
         "reviewed": "2026-12-19",
         "diameter": 100,
         "id": "cmm-electron-beam-lithography-cleanroom-spec-03",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "diameterKind": "process",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Electron beam lithography (EBL)"
+          }
+        ]
       }
     ],
     "accessModes": [
@@ -3658,7 +4126,15 @@
           "Graphene"
         ],
         "id": "electronic-materials-engineering-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "materialRole": "unspecified",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Plasma-enhanced CVD (PECVD)"
+          }
+        ]
       }
     ]
   },
@@ -3709,7 +4185,14 @@
         "url": "https://www.cdu.edu.au/eri/consultancy-services/equipment-list",
         "reviewed": "2026-12-19",
         "id": "energy-and-resources-institute-thin-films-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Thermal evaporation"
+          }
+        ]
       },
       {
         "label": "Controlled-atmosphere tube furnace",
@@ -3717,7 +4200,9 @@
         "url": "https://www.cdu.edu.au/eri/consultancy-services/equipment-list",
         "reviewed": "2026-12-19",
         "id": "energy-and-resources-institute-thin-films-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -3771,7 +4256,9 @@
         "url": "https://www.utas.edu.au/across/resources",
         "reviewed": "2026-12-19",
         "evidenceLevel": "Indexed",
-        "id": "across-microfluidic-chip-fabrication-spec-01"
+        "id": "across-microfluidic-chip-fabrication-spec-01",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -3812,7 +4299,15 @@
           "Silicon"
         ],
         "id": "opal-silicon-irradiation-service-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "materialRole": "ingot",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Neutron transmutation doping"
+          }
+        ]
       }
     ],
     "accessModes": [
@@ -3894,7 +4389,9 @@
         "url": "https://www.csiro.au/en/research/production/materials/thin-film-coating-technologies",
         "reviewed": "2026-12-19",
         "id": "thin-film-coating-technologies-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -3940,7 +4437,9 @@
         "url": "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services/nanometrology-equipment",
         "reviewed": "2026-12-19",
         "id": "nanometrology-laboratory-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "Leica DM6000",
@@ -3948,7 +4447,9 @@
         "url": "https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/nanometrology-client-services/nanometrology-equipment",
         "reviewed": "2026-12-19",
         "id": "nanometrology-laboratory-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -4106,7 +4607,9 @@
         "url": "https://physics.anu.edu.au/news_events/?NewsID=436",
         "reviewed": "2026-12-19",
         "id": "hiaf-space-irradiation-beamline-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -4194,7 +4697,15 @@
           "Silicon"
         ],
         "id": "solar-industrial-research-facility-sirf-and-spree-labs-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "materialRole": "unspecified",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Silicon solar cells"
+          }
+        ]
       }
     ],
     "accessModes": [
@@ -4244,7 +4755,9 @@
         "url": "https://techlab.uts.edu.au/lab/micro-nanomechatronic-systems/",
         "reviewed": "2026-12-19",
         "evidenceLevel": "Indexed",
-        "id": "micro-nanomechatronic-systems-lab-spec-01"
+        "id": "micro-nanomechatronic-systems-lab-spec-01",
+        "scope": "attributed",
+        "capabilityRefs": []
       },
       {
         "label": "Zurich Instruments MFIA & HF2LI",
@@ -4252,7 +4765,9 @@
         "url": "https://techlab.uts.edu.au/lab/micro-nanomechatronic-systems/",
         "reviewed": "2026-12-19",
         "evidenceLevel": "Indexed",
-        "id": "micro-nanomechatronic-systems-lab-spec-02"
+        "id": "micro-nanomechatronic-systems-lab-spec-02",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ],
     "accessModes": [
@@ -4304,7 +4819,14 @@
         "url": "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities",
         "reviewed": "2026-12-19",
         "id": "microstructural-analysis-unit-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Electron beam lithography (EBL)"
+          }
+        ]
       },
       {
         "label": "FEI Quanta 200 ESEM",
@@ -4312,7 +4834,9 @@
         "url": "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities",
         "reviewed": "2026-12-19",
         "id": "microstructural-analysis-unit-spec-02",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -4367,7 +4891,9 @@
         "url": "https://solar.anu.edu.au/kp-technology-f4-uhv-kelvin-probe",
         "reviewed": "2026-12-19",
         "id": "solar-cell-and-mini-module-laboratories-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -4408,7 +4934,14 @@
         "url": "https://iilab.edu.au/",
         "reviewed": "2026-12-19",
         "id": "ion-implantation-lab-iilab-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Ion implantation"
+          }
+        ]
       }
     ],
     "accessModes": [
@@ -4494,7 +5027,20 @@
           532
         ],
         "id": "3d-laser-fabrication-laboratories-spec-01",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "featureKind": "reported-feature",
+        "materialRole": "resist",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "3D printing"
+          },
+          {
+            "field": "fabrication",
+            "label": "Laser writing"
+          }
+        ]
       }
     ],
     "accessModes": [
@@ -4619,7 +5165,14 @@
         "detail": "Operator identifies a dedicated NIL pilot line for microwearable sensor chips.",
         "url": "https://wearoptimo.com/our-platform/",
         "reviewed": "2026-12-19",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Nanoimprint lithography"
+          }
+        ]
       }
     ]
   },
@@ -4664,7 +5217,18 @@
         "detail": "Maskless laser inscription of three-dimensional circuits; operator describes prototype and wafer-scale fabrication, without numerical dimensions.",
         "url": "https://www.modularphotonics.com/about-us/",
         "reviewed": "2026-12-19",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Laser inscription of photonic waveguides"
+          },
+          {
+            "field": "fabrication",
+            "label": "Glass microchip fabrication"
+          }
+        ]
       }
     ]
   },
@@ -4682,11 +5246,12 @@
     "electrical": [],
     "equipment": [],
     "access": "Internal production; no public facility access confirmed.",
-    "overview": "Existing flexible perovskite film/module manufacturing at Wagga Wagga. The funded expansion is a separate project record at the same operation. December 2026 reporting confirms manufacturing at Wagga Wagga and a new CRC-P project for lead-free modules, distinct from current production.",
+    "overview": "Existing flexible perovskite film/module manufacturing at Wagga Wagga. The funded expansion is a separate project record at the same operation. December 2026 reporting confirms manufacturing at Wagga Wagga and a separate CRC-P Round 19 project for lead-free modules, distinct from current production.",
     "sources": [
       "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy",
       "https://www.pv-magazine.com/2026/06/08/halocell-energy-secures-grant-for-perovskite-pv-scale-up/",
-      "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients"
+      "https://business.gov.au/grants-and-programs/industry-growth-program/grant-recipients",
+      "https://business.gov.au/grants-and-programs/cooperative-research-centres-projects-crcp-grants/crc-projects-selection-round-outcomes"
     ],
     "reviewed": "2026-12-20",
     "stage": "Existing",
@@ -4707,7 +5272,18 @@
         "detail": "Equipment supplier case study documents lab-scale roll-to-roll coating used to produce functional perovskite modules and optimise settings for production. Federal grant register separately identifies the planned Wagga Wagga upgrade.",
         "url": "https://www.infinitypv.com/case-study/high-quality-perovskite-solar-modules-produced-using-roll-to-roll-coating-technology-at-halocell-energy",
         "reviewed": "2026-12-19",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Roll-to-roll printing"
+          },
+          {
+            "field": "fabrication",
+            "label": "Perovskite thin-film fabrication"
+          }
+        ]
       }
     ]
   },
@@ -4750,7 +5326,14 @@
         "detail": "Operator lists PDMS-based chips and paper devices.",
         "url": "https://www.monash.edu/engineering/amblab/facilities",
         "reviewed": "2026-12-19",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Microfluidic chip fabrication"
+          }
+        ]
       }
     ]
   },
@@ -4828,7 +5411,18 @@
         "detail": "School lists automated heated pressing for moulding and bonding plastic microfluidic devices; machine model and process limits unconfirmed.",
         "url": "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/our-research/facilities/advanced-manufacturing--electronics-and-medical-device-prototypi",
         "reviewed": "2026-12-19",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Hot moulding and bonding"
+          },
+          {
+            "field": "fabrication",
+            "label": "Microfluidic chip fabrication"
+          }
+        ]
       }
     ]
   },
@@ -4846,7 +5440,7 @@
     "electrical": [],
     "equipment": [],
     "access": "Research facility; external access not established.",
-    "overview": "MCN partner lists a Lindfield microfabrication cleanroom for high-temperature superconductors. A September 2026 paper (indexed abstract) reports YBCO nanobridges using a thermal scanning probe, with CSIRO Lindfield affiliation. A December 2026 CSIRO project identifies Lindfield as an active research location. Site ownership transferred to DISR in July 2025; current tool inventory, laboratory access and operating arrangements remain unconfirmed.",
+    "overview": "MCN partner lists a Lindfield microfabrication cleanroom for high-temperature superconductors. Current tool inventory, laboratory access and operating arrangements remain unconfirmed.",
     "sources": [
       "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
       "https://pubmed.ncbi.nlm.nih.gov/42660191/",
@@ -4867,6 +5461,11 @@
     },
     "accessModes": [
       "Access unconfirmed"
+    ],
+    "updates": [
+      "July 2025: site ownership transferred to DISR.",
+      "September 2026: indexed paper reports YBCO nanobridges and CSIRO Lindfield affiliation.",
+      "December 2026: CSIRO project identifies Lindfield as an active research location."
     ]
   },
   {
@@ -4916,7 +5515,14 @@
         "detail": "University lists UHV molecular beam epitaxy for metals and oxides; substrate and chamber specifications unpublished.",
         "url": "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities",
         "reviewed": "2026-12-19",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Molecular beam epitaxy (MBE)"
+          }
+        ]
       },
       {
         "id": "la-trobe-atom-scale-laboratory-spec-02",
@@ -4924,7 +5530,14 @@
         "detail": "University lists microwave hydrogen plasma for diamond surface passivation; power and process dimensions unpublished.",
         "url": "https://www.latrobe.edu.au/department-of-mathematical-and-physical-sciences/facilities",
         "reviewed": "2026-12-19",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Microwave hydrogen plasma passivation"
+          }
+        ]
       }
     ]
   },
@@ -4968,7 +5581,9 @@
         "detail": "Operator lists ISO 7 certified cleanrooms. Number of rooms is not the count unit.",
         "url": "https://neo-bionica.com/about-us",
         "reviewed": "2026-12-19",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },
@@ -5054,7 +5669,22 @@
         "detail": "University describes a six-axis ultrafast laser CNC system for waveguide and Bragg-grating writing.",
         "url": "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/laser-physics-photonics-devices-labs/",
         "reviewed": "2026-12-19",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Ultrafast laser writing"
+          },
+          {
+            "field": "fabrication",
+            "label": "Glass waveguide chip fabrication"
+          },
+          {
+            "field": "fabrication",
+            "label": "Bragg grating fabrication"
+          }
+        ]
       }
     ]
   },
@@ -5209,7 +5839,9 @@
         "detail": "Operator lists device measurements up to 120 GHz, including small-signal, noise, power and load-pull measurements. Confirm configuration and access.",
         "url": "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-engineering/our-research/advanced-analogue-integrated-circuit-design",
         "reviewed": "2026-12-20",
-        "evidenceLevel": "A"
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
       }
     ]
   },

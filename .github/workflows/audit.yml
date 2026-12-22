@@ -5,6 +5,17 @@ on:
     - cron: '17 22 * * 3' # Discovery-only rotation
     - cron: '17 22 * * 5' # Additional funding and facility discovery rotation
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Maintenance operation (main only)'
+        type: choice
+        options: [full, discovery, recovery, marks, build]
+        default: full
+        required: true
+      publish_release:
+        description: 'Create a version.json release after successful checks and deployment'
+        type: boolean
+        default: false
   push:
     branches: [main]
 permissions:
@@ -14,6 +25,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   audit:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 50
     permissions:
@@ -44,21 +56,15 @@ jobs:
       - name: Test change detection
         run: python3 -B -m unittest && node --check src/app.js && node --check src/data.js && node --check src/locations.js && node --check src/map.js
       - name: Search indexed public information for Fab and funding leads
-        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ai-search-release]'))
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'full' || inputs.mode == 'discovery'))
         env:
           GH_TOKEN: ${{ github.token }}
           FAB_AI_SEARCH_ENABLED: ${{ vars.FAB_AI_SEARCH_ENABLED }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python3 -B -m automation.health run index python3 -B -m discovery.ai_search --live --shared-budget
-      - name: Require a successful free-model release acceptance
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-v2.9.1]')
-        env:
-          GH_TOKEN: ${{ github.token }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: timeout 200s python3 -B -m discovery.model_probe --production
       - name: Check official sources
-        if: (github.event_name != 'push' && github.event.schedule != '17 22 * * 3' && github.event.schedule != '17 22 * * 5') || contains(github.event.head_commit.message, '[audit]')
+        if: (github.event_name == 'schedule' && github.event.schedule == '17 22 * * 0') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'full')
         run: |
           python3 -B -m automation.health run audit bash -ec '
             (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
@@ -68,7 +74,7 @@ jobs:
             python3 -B -m monitoring.verify
           '
       - name: Collect institution icons for review
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[marks]')
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'marks'
         run: |
           python3 -m venv "$RUNNER_TEMP/marks"
           "$RUNNER_TEMP/marks/bin/pip" install --quiet Pillow
@@ -77,12 +83,12 @@ jobs:
       - name: Verify monitoring report
         run: python3 -B -m monitoring.verify
       - name: Discover and prioritise source repairs
-        if: (github.event_name != 'push' && github.event.schedule != '17 22 * * 3' && github.event.schedule != '17 22 * * 5') || contains(github.event.head_commit.message, '[audit]')
+        if: (github.event_name == 'schedule' && github.event.schedule == '17 22 * * 0') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'full')
         run: |
           python3 -B -m automation.health run maintenance bash -ec "python3 -B -m maintenance && python3 -B -m maintenance.verify"
           python3 -B -m automation.health run discovery bash -ec "python3 -B -m discovery && python3 -B -m discovery.verify"
       - name: Recover pending and temporarily failed sources
-        if: (github.event_name == 'schedule' && (github.event.schedule == '17 22 * * 3' || github.event.schedule == '17 22 * * 5')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[source-recovery]'))
+        if: (github.event_name == 'schedule' && (github.event.schedule == '17 22 * * 3' || github.event.schedule == '17 22 * * 5')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'recovery')
         run: |
           python3 -B -m automation.health run recovery bash -ec '
             (command -v pdftotext && command -v tesseract && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr)
@@ -91,34 +97,18 @@ jobs:
           python3 -B -m maintenance --offline
           python3 -B -m discovery --offline
       - name: Rotate discovery sources without full audit
-        if: (github.event_name == 'schedule' && (github.event.schedule == '17 22 * * 3' || github.event.schedule == '17 22 * * 5')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[funding-release]'))
+        if: (github.event_name == 'schedule' && (github.event.schedule == '17 22 * * 3' || github.event.schedule == '17 22 * * 5')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'discovery')
         run: python3 -B -m automation.health run discovery bash -ec "python3 -B -m discovery && python3 -B -m discovery.verify"
       - name: Revalidate previously excluded and unresolved operations
-        if: github.event_name != 'push'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'full' || inputs.mode == 'discovery' || inputs.mode == 'recovery'))
         run: python3 -B -m automation.health run revalidation python3 -B -m discovery.revalidation --live
-      - name: Verify V3.0 candidate acceptance from real free API and scheduled production heartbeat
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ "$(python3 -c 'import json;print(json.load(open("version.json"))["version"])')" = '3.0.0' ] && ! gh release view v3.0.0 >/dev/null 2>&1; then
-            python3 -B -m automation.release_gate
-          fi
-      - name: Verify reviewed monitoring alternatives before V3.0 publishing
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-v3.0.0]')
-        run: |
-          python3 -B -m monitoring.gap_probe
-          python3 -B -m maintenance --offline
-          python3 -B -m discovery --offline
-      - name: Require actual priority-case revalidation before V2.9.2 release
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release-v2.9.2]')
-        run: timeout 340s python3 -B -m discovery.revalidation --live --release
       - name: Reconcile indexed candidate dispositions and financing ledger
         run: |
           python3 -B -m discovery.ai_search --reconcile
           python3 -B -m discovery.events
           python3 -B -m scripts.release_meta --check
       - name: Verify discovered backup sources
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[ai-search-release]')
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'full' || inputs.mode == 'discovery'))
         run: python3 -B -m automation.health run repair python3 -B -m maintenance.ai_repair --live
       - name: Reconcile state after isolated failures
         run: |
@@ -212,7 +202,7 @@ jobs:
 
   release:
     needs: [audit, deploy, maintenance-issue]
-    if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[release-v2.9.2]') || contains(github.event.head_commit.message, '[release-v3.0.0]')) && needs.deploy.result == 'success' && needs.maintenance-issue.result == 'success'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish_release && needs.deploy.result == 'success' && needs.maintenance-issue.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -226,6 +216,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="v$(python3 -c 'import json;print(json.load(open("version.json"))["version"])')"
+          test -s docs/RELEASE.md
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --target "${{ needs.audit.outputs.snapshot }}" --title "Fab Atlas Australia $tag" --notes-file docs/RELEASE.md
           fi

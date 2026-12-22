@@ -1,8 +1,7 @@
-name: Fab census candidate
+name: Browser regression matrix
 on:
-  push:
-    branches: [v2.8-core]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

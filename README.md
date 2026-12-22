@@ -16,7 +16,7 @@ Fab Atlas focuses on **where physical fabrication takes place** — in companies
 | **Documented physical fab groups** | **45** |
 | Total directory records, including non-fab facilities and projects | 95 |
 
-*V3.0.0 · 2026-12-20 · Evidence-scored discovery, financing identity and monitored release acceptance.*
+*V3.0.1 · 2026-12-22 · Technical filter integrity, source attribution and explicit release controls.*
 <!-- END GENERATED COVERAGE -->
 
 The census groups shared infrastructure and possible duplicates conservatively. Standalone testing, packaging, process services and planned facilities are tracked separately and do not inflate the fab count. The totals are provisional, not a count of CMOS foundries or a guarantee of current operation. See the [counting methodology](docs/CENSUS.md).
@@ -64,14 +64,19 @@ Know of a missing fab, a duplicate, a relocated facility or an inaccurate capabi
 - [Physical Fab registry](census/README.md) · [Discovery](discovery/README.md) · [Monitoring](monitoring/README.md) · [Maintenance](maintenance/README.md)
 - [Development and deployment](docs/MAINTENANCE.md) · [Research archive](research/README.md) · [Changelog](docs/CHANGELOG.md)
 
-Built with native JavaScript, bundled Leaflet and Python; hosted on GitHub Pages. No account or API key is required to use the directory. Run the tests from a repository checkout:
+Built with native JavaScript, bundled Leaflet and Python; hosted on GitHub Pages. No account or API key is required to use the directory. A fresh checkout requires the checksummed public Release snapshots (network access) before testing or building. Use Node 24 and Python 3.12. This setup restores both snapshots, preserves the checksummed original audit for storage regression tests, and reconciles the current source registry without making any new source requests:
 
 ```sh
-python3 -B -m scripts.audit_store restore
-python3 -B -m scripts.ops_store restore
+npm run setup
 python3 -B -m unittest
 npm test
+npm run build
+npm run history
 ```
+
+For frontend source changes, run `npm ci` and `npm run format` (check with `npm run format:check`).
+
+Run setup once per fresh checkout. It refuses to overwrite locally changed snapshots; preserve local state before an explicit restore. See the [maintenance guide](docs/MAINTENANCE.md) for recovery and browser tests.
 
 Cite using [CITATION.cff](CITATION.cff). See the [build and preview instructions](docs/MAINTENANCE.md#build-and-preview) for the full local site.
 

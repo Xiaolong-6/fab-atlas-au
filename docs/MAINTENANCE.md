@@ -41,8 +41,7 @@ Use a full Git checkout, Node.js 24 and Python 3. Run commands from the reposito
 ```sh
 git clone https://github.com/Xiaolong-6/fab-atlas-au.git
 cd fab-atlas-au
-python3 -B -m scripts.audit_store restore
-python3 -B -m scripts.ops_store restore
+npm run setup
 python3 -B -m unittest
 node --test tests/explorer.test.mjs
 ```
@@ -91,25 +90,31 @@ This example illustrates the existing Griffith reactor entry. Keep the equipment
   "url": "https://anff-qld.org.au/facilities/deposition/",
   "reviewed": "2026-12-19",
   "diameter": 300,
+  "diameterKind": "chamber",
+  "scope": "attributed",
+  "materialRole": "mixed",
+  "capabilityRefs": [{"field":"fabrication","label":"SiC epitaxy"}],
   "material": ["Silicon", "SiC", "AlN"]
 }
 ```
 
 ## Candidate verification
 
-On `v2.6.4-funding` and the earlier named release branches, [census-audit.yml](../.github/workflows/census-audit.yml) runs browser checks at 1440, 1366, 1120, 768, 390 and 360 px, builds the full static site, and verifies the generated summary matches Git. A push with `[audit]` also collects external sources and uploads a read-only candidate audit artifact; no Pages or production audit write. A completed workflow can contain incomplete source reads, so inspect the artifact and retain a compact pinned result under `research/v2.5/verification/`. This is separate from the production audit.
+In historical release revisions, [census-audit.yml](../.github/workflows/census-audit.yml) runs browser checks at 1440, 1366, 1120, 768, 390 and 360 px, builds the full static site, and verifies the generated summary matches Git. Those historical release workflows used a push with `[audit]` to collect external sources and upload a read-only candidate audit artifact; no Pages or production audit write. A completed workflow can contain incomplete source reads, so inspect the artifact and retain a compact pinned result under `research/v2.5/verification/`. This is separate from the production audit.
 
 ## Source monitoring
 
-The schedule in [audit.yml](../.github/workflows/audit.yml) is Sunday at **22:17 UTC** for source monitoring and discovery, and Wednesday at **22:17 UTC** for discovery only. To trigger a check, choose **Actions → Fab Atlas updates → Run workflow → main**. A manual run also builds and publishes the site on success.
+The schedule in [audit.yml](../.github/workflows/audit.yml) is Sunday at **22:17 UTC** for source monitoring and discovery, and Wednesday and Friday at **22:17 UTC** for targeted recovery and discovery. Ordinary main pushes build and deploy without external polling; manual dispatch selects the operation explicitly. To trigger a check, choose **Actions → Fab Atlas updates → Run workflow → main**. A manual run also builds and publishes the site on success.
 
 | Event | Behaviour |
 | --- | --- |
 | Push to `main` | Tests, static build, browser checks, then Pages deployment. Ordinary pushes skip external source collection. |
 | Scheduled or manual run | Checks eligible official sources, verifies the report, builds the site and runs browser tests before saving and deployment. |
-| Push with `[audit]` in the head commit message | Includes external collection. |
+| Manual dispatch `full` | Full eligible official source collection and discovery. |
+| Manual dispatch `discovery` / `recovery` | Run only the chosen discovery or targeted recovery lane (plus common checks). |
+| Manual dispatch `build` | Build and validate without external source polling. |
 | Access restrictions | Do not retry an explicit denial via a different runner or client. Defer according to the retry policy; review independently registered evidence routes. |
-| Push with `[marks]` | Refreshes the institution icon file. Review the generated asset changes and fallback initials. |
+| Manual dispatch `marks` | Refresh institution icons. Review the asset changes and fallback initials. |
 
 The checker deduplicates URLs from `sources`, groups by hostname and uses HTML retrieval, selected Chrome rendering and PDF text extraction. The contract registry and legacy supporting URLs are also monitored, separately from primary counts. Standalone address and map links are outside this list unless explicitly included. A separate supporting document can provide context while the primary source remains unreadable.
 
@@ -174,7 +179,7 @@ The [Actions workflow](https://github.com/Xiaolong-6/fab-atlas-au/actions/workfl
 
 The [Browser matrix workflow](../.github/workflows/census-audit.yml) and [Core PR CI](../.github/workflows/ci.yml) run browser tests at 360, 390, 768, 1120, 1366 and 1440 pixels. Use `FAB_WIDTHS=1366,390` or `FAB_CHROME=/path/to/chrome` for local checks. The production workflow checks desktop and mobile before deployment. Check the live assets separately after a release.
 
-Push a commit containing `[audit]` to the research branch or dispatch the candidate workflow for a full read-only check. It checks out the selected revision, has no write permission and uploads an audit artifact. The production workflow explicitly checks out main and can publish. Keep these operations separate.
+Historical release branches used `[audit]` for candidate collection; the current read-only browser matrix is available for pull requests and manual dispatch. It checks out the selected revision, has no write permission and uploads an audit artifact. The production workflow explicitly checks out main and can publish. Keep these operations separate.
 
 1. Review shared instruments, site attribution and conflicting values. Preserve existing specification IDs. For census work also review `research/v2.5/duplicate-review.json` and regenerate the summary.
 2. Run `python3 research/v2.4/generate-baseline.py --verify-baseline` with the original Git objects and tag. Run without the flag to refresh the current registers offline.
@@ -238,7 +243,7 @@ AI-origin backup candidates must refer to an existing counted representative, pa
 The weekly audit, midweek recovery, direct discovery, index, and backup-verification lanes report status independently. A failed command retains its previous validated state; a partial valid index result retains completed observations. The daily watchdog checks scheduled execution and persistent lane degradation. A workflow triggered by a push is not proof of cron execution. The monitor page provides health and proposal JSON; snapshot-derived coverage has its actual as-of time. A successful workflow may publish an explicitly degraded but verified state; a failed validation/build/archive blocks publication.
 
 
-## V2.9.1 free-model classification
+## V2.9.1 free-model classification (historical release procedure)
 
 The classifier uses OpenRouter's official [model catalog](https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties) and [provider price ceiling](https://openrouter.ai/docs/guides/routing/provider-selection#max-price). A missing or malformed catalog fails closed. Each selected model must have an explicit `:free` ID, text input/output, chat capability and all advertised prices zero. There is no implicit model router, paid fallback, tool use or custom model URL. All requests use a single explicit model, zero prompt/completion/request/image price caps and disabled fallback routing. Only responses with the selected model and zero reported account cost can produce validated classifications; missing cost or unexpected model triggers a safety hold. Provider reliability and pricing can change, so the catalog is refreshed each session.
 
@@ -246,11 +251,17 @@ Recent validated classifications, elapsed latency, cooldowns and each session's 
 
 A trusted candidate-branch job and the production release workflow both run `python3 -B -m discovery.model_probe`. It must correctly classify four explicit synthetic test excerpts and return valid zero-cost labels for two real stored search-result titles. The probe batches all six examples in one request where possible, retries unresolved IDs only, and can warm-start cold ranking from a successful ancestor candidate workflow artifact less than 24 hours old. It still refreshes the catalog and independently makes live zero-price requests. Synthetic fixtures and test labels never enter the candidate queue. The production acceptance stores only diagnostic metadata and model health in the existing operational archive. Failure blocks the release before deploying Pages. Regular discovery may safely continue in index-only mode.
 
-## V2.9.2 revalidation
+## V2.9.2 revalidation (historical release procedure)
 
 The scheduled revalidation lane checks exact reviewed URLs separately from the 45-group monitor and stores its history under `discovery/state.json:reviewWatch`. Search-index observations are separately checkpointed under `discovery/ai-state.json:reviewWatch`. Both are archived by the original operational store. No primary audit denominator, Fab group, event ID or historic observation is updated on the basis of a watch result. The public Discovery page and `revalidation.json` distinguish active anchor-matched alternatives, contextual matches, failures and index-only observations. To adopt a new source, verify it and commit its exact URL/anchors to the watch or appropriate monitoring registry; to retire an alert explicitly add a change ID to the watch's reviewedChanges array. To change the census requires the usual independent physical-operation evidence review.
 
 The release-specific candidate workflow and production marker `[release-v2.9.2]` require actual source consideration and matching evidence before Pages deployment. A 403/robots hold remains a documented limitation, not a failed Fab or permission to bypass it. A regular isolated revalidation lane failure preserves previous data.
 
-## V3.0 release acceptance
+## V3.0.0 release acceptance (historical release procedure)
 The candidate workflow separately checks real sources and actual free API calls. Shared daily quota exhaustion is not a successful live test; rerun the failed free-api job after UTC reset. A successful scheduled production run on the default branch is required (push runs are not cron). Only merge the actual tested candidate using a merge commit, not a squash; production verifies candidate ancestry, identical code apart from archived state manifests, and the real search report before Pages or release. New reviewed contracts are migrated as pending, not retroactively matched. A previously readable exact endpoint may be checked once for a newly reviewed contract; no denied host is retried.
+
+## V3.0.1 release operations
+
+Use the **Fab Atlas updates** workflow on `main`. Dispatch selects `full`, `discovery`, `recovery`, `marks` or `build`; set `publish_release` only when intentionally publishing the version in `version.json` after reviewing the PR and release notes. The workflow publishes a release only after tests, static build, browser tests, deployment and maintenance issue update succeed; the tag is derived from the validated snapshot. Historical V3.0.0 and V2.9 release-gate scripts and workflows are retained in tagged revisions; old release-specific workflows no longer run on the current default branch. The browser regression matrix remains read-only on PRs. Workflow write access is limited to jobs needing to persist state, publish or update the bot issue.
+
+Keep historical branches containing unmerged work or automated quota state. Merged branch cleanup should occur only after checking open PRs and tag ancestry.

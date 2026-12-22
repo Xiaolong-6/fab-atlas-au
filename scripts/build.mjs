@@ -82,9 +82,9 @@ for(const {d,keys} of indexed){
     <h1>${esc(d.name)}</h1><p>${esc(d.host)} · ${esc(d.category)}</p>
     <div class="actions">${link('../../?facility='+d.id,'Open in explorer')}${link(correction(d),'Report error ↗')}</div>
     <div class="facts">${block('Census classification',esc(decision.classification)+'<p>'+esc(decision.rationale)+'</p>'+(decision.countGroup?link('../../fabs/'+decision.countGroup+'/', 'Physical Fab group →'):''))}${block('Overview',esc(d.overview||d.highlight))}${block('Location',address+pin)}
-    ${d.planned?block('Planned scope',tags(d.planned))+block('Milestones',d.milestones.map(esc).join('<br>')):block('Fabrication',fab)+['Optical characterisation','Electrical characterisation','Other equipment'].map((t,i)=>{const a=[d.optical,d.electrical,d.equipment][i];return block(t,a.length?tags(a):'')}).join('')}
+    ${d.planned?block('Planned scope',tags(d.planned))+block('Milestones',d.milestones.map(esc).join('<br>')+(d.milestoneReviewDue?'<p>Review due '+esc(d.milestoneReviewDue)+'; status unchanged pending evidence.</p>':'')):block('Fabrication',fab)+['Optical characterisation','Electrical characterisation','Other equipment'].map((t,i)=>{const a=[d.optical,d.electrical,d.equipment][i];return block(t,a.length?tags(a):'')}).join('')}
     ${block('External access',tags(d.accessModes)+'<p>'+esc(d.access||'Unknown')+'</p>')}
-    ${block('Technical specifications',specHTML(d,esc))}${block('Automated source monitoring',monitoring)}${block('Official sources','<small>Record reviewed '+esc(d.reviewed)+'</small>'+d.sources.map((u,i)=>link(u,(i+1)+' · '+new URL(u).hostname+' ↗')).join(''))}</div>
+    ${(d.updates?.length?block('Recent updates',d.updates.map(esc).join('<br>')):'')+block('Technical specifications',specHTML(d,esc))}${block('Automated source monitoring',monitoring)}${block('Evidence sources','<small>Curated evidence review '+esc(d.reviewed)+'</small>'+d.sources.map((u,i)=>link(u,(i+1)+' · '+new URL(u).hostname+' ↗')).join(''))}</div>
     <p class="hint">Unknown means the available documentation did not confirm this capability. Confirm availability and visitor access with the operator.</p>`)
 }
 function collection(path,title,items,query){
@@ -109,9 +109,9 @@ write('facilities.csv',csv(facilityRows(records)))
 write('equipment.csv',csv(items))
 write('equipment.json',JSON.stringify(items,null,2))
 page('equipment/','Equipment and specifications','Browse equipment records and linked specifications in Australia.',
-  '<h1>Equipment and specifications</h1><p>Inventory entries link to facility records. Specifications have direct sources. Shared equipment and related entries can appear more than once.</p>'+
+  '<h1>Equipment and specifications</h1><p>Inventory entries link to facility records. Specifications identify cited evidence and attribution; indexed or conflicting sources are labelled. Shared equipment and related entries can appear more than once.</p>'+
   '<div class="actions"><input id="lookup" type="search" placeholder="Search equipment, facility or city" aria-label="Search equipment"><small id="inventoryCount">'+items.length+' entries</small>'+link('../equipment.csv','CSV ↓')+link('../equipment.json','JSON ↓')+'</div>'+
-  items.sort((a,b)=>a.instrument.localeCompare(b.instrument)).map(t=>'<div class="box directoryItem"><small>'+esc(t.category)+' · '+esc(t.city)+' · '+esc(t.reviewed)+'</small><h2>'+esc(t.instrument)+'</h2><p>'+esc(t.description)+'</p>'+link('../facilities/'+t.facilityId+'/',t.facility)+(t.evidence==='Direct source'?t.sources.map((url,i)=>link(url,'Source '+(i+1)+' ↗')).join(' '):'')+'</div>').join('')+
+  items.sort((a,b)=>a.instrument.localeCompare(b.instrument)).map(t=>'<div class="box directoryItem"><small>'+esc(t.category)+' · '+esc(t.city)+' · '+esc(t.reviewed)+'</small><h2>'+esc(t.instrument)+'</h2><p>'+esc(t.description)+'</p>'+link('../facilities/'+t.facilityId+'/',t.facility)+(t.specId?t.sources.map((url,i)=>link(url,'Source '+(i+1)+' ↗')).join(' '):'')+'</div>').join('')+
   '<script type="module" src="../inventory.js"></script>')
 const repairRoot='research/v2.5.1/'
 const sourceReview=JSON.parse(readFileSync(repairRoot+'source-review.json'))
@@ -147,7 +147,7 @@ const aiRepair=JSON.parse(readFileSync('maintenance/ai-repair-state.json'))
 write('automation-health.json',JSON.stringify(health,null,2))
 write('ai-repair.json',JSON.stringify(aiRepair,null,2))
 buildMonitor({health,aiRepair,monitor:rawAudit.monitor,aiState:JSON.parse(readFileSync('discovery/ai-state.json')),write,page,esc,link,csv})
-buildMaintenance({releaseMeta,state:existsSync('maintenance/state.json')?JSON.parse(readFileSync('maintenance/state.json')):null,write,page,esc,link,csv})
+buildMaintenance({releaseMeta,records,state:existsSync('maintenance/state.json')?JSON.parse(readFileSync('maintenance/state.json')):null,write,page,esc,link,csv})
 const fundingEvents=JSON.parse(execFileSync('python3',['-B','-m','discovery.events','--json'],{encoding:'utf8'}))
 write('funding-events.json',JSON.stringify(fundingEvents,null,2))
 buildDiscovery({reviewWatch:JSON.parse(execFileSync('python3',['-B','-m','discovery.revalidation','--export'],{encoding:'utf8',maxBuffer:10_000_000})),fundingEvents,aiState:existsSync('discovery/ai-state.json')?JSON.parse(readFileSync('discovery/ai-state.json')):null,state:JSON.parse(readFileSync('discovery/state.json')),registry:JSON.parse(readFileSync('discovery/registry.json')),write,page,esc,link,csv})

@@ -48,7 +48,8 @@ class V30(TestCase):
         chosen=a.plan(self.facilities,self.audit,a.empty(),NOW)
         self.assertGreaterEqual(sum(q['facilityId'] is not None and q['kind']=='funding' for q in chosen),8)
     def test_no_fabricated_read_on_contract_migration(self):
-        path=os.environ.get('FAB_PINNED_AUDIT')
+        from scripts.setup import PINNED
+        path=os.environ.get('FAB_PINNED_AUDIT') or (PINNED if PINNED.exists() else None)
         if not path:self.skipTest('requires pinned archive before registry hydration')
         base=a.read(path);old=copy.deepcopy(base)
         out=contract_sync.sync(base,self.facilities,NOW)

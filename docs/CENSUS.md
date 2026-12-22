@@ -37,7 +37,7 @@ Use dated, traceable public URLs and concise paraphrases. No operator was contac
 - [facilities.json](../data/facilities.json): permanent directory record IDs and technical/source data.
 - [census/registry.json](../census/registry.json): active physical groups and one decision per record; group IDs are independent of representative IDs.
 - [discovery/](../discovery/README.md): independent official-source discovery and reviewed dispositions.
-- Generated `fab-groups.json/csv` is the group-level dataset; `census.json/csv` is the decision-level dataset. The explorer defaults to representative Fabs; other records and projects are separate.
+- Generated `fab-groups.json/csv` is the group-level dataset; `census.json/csv` is the decision-level dataset. The explorer defaults to Fabs: search all members of each physical group, display one matching member per group (representative wins ties), and keep shared record attributes distinct. Other records and projects are separate.
 - [Research archive](../research/README.md): dated evidence, baseline hashes, former reviews and migration rationale. Historic files are not regenerated as the live dataset grows.
 
 ## Release gate

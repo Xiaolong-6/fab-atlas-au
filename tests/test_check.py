@@ -174,7 +174,7 @@ class DirectoryTest(unittest.TestCase):
         from pathlib import Path
         app=Path('src/app.js').read_text()
         html=Path('src/index.html').read_text()
-        self.assertIn("nodeEl.disabled=typeEl.value!=='ANFF'",app)
+        self.assertRegex(app,r"nodeEl\.disabled\s*=\s*typeEl\.value\s*!==\s*'ANFF'")
         self.assertLess(html.index('id=type'),html.index('id=node'))
         self.assertTrue(Path('assets/csiro-profile.jpg').is_file())
     def test_inventory(self):
