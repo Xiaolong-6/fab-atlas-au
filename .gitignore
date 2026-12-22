@@ -23,3 +23,5 @@ __pycache__/
 /v3-live-report.json
 
 /node_modules/
+
+/data/.audit-pinned.json

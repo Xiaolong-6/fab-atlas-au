@@ -64,7 +64,7 @@ Know of a missing fab, a duplicate, a relocated facility or an inaccurate capabi
 - [Physical Fab registry](census/README.md) · [Discovery](discovery/README.md) · [Monitoring](monitoring/README.md) · [Maintenance](maintenance/README.md)
 - [Development and deployment](docs/MAINTENANCE.md) · [Research archive](research/README.md) · [Changelog](docs/CHANGELOG.md)
 
-Built with native JavaScript, bundled Leaflet and Python; hosted on GitHub Pages. No account or API key is required to use the directory. A fresh checkout requires the checksummed public Release snapshots (network access) before testing or building. Use Node 24 and Python 3.12. This setup restores both snapshots and reconciles the current source registry without making any new source requests:
+Built with native JavaScript, bundled Leaflet and Python; hosted on GitHub Pages. No account or API key is required to use the directory. A fresh checkout requires the checksummed public Release snapshots (network access) before testing or building. Use Node 24 and Python 3.12. This setup restores both snapshots, preserves the checksummed original audit for storage regression tests, and reconciles the current source registry without making any new source requests:
 
 ```sh
 npm run setup

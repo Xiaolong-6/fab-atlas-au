@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts import audit_store as s
+from scripts.setup import PINNED
 
 
 def release_pointer(raw, tag='audit-archive-2026'):
@@ -18,7 +19,7 @@ def release_pointer(raw, tag='audit-archive-2026'):
 class AuditStore(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.raw = Path(os.environ.get("FAB_PINNED_AUDIT",str(s.AUDIT))).read_bytes()
+        cls.raw = Path(os.environ.get("FAB_PINNED_AUDIT",str(PINNED if PINNED.exists() else s.AUDIT))).read_bytes()
         cls.pinned = s.validate_manifest(json.loads(s.MANIFEST.read_text()))
 
     def test_exact_published_snapshot_round_trip(self):
