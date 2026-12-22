@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "reviewType": "agent_checked",
+  "accessDate": "2026-12-22",
+  "automaticMonitoringChanged": false,
+  "previousLedger": "agent_checked-2026-12-22.json",
+  "method": "Follow-up evidence; local Chrome for HTML and full official PDF text via web retrieval for documents that the connected browser could not display. Prior browser failures remain in the original ledger.",
+  "records": [
+    {
+      "recordId": "quantum-diamond-foundry",
+      "url": "https://www.premier.vic.gov.au/world-first-lab-grown-diamonds-transform-tech",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "local_browser",
+      "claimToVerify": "Replacement government opening announcement is accessible.",
+      "result": "打不开",
+      "pageLocation": "404 page",
+      "finding": "The original release survives in the search index, but the live Premier URL returns a 404.",
+      "recommendedChange": "Do not replace an inaccessible source with another inaccessible URL."
+    },
+    {
+      "recordId": "quantum-diamond-foundry",
+      "url": "https://breakthroughvictoria.com/stories/investment-update-quantum-brilliance-opens-worlds-first-quantum-diamond-foundry/",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "local_browser",
+      "claimToVerify": "Investor opening announcement remains accessible.",
+      "result": "打不开",
+      "pageLocation": "Redirect to Innovation Victoria welcome page",
+      "finding": "The two investment agencies merged; old article redirects to a generic landing page, not the announcement.",
+      "recommendedChange": "Replace the outdated active citation; preserve old automated observations as supplementary history."
+    },
+    {
+      "recordId": "quantum-diamond-foundry",
+      "url": "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "local_browser",
+      "claimToVerify": "Operator opened the commercial Melbourne foundry.",
+      "result": "支持",
+      "pageLocation": "5 November 2025 press release",
+      "finding": "Operator confirms opening in Melbourne and commercial quantum diamond production; precise street address not given.",
+      "recommendedChange": "Retain as primary opening evidence."
+    },
+    {
+      "recordId": "quantum-diamond-foundry",
+      "url": "https://www.nrf.gov.au/our-investments/quantum-brilliance",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "local_browser",
+      "claimToVerify": "NRFC corroborates the foundry and recent investment.",
+      "result": "支持",
+      "pageLocation": "Investment overview and 23 October 2026 update",
+      "finding": "National fund records foundry investment and subsequent investment. Does not specify Melbourne manufacturing address; ACT hardware manufacture is separately mentioned.",
+      "recommendedChange": "Use as documentary investment evidence, not proof of a second Fab."
+    },
+    {
+      "recordId": "quantum-diamond-foundry",
+      "url": "https://assets.innovationvictoria.com/assets/Breakthrough-Victoria-2026-Annual-Report.pdf#page=25",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "web_full_pdf_text",
+      "claimToVerify": "Investor annual report confirms opening in Victoria.",
+      "result": "支持",
+      "pageLocation": "Printed page 23, Quantum Brilliance portfolio update",
+      "finding": "FY2026 report confirms opening of the commercial diamond foundry in Victoria.",
+      "recommendedChange": "Adopt official annual report as replacement documentary evidence."
+    },
+    {
+      "recordId": "quantum-diamond-foundry",
+      "url": "https://assets.innovationvictoria.com/assets/Breakthrough-Victoria-2026-Annual-Report.pdf#page=92",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "web_full_pdf_text",
+      "claimToVerify": "Notting Hill remains the current site.",
+      "result": "部分支持",
+      "pageLocation": "Printed page 90, Notes to financial statements / Key management",
+      "finding": "Investor disclosure places the investee's foundry at La Trobe University, conflicting with the historical Notting Hill opening reports. Neither relocation nor shared physical operation is established.",
+      "recommendedChange": "Retain only Melbourne, remove precise map pin; seek operator confirmation of current physical site before revising group identity."
+    },
+    {
+      "recordId": "quantum-diamond-foundry",
+      "url": "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "web_indexed_text",
+      "claimToVerify": "Recent operator account corroborates ongoing research and processing.",
+      "result": "支持",
+      "pageLocation": "Connecting device performance and material specification; Extending QDF through the supply chain",
+      "finding": "One-year retrospective describes growth, processing, characterization, and external supplier qualification; it does not confirm the site location or ownership of all production steps.",
+      "recommendedChange": "Use alongside original launch; retain site-specific equipment uncertainty."
+    },
+    {
+      "recordId": "csiro-lindfield-superconducting-microfabrication",
+      "url": "https://www.csiro.au/-/media/About/AnnualReport/Files/2024-25/25-00169_CORP_REPORT_AnnualReport2024-25_WEB_251022.pdf#page=101",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "web_full_pdf_text",
+      "claimToVerify": "2024–25 annual report identifies ownership transfer; current facility operation.",
+      "result": "部分支持",
+      "pageLocation": "Printed page 97, Events after the Reporting Period",
+      "finding": "Official report states the Lindfield property transfer to DISR occurred on 1 July 2025; no conclusion about cleanroom operations.",
+      "recommendedChange": "Retain transfer as dated property context, not proof of closure or operation; original local-browser block remains recorded."
+    },
+    {
+      "recordId": "csiro-lindfield-superconducting-microfabrication",
+      "url": "https://www.csiro.au/-/media/About/AnnualReport/Files/2025-26/26-00132_CORP_REPORT_AnnualReport2025-26_WEB_261015.pdf#page=112",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "web_full_pdf_text",
+      "claimToVerify": "2025–26 report corroborates property transfer; current facility operation.",
+      "result": "部分支持",
+      "pageLocation": "Printed page 104, Accounting Policy / Assets held for distribution",
+      "finding": "Official financial report corroborates property transfer effective 1 July 2025. It does not specify laboratory staffing, access, or current tool ownership.",
+      "recommendedChange": "Keep property and operating status distinct. Retain the December 2026 CSIRO project as research context only; original local-browser block remains recorded."
+    }
+  ]
+}

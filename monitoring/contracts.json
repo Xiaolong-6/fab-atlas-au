@@ -4119,6 +4119,105 @@
           "perovskite solar modules"
         ]
       ]
+    },
+    {
+      "id": "monash-applied-microfluidics-bioengineering-lab:agent-2026-12-22-equipment",
+      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+      "url": "https://www.monash.edu/engineering/amblab/facilities",
+      "scope": "facility",
+      "anchors": [
+        [
+          "amb lab facilities"
+        ],
+        [
+          "microfluidic fabrication"
+        ],
+        [
+          "pdms"
+        ],
+        [
+          "paper-based devices"
+        ]
+      ]
+    },
+    {
+      "id": "renewable-energy-laboratory:agent-2026-12-22-equipment",
+      "facilityId": "renewable-energy-laboratory",
+      "url": "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory/equipment",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "renewable energy laboratory"
+        ],
+        [
+          "solar simulator"
+        ],
+        [
+          "sputtering-thermal evaporation tool"
+        ]
+      ]
+    },
+    {
+      "id": "across-microfluidic-chip-fabrication:agent-2026-12-22-centre",
+      "facilityId": "across-microfluidic-chip-fabrication",
+      "url": "https://www.utas.edu.au/about/news-and-stories/articles/2026/across-marks-25-years-of-research-excellence",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "across"
+        ],
+        [
+          "university of tasmania"
+        ],
+        [
+          "25 years"
+        ]
+      ]
+    },
+    {
+      "id": "quantum-diamond-foundry:agent-2026-12-22-investment",
+      "facilityId": "quantum-diamond-foundry",
+      "url": "https://www.nrf.gov.au/our-investments/quantum-brilliance",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "quantum brilliance"
+        ],
+        [
+          "quantum diamond foundry"
+        ]
+      ]
+    },
+    {
+      "id": "quantum-diamond-foundry:agent-2026-12-22-report",
+      "facilityId": "quantum-diamond-foundry",
+      "url": "https://assets.innovationvictoria.com/assets/Breakthrough-Victoria-2026-Annual-Report.pdf#page=25",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "quantum brilliance"
+        ],
+        [
+          "quantum diamond foundry"
+        ]
+      ]
+    },
+    {
+      "id": "quantum-diamond-foundry:agent-2026-12-22-location",
+      "facilityId": "quantum-diamond-foundry",
+      "url": "https://assets.innovationvictoria.com/assets/Breakthrough-Victoria-2026-Annual-Report.pdf#page=92",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "quantum brilliance"
+        ],
+        [
+          "diamond foundry"
+        ],
+        [
+          "la trobe university"
+        ]
+      ]
     }
   ]
 }

@@ -1876,25 +1876,28 @@
     "electrical": [],
     "equipment": [],
     "access": "Commercial supply. External tool access unknown.",
-    "overview": "Quantum-grade synthetic diamonds.",
+    "overview": "Commercial quantum-grade diamond foundry opened in Melbourne in November 2025. The operator’s 2026 update reports diamond growth, processing, characterisation and qualified external suppliers. The current precise site and onsite tool ownership are unconfirmed.",
     "sources": [
       "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/",
-      "https://djsir.vic.gov.au/news-and-articles/victorias-quantum-computing-shining-bright-like-a-diamond",
-      "https://breakthroughvictoria.com/stories/investment-update-quantum-brilliance-opens-worlds-first-quantum-diamond-foundry/"
+      "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
+      "https://www.nrf.gov.au/our-investments/quantum-brilliance",
+      "https://assets.innovationvictoria.com/assets/Breakthrough-Victoria-2026-Annual-Report.pdf#page=25",
+      "https://assets.innovationvictoria.com/assets/Breakthrough-Victoria-2026-Annual-Report.pdf#page=92"
     ],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-22",
     "stage": "Existing",
     "category": "Semiconductor fabrication",
     "brand": "QB",
     "address": {
-      "address": "Co-Labs, Notting Hill VIC (specific foundry unit unconfirmed)",
+      "address": "Melbourne VIC (current site unconfirmed; opening in Notting Hill was reported in November 2025, while the 2026 investor report refers to La Trobe University)",
       "level": "Area only",
-      "url": "https://djsir.vic.gov.au/news-and-articles/victorias-quantum-computing-shining-bright-like-a-diamond"
+      "url": "https://assets.innovationvictoria.com/assets/Breakthrough-Victoria-2026-Annual-Report.pdf#page=92",
+      "support": "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/"
     },
     "accessModes": [
       "Access unconfirmed"
     ],
-    "reviewNote": "The operator confirms a commercial quantum diamond foundry. Growth, implantation and testing tools are not identified in the launch announcement.",
+    "reviewNote": "The operator confirms diamond material production and processing; current site-specific tool models and the extent of outsourced manufacturing remain unconfirmed. No additional Fab is inferred from partner locations.",
     "fundingAliases": [
       "Quantum Brilliance"
     ]
@@ -4211,7 +4214,7 @@
     "city": "Hobart",
     "name": "ACROSS · Microfluidic Chip Fabrication",
     "host": "University of Tasmania",
-    "overview": "The Australian Centre for Research on Separation Science documents polymer microchip fabrication in PDMS and PMMA and fabrication of dry-film and SU-8 templates. Confirm the exact lab location.",
+    "overview": "UTAS documented in-house PDMS and PMMA microchip fabrication and SU-8/dry-film templates in its 2018 equipment inventory. The centre remains active in 2026; the current fabrication room and instrument availability are unconfirmed.",
     "access": "External access arrangements unknown.",
     "fabrication": [
       "Spin coating",
@@ -4229,16 +4232,18 @@
     "equipment": [
       "Spin coater",
       "UV lamp",
+      "Laminator",
       "Embosser",
       "3D printer: Miicraft and Felix 3.0"
     ],
     "sources": [
       "https://www.utas.edu.au/across/resources",
-      "https://www.utas.edu.au/across/about"
+      "https://www.utas.edu.au/across/about",
+      "https://www.utas.edu.au/about/news-and-stories/articles/2026/across-marks-25-years-of-research-excellence"
     ],
     "type": "University",
     "stage": "Existing",
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-22",
     "category": "Microfluidics & materials",
     "brand": "UTAS",
     "address": {
@@ -4252,10 +4257,10 @@
     "specs": [
       {
         "label": "Wyko NT9100",
-        "detail": "Surface profilometry listed for microfluidic chip fabrication. Confirm availability and measurement range before booking.",
+        "detail": "2018 operator inventory lists this surface profiler for in-house microfluidic chips. Current availability and measurement range remain unconfirmed.",
         "url": "https://www.utas.edu.au/across/resources",
-        "reviewed": "2026-12-19",
-        "evidenceLevel": "Indexed",
+        "reviewed": "2026-12-22",
+        "evidenceLevel": "A",
         "id": "across-microfluidic-chip-fabrication-spec-01",
         "scope": "attributed",
         "capabilityRefs": []
@@ -4955,20 +4960,31 @@
     "name": "Renewable Energy Laboratory",
     "host": "Monash University · New Horizons, Clayton",
     "type": "University",
-    "overview": "Dye-sensitised, organic and perovskite thin-film solar cells. The laboratory reports optoelectronic testing without specifying instruments.",
+    "overview": "Dye-sensitised, organic and perovskite thin-film solar cell fabrication and optoelectronic testing. The operator’s 2021 equipment inventory names the tools below; confirm their current availability.",
     "access": "External access arrangements unknown.",
     "sources": [
-      "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory"
+      "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory",
+      "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory/equipment"
     ],
     "fabrication": [
       "Thin-film solar cell fabrication",
       "Perovskite processing"
     ],
-    "optical": [],
-    "electrical": [],
-    "equipment": [],
+    "optical": [
+      "Confocal microscope: Nikon C2+ (2021 inventory)",
+      "High-throughput solar simulator (2021 inventory)"
+    ],
+    "electrical": [
+      "Cryogenic electrical measurement stage (2021 inventory)"
+    ],
+    "equipment": [
+      "Transient response measurement stage (2021 inventory)",
+      "Hybrid sputtering–thermal evaporation tool (2021 inventory)",
+      "Glovebox (2021 inventory)",
+      "Fume cupboard (2021 inventory)"
+    ],
     "stage": "Existing",
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-22",
     "category": "Solar & printed electronics",
     "brand": "MU",
     "address": {
@@ -4978,8 +4994,7 @@
     },
     "accessModes": [
       "Access unconfirmed"
-    ],
-    "reviewNote": "Monash describes thin-film cell fabrication and device testing. No facility-specific tool models or illumination limits were confirmed."
+    ]
   },
   {
     "id": "3d-laser-fabrication-laboratories",
@@ -5299,15 +5314,17 @@
     ],
     "optical": [],
     "electrical": [],
-    "equipment": [],
+    "equipment": [
+      "Form 4 resin SLA 3D printer (AMB group inventory; room unconfirmed)"
+    ],
     "access": "Research group lab; external access unconfirmed.",
-    "overview": "Dedicated PC2 microfabrication laboratory in New Horizons, separate room from the renewable energy facility; PDMS and paper devices. Cleanroom class unconfirmed.",
+    "overview": "Monash AMB’s February 2026 equipment and contact pages document PDMS and paper microfluidic fabrication and PC2 microfabrication room 3101b in New Horizons. PC2 is biological containment, not an ISO cleanroom class.",
     "sources": [
       "https://www.monash.edu/engineering/amblab/facilities",
       "https://www.monash.edu/engineering/amblab",
       "https://www.monash.edu/engineering/amblab/contact"
     ],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-22",
     "stage": "Existing",
     "category": "Microfluidics & materials",
     "brand": "MU",
@@ -5325,13 +5342,28 @@
         "label": "Microfluidic fabrication",
         "detail": "Operator lists PDMS-based chips and paper devices.",
         "url": "https://www.monash.edu/engineering/amblab/facilities",
-        "reviewed": "2026-12-19",
+        "reviewed": "2026-12-22",
         "evidenceLevel": "A",
         "scope": "attributed",
         "capabilityRefs": [
           {
             "field": "fabrication",
             "label": "Microfluidic chip fabrication"
+          }
+        ]
+      },
+      {
+        "id": "monash-applied-microfluidics-bioengineering-lab-spec-02",
+        "label": "Form 4 resin SLA 3D printer",
+        "detail": "AMB equipment list (February 2026); exact room assignment unconfirmed. The separately listed microscopy rooms are not attributed to the microfabrication room.",
+        "url": "https://www.monash.edu/engineering/amblab/facilities",
+        "reviewed": "2026-12-22",
+        "evidenceLevel": "A",
+        "scope": "site-unconfirmed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "3D printing"
           }
         ]
       }
@@ -5440,7 +5472,7 @@
     "electrical": [],
     "equipment": [],
     "access": "Research facility; external access not established.",
-    "overview": "MCN partner lists a Lindfield microfabrication cleanroom for high-temperature superconductors. Current tool inventory, laboratory access and operating arrangements remain unconfirmed.",
+    "overview": "MCN partner lists a Lindfield microfabrication cleanroom for high-temperature superconductors. The campus property transferred to DISR on 1 July 2025; a December 2026 CSIRO project still identifies Lindfield as a research location. Current tool inventory, laboratory operator and access remain unconfirmed.",
     "sources": [
       "https://nanomelbourne.com/about-us/governance-and-network/csiro/",
       "https://pubmed.ncbi.nlm.nih.gov/42660191/",
@@ -5450,7 +5482,7 @@
       "https://www.csiro.au/-/media/About/AnnualReport/Files/2024-25/25-00169_CORP_REPORT_AnnualReport2024-25_WEB_251022.pdf#page=101",
       "https://www.industry.gov.au/publications/emissions-reduction-plan-update-2025-26"
     ],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-22",
     "stage": "Existing",
     "category": "Semiconductor fabrication",
     "brand": "CSIRO",

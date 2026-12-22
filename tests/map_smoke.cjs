@@ -120,12 +120,14 @@ const reps=canonical.groups.map(g=>records.find(r=>r.id===g.representativeId))
  }
 
  const heading=await p.locator('h1').evaluate(el=>({
-   title:el.textContent,lines:Math.round(el.clientHeight/parseFloat(getComputedStyle(el).lineHeight)),
+   title:el.innerText,lines:Math.round(el.clientHeight/parseFloat(getComputedStyle(el).lineHeight)),
    fits:el.scrollWidth<=el.clientWidth && document.documentElement.scrollWidth<=innerWidth
  }))
  console.log(width,'heading',heading.lines,'lines',heading.fits)
- assert.match(heading.title,/Australian Semiconductor Cleanrooms & Micro\/Nanofabrication Facilities/)
- assert(heading.fits && heading.lines<=(width<801?3:2))
+ assert.equal(heading.title,width<801?"Australian Fab Atlas":"Australian Semiconductor Cleanrooms & Micro/Nanofabrication Facilities")
+ assert(heading.fits && heading.lines<=(width<801?1:2))
+ assert.equal(await p.locator("#query").getAttribute("placeholder"),"Search fabs or tools")
+ assert(await p.locator("#query").evaluate(el=>{const style=getComputedStyle(el);const canvas=document.createElement("canvas");const ctx=canvas.getContext("2d");ctx.font=style.font;return ctx.measureText(el.placeholder).width<=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)}))
  console.log(width,'initialised')
  await count(records.length)
  assert.equal(await p.locator('.locate').count(),Object.keys(places).length)
