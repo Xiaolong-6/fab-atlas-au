@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "sha256": "6eca53bd93bb0b5766ddbab58bd70b0fb08dc4bca437f9053c4a61a8860a69c2",
-  "bytes": 319988,
+  "sha256": "7474534eb9a05ca88e4d96c33532505158671c5ab3e83188fca06e098b84e8a8",
+  "bytes": 323351,
   "storage": {
     "kind": "release",
     "tag": "audit-archive-2026",
-    "asset": "ops-6eca53bd93bb0b5766ddbab58bd70b0fb08dc4bca437f9053c4a61a8860a69c2.json.gz"
+    "asset": "ops-7474534eb9a05ca88e4d96c33532505158671c5ab3e83188fca06e098b84e8a8.json.gz"
   }
 }
