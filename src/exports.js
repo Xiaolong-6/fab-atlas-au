@@ -15,7 +15,7 @@ export function facilityRows(records){
    const pin=places[d.id]
    return {
      id:d.id,name:d.name,city:d.city,host:d.host,type:d.type,category:d.category,stage:d.stage,
-     ANFF:(d.hubs||[]).map(h=>h.node+' / '+h.host),overview:d.overview,planned:d.planned,milestones:d.milestones,
+     ANFF:(d.hubs||[]).map(h=>h.node+' / '+h.host),overview:d.overview,updates:d.updates,planned:d.planned,milestones:d.milestones,milestoneReviewDue:d.milestoneReviewDue,
      fabrication:d.fabrication,optical:d.optical,electrical:d.electrical,equipment:d.equipment,
      reviewNote:d.reviewNote,accessModes:d.accessModes,access:d.access,reviewed:d.reviewed,sources:d.sources,
      address:d.address?.address,addressLevel:d.address?.level,addressSource:d.address?.url,

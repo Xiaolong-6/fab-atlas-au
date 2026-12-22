@@ -1,7 +1,7 @@
 {
-  "version": "3.0.0",
-  "date": "2026-12-20",
-  "summary": "Evidence-scored discovery, financing identity and monitored release acceptance",
+  "version": "3.0.1",
+  "date": "2026-12-22",
+  "summary": "Technical filter integrity, source attribution and explicit release controls",
   "schemas": {
     "census": 1,
     "discovery": 1,

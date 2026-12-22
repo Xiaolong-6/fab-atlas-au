@@ -55,11 +55,11 @@ const dateLabel=s=>s?new Date(s).toLocaleDateString('en-AU',{day:'numeric',month
 const states={retained:'Prior reading retained','not yet checked':'First check pending',deferred:'Deferred (retry policy)','extractor changed':'Extraction changed',baseline:'First reading',missing:'Link missing',unconfirmed:'Check incomplete',changed:'Text changed',restored:'Access restored',unchanged:'No change'}
 export function summary(facility){
   const run=audit.runs[0]||auditBrief
-  let msg='Record reviewed '+dateLabel(facility.reviewed)
+  let msg='Curated evidence review '+dateLabel(facility.reviewed)
   if(run){
     const affected=facility.sources.filter(url=>['missing','unconfirmed','changed'].includes(run.events[url]))
     if(facility.sources.some(url=>!run.events[url]||run.events[url]==='not yet checked'))return msg+' · New source check pending'
-    msg+=' · '+(run.recovery?'Targeted recovery snapshot ':run.releaseProbe?.mode==='registry reconciliation'?'Prior source snapshot ':'Checked ')+dateLabel(run.releaseProbe?.mode==='registry reconciliation'?run.releaseProbe.retainedAt:run.at)
+    msg+=' · '+(run.recovery?.mode?.startsWith('registry migration')?'Source registry reconciled (no page requests) ':run.recovery?'Targeted recovery snapshot ':run.releaseProbe?.mode==='registry reconciliation'?'Prior source snapshot ':'Automated source-check run ')+dateLabel(run.releaseProbe?.mode==='registry reconciliation'?run.releaseProbe.retainedAt:run.at)
     if(affected.length)msg+=' · '+affected.length+' to review'
   }
   return msg
@@ -89,7 +89,7 @@ function reportView(){
     const entries=Object.entries(run.events)
     const supported=entries.filter(([url,state])=>['missing','unconfirmed'].includes(state)&&run.support?.[url]?.digest).length
     const changes=entries.filter(([,state])=>state==='changed').length
-    return '<details '+(i===0?'open':'')+'><summary>'+dateLabel(run.at)+' · '+run.at.slice(11,16)+' UTC · '+(run.recovery?'Targeted recovery · ':run.releaseProbe?.mode==='registry reconciliation'?'Registry reconciliation · ':'')+run.read+'/'+run.total+' readable · '+changes+' changed</summary>'+ (run.recovery?'<p class=small>'+run.recovery.attempted.length+' URLs requested; '+run.recovery.held.length+' held without page request; '+run.recovery.retained+' prior observations retained. Underlying dates are unchanged.</p>':'')+(supported?'<p class=small>'+supported+' incomplete checks have readable supporting material. These are excluded from the primary success count.</p>':'')+
+    return '<details '+(i===0?'open':'')+'><summary>'+dateLabel(run.at)+' · '+run.at.slice(11,16)+' UTC · '+(run.recovery?.mode?.startsWith('registry migration')?'Registry migration (no page requests) · ':run.recovery?'Targeted recovery · ':run.releaseProbe?.mode==='registry reconciliation'?'Registry reconciliation · ':'')+run.read+'/'+run.total+' readable · '+changes+' changed</summary>'+ (run.recovery?'<p class=small>'+run.recovery.attempted.length+' URLs requested; '+run.recovery.held.length+' held without page request; '+run.recovery.retained+' prior observations retained. Underlying dates are unchanged.</p>':'')+(supported?'<p class=small>'+supported+' incomplete checks have readable supporting material. These are excluded from the primary success count.</p>':'')+
       independentSummary(run)+entries.sort((a,b)=>['missing','unconfirmed','deferred','extractor changed','changed','restored','baseline','unchanged'].indexOf(a[1])-['missing','unconfirmed','deferred','extractor changed','changed','restored','baseline','unchanged'].indexOf(b[1])).map(([url,state])=>{
         const rec=audit.sources[url]||{}
         const names=facilities.filter(f=>f.sources.includes(url)).map(f=>f.name)

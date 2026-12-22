@@ -84,7 +84,19 @@ test('source coverage and inventory scope',()=>{
 test('bind material, capacity and spectral filters to a single specification',()=>{
  const qmf=ids.get('queensland-microtechnology-facility')
  assert.equal(matchingSpecs(qmf,{material:'Sapphire',wafer:'≥ 300 mm'}).length,0)
- assert.match(matchingSpecs(qmf,{material:'SiC',wafer:'≥ 300 mm'})[0].label,/EpiFlx/)
+ assert.equal(matchingSpecs(qmf,{material:'SiC',wafer:'≥ 300 mm'}).length,0)
+ assert.match(matchingSpecs(qmf,{material:'SiC',wafer:'≥ 150 mm'})[0].label,/STS Multiplex/)
+ assert.match(matchingSpecs(qmf,{metrology:'≥ 300 mm'})[0].label,/VUV-VASE/)
+ assert.equal(matchingSpecs(qmf,{wafer:'≥ 300 mm'}).length,0)
+ assert(!run('',{caps:['fabrication.photolithography'],wafer:'≥ 200 mm'}).includes(qmf.id))
+ assert(run('',{caps:['fabrication.photolithography'],wafer:'≥ 150 mm'}).includes(qmf.id))
+ assert(!run('',{caps:['fabrication.sic-epitaxy'],wafer:'≥ 150 mm'}).includes(qmf.id))
+ const st=ids.get('anff-queensland-st-lucia')
+ assert.equal(matchingSpecs(st,{metrology:'≥ 200 mm'})[0].label,'J.A. Woollam RC2')
+ assert(!matchingSpecs(st,{metrology:'≥ 150 mm'}).some(t=>t.label.includes('Semiprobe')))
+ assert(!matchingSpecs(ids.get('optofab-adelaide'),{wavelength:'1550 nm'}).length)
+ assert(!matchingSpecs(ids.get('cope-device-fabrication-cleanroom'),{metrology:'≥ 150 mm'}).length)
+ assert.deepEqual(matchingSpecs(st,{room:'ISO 6'}),matchingSpecs(st,{room:'Class 1,000'}))
  assert(!run('',{wavelength:'1550 nm'}).includes('queensland-photon-detector-characterisation-facility'))
  assert(!run('',{wafer:'≥ 150 mm'}).includes('opal-silicon-irradiation-service'))
  assert(run('',{access:'Trained use'}).includes('anff-queensland-st-lucia'))
@@ -125,6 +137,10 @@ test('Fab-first scope and stable group exports',()=>{
  const parse=q=>readURL(q,{city:['Brisbane']},ids,options)
  const counts=stage=>results(indexed,{q:'',caps:[],stage}).length
  assert.equal(counts('Fabs'),c.summary.documentedFabGroups)
+ const member='modular-photonics-glass-chip-manufacturing'
+ const hit=results(indexed,{q:'',caps:['fabrication.glass-microchip-fabrication'],stage:'Fabs'}).find(r=>r.d.id===member)
+ assert.equal(hit.groupRepresentative.id,'optofab-macquarie')
+ assert.equal(results(indexed,{q:'',caps:[],stage:'Fabs'}).filter(r=>r.d.census.countGroup===hit.d.census.countGroup).length,1)
  assert.equal(counts('Other'),c.summary.otherRecords)
  assert.equal(counts('Projects'),c.summary.projectRecords)
  assert.equal(counts('All'),fs.length)
@@ -132,4 +148,33 @@ test('Fab-first scope and stable group exports',()=>{
  assert.equal(parse('?city=Brisbane').stage,'All')
  const s=parse('?stage=Fabs&city=Brisbane')
  assert.equal(parse(encode(s)).stage,'Fabs')
+})
+
+import {facets,metrics} from '../src/catalog.js'
+test('all structured specifications declare scope and parameter semantics',()=>{
+ const validScope=new Set(['attributed','shared','partner','site-unconfirmed'])
+ for(const d of facilities){
+  for(const t of d.specs||[]){
+   assert(validScope.has(t.scope),t.id)
+   assert(/^\d{4}-\d{2}-\d{2}$/.test(t.reviewed),t.id)
+   assert(new URL(t.url).protocol==='https:',t.id)
+   if(t.range)assert(t.range.length===2&&t.range.every(n=>Number.isFinite(n)&&n>0)&&t.range[0]<t.range[1],t.id)
+   if(t.fixedWavelengths)assert(t.fixedWavelengths.every(n=>Number.isFinite(n)&&n>0),t.id)
+   assert(['A','Indexed','Conflicting'].includes(t.evidenceLevel),t.id)
+   assert(Array.isArray(t.capabilityRefs))
+   for(const r of t.capabilityRefs)assert(d[r.field]?.some(x=>x.split(':')[0].trim()===r.label),t.id)
+   if(t.diameter!==undefined){assert(Number.isFinite(t.diameter)&&t.diameter>0,t.id);assert(['process','metrology','chamber'].includes(t.diameterKind),t.id)}
+   if(t.feature!==undefined){assert(t.feature>0);assert(['reported-feature','process-resolution'].includes(t.featureKind),t.id)}
+   if(t.material?.length)assert(['substrate','film','mixed','device','ingot','resist','unspecified'].includes(t.materialRole),t.id)
+   for(const c of t.cleanroom||[])assert(['ISO 5','ISO 6','ISO 7','Class 100','Class 1,000','Class 10,000'].includes(c),t.id)
+  }
+ }
+ const a=facets(facilities)
+ assert(a.wafer.includes('≥ 300 mm'))
+ assert(a.metrology.includes('≥ 300 mm'))
+ assert(a.instrument.includes('Transmission spectroscopy & ellipsometry'))
+ assert(!matchingSpecs(ids.get('optofab-adelaide'),{instrument:'Transmission spectroscopy & ellipsometry'}).length)
+ const state=readURL('?wafer=%E2%89%A5+300+mm&room=Class+1%2C000',a,ids,options)
+ assert.equal(state.wafer,'≥ 300 mm');assert.equal(state.room,'ISO 6')
+ assert(metrics(ids.get('queensland-microtechnology-facility').specs[1]).some(x=>x.includes('chamber capacity')))
 })

@@ -14,8 +14,11 @@ def sync(data,facilities,now):
         c=contracts[ident]
         assert c['url']==row['url'] and c['scope']==row['scope'] and c['anchors']==row['anchorGroups']
     added=[c for k,c in contracts.items() if k not in old]
-    if not added:return data
+    primary={u for f in facilities for u in f['sources']}
+    if not added and primary==set(data['sources']):return data
     rec={**data['sources'],**data['supplementarySources']}
+    for u in primary:
+        if u not in rec:rec[u]={'result':'not yet checked','lastAttempt':None,'checked':None,'holdReason':'new source awaiting first eligible check; no page request'}
     for c in added:
         u=c['url']
         if u not in rec:rec[u]={'result':'not yet checked','lastAttempt':None,'checked':None,'holdReason':'new source awaiting first eligible check; no page request'}
@@ -23,8 +26,8 @@ def sync(data,facilities,now):
             rec[u]=dict(rec[u])
             rec[u]['pendingContracts']=sorted(set(rec[u].get('pendingContracts',[]))|{c['id']})
     # Rebuild the projection as a local registry migration, not an actual read.
-    primary=set(data['sources']);base={**data,'sources':{u:rec[u] for u in primary},'supplementarySources':{u:rec[u] for u in rec.keys()-primary}}
-    out=refresh.merge(base,facilities,{},max(now,data['monitor']['at']))
+    base={**data,'sources':{u:rec[u] for u in primary},'supplementarySources':{u:rec[u] for u in rec.keys()-primary}}
+    out=refresh.merge(base,facilities,{},max(now,data['monitor']['at']),registry_migration=True)
     # Distinguish a local projection update from a real reading. All previous
     # snapshot runs remain untouched (bounded recent history, archive retained).
     out['monitor']['recovery']['mode']='registry migration (no page requests)'

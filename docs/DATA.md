@@ -46,7 +46,7 @@ def read(name):
 facilities = {row["id"]: row for row in read("facilities.json")}
 for item in read("equipment.json"):
     host = facilities[item["facilityId"]]
-    if host["city"] == "Brisbane" and item["evidence"] == "Direct source":
+    if host["city"] == "Brisbane" and item.get("specId"):
         print(host["name"], item["instrument"], item["sources"][0])
 ```
 
@@ -59,11 +59,11 @@ for item in read("equipment.json"):
 | `type`, `category`, `brand` | Institutional labels, technical specialisation and icon lookup key. Multiple type labels use the literal separator ` · `. |
 | `hubs[]` | Optional ANFF links with `node` and `host`. |
 | `stage`, `overview` | Evidence-backed status and scope. Only the exact value `Existing` enters the existing-facility group. |
-| `planned[]`, `highlight`, `milestones[]` | Required for projects. Examples include planning, construction and funded upgrades. Even `Build complete` stays in Projects until operation is confirmed. |
+| `planned[]`, `highlight`, `milestones[]`, `milestoneReviewDue` | Required for projects. Examples include planning, construction and funded upgrades. Optional milestone review due date triggers a maintenance reminder; never changes stage automatically. Even `Build complete` stays in Projects until operation is confirmed. |
 | `fabrication[]` | Documented process names used by capability filters and technique pages. |
 | `optical[]`, `electrical[]`, `equipment[]` | Optical and electrical characterisation and other tools. A colon separates the instrument category from model or description. Use the record’s sources to check attribution. |
 | `accessModes[]`, `access` | Filter labels and detailed instructions. The note governs eligibility, contact, training and any limits to access. |
-| `sources[]`, `reviewed` | Public HTTPS evidence links (operator/official sources preferred) monitored by the audit and date of manual review in YYYY-MM-DD format. |
+| `sources[]`, `reviewed` | Public HTTPS evidence links (operator/official sources preferred) monitored by the audit and date of curated evidence review in YYYY-MM-DD format; not the date of an automated successful read. Per-URL attempts and last successful readings remain in audit.json. |
 | `address` | `level` plus optional address text in `address`, evidence URL in `url` and secondary link in `support`. |
 | `specs[]` | Optional list of individually sourced technical statements. Each row describes one tool, operation, room or explicitly identified instrument suite. |
 
@@ -79,20 +79,20 @@ Each entry includes `label`, `detail`, `reviewed` and `url`. The URL must also b
 
 | Field | Unit or format | Interpretation |
 | --- | --- | --- |
-| `material` | Array of display names | Exact membership. Read the detail to distinguish substrate, coating and device material. |
-| `diameter` | Number, mm | Nominal wafer capacity. A ≥ threshold selects a stated capacity at least that large. Smaller pieces may need carriers. Square substrates and ingots remain in the text. |
-| `feature` | Number, nm | Reported feature or lithography resolution threshold. A ≤ filter uses this number. Read the qualifier for approximate, sub-limit or process-dependent values. Beam spot, overlay and imaging resolution are separate properties. |
+| `material` | Array of display names | Exact membership in any documented role. `materialRole` qualifies substrate, film, mixed, device, ingot, resist or unspecified; this is not a substrate-compatibility guarantee. |
+| `diameter` | Number, mm | Numerical diameter in mm, interpreted only together with `diameterKind`: `process`, `metrology` (measurement sample), or `chamber` (reactor capacity). Only process diameter matches the wafer-processing filter. Square substrates and ingots remain in text. |
+| `feature` | Number, nm | Reported process feature or process resolution (`featureKind`). A ≤ filter uses this number. Read the qualifier for approximate, sub-limit or process-dependent values. Beam spot, overlay and imaging resolution are separate properties. |
 | `range` | Two numbers in nm, low to high | The selected wavelength must lie within the inclusive interval. A fixed line can also match separately. A suite-wide range requires a check of the actual instrument. |
 | `fixedWavelengths` | Numeric array, nm | Exact lines only. A 1064 nm line does not extend a 205–710 nm tuning interval. |
 | `id`, `additionalUrls` | Permanent specification ID, source list | Keep IDs stable when correcting a claim. Every additional link is also included in the facility source list. |
-| `evidenceLevel` | Text | A indicates an operator, institution or public agency. Indexed and Shared qualify evidence scope. Conflicting marks disagreement. Check all cited documents. |
+| `evidenceLevel` | Text | A indicates an operator, institution or public agency. Indexed denotes indexed source evidence; Conflicting marks disagreement. `scope` independently distinguishes attributed, shared, partner and site-unconfirmed evidence. Scope does not establish access. Check all cited documents. |
 | `reviewNote` (facility) | Text | Specific gaps in the public evidence for an entry without a publishable specification. |
-| `cleanroom` | Array of class labels | Exact published labels, such as ISO 5 or Class 1,000. The filter does not convert standards. |
+| `cleanroom` | Array of class labels | Original published label. Filter groups nominal equivalents (Class 100/1,000/10,000 ≈ ISO 5/6/7 at 0.5 µm); not an assertion of ISO certification or test conditions. |
 | `area` | Number, m² | Stated room area for display. Total building area should remain in context. |
 
-**Match all** and **Match any** apply to selected capabilities at facility level. Technical filters always intersect within one specification. The keyword search can match text elsewhere in the record. To tie SiC and wafer capacity to a particular process, select the instrument under **Technical parameters** and check its source.
+**Match all** and **Match any** apply to selected capabilities at facility level. Technical filters intersect within one specification; combined fabrication checkboxes require explicit `capabilityRefs` on matching specifications for each required fabrication operation. Non-fabrication capability checkboxes remain facility-level. Shared, partner and site-unconfirmed specifications are excluded from technical matches and remain visible in profiles. `attributed` means the cited record attributes the operation, not that access or uptime is confirmed. The keyword search can match text elsewhere in the record. To tie SiC and wafer capacity to a particular process, select the instrument under **Technical parameters** and check its source.
 
-In the equipment export, `Facility inventory` entries carry the parent record’s sources and review date. `Direct source` entries carry the individual specification’s links, ID, evidence label and date. The exported `parameters` list contains display strings. Use `facilities.json → specs` for numerical analysis.
+In the equipment export, `Facility inventory` entries carry the parent record’s sources and review date. `Cited source`, `Indexed source` and `Conflicting sources` entries carry the individual specification’s links, ID, evidence label and date. The exported `parameters` list contains display strings. Use `facilities.json → specs` for numerical analysis.
 
 ## Maps, attribution and citations
 

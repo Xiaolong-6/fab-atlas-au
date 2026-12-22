@@ -21,3 +21,5 @@ __pycache__/
 
 /v3-live-state.json
 /v3-live-report.json
+
+/node_modules/

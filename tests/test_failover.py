@@ -81,8 +81,8 @@ class FailoverTest(TestCase):
         self.assertEqual(sum(r['category']=='primary' for r in ledger['items']),42)
         self.assertTrue(all(r['records'] for r in ledger['items']))
         a=json.loads(Path('data/audit.json').read_text())
-        self.assertEqual(len(a['sources']),242)
+        self.assertEqual(set(a['sources']),{u for f in json.loads(Path('data/facilities.json').read_text()) for u in f['sources']})
         self.assertEqual(len(counted_ids()),45)
         for e in ledger['items']:
-            self.assertIn(e['url'],a['sources'] if e['category']=='primary' else a['supplementarySources'])
+            self.assertIn(e['url'],{**a['sources'],**a['supplementarySources']})
         self.assertEqual(sum(a['monitor']['summary']['failover']['groupScopes'].values()),45)

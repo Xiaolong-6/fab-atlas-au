@@ -13,7 +13,7 @@ def clean(value):
     # All strings are from vetted records or status enums, never web body/title.
     return str(value).replace('\n',' ').replace('|','/').replace('<','&lt;').replace('>','&gt;').replace('@','＠')
 
-def body(report,discovery=None,ai=None):
+def body(report,discovery=None,ai=None,deadlines=()):
     s=report['summary']
     lines=[MARKER,'## Monitoring and repair queue','This issue is maintained by GitHub Actions. Use comments for discussion; review/approval lives in the repository. No discovered link is automatically counted as facility evidence.',
            '',f"- {s['facilityTasks']} facility tasks ({s['coverageTasks']} evidence gaps; {s['countedCoverageTasks']} counted Fab evidence gaps)",f"- {s['sourceTasks']} unresolved primary endpoints",
@@ -36,6 +36,8 @@ def body(report,discovery=None,ai=None):
         from discovery.events import reconcile
         fs=reconcile(discovery,ai)['summary']
         lines.insert(8,f"- {fs['reviewedEvents']} reviewed financing events; {fs['pendingClusters']} unresolved source clusters (not confirmed events); {fs['linkedCandidateSources']} reports linked to existing events")
+    if deadlines:
+        lines[lines.index('### Facility priorities'):lines.index('### Facility priorities')]=['### Project milestone reviews','Dates trigger evidence review, not automatic status changes.']+[f"- {clean(r['name'])}: review due {r['milestoneReviewDue']}" for r in deadlines]+['']
     for t in sorted(report['tasks'],key=lambda t:(t['priority'],t['facilityId'])):
         lines.append(f"| {t['priority']} | [{clean(t['name'])}]({DASH}#{t['facilityId']}) | {clean(t['effectiveStatus']+' · '+t['reason'])} | {clean(t.get('lastAction') or 'not yet attempted')} |")
     lines+=['','### Primary-source failures']
@@ -46,7 +48,7 @@ def body(report,discovery=None,ai=None):
     lines+=['','See the dashboard for individual endpoints, source dates, original evidence rules and unreviewed discovery leads. This is not a finding of closure or operation.']
     return '\n'.join(lines)+'\n'
 
-def plan(report,issues,discovery=None,ai=None):
+def plan(report,issues,discovery=None,ai=None,deadlines=()):
     own=[i for i in issues if 'pull_request' not in i and i.get('user',{}).get('login')==BOT and MARKER in (i.get('body') or '') and i.get('title')==TITLE]
     if len(own)>1:raise RuntimeError('Multiple bot-owned maintenance issues; human review required')
     existing=own[0] if own else None
@@ -56,7 +58,8 @@ def plan(report,issues,discovery=None,ai=None):
     if discovery and (discovery.get('reviewWatch') or (ai or {}).get('reviewWatch')):
         from discovery.revalidation import pending_targets
         active=active or bool(pending_targets(discovery.get('reviewWatch'),(ai or {}).get('reviewWatch')))
-    desired=body(report,discovery,ai)
+    active=active or bool(deadlines)
+    desired=body(report,discovery,ai,deadlines)
     if not existing:return ('create',None,desired) if active else ('noop',None,desired)
     if existing['state']=='closed':
         # Human closing an unchanged issue is honoured. Reopen only upon substantive change.
@@ -71,7 +74,7 @@ def gh(path,method='GET',payload=None):
     out=subprocess.run(cmd,input=json.dumps(payload) if payload is not None else None,text=True,capture_output=True,check=True)
     return json.loads(out.stdout)
 
-def sync(report,repo,discovery=None,ai=None):
+def sync(report,repo,discovery=None,ai=None,deadlines=()):
     if repo.lower()!='xiaolong-6/fab-atlas-au':raise RuntimeError('Unexpected repository')
     # Creator filter returns all state and no unrelated user issues; pagination is bounded.
     found=[]
@@ -81,7 +84,7 @@ def sync(report,repo,discovery=None,ai=None):
         found.extend(batch)
         if len(batch)<100:break
     else:raise RuntimeError('Issue listing budget exceeded; refusing duplicate creation')
-    action,number,text=plan(report,found,discovery,ai)
+    action,number,text=plan(report,found,discovery,ai,deadlines)
     if action=='create':
         result=gh(f'repos/{repo}/issues','POST',{'title':TITLE,'body':text});number=result['number']
     elif action in ('update','reopen','close'):
@@ -97,9 +100,12 @@ def main():
     state=json.loads(STATE.read_text()); verify(state,json.loads(Path('data/audit.json').read_text()),json.loads(Path('data/facilities.json').read_text()))
     discovery=json.loads(Path('discovery/state.json').read_text())
     ai=json.loads(Path('discovery/ai-state.json').read_text()) if Path('discovery/ai-state.json').exists() else None
+    from datetime import date,timedelta
+    today=date.fromisoformat(state['at'][:10])
+    deadlines=[r for r in json.loads(Path('data/facilities.json').read_text()) if r.get('milestoneReviewDue') and date.fromisoformat(r['milestoneReviewDue'])<=today+timedelta(days=30)]
     if args.apply:
         if os.environ.get('GITHUB_REF')!='refs/heads/main' or os.environ.get('GITHUB_ACTIONS')!='true' or not os.environ.get('GH_TOKEN'):
             raise RuntimeError('Issue writing is only permitted in production Actions')
-        sync(state,os.environ['GITHUB_REPOSITORY'],discovery,ai)
-    else:print(body(state,discovery,ai))
+        sync(state,os.environ['GITHUB_REPOSITORY'],discovery,ai,deadlines)
+    else:print(body(state,discovery,ai,deadlines))
 if __name__=='__main__':main()

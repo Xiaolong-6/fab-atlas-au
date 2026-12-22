@@ -2,7 +2,7 @@
   <div class="guideIntro">
     <small>FAB ATLAS AUSTRALIA / USER GUIDE</small>
     <h1>Browse the Fab directory</h1>
-    <p><strong>Fabs</strong> is the default view: one representative per physical fabrication group. Switch to Other for supporting services and shared/uncertain sites, Projects for developing capacity, or All for every record. Open Resources in the header for the census, discovery, monitoring, source updates and data downloads. <a href="../census/">Fab census</a> · <a href="../discovery/">Discovery</a>.</p>
+    <p><strong>Fabs</strong> is the default view: one matching member per physical fabrication group. Switch to Other for supporting services and shared/uncertain sites, Projects for developing capacity, or All for every record. Open Resources in the header for the census, discovery, monitoring, source updates and data downloads. <a href="../census/">Fab census</a> · <a href="../discovery/">Discovery</a>.</p>
     <div class="actions">
       <a href="../">Open the explorer →</a>
       <a href="../equipment/">Browse equipment →</a>
@@ -33,11 +33,11 @@
         <h2>Check a tool</h2>
         <p>Under <b>Technical parameters</b>, every selected condition must match a single cited specification. Search terms and the separate <b>Capabilities</b> checkboxes apply to the facility record as a whole.</p>
         <div class="example">
-          <h3>Can I process a 300 mm SiC wafer?</h3>
-          <p>Open <a href="../?material=SiC&amp;wafer=%E2%89%A5+300+mm">SiC with ≥ 300 mm capacity</a>. At Queensland Microtechnology Facility the cited capacity belongs to the EpiFlx reactor for growing SiC on silicon. It does not confirm that the facility can etch a 300 mm bulk SiC wafer. Check the material role, operation and substrate geometry in the source.</p>
+          <h3>Can I find a documented 150 mm SiC process?</h3>
+          <p>Open <a href="../?material=SiC&amp;wafer=%E2%89%A5+150+mm">SiC with ≥ 150 mm process diameter</a>. The QMF ICP etching entry documents 150 mm capacity and relevant materials. Its 300 mm EpiFlx figure describes the reactor, and the 300 mm ellipsometer figure describes measurement; neither is a confirmed 300 mm fabrication process. Check substrate and recipes with the operator.</p>
         </div>
         <h3>Which lasers cover 1064 nm?</h3><p>Choose <a href="../?wavelength=1064+nm">1064 nm</a> in the optical range filter. Both fixed lines and continuous ranges count. Check whether each match emits, analyses or detects light.</p>
-        <p>Where the target process matters, choose <b>Instrument or process</b> within the technical filters. An optical range containing <a href="../?wavelength=1550+nm">1550 nm</a> could describe ellipsometry. Photodetector responsivity testing needs separate evidence. A quoted feature size or resolution also depends on the process conditions.</p>
+        <p>Where the target process matters, choose <b>Instrument or process</b> within the technical filters. An optical range containing <a href="../?wavelength=1550+nm">1550 nm</a> could describe ellipsometry. Photodetector responsivity testing needs separate evidence. A quoted process feature or resolution depends on process conditions. Shared, partner and site-unconfirmed specifications remain visible in profiles but are excluded from technical matches. Fabrication filters combined with technical parameters require a linked specification for the selected operation. Cleanroom class matches include nominal legacy equivalents, not certification.</p>
         <p><b>Unknown</b> means the reviewed evidence did not establish the capability. If you get no matches, remove a technical filter, search the equipment list and follow the operator links in <b>View details</b>.</p>
       </div>
       <div id="visit">
@@ -55,7 +55,7 @@
       </div>
       <div id="evidence">
         <h2>Read the evidence</h2>
-        <p><b>Record reviewed</b> is the manual review date for a listing. Individual specifications have their own source and review date. An automated check compares source content and cannot establish current uptime, availability or commissioning.</p>
+        <p><b>Curated evidence review</b> is the recorded review date for a listing, not a successful automatic source-access date. Individual specifications have their own source and review date. An automated check compares source content and cannot establish current uptime, availability or commissioning.</p>
         <p><b>Source updates</b> shows automated readings. A text change may be a page edit. An incomplete reading or missing link does not establish that a facility closed. <a href="../?panel=data&amp;tab=History">History</a> shows edits to the directory since stable IDs were introduced.</p>
         <p>The <a href="../?panel=data">overview charts</a> count records. One campus may have several services, and two records can refer to the same instrument. ANFF memberships are counted by node and host institution.</p>
       </div>

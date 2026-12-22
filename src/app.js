@@ -110,13 +110,13 @@ function render(){
   for(const b of $('stages').children){
     const v=b.dataset.stage
     b.setAttribute('aria-pressed',String(v===s.stage||(s.stage==='Existing'&&v==='All')))
-    b.title=v==='Fabs'?'One representative per documented physical Fab group.':v==='Other'?'Services, shared records and unresolved facilities.':v==='Projects'?'Planned or developing capacity, including upgrades.':'All records in the national directory'
+    b.title=v==='Fabs'?'One matching record per documented physical Fab group.':v==='Other'?'Services, shared records and unresolved facilities.':v==='Projects'?'Planned or developing capacity, including upgrades.':'All records in the national directory'
     const count=facilities.filter(d=>inScope(d,v)).length
     b.innerHTML=(v||'All')+' <b>'+count+'</b>'
   }
   for(const el of $('logic').children)el.setAttribute('aria-pressed',String(el.dataset.match===s.match))
   for(const id of ['capList','findCap','logic'])$(id).hidden=projects
-  $('stageNote').textContent=projects?'Search planned capabilities by keyword. Select Fabs or All for verified equipment filters.':'Fabs counts one representative per physical group. Other includes shared services and unresolved records. Unknown means the source did not confirm a match.'
+  $('stageNote').textContent=projects?'Search planned capabilities by keyword. Select Fabs or All for verified equipment filters.':'Fabs searches all group members and shows one matching record per physical group. Other includes shared services and unresolved records. Unknown means the evidence did not establish a match.'
   for(const el of document.querySelectorAll('[data-cap]'))el.checked=s.caps.has(el.dataset.cap)
   const chips=[...filterKeys,'q','stage'].filter(k=>s[k]&&(k!=='stage'||s.stage!=='Fabs')).map(k=>'<button data-clear="'+k+'">'+esc((technical.includes(k)?titles[k]+' · ':'')+s[k])+' ×</button>')
   for(const k of s.caps)chips.push('<button data-drop="'+esc(k)+'">'+esc(options.get(k).label)+' ×</button>')
@@ -125,7 +125,7 @@ function render(){
   matches=results(indexed,s)
   $('count').textContent=matches.length+(s.stage==='Fabs'?(matches.length===1?' Fab group':' Fab groups'):(matches.length===1?' result':' results'))
   $('done').textContent='Show results · '+matches.length
-  $('cards').innerHTML=matches.map(row=>card(row,s,options)).join('')||'<div class="box empty">No verified matches. Try fewer filters.<br><br><button class="link" id="emptyReset">Reset filters</button></div>'
+  $('cards').innerHTML=matches.map(row=>card(row,s,options)).join('')||'<div class="box empty">No documented matches. Try fewer filters.<br><br><button class="link" id="emptyReset">Reset filters</button></div>'
   if($('emptyReset'))$('emptyReset').onclick=reset
   renderMap(matches.map(m=>m.d),s.map)
 }

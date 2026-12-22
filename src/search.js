@@ -24,7 +24,7 @@ export function tokens(value) {
 }
 export function searchable(d) {
   const values = [d.city,d.name,d.host,d.type,d.access,d.overview,d.category,d.stage,d.highlight,...(d.specs||[]).flatMap(t=>[t.label,t.detail,...(t.fixedWavelengths||[]).map(n=>n+" nm"),...t.material||[]]),
-    ...d.fabrication,...d.optical,...d.electrical,...d.equipment,...(d.planned||[]),...(d.milestones||[]),
+    ...d.fabrication,...d.optical,...d.electrical,...d.equipment,...(d.planned||[]),...(d.milestones||[]),...(d.updates||[]),
     ...(d.hubs||[]).flatMap(h=>[h.node,h.host])]
   return values.filter(Boolean).map(v=>normalise(v)+' '+clean(v).replace(/\bicp rie\b/g,'icprie')).join(' ')
 }
@@ -32,13 +32,14 @@ export function contains(s,w) {
   return exact.has(w) ? (' '+s+' ').includes(' '+w+' ') : s.includes(w)
 }
 export const groups={fabrication:'Fabrication',optical:'Optical characterisation',electrical:'Electrical characterisation',equipment:'Other equipment'}
+export const capabilityKey=(field,label)=>field+'.'+normalise(label).replace(/\b(\w+) \1\b/g,'$1').replaceAll(' ','-')
 export function buildIndex(records) {
   const options=new Map()
   const indexed=records.map(d=>{
     const keys=new Set()
     for(const field in groups) for(const entry of d[field]){
       const label=entry.split(':')[0].trim()
-      const key=field+'.'+normalise(label).replace(/\b(\w+) \1\b/g,'$1').replaceAll(' ','-')
+      const key=capabilityKey(field,label)
       if(!options.has(key)) options.set(key,{field,key,label,count:0})
       if(!keys.has(key)) options.get(key).count++
       keys.add(key)
@@ -58,18 +59,33 @@ export function results(index,s) {
   const words=tokens(s.q)
   const selected=[...s.caps]
   const matches=[]
+  const fabMatches=new Map()
   for(const {d,text,keys} of index){
     if(s.region && d.region!==s.region || s.city && d.city!==s.city ||
        s.type && !d.type.split(' · ').includes(s.type) || s.category && d.category!==s.category ||
        s.node && !d.hubs?.some(h=>h.node===s.node) ||
-       !inScope(d,s.stage) ||
+       !(s.stage==='Fabs'?d.stage==='Existing'&&d.census?.countGroup:inScope(d,s.stage)) ||
        s.phase && d.stage!==s.phase || !words.every(w=>contains(text,w))) continue
     if(s.access&&!d.accessModes?.includes(s.access))continue
     const specs=matchingSpecs(d,s)
     if(specs&&!specs.length)continue
-    const hits=selected.filter(k=>keys.has(k))
+    // When technical parameters are selected, fabrication capabilities must be cited on
+    // the same operation, not merely present elsewhere on the facility inventory.
+    const specKeys=t=>new Set((t.capabilityRefs||[]).map(r=>capabilityKey(r.field,r.label)))
+    const hits=selected.filter(k=>keys.has(k)&&(!specs||!k.startsWith('fabrication.')||specs.some(t=>specKeys(t).has(k))))
     if(selected.length && (s.match==='any'?!hits.length:hits.length!==selected.length))continue
-    matches.push({d,hits,specs})
+    const linked=hits.filter(k=>k.startsWith('fabrication.'))
+    const row={d,hits,specs:specs&&linked.length?specs.filter(t=>linked.some(k=>specKeys(t).has(k))):specs}
+    if(s.stage!=='Fabs'){matches.push(row);continue}
+    const group=d.census.countGroup
+    const prior=fabMatches.get(group)
+    // Choose a matching member, not unrelated attributes from the representative.
+    // Keep a single result per physical group; representative wins equal matches.
+    if(!prior||hits.length>prior.hits.length||(hits.length===prior.hits.length&&d.census.countsTowardDocumentedFab))fabMatches.set(group,row)
+  }
+  if(s.stage==='Fabs'){
+    const reps=new Map(index.filter(x=>x.d.census?.countsTowardDocumentedFab).map(x=>[x.d.census.countGroup,x.d]))
+    for(const [group,row] of fabMatches)matches.push({...row,groupRepresentative:reps.get(group)})
   }
   return matches.sort((a,b)=>s.sort?a.d[s.sort].localeCompare(b.d[s.sort]):b.hits.length-a.hits.length)
 }

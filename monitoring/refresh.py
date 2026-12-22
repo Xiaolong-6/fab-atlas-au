@@ -89,10 +89,10 @@ def read_host(host, urls, blocked, clock=time.monotonic):
         time.sleep(1)
     return out
 
-def merge(data, facilities, observations, now):
+def merge(data, facilities, observations, now, *, registry_migration=False):
     records={**data['sources'],**data.get('supplementarySources',{})}
     primary=set(data['sources'])
-    events={u:'retained' for u in records}
+    events={u:'not yet checked' if r['result']=='not yet checked' else 'retained' for u,r in records.items()}
     attempts=[]; held=[]
     for url,item in observations.items():
         old=records[url]; when=item['at']
@@ -111,8 +111,8 @@ def merge(data, facilities, observations, now):
         records[url]=record;events[url]=event
         attempts.append({'url':url,'at':when,'result':new['result'],'previous':old['result'],'primary':url in primary})
     monitor=engine.report(facilities,records,data['monitor'],now,events)
-    recovery=dict(mode='targeted recovery',previousSnapshot=data['monitor']['at'],
-                  attempted=attempts,held=held,retained=len(records)-len(attempts),primaryBefore=data['runs'][0]['read'],
+    recovery=dict(mode='registry migration (no page requests)' if registry_migration else 'targeted recovery',previousSnapshot=data['monitor']['at'],
+                  attempted=attempts,held=held,retained=len(records)-len(attempts),primaryBefore=sum(data['sources'][u]['result']=='ok' for u in primary) if registry_migration else data['runs'][0]['read'],
                   primaryAfter=monitor['summary']['primaryRead'])
     monitor['recovery']=recovery
     run=dict(at=now,read=monitor['summary']['primaryRead'],total=len(primary),

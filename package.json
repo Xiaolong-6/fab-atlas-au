@@ -2,11 +2,14 @@
   "name": "fab-atlas-au",
   "private": true,
   "type": "module",
-  "engines": {"node": "24.x"},
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "build": "node scripts/build.mjs",
     "history": "node scripts/history.mjs",
-    "smoke": "node tests/map_smoke.cjs"
+    "smoke": "node tests/map_smoke.cjs",
+    "setup": "python3 -B -m scripts.audit_store restore && python3 -B -m scripts.ops_store restore && python3 -B -m monitoring.contract_sync && python3 -B -m maintenance --offline && python3 -B -m discovery --offline && python3 -B -m discovery.ai_search --reconcile"
   }
 }
