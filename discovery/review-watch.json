@@ -1225,6 +1225,106 @@
         }
       ],
       "relatedFacilityIds": []
+    },
+    {
+      "id": "triton-biosensors-rowville",
+      "name": "Triton Biosensors · Rowville (former Universal Biosensors)",
+      "facilityId": null,
+      "decision": "unresolved",
+      "rationale": "Current operator confirms in-house multilayer biosensor strip manufacture and acquisition of the Rowville automated plant in 2025. March 2025 report identifies the local reel-to-reel line and describes patterned sensor layers. Local formation of electrodes, active sensing structures or microchannels (rather than processing externally formed layers or assembly) is not explicitly established. No Fab promotion yet.",
+      "reviewedAt": "2026-12-22",
+      "priority": 0,
+      "intervalDays": 7,
+      "query": "Triton Biosensors Universal Biosensors Rowville reel to reel in-house laser electrode patterning sputter deposition reagent coating microfluidic channel fabrication",
+      "indexAnchors": [
+        [
+          "triton biosensors",
+          "universal biosensors"
+        ],
+        [
+          "rowville",
+          "melbourne"
+        ],
+        [
+          "electrode",
+          "laser scribing",
+          "laser ablation",
+          "microfluidic",
+          "reagent",
+          "roll to roll",
+          "reel to reel"
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://tritonbiosensors.com/technology/",
+          "anchors": [
+            [
+              "triton biosensors"
+            ],
+            [
+              "opposing electrodes"
+            ],
+            [
+              "in house"
+            ]
+          ],
+          "role": "primary"
+        },
+        {
+          "url": "https://tritonbiosensors.com/technology/manufacturing/",
+          "anchors": [
+            [
+              "rowville"
+            ],
+            [
+              "manufacturing facility"
+            ]
+          ],
+          "role": "alternate"
+        },
+        {
+          "url": "https://tritonbiosensors.com/about-us/company-history/",
+          "anchors": [
+            [
+              "rowville"
+            ],
+            [
+              "manufacturing"
+            ],
+            [
+              "2025"
+            ]
+          ],
+          "role": "context"
+        },
+        {
+          "url": "https://universalbiosensors.com/wp-content/uploads/UBI_20250121_Initiation_March_2025_1.pdf",
+          "anchors": [
+            [
+              "rowville"
+            ],
+            [
+              "roll to roll",
+              "reel to reel"
+            ],
+            [
+              "strip manufacturing"
+            ]
+          ],
+          "role": "context"
+        }
+      ],
+      "relatedFacilityIds": [],
+      "releaseReview": true,
+      "aliases": [
+        "Universal Biosensors",
+        "UBI",
+        "Sentia",
+        "Xprecia",
+        "AquaScout"
+      ],
+      "lifecycleQuestion": "Confirm which electrode patterning, deposition, reagent deposition or microscopic channel-forming steps are performed at Rowville today, and whether externally preformed sensor layers are used. ISO 13485 and ISO 9001 are quality-management standards, not cleanroom classifications."
     }
   ],
   "reviewedChanges": []

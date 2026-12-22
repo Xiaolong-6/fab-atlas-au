@@ -925,6 +925,17 @@
         144.964443
       ],
       "source": "https://www.openstreetmap.org/way/26564413"
+    },
+    "micro-x-cnt-emitter-manufacturing": {
+      "kind": "site",
+      "level": "Micro-X building · room unconfirmed",
+      "zoom": 18,
+      "coords": [
+        -35.0085144,
+        138.5721551
+      ],
+      "source": "https://www.openstreetmap.org/way/918518277",
+      "query": "A14, 6 MAB Eastern Promenade, Tonsley SA 5042, Australia"
     }
   }
 }

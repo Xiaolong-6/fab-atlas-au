@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "censusRevision": "2.6.4",
-  "reviewedAt": "2026-12-20",
+  "censusRevision": "3.0.3",
+  "reviewedAt": "2026-12-22",
   "groups": [
     {
       "id": "anff-south-australia-mawson-lakes",
@@ -366,6 +366,14 @@
       "classification": "Specialised device fab",
       "memberIds": [
         "monash-advanced-functional-printer-facility"
+      ]
+    },
+    {
+      "id": "micro-x-cnt-emitter-manufacturing",
+      "representativeId": "micro-x-cnt-emitter-manufacturing",
+      "classification": "Specialised device fab",
+      "memberIds": [
+        "micro-x-cnt-emitter-manufacturing"
       ]
     }
   ],
@@ -1472,6 +1480,21 @@
       ],
       "reviewed": "2026-12-20",
       "basis": "V2.6.3 S3B roadmap source review"
+    },
+    "micro-x-cnt-emitter-manufacturing": {
+      "classification": "Specialised device fab",
+      "groupId": "micro-x-cnt-emitter-manufacturing",
+      "rationale": "The 2020 infrastructure case study explicitly locates fabrication of the core CNT field emitter at the Tonsley production facility, distinct from outsourced tube components. A 2026 engineering interview confirms continuing core emitter manufacture and the December 2026 ASX release confirms vertically integrated Adelaide production. Count one physical specialised device fab, not a general semiconductor foundry; no raw CNT synthesis inferred.",
+      "evidenceUrls": [
+        "https://createdigital.org.au/rethinking-100-year-old-xray-tube/",
+        "https://riconnected.org.au/case-studies/new-era-in-x-ray-imaging/",
+        "https://announcements.asx.com.au/asxpdf/20261209/pdf/077n19tvq8bfx4.pdf#page=5",
+        "https://tonsley.com.au/our-community/micro-x-ltd/",
+        "https://www.micro-x.com/contact-us",
+        "https://announcements.asx.com.au/asxpdf/20190830/pdf/448287qcp8mmcb.pdf#page=10"
+      ],
+      "reviewed": "2026-12-22",
+      "basis": "V3.0.3 candidate review; supersedes V2.5 unresolved Micro-X decision"
     }
   }
 }

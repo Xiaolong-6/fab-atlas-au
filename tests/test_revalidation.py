@@ -18,14 +18,14 @@ class RevalidationTests(unittest.TestCase):
         cls.facilities=read('data/facilities.json');cls.audit=read('data/audit.json');cls.targets=r.catalog()
     def test_targets_and_count_scope(self):
         reps=counted_ids();c=registry()
-        self.assertEqual(len(reps),45);self.assertEqual(len(self.facilities),95)
+        self.assertEqual(len(reps),46);self.assertEqual(len(self.facilities),96)
         other={f['id'] for f in self.facilities if f['id'] not in reps and c['decisions'][f['id']]['classification']!='Project'}
         self.assertEqual({t['facilityId'] for t in self.targets.values() if t['facilityId']},other)
-        self.assertEqual(len([t for t in self.targets.values() if t['priority']==0]),9)
+        self.assertEqual(len([t for t in self.targets.values() if t['priority']==0]),10)
         self.assertEqual(c['decisions']['finisar-australia-wavelength-management']['classification'],'Packaging/assembly')
         self.assertNotIn('trajan-ringwood',c['decisions'])
-        self.assertEqual(len(self.targets),54)
-        self.assertEqual(sum(bool(t.get('releaseReview')) for t in self.targets.values()),12)
+        self.assertEqual(len(self.targets),55)
+        self.assertEqual(sum(bool(t.get('releaseReview')) for t in self.targets.values()),13)
         self.assertEqual(self.targets['ecu-esri']['relatedWatchIds'],['ecu-satellite-cleanroom'])
         self.assertEqual(self.targets['diraq-commercial-quantum-laboratory']['relatedFacilityIds'],['anff-nsw-unsw'])
     def test_release_reviews_all_cases_and_historical_aliases(self):

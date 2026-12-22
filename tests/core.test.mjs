@@ -13,7 +13,7 @@ test('release revision is separate from supported census schema',()=>{
   assert.equal(value.version,release.version)
   assert.equal(value.schemaVersion,release.schemas.census)
   value.version='9.0.0'
-  assert.equal(validateDirectory(records,value,geo).size,95)
+  assert.equal(validateDirectory(records,value,geo).size,96)
   value.schemaVersion=99;assert.throws(()=>validateDirectory(records,value,geo))
 })
 test('undefined is empty and unsafe injected links are not rendered',()=>{

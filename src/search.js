@@ -1,6 +1,7 @@
 // Treat compound processes as one term, never as words from different fields.
 import { matchingSpecs } from './catalog.js'
 const aliases = [
+  [/\bmicro\s*x\b/g, 'microx'],
   [/\b(?:e|electron) beam lithography\b|电子束(?:光刻|曝光)/g, 'ebl'],
   [/\b(?:e|electron) beam evaporation\b|电子束蒸发/g, 'ebeam evaporation'],
   [/\b(?:e|electron) beam\b/g, 'ebeam'],
@@ -25,7 +26,7 @@ const clean = (s) =>
     .trim()
 export const normalise = (value) =>
   aliases.reduce((s, [pattern, key]) => s.replace(pattern, key), clean(value))
-const exact = new Set('ebl ald rie icprie drie pecvd cvd fib sem mbe'.split(' '))
+const exact = new Set('ebl ald rie icprie drie pecvd cvd fib sem mbe microx'.split(' '))
 export function tokens(value) {
   return normalise(value).split(' ').filter(Boolean)
 }

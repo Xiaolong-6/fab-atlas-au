@@ -37,6 +37,9 @@ test('process synonyms do not mix evaporation and lithography',()=>{
   const single=buildIndex([{...facilities[0],fabrication:['ICP-RIE','DRIE']}])
   assert.equal(results(single.indexed,{q:'RIE',caps:[]}).length,0)
 })
+test('Micro-X brand search preserves the compound name',()=>{
+  for(const q of ['Micro-X','Micro X','MicroX'])assert.deepEqual(run(q),['micro-x-cnt-emitter-manufacturing'])
+})
 test('union, intersection and evidence ranking',()=>{
   const caps=['fabrication.ald','fabrication.photolithography']
   const all=run('',{caps}),any=run('',{caps,match:'any'})

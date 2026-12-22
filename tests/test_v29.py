@@ -88,4 +88,4 @@ class V29(unittest.TestCase):
         self.assertEqual(len(state['proposals']),1)
         self.assertEqual(state['proposals'][0]['matchedContracts'],[c['id']])
         self.assertTrue(ai_repair.verify(state))
-        self.assertEqual(sum(self.audit['monitor']['summary']['failover']['groupScopes'].values()),45)
+        self.assertEqual(sum(self.audit['monitor']['summary']['failover']['groupScopes'].values()),46)

@@ -5948,5 +5948,62 @@
     "accessModes": [
       "Contact for access"
     ]
+  },
+  {
+    "id": "micro-x-cnt-emitter-manufacturing",
+    "city": "Adelaide",
+    "name": "Micro-X · CNT field-emitter fabrication",
+    "host": "Micro-X",
+    "type": "Commercial",
+    "fabrication": [
+      "Carbon nanotube field-emitter fabrication"
+    ],
+    "optical": [],
+    "electrical": [],
+    "equipment": [],
+    "stage": "Existing",
+    "overview": "Specialised cold-cathode electron-emitter manufacturing at Tonsley for X-ray tubes. The local emitter line was established in 2019; a 2026 engineering interview confirms continued manufacture of the core emitter, and the December ASX update confirms Adelaide production. Raw nanotube synthesis, tooling and cleanroom classification are not verified.",
+    "access": "Internal production; external fabrication access not confirmed.",
+    "sources": [
+      "https://createdigital.org.au/rethinking-100-year-old-xray-tube/",
+      "https://riconnected.org.au/case-studies/new-era-in-x-ray-imaging/",
+      "https://announcements.asx.com.au/asxpdf/20261209/pdf/077n19tvq8bfx4.pdf#page=5",
+      "https://tonsley.com.au/our-community/micro-x-ltd/",
+      "https://www.micro-x.com/contact-us",
+      "https://announcements.asx.com.au/asxpdf/20190830/pdf/448287qcp8mmcb.pdf#page=10"
+    ],
+    "reviewed": "2026-12-22",
+    "category": "Microfluidics & materials",
+    "brand": "Micro-X",
+    "address": {
+      "address": "A14, 6 MAB Eastern Promenade, Tonsley SA 5042",
+      "level": "Building",
+      "url": "https://www.micro-x.com/contact-us",
+      "support": "https://tonsley.com.au/our-community/micro-x-ltd/"
+    },
+    "accessModes": [
+      "Access unconfirmed"
+    ],
+    "fundingAliases": [
+      "Micro-X",
+      "Micro X"
+    ],
+    "specs": [
+      {
+        "id": "micro-x-cnt-emitter-manufacturing-spec-01",
+        "label": "CNT-based cold-cathode field emitter",
+        "detail": "The infrastructure case study directly attributes core emitter manufacturing to the Tonsley site. The 2026 engineering interview confirms continued core emitter manufacture. No wafer, process resolution or equipment model is published.",
+        "url": "https://riconnected.org.au/case-studies/new-era-in-x-ray-imaging/",
+        "reviewed": "2026-12-22",
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Carbon nanotube field-emitter fabrication"
+          }
+        ]
+      }
+    ]
   }
 ]
