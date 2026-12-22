@@ -1,7 +1,7 @@
 {
-  "version": "3.0.1",
+  "version": "3.0.2",
   "date": "2026-12-22",
-  "summary": "Technical filter integrity, source attribution and explicit release controls",
+  "summary": "Agent-checked source corrections and compact mobile header",
   "schemas": {
     "census": 1,
     "discovery": 1,
