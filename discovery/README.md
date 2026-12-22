@@ -35,7 +35,7 @@ discover indexed public pages, rather than requesting every target URL. A
 result is NOT an HTTP observation, commissioning confirmation, new Fab,
 validated funding event or substitute for a blocked evidence contract.
 
-- Every one of the 45 existing representative IDs receives two rotating
+- Every counted Fab representative ID receives two rotating
   queries (facility/operation/update and funding). The national catalog also
   covers regions, federal/state awards, private capital, debt and procurement.
   Oldest eligible queries first, prioritising existing facility evidence gaps
@@ -69,7 +69,7 @@ validated funding event or substitute for a blocked evidence contract.
   `ai-dispositions.json` (decision, reviewedAt, rationale) to retire a
   duplicate or reviewed lead. When a researcher approves a source, add a
   reviewed exact-source contract in monitoring; direct verification is still
-  necessary for the 45-group monitor. No code modifies census or facility
+  necessary for the counted-Fab monitor. No code modifies census or facility
   records. Pending observations are retained in the archived operational state.
 
 ### Setup and test before activation

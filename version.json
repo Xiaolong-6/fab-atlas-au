@@ -1,7 +1,7 @@
 {
-  "version": "3.0.2",
+  "version": "3.0.3",
   "date": "2026-12-22",
-  "summary": "Agent-checked source corrections and compact mobile header",
+  "summary": "Add verified Micro-X specialised device fab and Triton evidence watch",
   "schemas": {
     "census": 1,
     "discovery": 1,

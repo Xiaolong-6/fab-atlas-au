@@ -26,8 +26,8 @@ class V28Core(unittest.TestCase):
         self.assertTrue(set(geo['places'])<={f['id'] for f in self.f})
         for place in geo['places'].values():
             lat,lon=place['coords'];self.assertTrue(-45<=lat<=-10 and 110<=lon<=155)
-        self.assertEqual(summary(self.f)['documentedFabGroups'],45)
-        self.assertEqual(len(self.f),95)
+        self.assertEqual(summary(self.f)['documentedFabGroups'],46)
+        self.assertEqual(len(self.f),96)
     def test_reviewed_halocell_grants_are_distinct(self):
         ledger=events.reconcile(read('discovery/state.json'),read('discovery/ai-state.json'))
         rows={e['eventId']:e for e in ledger['reviewedEvents']}
@@ -54,4 +54,4 @@ class V28Core(unittest.TestCase):
         self.assertIsNotNone(found);self.assertEqual(found['contractIds'],[c['id']])
         fresh=copy.deepcopy(self.audit);fresh['sources'][c['url']]['result']='ok'
         self.assertIsNone(a.indexed_fallback(result,q,fresh,'2026-12-20T08:00:00+00:00'))
-        self.assertEqual(sum(self.audit['monitor']['summary']['failover']['groupScopes'].values()),45)
+        self.assertEqual(sum(self.audit['monitor']['summary']['failover']['groupScopes'].values()),46)

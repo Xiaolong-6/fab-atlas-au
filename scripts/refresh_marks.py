@@ -9,6 +9,7 @@ Image.MAX_IMAGE_PIXELS=8000000
 NO_MARK = {'QSi', 'CSIRO'}  # Maintain the unverified QSi fallback and supplied official CSIRO asset.
 # Official press-kit image, not a generic favicon. Preserve the cached mark if it is unavailable.
 REVIEWED_MARK_URLS = {
+    'Micro-X': 'https://cdn.prod.website-files.com/6668118baa010ac66aad28df/66d7fc7d9cdfbda25991cced_webclip.png',
     'AdNav': 'https://www.advancednavigation.com/wp-content/uploads/2024/09/cropped-Advanced-Navigation-Icon-1-1.png',
 }
 

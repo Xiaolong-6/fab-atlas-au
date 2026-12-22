@@ -13,11 +13,11 @@ class AiSearchTests(TestCase):
     def setUpClass(cls):
         cls.facilities=json.loads(Path('data/facilities.json').read_text())
         cls.audit=json.loads(Path('data/audit.json').read_text())
-    def test_queries_cover_exact_45_not_aliases_and_funding(self):
+    def test_queries_cover_exact_46_not_aliases_and_funding(self):
         queries=a.query_catalog(self.facilities)
         local=[q for q in queries if q['facilityId']]
-        self.assertEqual(len(local),93)
-        self.assertEqual(len({q['facilityId'] for q in local}),45)
+        self.assertEqual(len(local),95)
+        self.assertEqual(len({q['facilityId'] for q in local}),46)
         self.assertEqual(len({q['id'] for q in queries}),len(queries))
         self.assertTrue({'capital','debt','procurement','grant-federal'}<={q['id'] for q in queries})
         self.assertEqual(len(a.plan(self.facilities,self.audit,a.empty(),NOW)),36)
@@ -44,7 +44,7 @@ class AiSearchTests(TestCase):
         state=a.empty();calls=[]
         def mock(endpoint,key,payload):
             calls.append((endpoint,payload))
-            return {'results':[{'url':'https://example.org/fab?utm_source=a','title':'Australian photonics fabrication facility','content':'New Australian photonics microfabrication facility receives government grant and investment. Australian Centre for Research on Separation Science ACROSS University of Tasmania and Monash Applied Microfluidics and Bioengineering Lab have microfabrication facilities.'},{'url':'https://www.example.org/fab','title':'Australian photonics fabrication facility','content':'New Australian photonics microfabrication facility receives government grant and investment. Australian Centre for Research on Separation Science ACROSS University of Tasmania and Monash Applied Microfluidics and Bioengineering Lab have microfabrication facilities.'}]}
+            return {'results':[{'url':'https://example.org/fab?utm_source=a','title':'Australian photonics fabrication facility','content':'New Australian photonics microfabrication facility receives government grant and investment. Australian Centre for Research on Separation Science ACROSS University of Tasmania and Monash Applied Microfluidics and Bioengineering Lab have microfabrication facilities. Micro-X in Adelaide has CNT field-emitter fabrication.'},{'url':'https://www.example.org/fab','title':'Australian photonics fabrication facility','content':'New Australian photonics microfabrication facility receives government grant and investment. Australian Centre for Research on Separation Science ACROSS University of Tasmania and Monash Applied Microfluidics and Bioengineering Lab have microfabrication facilities. Micro-X in Adelaide has CNT field-emitter fabrication.'}]}
         result=a.run(self.facilities,self.audit,state,NOW,'fake',limit=3,transport=mock)
         self.assertEqual(result['budget']['monthAttempts'],3)
         self.assertEqual(len(result['candidates']),1)
@@ -76,7 +76,7 @@ class AiSearchTests(TestCase):
         r=dict(url='https://example.org/news',title='Australian finance funding facility',content='Revolving credit facility for a restaurant.')
         self.assertIsNone(a.candidate(r,q,self.facilities,set(),NOW))
     def test_gap_search_avoids_blocked_primary_domains(self):
-        queries=a.plan(self.facilities,self.audit,a.empty(),NOW,3)
+        queries=a.plan(self.facilities,self.audit,a.empty(),NOW,4)
         byid={q['id']:q for q in queries}
         self.assertIn('utas.edu.au',byid['facility:across-microfluidic-chip-fabrication']['excludeDomains'])
         self.assertIn('monash.edu',byid['facility:monash-applied-microfluidics-bioengineering-lab']['excludeDomains'])

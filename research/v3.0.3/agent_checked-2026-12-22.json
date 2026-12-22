@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-22",
+  "automaticObservationsModified": false,
+  "records": [
+    {
+      "recordId": "micro-x-cnt-emitter-manufacturing",
+      "url": "https://announcements.asx.com.au/asxpdf/20190830/pdf/448287qcp8mmcb.pdf#page=10",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "official ASX PDF text",
+      "claim": "Own proprietary CNT emitter manufactured locally, replacing purchased emitter from XinRay",
+      "result": "supports",
+      "pageLocation": "2019 Annual Report, PDF p. 10, Events after the reporting period; PDF p. 8, Operations & Manufacturing",
+      "recommendedChange": "Use operator-confirmed historical emitter in-sourcing as primary documentary evidence."
+    },
+    {
+      "recordId": "micro-x-cnt-emitter-manufacturing",
+      "url": "https://riconnected.org.au/case-studies/new-era-in-x-ray-imaging/",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "retrieved web source text",
+      "claim": "Dedicated local production of core field emitters, not just finished tube assembly",
+      "result": "supports",
+      "pageLocation": "Case study, emitter manufacturing and ANFF supply chain paragraphs",
+      "recommendedChange": "Count one specialised device fab; attribute external tube components to suppliers, not Micro-X equipment."
+    },
+    {
+      "recordId": "micro-x-cnt-emitter-manufacturing",
+      "url": "https://createdigital.org.au/rethinking-100-year-old-xray-tube/",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "retrieved web source text",
+      "claim": "Continued in-house fabrication of core emitter",
+      "result": "supports",
+      "pageLocation": "2026 engineering feature, emitter manufacturing paragraph",
+      "recommendedChange": "Use as current capability source; no inferred CVD, sputtering or wafer process."
+    },
+    {
+      "recordId": "micro-x-cnt-emitter-manufacturing",
+      "url": "https://announcements.asx.com.au/asxpdf/20261209/pdf/077n19tvq8bfx4.pdf#page=5",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "retrieved web source text",
+      "claim": "Current integrated Adelaide design and production facility",
+      "result": "supports",
+      "pageLocation": "9 December 2026 ASX update, PDF p. 5, About Micro-X",
+      "recommendedChange": "Use facility monitoring contract; combine with specific emitter evidence."
+    },
+    {
+      "recordId": "micro-x-cnt-emitter-manufacturing",
+      "url": "https://tonsley.com.au/our-community/micro-x-ltd/",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "retrieved web source text",
+      "claim": "Tonsley manufacturing facility at A14",
+      "result": "supports",
+      "pageLocation": "Tenant listing, Address and company profile",
+      "recommendedChange": "Use official building address."
+    },
+    {
+      "recordId": "micro-x-cnt-emitter-manufacturing",
+      "url": "https://www.micro-x.com/contact-us",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "retrieved web source text",
+      "claim": "Current operator address A14, 6 MAB Eastern Promenade",
+      "result": "supports",
+      "pageLocation": "Our offices, Asia Pacific",
+      "recommendedChange": "Store official address and separately sourced OSM building position."
+    },
+    {
+      "recordId": "micro-x-cnt-emitter-manufacturing",
+      "url": "https://tonsley.com.au/news/major-milestone-for-micro-x/",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "retrieved web source text",
+      "claim": "2019 internal manufacturing launch",
+      "result": "supports",
+      "pageLocation": "18 September 2019 milestone news",
+      "recommendedChange": "Historical corroboration only; not evidence of raw CNT growth."
+    },
+    {
+      "recordId": "micro-x-cnt-emitter-manufacturing",
+      "url": "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Micro-X%2C%20Tonsley%2C%20South%20Australia&limit=3",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "direct OSM Nominatim JSON response",
+      "claim": "Building-level map position",
+      "result": "supports",
+      "pageLocation": "Named Micro-X building result, OSM way 918518277, MAB Eastern Promenade, Tonsley",
+      "recommendedChange": "Store building centroid -35.0085144, 138.5721551 (OSM way 918518277); entrance and individual fabrication room unverified."
+    },
+    {
+      "recordId": "triton-biosensors-rowville",
+      "url": "https://tritonbiosensors.com/technology/",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "retrieved web source text",
+      "claim": "Current in-house manufacture of opposing-electrode multilayer strips",
+      "result": "supports",
+      "pageLocation": "Technology overview",
+      "recommendedChange": "Record real local production, 3,000 sqm, up to 70m/yr; ISO QMS is not cleanroom class."
+    },
+    {
+      "recordId": "triton-biosensors-rowville",
+      "url": "https://tritonbiosensors.com/technology/manufacturing/",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "retrieved web source text",
+      "claim": "Current location of strip production",
+      "result": "supports",
+      "pageLocation": "Manufacturing section",
+      "recommendedChange": "Rowville confirmed; no specific front-end process attributed."
+    },
+    {
+      "recordId": "triton-biosensors-rowville",
+      "url": "https://tritonbiosensors.com/about-us/company-history/",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "retrieved web source text",
+      "claim": "Triton acquired UBI technology and automated plant; current operations",
+      "result": "supports",
+      "pageLocation": "Company history, 2025 entry",
+      "recommendedChange": "Monitor successor company, not historical entity separately."
+    },
+    {
+      "recordId": "triton-biosensors-rowville",
+      "url": "https://universalbiosensors.com/wp-content/uploads/UBI_20250121_Initiation_March_2025_1.pdf#page=4",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "retrieved web source text",
+      "claim": "Reel-to-reel strip manufacturing machine at Rowville",
+      "result": "supports",
+      "pageLocation": "March 2025 report PDF p. 4, photograph and production facility section",
+      "recommendedChange": "Historical site-specific R2R evidence; not equipment proof of local electrode deposition."
+    },
+    {
+      "recordId": "triton-biosensors-rowville",
+      "url": "https://universalbiosensors.com/wp-content/uploads/UBI_20250121_Initiation_March_2025_1.pdf#page=10",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "retrieved web source text",
+      "claim": "Laser-patterned/reagent-containing strip layers",
+      "result": "partially supports",
+      "pageLocation": "March 2025 report PDF p. 10, exploded structure",
+      "recommendedChange": "Product construction established, site/process allocation remains unknown."
+    },
+    {
+      "recordId": "triton-biosensors-rowville",
+      "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adsr.202400058",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "indexed research article and methods excerpts",
+      "claim": "Local laser-patterning or gold sputtering at Rowville",
+      "result": "partially supports",
+      "pageLocation": "2024-2025 article device fabrication/methods",
+      "recommendedChange": "Electrode architecture and fabrication literature do not establish which process is at Rowville."
+    },
+    {
+      "recordId": "triton-biosensors-rowville",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0039914023013449",
+      "accessDate": "2026-12-22",
+      "status": "agent_checked",
+      "method": "indexed research article and methods excerpts",
+      "claim": "Local gold coating of PET electrode substrate",
+      "result": "partially supports",
+      "pageLocation": "Article experimental/methods, electrode material",
+      "recommendedChange": "Gold-coated PET is used; do not infer coating location from material description."
+    }
+  ]
+}

@@ -61,7 +61,7 @@ class V30(TestCase):
             self.assertEqual(out['runs'][1:],old['runs'][:51])
             self.assertEqual(out['runs'][0]['recovery']['attempted'],[])
             self.assertEqual(out['runs'][0]['recovery']['mode'],'registry migration (no page requests)')
-        self.assertEqual(out['monitor']['summary']['documentedFabGroups'],45)
+        self.assertEqual(out['monitor']['summary']['documentedFabGroups'],46)
         readings={**out['sources'],**out['supplementarySources']}
         for u,r in {**old['sources'],**old['supplementarySources']}.items():
             self.assertEqual(readings[u].get('checked'),r.get('checked'))

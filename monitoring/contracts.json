@@ -4218,6 +4218,115 @@
           "la trobe university"
         ]
       ]
+    },
+    {
+      "id": "micro-x-cnt-emitter-manufacturing:emitter-current",
+      "facilityId": "micro-x-cnt-emitter-manufacturing",
+      "url": "https://createdigital.org.au/rethinking-100-year-old-xray-tube/",
+      "scope": "facility",
+      "anchors": [
+        [
+          "micro x"
+        ],
+        [
+          "manufactures the core emitter"
+        ],
+        [
+          "nanotube",
+          "nanotubes"
+        ],
+        [
+          "adelaide"
+        ]
+      ]
+    },
+    {
+      "id": "micro-x-cnt-emitter-manufacturing:adelaide-production",
+      "facilityId": "micro-x-cnt-emitter-manufacturing",
+      "url": "https://announcements.asx.com.au/asxpdf/20261209/pdf/077n19tvq8bfx4.pdf#page=5",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "micro x"
+        ],
+        [
+          "production facility"
+        ],
+        [
+          "adelaide"
+        ],
+        [
+          "carbon nanotubes"
+        ]
+      ]
+    },
+    {
+      "id": "micro-x-cnt-emitter-manufacturing:emitter-history",
+      "facilityId": "micro-x-cnt-emitter-manufacturing",
+      "url": "https://riconnected.org.au/case-studies/new-era-in-x-ray-imaging/",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "micro x"
+        ],
+        [
+          "emitter is manufactured"
+        ],
+        [
+          "tonsley production facility"
+        ]
+      ]
+    },
+    {
+      "id": "micro-x-cnt-emitter-manufacturing:tenant",
+      "facilityId": "micro-x-cnt-emitter-manufacturing",
+      "url": "https://tonsley.com.au/our-community/micro-x-ltd/",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "micro x"
+        ],
+        [
+          "tonsley"
+        ],
+        [
+          "carbon nanotube"
+        ],
+        [
+          "manufactures"
+        ]
+      ]
+    },
+    {
+      "id": "micro-x-cnt-emitter-manufacturing:address",
+      "facilityId": "micro-x-cnt-emitter-manufacturing",
+      "url": "https://www.micro-x.com/contact-us",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "micro x"
+        ],
+        [
+          "tonsley"
+        ],
+        [
+          "mab eastern promenade"
+        ]
+      ]
+    },
+    {
+      "id": "micro-x-cnt-emitter-manufacturing:operator-history",
+      "facilityId": "micro-x-cnt-emitter-manufacturing",
+      "url": "https://announcements.asx.com.au/asxpdf/20190830/pdf/448287qcp8mmcb.pdf#page=10",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "cnt emitter"
+        ],
+        [
+          "manufactured at its tonsley facility"
+        ]
+      ]
     }
   ]
 }

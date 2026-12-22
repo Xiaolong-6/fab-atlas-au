@@ -109,11 +109,16 @@ const reps=canonical.groups.map(g=>records.find(r=>r.id===g.representativeId))
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
 
  assert.deepEqual((await p.locator('article').evaluateAll(els=>els.map(e=>e.dataset.id))).sort(),reps.map(r=>r.id).sort())
+ await p.fill('#query','Micro-X')
+ await count(1)
+ assert.equal(await p.locator('article').getAttribute('data-id'),'micro-x-cnt-emitter-manufacturing')
+ await p.fill('#query','')
+ await count(reps.length)
  await click('[data-stage="Other"]')
  await count(records.filter(r=>r.stage==='Existing').length-reps.length)
  await click('[data-stage="All"]')
  await count(records.length)
- for(const id of ['wearoptimo-advanced-manufacturing-facility','modular-photonics-glass-chip-manufacturing','halocell-perovskite-manufacturing','monash-applied-microfluidics-bioengineering-lab','hendon-semiconductors-hybrid-packaging','neo-bionica-microfabrication','innofocus-nano-manufacturing-plant','finisar-australia-wavelength-management','nanometrology-laboratory']){
+ for(const id of ['micro-x-cnt-emitter-manufacturing','wearoptimo-advanced-manufacturing-facility','modular-photonics-glass-chip-manufacturing','halocell-perovskite-manufacturing','monash-applied-microfluidics-bioengineering-lab','hendon-semiconductors-hybrid-packaging','neo-bionica-microfabrication','innofocus-nano-manufacturing-plant','finisar-australia-wavelength-management','nanometrology-laboratory']){
    const logo=p.locator('article[data-id="'+id+'"] .tile img')
    await logo.waitFor({state:'attached',timeout:10000})
    assert(await logo.evaluate(async img=>{await img.decode(); return img.naturalWidth>0}),id)
