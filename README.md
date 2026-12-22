@@ -74,6 +74,8 @@ npm run build
 npm run history
 ```
 
+For frontend source changes, run `npm ci` and `npm run format` (check with `npm run format:check`).
+
 Run setup once per fresh checkout. It refuses to overwrite locally changed snapshots; preserve local state before an explicit restore. See the [maintenance guide](docs/MAINTENANCE.md) for recovery and browser tests.
 
 Cite using [CITATION.cff](CITATION.cff). See the [build and preview instructions](docs/MAINTENANCE.md#build-and-preview) for the full local site.

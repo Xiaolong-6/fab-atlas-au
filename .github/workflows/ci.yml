@@ -30,6 +30,8 @@ jobs:
           python3 -B -m maintenance --offline
           python3 -B -m discovery --offline
       - run: python3 -B -m discovery.ai_search --reconcile
+      - name: Check frontend formatting
+        run: npm ci --ignore-scripts && npm run format:check
       - run: |
           test -z "$(git ls-files data/audit.json)"
           python3 -B -m unittest

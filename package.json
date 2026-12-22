@@ -10,6 +10,11 @@
     "build": "node scripts/build.mjs",
     "history": "node scripts/history.mjs",
     "smoke": "node tests/map_smoke.cjs",
-    "setup": "python3 -B -m scripts.audit_store restore && python3 -B -m scripts.ops_store restore && python3 -B -m monitoring.contract_sync && python3 -B -m maintenance --offline && python3 -B -m discovery --offline && python3 -B -m discovery.ai_search --reconcile"
+    "setup": "python3 -B -m scripts.audit_store restore && python3 -B -m scripts.ops_store restore && python3 -B -m monitoring.contract_sync && python3 -B -m maintenance --offline && python3 -B -m discovery --offline && python3 -B -m discovery.ai_search --reconcile",
+    "format": "prettier --write \"src/*.js\"",
+    "format:check": "prettier --check \"src/*.js\""
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
   }
 }
