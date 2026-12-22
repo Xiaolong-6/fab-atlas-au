@@ -201,17 +201,6 @@
       "source": "https://www.openstreetmap.org/way/10670465",
       "query": "CSIRO Clayton, Research Way, Clayton VIC 3168, Australia"
     },
-    "quantum-diamond-foundry": {
-      "kind": "area",
-      "level": "Suburb only",
-      "zoom": 13,
-      "coords": [
-        -37.90558,
-        145.14556
-      ],
-      "source": "https://mapcarta.com/16655270",
-      "query": "Co-Labs, Notting Hill VIC, Australia"
-    },
     "amrf-semiconductor-advanced-packaging-facility": {
       "kind": "area",
       "level": "Proposed site · suburb only",

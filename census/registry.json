@@ -597,15 +597,16 @@
     "quantum-diamond-foundry": {
       "classification": "Semiconductor/general fab",
       "groupId": "quantum-diamond-foundry",
-      "rationale": "Operator and Victorian department/investment agency confirm opened commercial quantum diamond foundry at Co-Labs, Notting Hill; exact unit and tool inventory unconfirmed. Distinct from MCN.",
+      "rationale": "Operator confirms a commercial Melbourne quantum diamond foundry and recent routine work. The current physical site is unresolved: historical Notting Hill opening evidence and 2026 investor disclosure referring to La Trobe University differ. Retain one group; no separate partner fab or relocation inferred.",
       "evidenceUrls": [
-        "https://djsir.vic.gov.au/news-and-articles/victorias-quantum-computing-shining-bright-like-a-diamond",
-        "https://breakthroughvictoria.com/stories/investment-update-quantum-brilliance-opens-worlds-first-quantum-diamond-foundry/",
         "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/",
-        "https://www.premier.vic.gov.au/world-first-lab-grown-diamonds-transform-tech"
+        "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
+        "https://www.nrf.gov.au/our-investments/quantum-brilliance",
+        "https://assets.innovationvictoria.com/assets/Breakthrough-Victoria-2026-Annual-Report.pdf#page=25",
+        "https://assets.innovationvictoria.com/assets/Breakthrough-Victoria-2026-Annual-Report.pdf#page=92"
       ],
-      "reviewed": "2026-12-20",
-      "basis": "V2.5 batch 03 identity/coverage review; V2.5.1 evidence overlay"
+      "reviewed": "2026-12-22",
+      "basis": "Agent-checked operator and investor review; historic opening and current site distinguished"
     },
     "amrf-semiconductor-advanced-packaging-facility": {
       "classification": "Project",
@@ -1057,13 +1058,14 @@
     "across-microfluidic-chip-fabrication": {
       "classification": "Specialised device fab",
       "groupId": "across-microfluidic-chip-fabrication",
-      "rationale": "UTAS documented polymer microchip fabrication; precise lab location unconfirmed.",
+      "rationale": "2018 operator inventory documents local polymer microchip fabrication. 2026 institutional activity is corroborated, but current manufacturing rooms and inventory remain unconfirmed.",
       "evidenceUrls": [
         "https://www.utas.edu.au/across/resources",
-        "https://www.utas.edu.au/across/about"
+        "https://www.utas.edu.au/across/about",
+        "https://www.utas.edu.au/about/news-and-stories/articles/2026/across-marks-25-years-of-research-excellence"
       ],
-      "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "reviewed": "2026-12-22",
+      "basis": "Agent-checked source review; documentary-only automated status unchanged"
     },
     "opal-silicon-irradiation-service": {
       "classification": "Materials/related",
@@ -1222,10 +1224,11 @@
       "groupId": "renewable-energy-laboratory",
       "rationale": "Thin-film PV fabrication lab in New Horizons.",
       "evidenceUrls": [
-        "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory"
+        "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory",
+        "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory/equipment"
       ],
-      "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "reviewed": "2026-12-22",
+      "basis": "Agent-checked operator lab and dated equipment listing"
     },
     "3d-laser-fabrication-laboratories": {
       "classification": "Specialised device fab",
@@ -1300,14 +1303,14 @@
     "monash-applied-microfluidics-bioengineering-lab": {
       "classification": "Specialised device fab",
       "groupId": "monash-applied-microfluidics-bioengineering-lab",
-      "rationale": "Dedicated named microfabrication room, PDMS and paper devices.",
+      "rationale": "February 2026 official contact page confirms dedicated PC2 microfabrication room 3101b; equipment page confirms PDMS and paper devices, distinct from other AMB microscopy rooms.",
       "evidenceUrls": [
         "https://www.monash.edu/engineering/amblab/facilities",
         "https://www.monash.edu/engineering/amblab",
         "https://www.monash.edu/engineering/amblab/contact"
       ],
-      "reviewed": "2026-12-19",
-      "basis": "New V2.5 source review"
+      "reviewed": "2026-12-22",
+      "basis": "Agent-checked operator equipment and room evidence"
     },
     "hendon-semiconductors-hybrid-packaging": {
       "classification": "Packaging/assembly",
