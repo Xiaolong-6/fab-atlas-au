@@ -16,7 +16,7 @@ Fab Atlas focuses on **where physical fabrication takes place** — in companies
 | **Documented physical fab groups** | **46** |
 | Total directory records, including non-fab facilities and projects | 96 |
 
-*V3.0.3 · 2026-12-22 · Add verified Micro-X specialised device fab and Triton evidence watch.*
+*V3.0.4 · 2026-12-23 · Correct process search, group counts, evidence attribution and monitoring continuity.*
 <!-- END GENERATED COVERAGE -->
 
 The census groups shared infrastructure and possible duplicates conservatively. Standalone testing, packaging, process services and planned facilities are tracked separately and do not inflate the fab count. The totals are provisional, not a count of CMOS foundries or a guarantee of current operation. See the [counting methodology](docs/CENSUS.md).
@@ -48,6 +48,7 @@ GitHub Actions runs weekly source checks, proposes alternate sources and indepen
 | :--- | :---: | :---: |
 | Facilities and projects | [CSV](https://xiaolong-6.github.io/fab-atlas-au/facilities.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/facilities.json) |
 | Physical Fab groups | [CSV](https://xiaolong-6.github.io/fab-atlas-au/fab-groups.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/fab-groups.json) |
+| Census citations and monitoring | [CSV](https://xiaolong-6.github.io/fab-atlas-au/census-sources.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/census-sources.json) |
 | Fab census decisions | [CSV](https://xiaolong-6.github.io/fab-atlas-au/census.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/census.json) |
 | Equipment and specifications | [CSV](https://xiaolong-6.github.io/fab-atlas-au/equipment.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/equipment.json) |
 | Source monitoring | [CSV](https://xiaolong-6.github.io/fab-atlas-au/monitor.csv) | [JSON](https://xiaolong-6.github.io/fab-atlas-au/monitor.json) |

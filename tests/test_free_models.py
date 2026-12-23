@@ -159,3 +159,91 @@ class FreeModelsTests(unittest.TestCase):
             report['passed']=False
             self.assertEqual(bootstrap_health(f.empty(),now),f.empty())
             self.assertEqual(bootstrap_health(health,now),health)
+
+    def test_incomplete_and_invalid_outputs_split_without_accepting_other_ids(self):
+        for failure in ('incomplete','invalid JSON','invalid shape','timeout'):
+            seen=[]
+            def transport(e,k,p):
+                if e==f.CATALOG:return {'data':[model(A),model(B)]}
+                ids=[x['id'] for x in json.loads(p['messages'][1]['content'])]
+                seen.append(ids)
+                self.assertEqual(p['provider']['max_price'],f.CAP)
+                self.assertFalse(p['provider']['allow_fallbacks'])
+                r=response(p['model'])
+                if p['model']==A:
+                    if failure=='incomplete':r['choices'][0]['finish_reason']='length'
+                    if failure=='invalid JSON':r['choices'][0]['message']['content']='{'
+                    if failure=='invalid shape':r['choices']=[None]
+                    if failure=='timeout':raise f.Failure('response deadline exceeded')
+                # B always returns both labels, including an ID outside the sub-batch.
+                return r
+            r=router(transport)
+            self.assertEqual(r.classify(ITEMS),LABELS)
+            self.assertEqual(seen,[['one','two'],['one'],['two']])
+            self.assertEqual([x['accepted'] for x in r.attempts],[0,1,1])
+            self.assertTrue(f.verify_health(r.health))
+
+    def test_small_batch_still_requires_exact_quotes_and_stops_on_billing(self):
+        def transport(e,k,p):
+            if e==f.CATALOG:return {'data':[model(A),model(B),model(C)]}
+            if p['model']==A:raise f.Failure('incomplete model output')
+            if p['model']==B:
+                bad=response(B,['one'])
+                bad['choices'][0]['message']['content']=bad['choices'][0]['message']['content'].replace('Australian','Fabricated')
+                return bad
+            return response(C,['one'],cost=0.01)
+        r=router(transport)
+        self.assertEqual(r.classify(ITEMS),{})
+        self.assertEqual([a['requested'] for a in r.attempts],[2,1,1])
+        self.assertEqual([a['result'] for a in r.attempts],
+                         ['incomplete model output','no validated labels','zero cost not confirmed'])
+        self.assertTrue(r.stop)
+        self.assertEqual(r.classify(ITEMS),{})
+        self.assertEqual(len(r.attempts),3)
+
+    def test_split_respects_call_reservation_deadline_and_rate_limits(self):
+        def transport(e,k,p):
+            if e==f.CATALOG:return {'data':[model(A),model(B),model(C)]}
+            if p['model']==A:raise f.Failure('HTTP 429')
+            if p['model']==B:raise f.Failure('incomplete model output')
+            return response(C)
+        r=router(transport,reserve=lambda now,limit:3)
+        self.assertEqual(r.classify(ITEMS),{'one':LABELS['one']})
+        self.assertEqual([a['requested'] for a in r.attempts],[2,2,1])
+        self.assertEqual(r.remaining,0)
+        self.assertEqual(r.classify(ITEMS),{})
+        r=router(transport)
+        r.clock=iter([0,0,0,0,0,0,1,151]).__next__
+        self.assertEqual(r.classify(ITEMS),{})
+        self.assertEqual([a['requested'] for a in r.attempts],[2,2])
+
+    def test_discovery_records_actual_batch_sizes_without_promoting_results(self):
+        from discovery import ai_search as a
+        facilities=a.read('data/facilities.json')
+        audit=a.read('data/audit.json')
+        def search(e,k,p):
+            self.assertEqual(e,a.TAVILY)
+            return {'results':[dict(url='https://example.org/fab-'+str(i),
+                title='Australian photonics foundry opens microfabrication facility',
+                content='Australian photonics fabrication facility with wafer lithography in Sydney.')
+                for i in range(4)]}
+        def transport(e,k,p):
+            if e==f.CATALOG:return {'data':[model(A),model(B)]}
+            rows=json.loads(p['messages'][1]['content'])
+            if p['model']==A:raise f.Failure('incomplete model output')
+            answer=response(B,[])
+            answer['choices'][0]['message']['content']=json.dumps({'items':[
+                dict(id=row['id'],label='facility evidence candidate',quote='Australian photonics')
+                for row in rows]})
+            return answer
+        query=dict(id='fab-west',kind='discovery',facilityId=None,query='Australian fab')
+        with patch.object(a,'plan',return_value=[query]):
+            out=a.run(facilities,audit,a.empty(),NOW,'fake','fake',transport=search,
+                      router_transport=transport,router_reserve=lambda now,n:n)
+        last=out['lastRun']
+        self.assertEqual(last['triageBatchSizes'],[4,2,2])
+        self.assertEqual((last['triageCandidates'],last['triageClassified'],last['triageCalls']),(4,4,3))
+        self.assertEqual(last['triageStatus'],'classified')
+        self.assertEqual(len(out['candidates']),4)
+        self.assertTrue(all(c['reviewRequired'] and c['status']=='unverified search candidate'
+                            and c['aiModel']==B for c in out['candidates']))

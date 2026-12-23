@@ -4,11 +4,11 @@
 
 ## Scope and counting unit
 
-The census aims to discover every publicly documentable operating physical semiconductor or micro/nanodevice fabrication operation in Australia. It also tracks related directory records so users can distinguish a fabricator from a service, shared platform or project. This is a documentary inventory; private, undisclosed, inaccessible and changing facilities can be absent.
+The census includes Australian semiconductor and micro/nanodevice fabrication operations with public evidence of local production or processing. A historical inventory may support inclusion even when current operation remains unconfirmed. Each representative has an operation status and note. Check those fields before inferring present capability, access or availability. It also tracks related directory records so users can distinguish a fabricator from a service, shared platform or project. This is a documentary inventory; private, undisclosed, inaccessible and changing facilities can be absent.
 
 A count group represents one identifiable physical fabrication operation or cluster. It is not a legal entity, brand, research group, ANFF membership, equipment item, individual cleanroom or street address. Count a campus twice only if the evidence supports independent local fabrication infrastructure. A shared facility user is not a second fab. Multiple operators at a single address need an explicit independence check.
 
-| Census classification | In operating fab group total? | Required evidence |
+| Census classification | In documented group total? | Required evidence |
 |---|---|---|
 | Semiconductor/general fab | Yes | Onshore semiconductor growth/device fabrication or general multiprocess micro/nanofabrication; includes local quantum device operations. |
 | Specialised device fab | Yes | Onshore specialised micro/nanodevice fabrication such as PV, photonic microstructures, microfluidics or microsensors. A documented local device-making workflow suffices without a published cleanroom class. |
@@ -39,6 +39,10 @@ Use dated, traceable public URLs and concise paraphrases. No operator was contac
 - [discovery/](../discovery/README.md): independent official-source discovery and reviewed dispositions.
 - Generated `fab-groups.json/csv` is the group-level dataset; `census.json/csv` is the decision-level dataset. The explorer defaults to Fabs: search all members of each physical group, display one matching member per group (representative wins ties), and keep shared record attributes distinct. Other records and projects are separate.
 - [Research archive](../research/README.md): dated evidence, baseline hashes, former reviews and migration rationale. Historic files are not regenerated as the live dataset grows.
+
+## Interpreting citations
+
+The citation checks export joins every decision to each exact URL, including PDF page fragments. It distinguishes a primary source of this record, a primary source of a different record and a supplementary source. The result and last read describe the URL. Contract IDs and recent scopes belong to the individual record. The selected fallback can be outside the decision’s citations. A matching contract supports its own anchors only. A text match does not certify production, a specific tool or site availability.
 
 ## Release gate
 

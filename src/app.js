@@ -3,7 +3,7 @@ import { facilities, censusInfo, loadRecords, isProject, hubKeys, loc } from './
 import { groups, buildIndex, results, inScope, tokens, contains, normalise } from './search.js'
 import { filterKeys, readURL, syncURL } from './state.js'
 import { facets, filterTitles, technical } from './catalog.js'
-import { dataPanel } from './insights.js'
+import { breakdownTarget, dataPanel } from './insights.js'
 import { card, initReference, details } from './records.js'
 import { initAtlas, renderMap, locate, highlightMap, resizeMap } from './map.js'
 
@@ -26,12 +26,24 @@ const titles = {
   phase: 'Project stage',
 }
 const unique = (a) => [...new Set(a)].sort()
-const read = (query = location.search) => readURL(query, allowed, byId, options)
+// Preserve old shared capability URLs even if their last evidence has been
+// moved to a historical note. A retired filter must not expand to all results.
+const retired = new Map([
+  ['fabrication.diamond-synthesis', 'Diamond synthesis'],
+  ['fabrication.embossing', 'Embossing'],
+  ['optical.spectrometer', 'Spectrometer'],
+  ['equipment.uv-lamp', 'UV lamp'],
+  ['equipment.laminator', 'Laminator'],
+  ['equipment.embosser', 'Embosser'],
+])
+const read = (query = location.search) =>
+  readURL(query, allowed, byId, new Map([...retired, ...options]))
 function init() {
   byId = new Map(facilities.map((d) => [d.id, d]))
   ;({ options, indexed } = buildIndex(facilities))
+  const visible = facets(facilities)
   allowed = {
-    ...facets(facilities),
+    ...facets(facilities, true),
     city: unique(facilities.map((d) => d.city)),
     region: unique(facilities.map((d) => d.region)),
     category: unique(facilities.map((d) => d.category)),
@@ -43,7 +55,11 @@ function init() {
     $(key).setAttribute('aria-label', titles[key])
     $(key).replaceChildren(
       new Option(titles[key], ''),
-      ...allowed[key].map((v) => new Option(v, v))
+      ...allowed[key].map((v) => {
+        const option = new Option(v, v)
+        if (visible[key] && !visible[key].includes(v)) option.hidden = true
+        return option
+      })
     )
     $(key).onchange = (e) => filter(key, e.target.value)
   }
@@ -175,7 +191,7 @@ function render() {
   $('sort').value = s.sort
   for (const b of $('stages').children) {
     const v = b.dataset.stage
-    b.setAttribute('aria-pressed', String(v === s.stage || (s.stage === 'Existing' && v === 'All')))
+    b.setAttribute('aria-pressed', String(v === s.stage))
     b.title =
       v === 'Fabs'
         ? 'One matching record per documented physical Fab group.'
@@ -205,7 +221,13 @@ function render() {
         ' ×</button>'
     )
   for (const k of s.caps)
-    chips.push('<button data-drop="' + esc(k) + '">' + esc(options.get(k).label) + ' ×</button>')
+    chips.push(
+      '<button data-drop="' +
+        esc(k) +
+        '">' +
+        esc(options.get(k)?.label || retired.get(k) + ' (archived)') +
+        ' ×</button>'
+    )
   $('chips').innerHTML = chips.join('')
   $('drawer').textContent = 'Filters' + (chips.length ? ' · ' + chips.length : '')
   matches = results(indexed, s)
@@ -230,11 +252,7 @@ function render() {
 }
 function panel() {
   if (s.facility) details(byId.get(s.facility))
-  else if (s.panel === 'data')
-    dataPanel(
-      s.tab,
-      matches.map((m) => m.d)
-    )
+  else if (s.panel === 'data') dataPanel(s.tab, matches, s, indexed)
   else if (modal.open) modal.close()
 }
 function openDetails(id) {
@@ -306,13 +324,7 @@ document.addEventListener('click', (e) => {
   if (p.breakdown) {
     modal.close()
     Object.assign(s, { panel: '', tab: '' })
-    if (
-      p.breakdown === 'stage' &&
-      p.value !== 'Existing' &&
-      !['Fabs', 'Other', 'All', 'Projects'].includes(p.value)
-    )
-      filter('phase', p.value)
-    else filter(p.breakdown, p.value)
+    filter(...breakdownTarget(s, p.breakdown, p.value))
   }
   if (p.stage !== undefined) filter('stage', p.stage)
   if (p.view) change({ view: p.view })

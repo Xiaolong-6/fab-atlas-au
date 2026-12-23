@@ -1,3 +1,16 @@
 {
-  "closed": {}
+  "closed": {
+    "2e753801fedd6ca50a1c": {
+      "reviewed": "2026-12-23",
+      "reason": "Superseded UTS address retired. See research/v3.0.4 for archived checks and replacement references."
+    },
+    "ac5cc066d4891590c4e2": {
+      "reviewed": "2026-12-23",
+      "reason": "Superseded UTS address retired. See research/v3.0.4 for archived checks and replacement references."
+    },
+    "ef8f74521744181f94bc": {
+      "reviewed": "2026-12-23",
+      "reason": "Superseded UTS address retired. See research/v3.0.4 for archived checks and replacement references."
+    }
+  }
 }

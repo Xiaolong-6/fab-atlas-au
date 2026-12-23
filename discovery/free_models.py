@@ -20,6 +20,10 @@ MAX_CALLS = 8
 BATCH_SIZE = 4
 MAX_BATCH_TRIES = 4
 MAX_BODY = 8_000_000
+SHRINK_BATCH = frozenset({
+    'incomplete model output', 'missing model text', 'invalid model JSON shape',
+    'invalid model response', 'no validated labels', 'response deadline exceeded',
+})
 
 def stamp():
     return datetime.now(timezone.utc).isoformat(timespec='seconds')
@@ -117,7 +121,10 @@ def validate_response(response,model,items):
         raise Failure('zero cost not confirmed',True)
     try:
         c=response['choices'][0]
-        if c.get('finish_reason') in ('length','content_filter','tool_calls','error'):raise Failure('incomplete model output')
+        if not isinstance(c,dict):raise Failure('invalid model response')
+        if c.get('finish_reason')=='content_filter':raise Failure('filtered model output')
+        if c.get('finish_reason')=='tool_calls':raise Failure('unexpected tool call')
+        if c.get('finish_reason') in ('length','error'):raise Failure('incomplete model output')
         content=c['message']['content']
         if not isinstance(content,str):raise Failure('missing model text')
         if c['message'].get('tool_calls'):raise Failure('unexpected tool call')
@@ -176,7 +183,7 @@ class Router:
         self.key=key;self.health=health if health is not None else empty();self.transport=transport
         self.reserve=reserve;self.limit=max(0,min(MAX_CALLS,limit));self.now=now;self.clock=clock;self.checkpoint=checkpoint
         self.rows=None;self.attempts=[];self.remaining=0;self.started=False;self.status='not started';self.stop=False
-        self.successful_models={};self.deadline=None
+        self.successful_models={};self.deadline=None;self.batch_limit=None
     def save(self):
         self.health['lastSession']={'at':self.now(),'status':self.status,'attempts':list(self.attempts),'classificationCount':len(self.successful_models),'catalogEligible':len(self.rows or [])}
         if self.checkpoint:self.checkpoint()
@@ -211,21 +218,30 @@ class Router:
             options=[r for r in rank(self.rows,self.health,self.now()) if r['id'] not in used]
             if not options:break
             row=options[0];model=row['id'];used.add(model);self.remaining-=1
+            # Validate against exactly the IDs and excerpts sent in this request.
+            requested=pending[:self.batch_limit]
             t=self.clock();zero_cost=False;got={};fatal=False
             try:
-                response=self.transport(CHAT,self.key,payload(row,pending))
+                response=self.transport(CHAT,self.key,payload(row,requested))
                 usage=response.get('usage',{})
                 zero_cost=isinstance(usage,dict) and zero(usage.get('cost')) and usage.get('is_byok') is not True and response.get('model')==model
-                got=validate_response(response,model,pending)
+                got=validate_response(response,model,requested)
                 if expected is not None:got={k:v for k,v in got.items() if k not in expected or expected[k]==v}
-                status='classified' if len(got)==len(pending) else 'partial labels' if got else 'no validated labels'
+                status='classified' if len(got)==len(requested) else 'partial labels' if got else 'no validated labels'
             except Failure as e:status=e.status;fatal=e.global_stop
-            attempt=record(self.health,model,self.now(),status,(self.clock()-t)*1000,len(got),len(pending),zero_cost)
+            attempt=record(self.health,model,self.now(),status,(self.clock()-t)*1000,len(got),len(requested),zero_cost)
             self.attempts.append(attempt)
             for ident,label in got.items():out[ident]=label;self.successful_models[ident]=model
             pending=[(x,b) for x,b in pending if x['id'] not in out]
             self.status=status;self.save()
             if fatal:self.halt(status,True);break
+            if status in SHRINK_BATCH and len(requested)>1:
+                # The smaller ceiling lasts only for this session. Every sub-batch
+                # still consumes one reservation and one of the original tries.
+                self.batch_limit=(len(requested)+1)//2
+            elif status=='classified':
+                # Allow a successful provider to handle the next disjoint subset.
+                used.remove(model)
         if not self.stop:
             self.status='classified' if len(out)==len(items) else 'partial classification' if out else ('no healthy free model' if not used else self.status)
             self.save()

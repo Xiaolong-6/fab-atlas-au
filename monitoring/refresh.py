@@ -21,6 +21,9 @@ MAX_ENDPOINTS = 32
 MAX_PER_HOST = 4
 MAX_HOST_SECONDS = 105
 
+def supplementary_urls():
+    return engine.citation_urls() | {c['url'] for c in engine.registry()} | {v[0] for v in (check.SUPPORT | check.RELATED).values()}
+
 def stamp():
     return datetime.now(timezone.utc).isoformat(timespec='seconds')
 
@@ -48,13 +51,14 @@ def plan(data, now):
         elif row['status']=='unverified':
             priority[c['url']]=min(priority.get(c['url'],3),2)
     # Normal weekly audit alone rechecks explicit denials after the longer backoff.
-    candidates = [u for u,r in records.items() if engine.due(r, now)
+    active=primary | supplementary_urls()
+    candidates = [u for u,r in records.items() if u in active and engine.due(r, now)
                   and (r['result']!='ok' or r.get('pendingContracts') or u in priority)
                   and not engine.denied(r)
                   and not (r.get('lastAttempt') and r.get('lastFailure') in
                            ('HTTP 401','HTTP 403','HTTP 429','HTTP 451','access check'))]
     candidates.sort(key=lambda u: (
-        priority.get(u,3), records[u]['result']!='not yet checked',
+        priority.get(u,3), not engine.pending_first_read(records[u]),
         u not in primary, records[u].get('lastAttempt') or '',
         records[u].get('nextAttempt') or '', u))
     selected = defaultdict(list)
@@ -93,6 +97,13 @@ def merge(data, facilities, observations, now, *, registry_migration=False):
     records={**data['sources'],**data.get('supplementarySources',{})}
     primary=set(data['sources'])
     events={u:'not yet checked' if r['result']=='not yet checked' else 'retained' for u,r in records.items()}
+    active=primary | supplementary_urls()
+    for u,r in records.items():
+        if u not in active:
+            records[u]={**r,'retired':True}
+            events[u]='retired'
+        elif r.get('retired'):
+            records[u]={k:v for k,v in r.items() if k!='retired'}
     attempts=[]; held=[]
     for url,item in observations.items():
         old=records[url]; when=item['at']

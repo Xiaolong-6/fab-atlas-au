@@ -1,3 +1,19 @@
+export function discoveryRows(leads) {
+  return leads.map(({ review, signals, possibleDuplicates, sourceRefs, ...lead }) => ({
+    ...lead,
+    signals: signals.join(' | '),
+    possibleDuplicates: possibleDuplicates.map(d => d.groupId || d.facilityId).join(' | '),
+    sourceRefs: (sourceRefs || []).map(d => d.url).join(' | '),
+    reviewLeadId: review?.leadId,
+    reviewDecision: review?.decision,
+    reviewedAt: review?.reviewedAt,
+    reviewRationale: review?.rationale,
+    reviewGroupId: review?.groupId,
+    reviewEvidenceUrl: review?.evidenceUrl,
+    reviewEvidenceUrls: review?.evidenceUrls?.join(' | '),
+  }))
+}
+
 export function buildDiscovery({state,registry,aiState,fundingEvents,reviewWatch,write,page,esc,link,csv}){
  const s=state.summary
  const ai=aiState
@@ -14,7 +30,7 @@ export function buildDiscovery({state,registry,aiState,fundingEvents,reviewWatch
  if(ai) write('ai-discovery.json',JSON.stringify(ai,null,2))
  const router=ai?.routerHealth
  const routerStatus=router?.lastCatalog?'<p>Free models: '+esc(router.lastCatalog.eligible)+' eligible at '+esc(router.lastCatalog.at)+' · Last classification session: '+esc(router.lastSession?.status||'not started')+(ai.routerProbe?' · Release acceptance '+esc(ai.routerProbe.passed?'passed':'failed')+' '+esc(ai.routerProbe.at):'')+'. Zero-price models only; labels remain unverified.</p>':''
- const aiSection=ai?'<h2>AI search candidates</h2><p>'+esc(ai.mode)+' · '+indexed.filter(r=>r.kind!=='funding lead').length+' non-financing candidate URLs not already in the direct discovery queue. Search-index evidence is not a direct site read or a confirmed Fab.'+(ai.lastRun?' Last search '+esc(ai.lastRun.at)+'; '+ai.lastRun.attempts.filter(x=>x.result==='ok').length+' successful searches.':' No live API checks yet.')+'</p>'+(ai.lastRun?'<p>Production-state search attempts this month: '+ai.budget.monthAttempts+' (shared budget also includes candidate runs). '+esc(ai.lastRun.triageStatus||'Model triage status not recorded')+'. '+(ai.lastRun.halt?'Last run stopped: '+esc(ai.lastRun.halt)+'.':'')+'</p>':'')+routerStatus+link('../ai-discovery.json','Search candidate JSON ↓')+indexed.filter(r=>r.kind!=='funding lead').map(r=>'<details class="box directoryItem"><summary>'+esc(r.title)+' · '+esc(r.purpose||r.kind)+'</summary>'+link(r.url,'Source ↗')+'<p>Unverified · '+esc(r.aiTriage||'Not model-classified')+' · '+esc(r.lastSeen)+'</p>'+(r.possibleDuplicates||[]).map(d=>link(d.groupId?'../fabs/'+d.groupId+'/':'../facilities/'+d.facilityId+'/','Possible overlap: '+d.facilityId)).join('')+'</details>').join(''):''
+ const aiSection=ai?'<h2>AI search candidates</h2><p>'+esc(ai.mode)+' · '+indexed.filter(r=>r.kind!=='funding lead').length+' non-financing candidate URLs not already in the direct discovery queue. Search-index evidence is not a direct site read or a confirmed Fab.'+(ai.lastRun?' Last search '+esc(ai.lastRun.at)+'; '+ai.lastRun.attempts.filter(x=>x.result==='ok').length+' successful searches.':' No live API checks yet.')+'</p>'+(ai.lastRun?'<p>Production-state search attempts this month: '+ai.budget.monthAttempts+' (shared budget also includes candidate runs). '+esc(ai.lastRun.triageStatus||'Model triage status not recorded')+(ai.lastRun.triageClassified!=null?' · '+esc(ai.lastRun.triageClassified)+' classified'+(ai.lastRun.triageCandidates!=null?' of '+esc(ai.lastRun.triageCandidates):'')+' · '+(ai.lastRun.triageDiagnostics||[]).length+' model attempts. Unclassified items remain subject to review':'')+'. '+(ai.lastRun.halt?'Last run stopped: '+esc(ai.lastRun.halt)+'.':'')+'</p>':'')+routerStatus+link('../ai-discovery.json','Search candidate JSON ↓')+indexed.filter(r=>r.kind!=='funding lead').map(r=>'<details class="box directoryItem"><summary>'+esc(r.title)+' · '+esc(r.purpose||r.kind)+'</summary>'+link(r.url,'Source ↗')+'<p>Unverified · '+esc(r.aiTriage||'Not model-classified')+' · '+esc(r.lastSeen)+'</p>'+(r.possibleDuplicates||[]).map(d=>link(d.groupId?'../fabs/'+d.groupId+'/':'../facilities/'+d.facilityId+'/','Possible overlap: '+d.facilityId)).join('')+'</details>').join(''):''
 
  const watch=reviewWatch
  const cases=watch?'<h2>Revalidation of excluded and unresolved operations</h2><p>'+watch.targets.length+' review targets · '+watch.pendingTargetIds.length+' with new observations requiring review. Not Fab groups, financing events or monitoring coverage. Direct anchors identify the reviewed source only.</p>'+link('../revalidation.json','Revalidation ledger JSON ↓')+
@@ -24,7 +40,7 @@ export function buildDiscovery({state,registry,aiState,fundingEvents,reviewWatch
  (i?'<p>Indexed observations (not direct readings): '+Object.values(i.sources).length+'</p>'+Object.values(i.sources).map(s=>'<p>'+link(s.url,'Indexed source ↗')+' · '+esc(s.lastSeen)+'</p>').join(''):'')+'</details>'}).join(''):''
  if(watch)write('revalidation.json',JSON.stringify(watch,null,2))
  write('discovery.json',JSON.stringify({registry,state},null,2))
- write('discovery.csv',csv(state.leads.map(r=>({...r,signals:r.signals.join(' | '),possibleDuplicates:r.possibleDuplicates.map(d=>d.groupId||d.facilityId).join(' | '),sourceRefs:(r.sourceRefs||[]).map(d=>d.url).join(' | ')}))))
+ write('discovery.csv',csv(discoveryRows(state.leads)))
  page('discovery/','Fab discovery','Automatic discovery of potentially new Australian physical fabrication sites, pending evidence review.',
  '<h1>Fab discovery</h1><p>Official operator, university, research infrastructure and government sources. Leads are not confirmed Fab groups.</p>'+
  '<div class="totals"><div><b>'+s.registeredSources+'</b>Registered sources</div><div><b>'+s.sourcesEverReadable+'</b>Ever readable</div><div><b>'+s.pendingLeads+'</b>Pending leads</div><div><b>'+s.bodySupported+'</b>Body-supported leads</div></div>'+

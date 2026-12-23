@@ -7,6 +7,7 @@ The monitor covers every permanent record ID, not just URLs. This is a risk-base
 | File | Role |
 |---|---|
 | `contracts.json` | Explicit facility-source evidence rules. Each URL and scope has groups of required terms. |
+| `retired-contracts.json` | Immutable prior definitions, retirement reasons and replacement IDs. |
 | `engine.py` | Normalised anchor matching, retry policy, facility aggregation, alert queue. |
 | `dispositions.json` | Explicit human closure ledger keyed by review alert ID (with review date, evidence and reason). |
 | `verify.py` | Report consistency and release gate. |

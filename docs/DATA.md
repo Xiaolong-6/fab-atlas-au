@@ -80,17 +80,20 @@ Each entry includes `label`, `detail`, `reviewed` and `url`. The URL must also b
 | Field | Unit or format | Interpretation |
 | --- | --- | --- |
 | `material` | Array of display names | Exact membership in any documented role. `materialRole` qualifies substrate, film, mixed, device, ingot, resist or unspecified; this is not a substrate-compatibility guarantee. |
+| `materialRoles` | Object keyed by material | Required for mixed roles. Each entry specifies the role of that material on this operation. With a material and role selected, both must match the same entry. Empty filters allow any role. |
 | `diameter` | Number, mm | Numerical diameter in mm, interpreted only together with `diameterKind`: `process`, `metrology` (measurement sample), or `chamber` (reactor capacity). Only process diameter matches the wafer-processing filter. Square substrates and ingots remain in text. |
 | `feature` | Number, nm | Reported process feature or process resolution (`featureKind`). A ≤ filter uses this number. Read the qualifier for approximate, sub-limit or process-dependent values. Beam spot, overlay and imaging resolution are separate properties. |
 | `range` | Two numbers in nm, low to high | The selected wavelength must lie within the inclusive interval. A fixed line can also match separately. A suite-wide range requires a check of the actual instrument. |
 | `fixedWavelengths` | Numeric array, nm | Exact lines only. A 1064 nm line does not extend a 205–710 nm tuning interval. |
 | `id`, `additionalUrls` | Permanent specification ID, source list | Keep IDs stable when correcting a claim. Every additional link is also included in the facility source list. |
 | `evidenceLevel` | Text | A indicates an operator, institution or public agency. Indexed denotes indexed source evidence; Conflicting marks disagreement. `scope` independently distinguishes attributed, shared, partner and site-unconfirmed evidence. Scope does not establish access. Check all cited documents. |
-| `reviewNote` (facility) | Text | Specific gaps in the public evidence for an entry without a publishable specification. |
+| `reviewNote` (facility) | Text | Scope limits and evidence gaps, including records with published specifications. |
 | `cleanroom` | Array of class labels | Original published label. Filter groups nominal equivalents (Class 100/1,000/10,000 ≈ ISO 5/6/7 at 0.5 µm); not an assertion of ISO certification or test conditions. |
 | `area` | Number, m² | Stated room area for display. Total building area should remain in context. |
 
 **Match all** and **Match any** apply to selected capabilities at facility level. Technical filters intersect within one specification; combined fabrication checkboxes require explicit `capabilityRefs` on matching specifications for each required fabrication operation. Non-fabrication capability checkboxes remain facility-level. Shared, partner and site-unconfirmed specifications are excluded from technical matches and remain visible in profiles. `attributed` means the cited record attributes the operation, not that access or uptime is confirmed. The keyword search can match text elsewhere in the record. To tie SiC and wafer capacity to a particular process, select the instrument under **Technical parameters** and check its source.
+
+Filtered facility and equipment exports carry `matchedId`, `countGroup` and `representativeId`. In Fabs, count each group once, even when a shared member matched. The census and group exports include `operationStatus` and `operationNote`. A `pinRole` qualifier identifies historical or reference points separately from coordinate precision. The `monitorStatus` field describes the raw snapshot and `effectiveStatus` describes rolling coverage at that snapshot.
 
 In the equipment export, `Facility inventory` entries carry the parent record’s sources and review date. `Cited source`, `Indexed source` and `Conflicting sources` entries carry the individual specification’s links, ID, evidence label and date. The exported `parameters` list contains display strings. Use `facilities.json → specs` for numerical analysis.
 

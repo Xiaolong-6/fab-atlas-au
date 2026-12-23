@@ -25,7 +25,8 @@
         -34.809925,
         138.618889
       ],
-      "source": "https://www.openstreetmap.org/way/69758345"
+      "source": "https://www.openstreetmap.org/way/69758345",
+      "pinRole": "historical"
     },
     "queensland-microtechnology-facility": {
       "kind": "site",
@@ -95,7 +96,8 @@
         -27.478202,
         153.029202
       ],
-      "source": "https://www.openstreetmap.org/way/361538625"
+      "source": "https://www.openstreetmap.org/way/361538625",
+      "pinRole": "reference"
     },
     "silanna-uv-led-facility": {
       "kind": "area",
@@ -433,7 +435,8 @@
         138.60423
       ],
       "source": "https://mapcarta.com/28700748",
-      "query": "University of Adelaide North Terrace, Australia"
+      "query": "University of Adelaide North Terrace, Australia",
+      "pinRole": "historical"
     },
     "psiquantum-asia-pacific-test-validation-lab": {
       "kind": "campus",
@@ -538,7 +541,8 @@
         -34.91809,
         138.6071
       ],
-      "source": "https://mapcarta.com/W153518096"
+      "source": "https://mapcarta.com/W153518096",
+      "pinRole": "reference"
     },
     "cmca-fib-nanofabrication": {
       "kind": "site",
@@ -904,7 +908,8 @@
         -33.88295,
         151.20102
       ],
-      "source": "https://mapcarta.com/W182625644"
+      "source": "https://mapcarta.com/W182625644",
+      "pinRole": "reference"
     },
     "macquarie-analog-devices-laboratory": {
       "kind": "campus",

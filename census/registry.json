@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "censusRevision": "3.0.3",
-  "reviewedAt": "2026-12-22",
+  "censusRevision": "3.0.4",
+  "reviewedAt": "2026-12-23",
   "groups": [
     {
       "id": "anff-south-australia-mawson-lakes",
@@ -390,18 +390,25 @@
         "https://adelaide.edu.au/about/college/engineering-and-information-technology/"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.5 batch 03 identity/coverage review"
+      "basis": "V2.5 batch 03 identity/coverage review",
+      "operationStatus": "Location under review",
+      "operationNote": "Building Q is a historical reference. Confirm the current room and access before travelling."
     },
     "queensland-microtechnology-facility": {
       "classification": "Semiconductor/general fab",
       "groupId": "queensland-microtechnology-facility",
-      "rationale": "Documented Queensland semiconductor processing facility.",
+      "rationale": "Griffith and ANFF-Q identify the QMF EpiFlx process. The 300 mm specification applies to silicon wafers carrying a SiC film. Count one facility across process and measurement tools.",
       "evidenceUrls": [
         "https://anff-qld.org.au/instrument/",
-        "https://anff-qld.org.au/facilities/lithography/"
+        "https://anff-qld.org.au/facilities/lithography/",
+        "https://anff-qld.org.au/facilities/deposition/",
+        "https://researchinfrastructureportal.griffith.edu.au/l/425695",
+        "https://anff.org.au/wp-content/uploads/2024/06/Appendix-10.11-ANFF-Equipment-List.pdf#page=4"
       ],
-      "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "reviewed": "2026-12-23",
+      "basis": "V3.0.4 scope review · V2.4 evidence and scope review",
+      "operationStatus": "Operator inventory",
+      "operationNote": "The 300 mm process is limited to the documented silicon substrate and deposited film. Check availability with QMF."
     },
     "microelectronics-research-group": {
       "classification": "Semiconductor/general fab",
@@ -413,7 +420,9 @@
         "https://www.uwa.edu.au/schools/engineering/microelectronics-research-group"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "flinders-university-cleanroom": {
       "classification": "Specialised device fab",
@@ -425,7 +434,9 @@
         "https://www.anff-sa.com/instrument-list-contacts"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "optofab-adelaide": {
       "classification": "Specialised device fab",
@@ -436,19 +447,25 @@
         "https://adelaide.edu.au/research/optofab-adelaide/our-services/"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "anff-queensland-st-lucia": {
       "classification": "Semiconductor/general fab",
       "groupId": "anff-queensland-st-lucia",
-      "rationale": "Count AIBN as the principal St Lucia group; cross-listed COPE tools assigned separately by room.",
+      "rationale": "Count the AIBN cleanrooms at Building 75, including the PlasmaPro 80 RIE. COPE in Building 68 is separate. Its cross-listed instruments do not validate AIBN.",
       "evidenceUrls": [
         "https://anff-qld.org.au/facilities/",
         "https://anff-qld.org.au/instrument/",
-        "https://anff-qld.org.au/facilities/lithography/"
+        "https://anff-qld.org.au/facilities/lithography/",
+        "https://anff-qld.org.au/access/inductions-and-training/",
+        "https://anff-qld.org.au/facilities/etching/"
       ],
-      "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "reviewed": "2026-12-23",
+      "basis": "V3.0.4 scope review · V2.4 evidence and scope review",
+      "operationStatus": "Operator inventory",
+      "operationNote": "Building 75 training and RIE are documented. Confirm individual recipes and access with AIBN."
     },
     "anff-queensland-long-pocket": {
       "classification": "Specialised device fab",
@@ -460,20 +477,25 @@
         "https://anff-qld.org.au/facilities/lithography/"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "central-analytical-research-facility": {
       "classification": "Specialised device fab",
       "groupId": "central-analytical-research-facility",
-      "rationale": "A 2024 organic transistor chip publication explicitly attributes fabrication and testing to CARF; QUT also describes an organic and printed electronics fabrication facility. Count one CARF operation provisionally, rather than a separate group lab; specific current process rooms are unresolved.",
+      "rationale": "A 2024 paper attributes transistor chip fabrication and testing to CARF. QUT identifies gloveboxes for organic device fabrication at Gardens Point. Count one CARF operation. A generic FIB listing does not independently establish a device line.",
       "evidenceUrls": [
         "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility",
         "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admt.202301786",
         "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant",
-        "https://www.axt.com.au/qut-purchases-tescan-mira-feg-sem/"
+        "https://www.axt.com.au/qut-purchases-tescan-mira-feg-sem/",
+        "https://www.qut.edu.au/research/study-with-us/student-topics/topics/organic-thin-film-transistors-for-sensors-bioelectronic-interfaces-and-bionics"
       ],
-      "reviewed": "2026-12-20",
-      "basis": "V2.5 batch 02 evidence review"
+      "reviewed": "2026-12-23",
+      "basis": "V3.0.4 scope review · V2.5 batch 02 evidence review",
+      "operationStatus": "Operator inventory",
+      "operationNote": "Gardens Point is documented. The analytical laboratory pin is a reference location. Confirm the fabrication room and available processes."
     },
     "silanna-uv-led-facility": {
       "classification": "Semiconductor/general fab",
@@ -485,7 +507,9 @@
         "https://silanna.com/about-us/"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "focused-ion-beam-facility": {
       "classification": "Process service",
@@ -519,7 +543,9 @@
         "https://tmos.org.au/research/laboratories/"
       ],
       "reviewed": "2026-12-20",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "sydney-nano-foundry": {
       "classification": "Semiconductor/general fab",
@@ -533,7 +559,9 @@
         "https://www.sydney.edu.au/nano/about/facilities/sydney-nanoscience-hub/sydney-nano-core-research-facilities.html"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.5 batch 03 identity/coverage review"
+      "basis": "V2.5 batch 03 identity/coverage review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "anff-nsw-unsw": {
       "classification": "Semiconductor/general fab",
@@ -544,7 +572,9 @@
         "https://anff.org.au/locations/nsw-node/"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "epiblu-foundry": {
       "classification": "Semiconductor/general fab",
@@ -554,7 +584,9 @@
         "https://bluglass.com/foundry-services-by-epiblu/"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "centre-for-accelerator-science-sirius-and-antares": {
       "classification": "Process service",
@@ -573,10 +605,13 @@
       "rationale": "Clayton MCN shared multi-university fab.",
       "evidenceUrls": [
         "https://anff.org.au/locations/vic-node/",
-        "https://anff.org.au/equipment/electron-beam-lithography-ebl/"
+        "https://anff.org.au/equipment/electron-beam-lithography-ebl/",
+        "https://nanomelbourne.com/services/lithography/"
       ],
-      "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "reviewed": "2026-12-23",
+      "basis": "V3.0.4 scope review · V2.4 evidence and scope review",
+      "operationStatus": "Operator inventory",
+      "operationNote": "Lithography and hot embossing are documented. Reported feature sizes depend on the process."
     },
     "micronano-research-facility": {
       "classification": "Semiconductor/general fab",
@@ -588,7 +623,9 @@
         "https://tmos.org.au/research/laboratories/"
       ],
       "reviewed": "2026-12-20",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "printed-photovoltaics-facility": {
       "classification": "Specialised device fab",
@@ -600,7 +637,9 @@
         "https://www.acap.org.au/post/acap-and-csiro-lead-global-progress-in-printed-photovoltaics"
       ],
       "reviewed": "2026-12-20",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "quantum-diamond-foundry": {
       "classification": "Semiconductor/general fab",
@@ -611,10 +650,13 @@
         "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
         "https://www.nrf.gov.au/our-investments/quantum-brilliance",
         "https://assets.innovationvictoria.com/assets/Breakthrough-Victoria-2026-Annual-Report.pdf#page=25",
-        "https://assets.innovationvictoria.com/assets/Breakthrough-Victoria-2026-Annual-Report.pdf#page=92"
+        "https://assets.innovationvictoria.com/assets/Breakthrough-Victoria-2026-Annual-Report.pdf#page=92",
+        "https://quantumbrilliance.com/blog/diamond-is-to-quantum-what-silicon-was-to-microelectronics/"
       ],
-      "reviewed": "2026-12-22",
-      "basis": "Agent-checked operator and investor review; historic opening and current site distinguished"
+      "reviewed": "2026-12-23",
+      "basis": "V3.0.4 scope review · Agent-checked operator and investor review; historic opening and current site distinguished",
+      "operationStatus": "On-site scope unresolved",
+      "operationNote": "Melbourne activity is documented. The current site, local synthesis and processing split with partners and La Trobe remain unresolved. No exact map pin."
     },
     "amrf-semiconductor-advanced-packaging-facility": {
       "classification": "Project",
@@ -739,7 +781,9 @@
         "https://www.anff-nsw.org/about-us/contact-us/"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "optofab-macquarie": {
       "classification": "Specialised device fab",
@@ -750,7 +794,9 @@
         "https://www.mq.edu.au/faculty-of-science-and-engineering/departments-and-schools/school-of-mathematical-and-physical-sciences/our-research/facilities"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "optofab-anu": {
       "classification": "Shared/possible duplicate",
@@ -775,7 +821,9 @@
         "https://www.newcastle.edu.au/research/centre/anff"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "anff-materials-wollongong": {
       "classification": "Specialised device fab",
@@ -787,7 +835,9 @@
         "https://anff.org.au/equipment/hot-embossing/"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "materials-characterisation-and-fabrication-platform": {
       "classification": "Unresolved",
@@ -835,7 +885,9 @@
         "https://www.swinburne.edu.au/research/facilities-equipment/3D-laser-fabrication-labs/"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.5 batch 03 identity/coverage review"
+      "basis": "V2.5 batch 03 identity/coverage review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "biomedical-materials-translational-facility": {
       "classification": "Unresolved",
@@ -919,7 +971,9 @@
         "https://www.directory.gov.au/portfolios/industry-science-and-resources/department-industry-science-and-resources/silicon-quantum-computing-pty-ltd"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.5 batch 03 identity/coverage review"
+      "basis": "V2.5 batch 03 identity/coverage review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "diraq-commercial-quantum-laboratory": {
       "classification": "Test/characterisation",
@@ -935,13 +989,19 @@
     "sundrive-solar-pilot-production-facility": {
       "classification": "Specialised device fab",
       "groupId": "sundrive-solar-pilot-production-facility",
-      "rationale": "Pilot silicon solar cell metallisation and prototype fabrication.",
+      "rationale": "Operator opening and ARENA records document the Kurnell pilot operation. The October 2026 project announcement places engineers there. It does not confirm sustained production or the planned scale-up.",
       "evidenceUrls": [
         "https://arena.gov.au/projects/sundrive-technology-development/",
-        "https://www.sundrivesolar.com/news-page-posts/today-the-prime-minister-the-hon-anthony-albanese-mp-and-minister-for-climate-change-and-energy-the-hon-chris-bowen-mp-officially-opened-sundrives-solar-manufacturing-pilot-production-and-commercialisation-facility-in-kurnell-nsw-today"
+        "https://www.sundrivesolar.com/news-page-posts/today-the-prime-minister-the-hon-anthony-albanese-mp-and-minister-for-climate-change-and-energy-the-hon-chris-bowen-mp-officially-opened-sundrives-solar-manufacturing-pilot-production-and-commercialisation-facility-in-kurnell-nsw-today",
+        "https://www.sundrivesolar.com/sundrive-solar-and-space-machines-company-partner-to-develop-australian-made-solar-arrays-for-spacecraft",
+        "https://arena.gov.au/projects/commercialisation-of-sundrive-copper-metallisation/",
+        "https://arena.gov.au/knowledge-bank/sundrive-solar-20mw-pilot-facility-knowledge-sharing-report/",
+        "https://arena.gov.au/assets/2025/06/SunDrive-20MW-Pilot-Facility-Knowledge-Sharing-Report.pdf#page=5"
       ],
-      "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "reviewed": "2026-12-23",
+      "basis": "V3.0.4 scope review · V2.4 evidence and scope review",
+      "operationStatus": "Pilot line documented",
+      "operationNote": "Current throughput and expansion status unconfirmed. A vacancy cannot establish production."
     },
     "finisar-australia-wavelength-management": {
       "classification": "Packaging/assembly",
@@ -975,7 +1035,9 @@
         "https://www.schott.com/en-au/minifab"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "quoba-systems-laser-micromachining": {
       "classification": "Process service",
@@ -996,7 +1058,9 @@
         "https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/research-capabilities/quantum-nanophotonics/"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "adelaide-microscopy": {
       "classification": "Process service",
@@ -1028,7 +1092,9 @@
         "https://anff-qld.org.au/access/inductions-and-training/"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "cmm-electron-beam-lithography-cleanroom": {
       "classification": "Semiconductor/general fab",
@@ -1039,7 +1105,9 @@
         "https://cmm.centre.uq.edu.au/article/2026/09/inside-uq%E2%80%99s-growing-advanced-photonics-manufacturing-capability"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "electronic-materials-engineering": {
       "classification": "Unresolved",
@@ -1061,7 +1129,9 @@
         "https://www.cdu.edu.au/eri/consultancy-services"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "across-microfluidic-chip-fabrication": {
       "classification": "Specialised device fab",
@@ -1073,7 +1143,9 @@
         "https://www.utas.edu.au/about/news-and-stories/articles/2026/across-marks-25-years-of-research-excellence"
       ],
       "reviewed": "2026-12-22",
-      "basis": "Agent-checked source review; documentary-only automated status unchanged"
+      "basis": "Agent-checked source review; documentary-only automated status unchanged",
+      "operationStatus": "Historical process",
+      "operationNote": "The 2018 UTAS inventory documents chip fabrication. The 2026 centre update does not establish continuing local fabrication."
     },
     "opal-silicon-irradiation-service": {
       "classification": "Materials/related",
@@ -1183,7 +1255,9 @@
         "https://www.unsw.edu.au/research/energy/capabilities/renewable-generation-at-unsw"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "micro-nanomechatronic-systems-lab": {
       "classification": "Unresolved",
@@ -1214,7 +1288,9 @@
         "https://solar.anu.edu.au/kp-technology-f4-uhv-kelvin-probe"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "basis": "V2.4 evidence and scope review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "ion-implantation-lab-iilab": {
       "classification": "Process service",
@@ -1236,7 +1312,9 @@
         "https://www.monash.edu/energy-institute/research/facilities/renewable-energy-laboratory/equipment"
       ],
       "reviewed": "2026-12-22",
-      "basis": "Agent-checked operator lab and dated equipment listing"
+      "basis": "Agent-checked operator lab and dated equipment listing",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "3d-laser-fabrication-laboratories": {
       "classification": "Specialised device fab",
@@ -1248,17 +1326,22 @@
         "https://nanomelbourne.com/app/uploads/2025/05/PQMS1-MCN-POL-0027-V25-MCN-Access-and-Pricing-Policy.pdf#page=8"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.5 batch 03 identity/coverage review"
+      "basis": "V2.5 batch 03 identity/coverage review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "school-of-physics-cleanrooms": {
       "classification": "Semiconductor/general fab",
       "groupId": "school-of-physics-cleanrooms",
-      "rationale": "Parkville Physics materials fabrication cleanroom plus detector assembly. Count one cluster; MCFP overlap unresolved.",
+      "rationale": "School of Physics iLab documents electron beam lithography, photolithography and Hall measurements. Retain one Parkville cluster. Shared access or equipment overlap with MCFP remains unresolved.",
       "evidenceUrls": [
-        "https://physics.unimelb.edu.au/research/facilities-and-services"
+        "https://physics.unimelb.edu.au/research/facilities-and-services",
+        "https://unimelb.ilab.agilent.com/service_center/show_external/4585?name=school-of-physics-fabrication-and-characterisation-facilities"
       ],
-      "reviewed": "2026-12-19",
-      "basis": "V2.4 evidence and scope review"
+      "reviewed": "2026-12-23",
+      "basis": "V3.0.4 scope review · V2.4 evidence and scope review",
+      "operationStatus": "Operator inventory",
+      "operationNote": "School-level inventory. Individual tool rooms and overlap with MCFP remain unresolved."
     },
     "centre-for-atomaterials-and-nanomanufacturing": {
       "classification": "Unresolved",
@@ -1280,7 +1363,9 @@
         "https://www.statedevelopment.qld.gov.au/news-and-events/queensland-leading-the-charge-in-biomedical-innovation"
       ],
       "reviewed": "2026-12-19",
-      "basis": "New V2.5 source review"
+      "basis": "New V2.5 source review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "modular-photonics-glass-chip-manufacturing": {
       "classification": "Shared/possible duplicate",
@@ -1306,7 +1391,9 @@
         "https://www.pv-magazine.com/2026/12/02/halocell-secures-federal-support-for-next-gen-solar-manufacturing-platform/"
       ],
       "reviewed": "2026-12-20",
-      "basis": "V2.5 batch 01 + batch 02 supplier corroboration"
+      "basis": "V2.5 batch 01 + batch 02 supplier corroboration",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "monash-applied-microfluidics-bioengineering-lab": {
       "classification": "Specialised device fab",
@@ -1318,7 +1405,9 @@
         "https://www.monash.edu/engineering/amblab/contact"
       ],
       "reviewed": "2026-12-22",
-      "basis": "Agent-checked operator equipment and room evidence"
+      "basis": "Agent-checked operator equipment and room evidence",
+      "operationStatus": "Operator inventory",
+      "operationNote": "Monash lists New Horizons room 3101b and PDMS and paper devices. PC2 does not establish an ISO cleanroom class."
     },
     "hendon-semiconductors-hybrid-packaging": {
       "classification": "Packaging/assembly",
@@ -1342,7 +1431,9 @@
         "https://www.unsw.edu.au/engineering/our-schools/biomedical-engineering/about-us/contact-us"
       ],
       "reviewed": "2026-12-19",
-      "basis": "New V2.5 source review"
+      "basis": "New V2.5 source review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "csiro-lindfield-superconducting-microfabrication": {
       "classification": "Semiconductor/general fab",
@@ -1358,7 +1449,9 @@
         "https://www.industry.gov.au/publications/emissions-reduction-plan-update-2025-26"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.5 batch 02 evidence review; V2.5.1 evidence overlay"
+      "basis": "V2.5 batch 02 evidence review; V2.5.1 evidence overlay",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "la-trobe-atom-scale-laboratory": {
       "classification": "Semiconductor/general fab",
@@ -1370,7 +1463,9 @@
         "https://www.latrobe.edu.au/melbourne/contact"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.5 batch 02 evidence review"
+      "basis": "V2.5 batch 02 evidence review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "neo-bionica-microfabrication": {
       "classification": "Specialised device fab",
@@ -1383,7 +1478,9 @@
         "https://assets.breakthroughvictoria.com/assets/FAST-TRACKING-MEDTECH-MANUFACTURING-FOR-STARTUPS-IN-VICTORIA.pdf#page=1"
       ],
       "reviewed": "2026-12-20",
-      "basis": "V2.5 batch 03 operator/site review"
+      "basis": "V2.5 batch 03 operator/site review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "innofocus-nano-manufacturing-plant": {
       "classification": "Specialised device fab",
@@ -1397,7 +1494,9 @@
         "https://innofocus.com.au/semiconductor-sector-service-bureau-s3b-director-dr-nadia-court-visited-innofocus/"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.5 batch 03 operator/site review"
+      "basis": "V2.5 batch 03 operator/site review",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "laser-physics-photonics-devices-labs": {
       "classification": "Specialised device fab",
@@ -1410,7 +1509,9 @@
         "https://adelaide.edu.au/content/dam/adelaideuniversity/documents/life-at-adelaide/pdfs/mawson-lakes-campus-map.pdf"
       ],
       "reviewed": "2026-12-19",
-      "basis": "V2.5 batch 03 operator/site review; V2.5.1 evidence overlay"
+      "basis": "V2.5 batch 03 operator/site review; V2.5.1 evidence overlay",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "monash-advanced-functional-printer-facility": {
       "classification": "Specialised device fab",
@@ -1422,7 +1523,9 @@
         "https://www.monash.edu/mcmi/facility"
       ],
       "reviewed": "2026-12-20",
-      "basis": "V2.6.1 review of research hub, ARC grant outcome and university pilot-facility instrument inventory"
+      "basis": "V2.6.1 review of research hub, ARC grant outcome and university pilot-facility instrument inventory",
+      "operationStatus": "Availability unconfirmed",
+      "operationNote": "Public sources support the census decision. Confirm current operation and access with the operator."
     },
     "advanced-navigation-photonic-chip-project": {
       "classification": "Project",
@@ -1461,14 +1564,16 @@
     "uts-quantum-materials-nanophotonics": {
       "classification": "Shared/possible duplicate",
       "groupId": "anff-nsw-uts",
-      "rationale": "Operator lists physics cleanroom etching and vacuum lab growth tools alongside shared MAU and UTS ANFF instruments. Physical independence from existing UTS infrastructure is not established; the UTS ANFF group is counted once.",
+      "rationale": "A UTS publication documents ion-beam etching and tube-furnace growth. TMOS describes nanophotonics work. The evidence does not establish a separate physical operation from ANFF UTS. Count the group once.",
       "evidenceUrls": [
-        "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics",
-        "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics/facilities",
-        "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities/wide-bandgap-nanophotonicsfacilities"
+        "https://www.uts.edu.au/globalassets/sites/default/files/2023-10/40526-rio-defence-flyer-communications-systems.pdf#page=2",
+        "https://tmos.org.au/research/equipment-register/",
+        "https://tmos.org.au/wp-content/uploads/2023/05/TMOS-Ann-Rep-2020_FA-3.pdf#page=58"
       ],
-      "reviewed": "2026-12-20",
-      "basis": "V2.6.3 S3B roadmap source review"
+      "reviewed": "2026-12-23",
+      "basis": "V3.0.4 scope review · V2.6.3 S3B roadmap source review",
+      "operationStatus": "Shared operation",
+      "operationNote": "The UTS equipment description dates to 2023. Confirm present tool locations and access."
     },
     "rmit-combs-photonic-integration-labs": {
       "classification": "Test/characterisation",
@@ -1494,7 +1599,9 @@
         "https://announcements.asx.com.au/asxpdf/20190830/pdf/448287qcp8mmcb.pdf#page=10"
       ],
       "reviewed": "2026-12-22",
-      "basis": "V3.0.3 candidate review; supersedes V2.5 unresolved Micro-X decision"
+      "basis": "V3.0.3 candidate review; supersedes V2.5 unresolved Micro-X decision",
+      "operationStatus": "Manufacturing reported in 2026",
+      "operationNote": "Core emitter manufacture is documented at Tonsley. Raw CNT synthesis, wafer sizes and room class remain unconfirmed."
     }
   }
 }

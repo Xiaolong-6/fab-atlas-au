@@ -63,6 +63,7 @@ SIGNALS = {
 }
 
 QLD = {
+    'facilities': ('facilities','anff'),
     'inductions-and-training': ('access and training','griffith','st lucia'),
     'locations': ('long pocket','griffith','queensland microtechnology facility'),
     'deposition': ('deposition','sic','specifications'),
@@ -385,7 +386,9 @@ def audit(group):
 
 def compare(old,new,stamp):
     if new['result']=='deferred':
-        return {**old,'result':'deferred','checked':stamp},'deferred'
+        # A scheduling decision cannot create a check or erase a pending first read.
+        state='not yet checked' if engine.pending_first_read(old) else 'deferred'
+        return {**old,'result':state},'deferred'
     record={**old,**new,'checked':stamp,'result':new['result'],'http':new.get('http')}
     record.pop('added',None); record.pop('removed',None)
     if new['result']=='ok':record.pop('pendingContracts',None)
@@ -650,6 +653,7 @@ def collect(only=None):
     facilities=json.loads(Path('data/facilities.json').read_text())
     urls={url for row in facilities for url in row['sources']}
     urls.update(engine.by_url())
+    urls.update(engine.citation_urls())
     urls.update(v[0] for v in {**SUPPORT,**RELATED}.values())
     if only is not None:
         urls &= set(only)
@@ -689,7 +693,7 @@ def main():
     engine.validate_registry(facilities)
     stamp=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     primary={u for f in facilities for u in f['sources']}
-    urls=primary|set(engine.by_url())|{v[0] for v in {**SUPPORT,**RELATED}.values()}
+    urls=primary|engine.citation_urls()|set(engine.by_url())|{v[0] for v in {**SUPPORT,**RELATED}.values()}
     last={**prev.get('supplementarySources',{}),**prev['sources']}
     due={u for u in urls if engine.due(last.get(u,{}),stamp)}
     # A release probe may explicitly defer a new URL because robots were unavailable or disallowed.
@@ -712,10 +716,15 @@ def main():
     for u in postponed:results[u]={'result':'deferred'}
     for u in urls-due:
         results[u]={'result':'deferred'}
-    records,events={},{}
+    # Keep retired references for historical traceability without requesting them.
+    # Re-registration puts them back under the normal checks and backoff.
+    retired=set(last)-urls
+    records={u:{**last[u],'retired':True} for u in retired}
+    events={u:'retired' for u in retired}
     for url,new in sorted(results.items()):
         old=last.get(url,{})
         records[url],status=compare(old,new,stamp)
+        records[url].pop('retired',None)
         records[url].update(engine.schedule(old,new,stamp))
         if url in postponed:
             records[url]['nextAttempt']=(datetime.datetime.fromisoformat(stamp)+datetime.timedelta(days=14)).isoformat(timespec='seconds')
@@ -736,11 +745,13 @@ def main():
         last_doc=next((r['support'][url] for r in prev['runs'] if r.get('support',{}).get(url,{}).get('digest')),None)
         if last_doc and last_doc['url']==doc['url'] and doc['digest'] and last_doc['digest']!=doc['digest']:
             doc['status']='supporting document changed'
-    report['results']={u:results[u]['result'] for u in sorted(primary)}
+    report['results']={u:records[u]['result'] for u in sorted(primary)}
     report['diffs']={k:{field:records[k][field] for field in ('added','removed')} for k in primary if events[k]=='changed'}
     monitor=engine.report(facilities,records,prev.get('monitor',{}),stamp,events)
+    monitor['dueRequests']=len(due)
+    monitor['heldRequests']=len(postponed)+monitor['summary']['hostRateLimited']+monitor['summary']['hostBudgetSkipped']
     report['monitorSummary']=monitor['summary']
-    payload={'sources':{u:records[u] for u in sorted(primary)},'supplementarySources':{u:records[u] for u in sorted(urls-primary)},'monitor':monitor,'runs':[report]+prev['runs'][:51]}
+    payload={'sources':{u:records[u] for u in sorted(primary)},'supplementarySources':{u:records[u] for u in sorted(set(records)-primary)},'monitor':monitor,'runs':[report]+prev['runs'][:51]}
     temp=path.with_suffix('.tmp')
     temp.write_text(json.dumps(payload,indent=2)+'\n')
     temp.replace(path)

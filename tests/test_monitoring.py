@@ -12,12 +12,12 @@ class MonitorTests(TestCase):
         self.assertEqual({c["facilityId"] for c in engine.registry()},{f["id"] for f in facilities})
     def test_shared_contracts_are_independent(self):
         url='https://anff-qld.org.au/instrument/'
-        text='Instrument list and contacts make and model campus St Lucia NT1100. Make and model campus St Lucia. '
+        text='Instrument list and contacts make and model campus Long Pocket NT1100. Make and model campus St Lucia. '
         result=validate(url,text*3)
         self.assertEqual(result['result'],'ok')
         ids=result['contractMatches']
-        self.assertTrue(any(x.startswith('anff-queensland-st-lucia:') for x in ids))
-        self.assertFalse(any(x.startswith('anff-queensland-long-pocket:') for x in ids))
+        self.assertFalse(any(x.startswith('anff-queensland-st-lucia:') for x in ids))
+        self.assertTrue(any(x.startswith('anff-queensland-long-pocket:') for x in ids))
         self.assertFalse(any(x.startswith('queensland-microtechnology-facility:') for x in ids))
     def test_challenge_detection_and_redaction(self):
         from monitoring.reader import challenge_url,safe_final,parse
@@ -109,7 +109,7 @@ class MonitorTests(TestCase):
         cwd=Path.cwd()
         facilities=json.loads((cwd/'data/facilities.json').read_text())
         primary={u for f in facilities for u in f['sources']}
-        urls=primary|set(engine.by_url())|{v[0] for v in (SUPPORT|RELATED).values()}
+        urls=primary|engine.citation_urls()|set(engine.by_url())|{v[0] for v in (SUPPORT|RELATED).values()}
         deny=sorted(primary)[0]
         def mocked(only):
             assert set(only)==urls

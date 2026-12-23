@@ -18,9 +18,9 @@
 <details open><summary>Location &amp; facility</summary>
 <select id=region></select><select id=city></select><select id=type></select><select id=node></select><select id=category></select><select id=access></select></details>
 <details id="technical"><summary>Technical parameters</summary>
-<p class="hint">Only cited values match. These filters must match the same specification. Capabilities below apply to the whole facility.</p>
-<select id=instrument></select><select id=material></select><select id=wafer></select><select id=metrology></select><select id=feature></select><select id=wavelength></select><select id=room></select>
-<p class="hint">Process and measurement diameters are separate; chamber capacity is not a process limit. Shared, partner and site-unconfirmed specs are visible in details but do not match technical filters. Material roles and original cleanroom labels are shown in details.</p>
+<p class="hint">All parameters must match one cited specification. Choose a material role to distinguish a substrate from a deposited film. Fabrication checkboxes require a link to the matching operation.</p>
+<select id=instrument></select><select id=material></select><select id=materialRole></select><select id=wafer></select><select id=metrology></select><select id=feature></select><select id=wavelength></select><select id=room></select>
+<p class="hint">Process diameter, measurement diameter and chamber capacity describe different limits. Only specifications attributed to a record match these filters. See facility details or the equipment directory for shared, partner and site-unconfirmed entries.</p>
 <a href="equipment/">Browse equipment →</a></details>
 <details open><summary>Capabilities</summary>
 <div class="switch" id="logic"><button data-match="all">Match all</button><button data-match="any">Match any</button></div>
@@ -45,7 +45,7 @@
 <path d="M231 60V359M231 263H420V450M383 105V263M420 263V300H515L534 296 546 302 561 297 590 301M420 384L430 388 436 399 451 400 462 408 477 404 488 411 499 409 520 429" fill="none" stroke="#bdcbca" stroke-width="1.5" clip-path="url(#clip)"/>
 <g fill="#889fa3" font-family="Arial" font-weight="bold" font-size="15" letter-spacing="2"><text x="134" y="270">WA</text><text x="293" y="170">NT</text><text x="443" y="222">QLD</text><text x="305" y="314">SA</text><text x="466" y="347">NSW</text><text x="435" y="425">VIC</text><text x="442" y="489" font-size="13">TAS</text></g><g id=pins></g></svg><div id=streetWrap hidden><div id=atlas aria-describedby=wheelHint role=region aria-label="Facility locations"></div>
 <span id=emptyMap hidden></span><span id=tileNote hidden>Street tiles unavailable · Google Maps links still work</span></div></div>
-<div class="flex legend"><span id=cityLegend>Choose a city to filter</span><span><i></i>Site</span><span><i class=campus></i>Campus</span><span><i class=contact></i>Contact only</span><span><i class=area></i>Area</span><button class=push id=about>About the data</button></div>
+<div class="flex legend"><span id=cityLegend>Choose a city to filter</span><span><i></i>Site</span><span><i class=campus></i>Campus</span><span><i class=contact></i>Contact only</span><span><i class=area></i>Area</span><span><i class=historical>H</i>Historical</span><span><i class=reference>R</i>Reference only</span><button class=push id=about>About the data</button></div>
 </aside></section></main>
 
 <dialog id="drawerModal"><div id="drawerContent"></div><button id="done">Show results</button></dialog>

@@ -22,6 +22,7 @@ class RoadmapScope(unittest.TestCase):
         self.assertFalse(any('seki' in e.lower() or 'helios' in e.lower() for e in n['equipment']))
     def test_contract_ledger(self):
         known={c['id']:c for c in engine.registry()}
+        known.update({k:v['contract'] for k,v in engine.retired_contracts().items()})
         for c in load('research/v2.6.3/added-contracts.json'):self.assertEqual(known[c['id']],c)
         for d in load('research/v2.6.3/roadmap-review.json'):
             self.assertTrue(d['officialSources'] and d['rationale'])

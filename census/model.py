@@ -33,6 +33,7 @@ def validate(facilities,data=None):
         assert len(d['evidenceUrls'])==len(set(d['evidenceUrls']))
         assert (c=='Project')==(records[rid]['stage']!='Existing')
         if c in FAB:
+            assert d.get('operationStatus') and d.get('operationNote')
             assert gid in groups and groups[gid]['representativeId']==rid
         elif c=='Shared/possible duplicate':
             assert gid in groups and rid in groups[gid]['memberIds'] and groups[gid]['representativeId']!=rid
@@ -44,7 +45,8 @@ def project(facilities,data=None):
     reps=counted_ids(data); groups={g['id']:g for g in data['groups']}
     return [dict(facilityId=f['id'],name=f['name'],city=f['city'],stage=f['stage'],classification=(d:=data['decisions'][f['id']])['classification'],
                  countGroup=d['groupId'],representativeId=groups[d['groupId']]['representativeId'] if d['groupId'] else None,
-                 countsTowardDocumentedFab=f['id'] in reps,rationale=d['rationale'],evidenceUrls=d['evidenceUrls'],reviewed=d['reviewed'],basis=d['basis'])
+                 countsTowardDocumentedFab=f['id'] in reps,rationale=d['rationale'],evidenceUrls=d['evidenceUrls'],reviewed=d['reviewed'],basis=d['basis'],
+                 operationStatus=d.get('operationStatus'),operationNote=d.get('operationNote'))
             for f in facilities]
 
 def summary(facilities,data=None):

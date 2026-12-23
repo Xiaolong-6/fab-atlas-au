@@ -18,7 +18,10 @@ def utc(s):return datetime.fromisoformat(s)
 def recent(s,now,days):return bool(s and utc(s)>utc(now)-timedelta(days=days))
 def canonical(url):return urldefrag(url)[0].rstrip('/')
 from census import counted_ids
-def problem(r):return r.get('lastFailure') if r['result']=='deferred' else None if r['result']=='ok' else r['result']
+def problem(r):
+    if engine.pending_first_read(r):return 'not yet checked'
+    if r['result']=='deferred':return r.get('lastFailure')
+    return None if r['result']=='ok' else r['result']
 
 def queues(data,facilities,old,now):
     rows=data['monitor']['facilities']; counted=counted_ids()
@@ -54,6 +57,7 @@ def queues(data,facilities,old,now):
 def blocked_hosts(data,now,old=None):
     out={}
     for url,r in {**data['sources'],**data.get('supplementarySources',{})}.items():
+        if r.get('retired') and engine.due(r,now):continue
         if origin(url) and (engine.denied(r) or r.get('lastFailure') in ('access check','HTTP 401','HTTP 403','HTTP 429','HTTP 451')):
             # Hold until official source audit runs again; never use discovery to bypass a denial.
             out[origin(url)]=r.get('lastFailure') or r['result']
@@ -90,17 +94,22 @@ def build(data,facilities,old,now,crawler=None):
         u=contract['url'];r=readings.get(u,{})
         final=r.get('finalUrl')
         if r.get('result')!='ok' or contract['id'] not in r.get('contractMatches',[]) or not final or not r.get('digest'):continue
+        # A redirect is observed by the reader. Offline queue regeneration
+        # must preserve the observation date even when run days later.
+        observed=r.get('read')
+        if not observed:continue
         v=safe_link(u,final,{origin(u)} if origin(u) else set())
         if v and canonical(v)!=canonical(u) and canonical(v) not in known:
             ident=key(contract['facilityId'],v)
             if urlsplit(u).fragment or urlsplit(u).query:
                 # The exact page/query matters. Do not equate an untested base URL with a page-specific match.
                 proposed_link(candidates,contract['facilityId'],v,u,'page/query-scoped redirect review',
-                    dict(result='manual migration review',matchedContracts=[],requiredOriginalUrl=u),now)
+                    dict(result='manual migration review',matchedContracts=[],requiredOriginalUrl=u),observed)
             else:
-                old_ids=candidates.get(ident,{}).get('matchedContracts',[]) if candidates.get(ident,{}).get('lastChecked')==now else []
+                prior=candidates.get(ident,{})
+                old_ids=prior.get('matchedContracts',[]) if prior.get('lastChecked')==observed and prior.get('digest')==r['digest'] else []
                 proposed_link(candidates,contract['facilityId'],v,u,'verified same-origin redirect',
-                    dict(result='anchor-matched proposal',matchedContracts=sorted(set(old_ids+[contract['id']])),digest=r['digest']),now)
+                    dict(result='anchor-matched proposal',matchedContracts=sorted(set(old_ids+[contract['id']])),digest=r['digest']),observed)
     # Dedicated public news listing, restricted to configured feed origins.
     feed_map={x['id']:x for x in old.get('feedCandidates',[]) if canonical(x['url']) not in known}
     feed_runs=[]
