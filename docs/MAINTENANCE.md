@@ -280,9 +280,13 @@ The release-specific candidate workflow and production marker `[release-v2.9.2]`
 ## V3.0.0 release acceptance (historical release procedure)
 The candidate workflow separately checks real sources and actual free API calls. Shared daily quota exhaustion is not a successful live test; rerun the failed free-api job after UTC reset. A successful scheduled production run on the default branch is required (push runs are not cron). Only merge the actual tested candidate using a merge commit, not a squash; production verifies candidate ancestry, identical code apart from archived state manifests, and the real search report before Pages or release. New reviewed contracts are migrated as pending, not retroactively matched. A previously readable exact endpoint may be checked once for a newly reviewed contract; no denied host is retried.
 
-## V3.0.1 release operations
+## Stable releases
 
-Use the **Fab Atlas updates** workflow on `main`. Dispatch selects `full`, `discovery`, `recovery`, `marks` or `build`; set `publish_release` only when intentionally publishing the version in `version.json` after reviewing the PR and release notes. The workflow publishes a release only after tests, static build, browser tests, deployment and maintenance issue update succeed; the tag is derived from the validated snapshot. Historical V3.0.0 and V2.9 release-gate scripts and workflows are retained in tagged revisions; old release-specific workflows no longer run on the current default branch. The browser regression matrix remains read-only on PRs. Workflow write access is limited to jobs needing to persist state, publish or update the bot issue.
+A push to `main` runs **Fab Atlas updates**. After tests, the static build, browser checks, Pages deployment and the maintenance issue update succeed, the workflow compares `version.json` with the latest stable GitHub Release. It publishes only a higher numeric version and targets the exact deployed snapshot, including its generated manifests. A later successful push can publish a previously missed version. Existing releases and tags are never overwritten. Scheduled data refreshes skip publishing.
+
+For a new version, update `version.json`, run `python3 -B -m scripts.release_meta` and update the changelog and `docs/RELEASE.md`. The first line of the notes must be `# Fab Atlas Australia VMAJOR.MINOR.PATCH`, followed by nonempty notes. For a manual retry, dispatch **Fab Atlas updates** on `main` in `build` mode with `publish_release` enabled. The same version and tag checks apply.
+
+Historical V3.0.0 and V2.9 release-gate scripts and workflows are retained in tagged revisions; old release-specific workflows no longer run on the current default branch. The browser regression matrix remains read-only on PRs. Workflow write access is limited to jobs needing to persist state, publish or update the bot issue.
 
 Keep historical branches containing unmerged work or automated quota state. Merged branch cleanup should occur only after checking open PRs and tag ancestry.
 
