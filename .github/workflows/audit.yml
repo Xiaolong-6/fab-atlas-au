@@ -202,7 +202,11 @@ jobs:
 
   release:
     needs: [audit, deploy, maintenance-issue]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish_release && needs.deploy.result == 'success' && needs.maintenance-issue.result == 'success'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_release)) &&
+      needs.audit.result == 'success' && needs.deploy.result == 'success' &&
+      needs.maintenance-issue.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -211,12 +215,8 @@ jobs:
         with:
           ref: ${{ needs.audit.outputs.snapshot }}
           persist-credentials: false
-      - name: Publish reviewed release
+      - name: Publish a newer stable version from the deployed snapshot
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          tag="v$(python3 -c 'import json;print(json.load(open("version.json"))["version"])')"
-          test -s docs/RELEASE.md
-          if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --target "${{ needs.audit.outputs.snapshot }}" --title "Fab Atlas Australia $tag" --notes-file docs/RELEASE.md
-          fi
+          SNAPSHOT: ${{ needs.audit.outputs.snapshot }}
+        run: python3 -B -m scripts.publish_release "$SNAPSHOT"
