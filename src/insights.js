@@ -1,13 +1,16 @@
 import { esc, show, $ } from './ui.js'
 import { inventory } from './catalog.js'
-import { places } from './locations.js'
 import { exportRows, correction } from './exports.js'
 import { facilities, isProject } from './data.js'
+import { results } from './search.js'
 
-function chart(title, values, filter) {
+function frequencies(values) {
   const counts = new Map()
   for (const v of values) counts.set(v, (counts.get(v) || 0) + 1)
-  const rows = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+}
+function chart(title, values, filter) {
+  const rows = frequencies(values)
   const max = rows[0]?.[1] || 1
   return (
     '<div class="box chart"><h3>' +
@@ -32,22 +35,73 @@ function chart(title, values, filter) {
     '</div>'
   )
 }
-function stats(ds) {
+// Existing is a property of every Fabs and Other result. Only All can be narrowed to it.
+export function breakdownTarget(state, key, value) {
+  if (key === 'access' && state.access) return [key, state.access]
+  if (key !== 'stage') return [key, value]
+  if (value !== 'Existing') return ['phase', value]
+  return ['stage', state.stage === 'All' ? 'Existing' : state.stage]
+}
+export function selectionSummary(matches, stage) {
+  const grouped = stage === 'Fabs'
+  const groups = new Map()
+  let projects = 0
+  let viaMember = 0
+  for (const { d, groupRepresentative } of matches) {
+    if (isProject(d)) projects++
+    if (!d.census?.countGroup || (!grouped && !d.census.countsTowardDocumentedFab)) continue
+    const representative = groupRepresentative || d
+    groups.set(d.census.countGroup, representative)
+    if (d.id !== representative.id) viaMember++
+  }
+  return {
+    groups: groups.size,
+    other: matches.length - projects - groups.size,
+    projects,
+    viaMember,
+    representativeTypes: frequencies([...groups.values()].map((d) => d.type)),
+  }
+}
+export function accessBreakdown(ds, state, indexed) {
+  if (state.access) return ds.map(() => state.access)
+  if (state.stage !== 'Fabs') return ds.flatMap((d) => d.accessModes)
+  // An access filter can match a member hidden by the representative. Count each
+  // mode once per group, using only records that also satisfy the other filters.
+  const byGroup = new Map(ds.map((d) => [d.census.countGroup, new Set()]))
+  for (const { d } of results(indexed, { ...state, stage: 'Existing' })) {
+    const modes = byGroup.get(d.census?.countGroup)
+    if (modes) for (const mode of d.accessModes) modes.add(mode)
+  }
+  return [...byGroup.values()].flatMap((modes) => [...modes])
+}
+function stats(matches, ds, state, indexed) {
   if (!ds.length) return '<p>No matching records. Adjust the filters to see a breakdown.</p>'
-  const existing = ds.filter((d) => !isProject(d)).length
-  const groups = ds.filter((d) => d.census?.countsTowardDocumentedFab).length
+  const { groups, other, projects, viaMember, representativeTypes } = selectionSummary(
+    matches,
+    state.stage
+  )
   const counts = [
-    [groups, 'Fab groups'],
-    [existing - groups, 'Other records'],
-    [ds.length - existing, 'Projects'],
-    [ds.length, 'Records'],
+    [groups, groups === 1 ? 'Fab group' : 'Fab groups'],
+    [other, other === 1 ? 'Other record' : 'Other records'],
+    [projects, projects === 1 ? 'Project' : 'Projects'],
+    [ds.length, ds.length === 1 ? 'Record' : 'Records'],
   ]
+  const scope =
+    state.stage === 'Fabs'
+      ? '<p>Each matched physical group counts once. The search matched ' +
+        viaMember +
+        (viaMember === 1 ? ' group' : ' groups') +
+        ' through a member other than the representative.</p><p><strong>Group representatives by type</strong> · ' +
+        representativeTypes.map(([type, n]) => esc(type) + ' (' + n + ')').join(' / ') +
+        '</p>'
+      : '<p>In record views, only the representative contributes to the Fab total. Other records include shared members.</p>'
   return (
     '<div class="totals">' +
     counts.map(([n, t]) => '<div><b>' + n + '</b>' + t + '</div>').join('') +
     '</div>' +
     '<p><a href="census/">Australian fab census and counting method →</a> · <a href="sources/">Source verification →</a></p>' +
-    '<p class="hint">Select a row to filter the explorer. Fab totals count representative records only. Shared sites are not counted twice.</p>' +
+    scope +
+    '<p class="hint">Select a row to narrow these results. Access modes can overlap.</p>' +
     '<div class="charts">' +
     chart(
       'City or region',
@@ -60,11 +114,7 @@ function stats(ds) {
       ds.map((d) => d.stage),
       'stage'
     ) +
-    chart(
-      'External access',
-      ds.flatMap((d) => d.accessModes),
-      'access'
-    ) +
+    chart('External access', accessBreakdown(ds, state, indexed), 'access') +
     '</div></div>'
   )
 }
@@ -166,10 +216,11 @@ async function revisions(ds) {
     host.textContent = 'History unavailable. Use the GitHub revision log below.'
   }
 }
-export function dataPanel(tab, ds) {
+export function dataPanel(tab, matches, state, indexed) {
+  const ds = matches.map(({ d }) => d)
   const section = tab || 'Overview'
   const content = {
-    Overview: () => stats(ds),
+    Overview: () => stats(matches, ds, state, indexed),
     Downloads: () => downloads(ds),
     History: () =>
       '<p>Published record edits since permanent IDs were introduced, within the latest 100 dataset revisions. Source updates tracks external page changes separately.</p><div id="revisions">Loading history…</div><div class="actions"><a href="https://github.com/Xiaolong-6/fab-atlas-au/commits/main/data/facilities.json" target="_blank" rel="noopener">All dataset commits ↗</a><button id="sourceHistory" class="link">Source updates</button></div>',

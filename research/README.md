@@ -4,6 +4,7 @@ Versioned documentary evidence and investigation history for Fab Atlas Australia
 
 | Path | Purpose |
 |---|---|
+| [v3.0.4/](v3.0.4/README.md) | Technical parameters, evidence scope, location qualifications and rule migrations. |
 | [v3.0.3/](v3.0.3/README.md) | Micro-X inclusion and Triton Biosensors revalidation evidence; manual checks separate from the automated monitor. |
 | [v2.6.4/](v2.6.4/README.md) | Funding source review, independently reviewed financing records and new evidence contracts. |
 | [v2.6.3/](v2.6.3/README.md) | S3B roadmap decisions, new monitoring contracts and discovery coverage. |

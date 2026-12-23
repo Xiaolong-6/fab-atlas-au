@@ -59,6 +59,11 @@ def due(old, stamp):
     """Never re-request before explicitly scheduled next check."""
     return not old.get('nextAttempt') or datetime.fromisoformat(old['nextAttempt']) <= datetime.fromisoformat(stamp)
 
+def pending_first_read(r):
+    """Include older snapshots that replaced an unattempted source with a deferral."""
+    return (r.get('result') in ('not yet checked','deferred')
+            and not any(r.get(k) for k in ('lastAttempt','read','lastFailure')))
+
 def schedule(old, new, stamp):
     if new['result']=='deferred':
         return {k:old[k] for k in ('nextAttempt','failuresConsecutive','lastAttempt','lastFailure') if k in old}
@@ -83,6 +88,15 @@ def collection_healthy(primary, due_urls, results, prior):
     if len(due_urls)>=20 and not any(r['result']=='ok' for r in results.values()):
         return False
     return True
+
+def citation_urls():
+    # Keep decision citations under observation without giving them a match
+    # or borrowing another record's contract for a shared URL.
+    from census import registry as census_registry
+    return {u for d in census_registry()['decisions'].values() for u in d['evidenceUrls']}
+
+def retired_contracts():
+    return json.loads((ROOT / 'retired-contracts.json').read_text())
 
 def validate_registry(facilities):
     ids={r['id'] for r in facilities}
@@ -128,10 +142,14 @@ def report(facilities, readings, previous, stamp, events):
     rows=[]
     alerts=[]
     old_rows={r['facilityId']:r for r in previous.get('facilities',[])}
-    primary_members=defaultdict(set)
+    source_members=defaultdict(set)
     for f in facilities:
         for url in f['sources']:
-            primary_members[url].add(f['id'])
+            source_members[url].add(f['id'])
+    from census import registry as census_registry
+    for fid,decision in census_registry()['decisions'].items():
+        for u in decision['evidenceUrls']:
+            source_members[u].add(fid)
     for f in facilities:
         evidence=by_facility[f['id']]
         scopes={c['scope'] for c in evidence if c['result']=='matched'}
@@ -143,19 +161,24 @@ def report(facilities, readings, previous, stamp, events):
         row=dict(facilityId=f['id'],name=f['name'],city=f['city'],stage=f['stage'],status=status,recentStatus=recent_status,primaryRead=primary_read,primaryTotal=len(set(f['sources'])),alternativeMatches=alternatives,evidence=evidence)
         row['failover']=failover.choose(f['sources'],evidence,readings,stamp)
         rows.append(row)
-        before=old_rows.get(f['id'],{}).get('status')
+        # Compare the same eight-day evidence window on both sides. A deferred
+        # check changes the run's raw counts but can leave coverage intact.
+        old=old_rows.get(f['id'],{})
+        before=old.get('failover',{}).get('scope',old.get('recentStatus',old.get('status')))
+        effective=row['failover']['scope']
         if row['failover']['scope']=='unverified':
             alerts.append(dict(type='coverage gap',facilityId=f['id'],severity='high',status='unverified',urls=[c['url'] for c in evidence]))
         elif row['failover']['scope']=='documentary':
-            alerts.append(dict(type='documentary only',facilityId=f['id'],severity='review',status='documentary',urls=[c['url'] for c in evidence if c['result']=='matched']))
-        if before and before!=status:
-            alerts.append(dict(type='coverage changed',facilityId=f['id'],severity='review',previous=before,status=status))
+            alerts.append(dict(type='documentary only',facilityId=f['id'],severity='review',status='documentary',urls=[c['url'] for c in evidence if c['recentMatch'] and c['scope']=='documentary']))
+        if before and before!=effective:
+            alerts.append(dict(type='coverage changed',facilityId=f['id'],severity='review',previous=before,status=effective))
         for c in evidence:
             if c['result']=='anchor mismatch':
                 alerts.append(dict(type='expected evidence absent',facilityId=f['id'],severity='review',url=c['url'],contractId=c['contractId']))
     for url,r in readings.items():
         event=events[url]
-        ids=sorted({c['facilityId'] for c in by_url().get(url,[])}|primary_members[url])
+        if event=='retired':continue
+        ids=sorted({c['facilityId'] for c in by_url().get(url,[])}|source_members[url])
         if event=='changed':
             alerts.append(dict(type='source changed',severity='high' if set(r.get('added',[])+r.get('removed',[])) & {'construction','commissioning','operator','funding','procurement','pilot production','RFI','RFP','booking','maintenance'} else 'review',url=url,facilityIds=ids,added=r.get('added',[]),removed=r.get('removed',[])))
         elif event=='missing' or (r.get('failuresConsecutive',0)>=2 and r['result'] not in ('ok','deferred')):

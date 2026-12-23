@@ -1,4 +1,4 @@
-import { $, modal } from './ui.js'
+import { $, esc, modal } from './ui.js'
 import { places } from './locations.js'
 import { isProject } from './data.js'
 let facilities, actions
@@ -157,6 +157,14 @@ let atlas,
   mapKey = '',
   tileOk = false
 export const placeOf = (d) => places[d.id]
+const pinRoles = {
+  historical: 'Historical location',
+  reference: 'Reference location only',
+}
+export function pinLabel(p) {
+  const role = pinRoles[p.pinRole]
+  return role ? role + ' · ' + p.level : p.level
+}
 function googleLink(d) {
   const p = placeOf(d)
   if (!p) return ''
@@ -172,9 +180,9 @@ export function locationActions(d) {
   if (!p) return '<p class=small>No confirmed map location.</p>'
   return (
     '<div class="geoActions"><span>' +
-    p.level +
+    esc(pinLabel(p)) +
     '</span><a target="_blank" rel="noopener" href="' +
-    p.source +
+    esc(p.source) +
     '">Pin source ↗</a>' +
     (atlas ? '<button class=link data-locate="' + d.id + '">Show on map</button>' : '') +
     googleLink(d) +
@@ -234,6 +242,7 @@ function fit() {
   if (!street || !atlas) return
   atlas.closePopup()
   if (!mapped.length) {
+    markers.clearLayers()
     atlas.setView([-26, 134], 3, { animate: false })
     return
   }
@@ -288,9 +297,11 @@ function paintPins() {
       p = placeOf(d),
       n = ids.length
     const cities = [...new Set(ids.map((i) => facilities[i].city))]
-    const title = n === 1 ? d.name + ' · ' + p.level : cities.join(', ') + ' · ' + n + ' records'
-    const cls = n > 1 ? 'cluster' : p.kind
-    const symbol = n > 1 ? n : '<span></span>'
+    const title =
+      n === 1 ? pinLabel(p) + ' · ' + d.name : cities.join(', ') + ' · ' + n + ' records'
+    const cls = n > 1 ? 'cluster' : pinRoles[p.pinRole] ? p.pinRole : p.kind
+    const symbol =
+      n > 1 ? n : '<span>' + ({ historical: 'H', reference: 'R' }[cls] || '') + '</span>'
     const icon = L.divIcon({ className: 'geoPin ' + cls, html: String(symbol), iconSize: [32, 32] })
     const marker = L.marker(p.coords, { icon, title, keyboard: true }).addTo(markers)
     marker.getElement()?.setAttribute('aria-label', title)
@@ -315,28 +326,28 @@ function openGroup(ids) {
   box.className = 'pinList'
   box.innerHTML =
     '<strong>' +
-    city +
+    esc(city) +
     '</strong>' +
     ids
       .map((i) => {
         const d = facilities[i],
           p = placeOf(d)
         return (
-          '<div><button data-show="' +
-          i +
-          '">' +
-          d.name +
-          '</button><small>' +
-          p.level +
+          '<div><small class="pinRole">' +
+          esc(pinLabel(p)) +
           (isProject(d) ? ' · Project' : '') +
-          '</small>' +
+          '</small><button data-show="' +
+          esc(i) +
+          '">' +
+          esc(d.name) +
+          '</button>' +
           googleLink(d) +
           '</div>'
         )
       })
       .join('') +
     '<button class=filterCity>Filter by ' +
-    city +
+    esc(city) +
     '</button>'
   box.onclick = (e) => {
     const id = e.target.dataset.show

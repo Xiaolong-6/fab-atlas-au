@@ -161,7 +161,7 @@
       "LPCVD furnace: HiTech"
     ],
     "access": "Discuss the process with the Griffith hub manager to arrange induction and training.",
-    "overview": "Industry-accessible low-volume compound semiconductor fabrication, up to 1,000 wafers per year. 150 mm lithography and 3C-SiC growth on silicon at Nathan N74.",
+    "overview": "The Nathan N74 facility offers 150 mm lithography and EpiFlx growth of 3C-SiC films on silicon wafers up to 300 mm. Its published low-volume capacity of up to 1,000 wafers per year has no stated wafer size. Confirm each process separately.",
     "sources": [
       "https://anff-qld.org.au/instrument/",
       "https://anff-qld.org.au/facilities/lithography/",
@@ -171,9 +171,11 @@
       "https://anff.org.au/services/",
       "https://science.qld.gov.au/industry/quantum/programs/infrastructure-program/qcip-facilities",
       "https://anff.org.au/locations/qld-node/",
-      "https://anff-qld.org.au/facilities/etching/"
+      "https://anff-qld.org.au/facilities/etching/",
+      "https://researchinfrastructureportal.griffith.edu.au/l/425695",
+      "https://anff.org.au/wp-content/uploads/2024/06/Appendix-10.11-ANFF-Equipment-List.pdf#page=4"
     ],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-23",
     "stage": "Existing",
     "hubs": [
       {
@@ -208,32 +210,39 @@
       },
       {
         "label": "SPT EpiFlx · SiC epitaxy",
-        "detail": "Reactor capacity up to 300 mm. Typical SiC thickness 20 nm–1 µm. Confirm the substrate and batch with QMF.",
+        "detail": "EpiFlx deposits 3C-SiC films on silicon wafers up to 300 mm. Typical film thickness is 20 nm–1 µm. The diameter applies only to silicon substrates for this operation. Confirm recipe and batch availability with QMF.",
         "url": "https://anff-qld.org.au/facilities/deposition/",
-        "reviewed": "2026-12-19",
+        "reviewed": "2026-12-23",
         "diameter": 300,
         "material": [
           "Silicon",
-          "SiC",
-          "AlN"
+          "SiC"
         ],
         "id": "queensland-microtechnology-facility-spec-02",
         "evidenceLevel": "A",
         "scope": "attributed",
-        "diameterKind": "chamber",
+        "diameterKind": "process",
         "materialRole": "mixed",
         "capabilityRefs": [
           {
             "field": "fabrication",
             "label": "SiC epitaxy"
           }
+        ],
+        "materialRoles": {
+          "Silicon": "substrate",
+          "SiC": "film"
+        },
+        "additionalUrls": [
+          "https://researchinfrastructureportal.griffith.edu.au/l/425695",
+          "https://anff.org.au/wp-content/uploads/2024/06/Appendix-10.11-ANFF-Equipment-List.pdf#page=4"
         ]
       },
       {
         "label": "HiTech LPCVD furnace",
-        "detail": "SiO₂ at 600 °C. Ten 6-inch wafers or one 8-inch wafer per batch.",
+        "detail": "Deposits SiO₂ films on silicon wafers at 600 °C. Ten 6-inch wafers or one 8-inch wafer per batch.",
         "url": "https://anff-qld.org.au/facilities/deposition/",
-        "reviewed": "2026-12-19",
+        "reviewed": "2026-12-23",
         "diameter": 200,
         "material": [
           "Silicon",
@@ -249,7 +258,11 @@
             "field": "fabrication",
             "label": "LPCVD"
           }
-        ]
+        ],
+        "materialRoles": {
+          "Silicon": "substrate",
+          "SiO₂": "film"
+        }
       },
       {
         "label": "STS Multiplex · ICP etching",
@@ -277,15 +290,20 @@
       },
       {
         "label": "HHV ATS500",
-        "detail": "Four 6-inch wafers per deposition. Rates of 1–3 Å/s, substrate heating to 200 °C and four crucible pockets.",
+        "detail": "Electron beam evaporation at QMF, Nathan. Up to four 6-inch wafers per deposition, with rates of 1–3 Å/s, substrate heating to 200 °C and four crucible pockets.",
         "url": "https://anff-qld.org.au/facilities/deposition/",
-        "reviewed": "2026-12-19",
+        "reviewed": "2026-12-23",
         "diameter": 150,
         "id": "queensland-microtechnology-facility-spec-05",
         "evidenceLevel": "A",
         "scope": "attributed",
         "diameterKind": "process",
-        "capabilityRefs": []
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "E-beam evaporation"
+          }
+        ]
       },
       {
         "label": "Filmetrics F40-NSR",
@@ -592,7 +610,8 @@
       "Deep reactive ion etching (DRIE)",
       "Sputtering",
       "E-beam evaporation",
-      "3D printing"
+      "3D printing",
+      "Reactive ion etching (RIE)"
     ],
     "optical": [
       "Ellipsometer: RC2",
@@ -630,7 +649,7 @@
       "https://anff-qld.org.au/facilities/device-testing/",
       "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication"
     ],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-23",
     "stage": "Existing",
     "hubs": [
       {
@@ -786,9 +805,9 @@
       },
       {
         "label": "Oxford PlasmaPro 80",
-        "detail": "Fluorine-based RIE with backside helium cooling and optical endpoint detection. AIBN lists wafers up to 200 mm. Confirm the material with staff.",
+        "detail": "Fluorine-based RIE with backside helium cooling and optical endpoint detection at AIBN, Building 75, Level 2E. Accepts small samples and wafers up to 200 mm. Confirm material-specific recipes with staff.",
         "url": "https://anff-qld.org.au/facilities/etching/",
-        "reviewed": "2026-12-19",
+        "reviewed": "2026-12-23",
         "diameter": 200,
         "material": [
           "Silicon"
@@ -801,7 +820,12 @@
         "scope": "attributed",
         "diameterKind": "process",
         "materialRole": "unspecified",
-        "capabilityRefs": []
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Reactive ion etching (RIE)"
+          }
+        ]
       },
       {
         "label": "TPT HB16",
@@ -1008,16 +1032,18 @@
     "electrical": [],
     "equipment": [
       "SEM: TESCAN Mira3",
-      "FIB-SEM: TESCAN S8000x"
+      "FIB-SEM: TESCAN S8000x",
+      "Glovebox system: inert environment for organic devices"
     ],
     "access": "External researchers and businesses can request training or staff services at carf@qut.edu.au.",
-    "overview": "Multi-campus facility based at Gardens Point. He/Ne lithography and xenon plasma FIB. A 2024 QUT publication explicitly identifies CARF as the site of organic transistor chip fabrication and testing; the exact laboratories and current process tooling are not separately established.",
+    "overview": "CARF operates across several campuses and lists He/Ne lithography and xenon plasma FIB. QUT identifies gloveboxes for organic device fabrication at Gardens Point. A 2024 paper reports transistor chip fabrication and testing at CARF. The P Block marker identifies an analytical laboratory. The device fabrication room remains unconfirmed.",
     "sources": [
       "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility",
       "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admt.202301786",
-      "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant"
+      "https://www.qut.edu.au/about/our-people/academic-profiles/sonar.prashant",
+      "https://www.qut.edu.au/research/study-with-us/student-topics/topics/organic-thin-film-transistors-for-sensors-bioelectronic-interfaces-and-bionics"
     ],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-23",
     "stage": "Existing",
     "category": "Characterisation & device testing",
     "brand": "QUT",
@@ -1046,6 +1072,16 @@
           785
         ],
         "id": "central-analytical-research-facility-spec-01",
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": []
+      },
+      {
+        "label": "Organic electronics gloveboxes",
+        "detail": "QUT identifies gloveboxes for organic device fabrication at Gardens Point. The project lists solution processing and vacuum thermal evaporation as alternatives. It gives no room number or verified tool limits.",
+        "url": "https://www.qut.edu.au/research/study-with-us/student-topics/topics/organic-thin-film-transistors-for-sensors-bioelectronic-interfaces-and-bionics",
+        "reviewed": "2026-12-23",
+        "id": "central-analytical-research-facility-spec-02",
         "evidenceLevel": "A",
         "scope": "attributed",
         "capabilityRefs": []
@@ -1638,7 +1674,9 @@
     "type": "ANFF · University",
     "fabrication": [
       "Electron beam lithography (EBL)",
-      "Nanoimprint lithography"
+      "Nanoimprint lithography",
+      "Photolithography",
+      "Hot embossing"
     ],
     "optical": [
       "Optical profiler",
@@ -1647,7 +1685,10 @@
     "electrical": [],
     "equipment": [
       "E-beam writer: Raith EBPG5000plusES",
-      "Hot embossing system: EVG 520 IS"
+      "Hot embossing system: EVG 520 IS",
+      "Mask aligner: EVG 6200 and SUSS MA6",
+      "UV flood light source: ABM",
+      "DUV lithography: PhableR-100C"
     ],
     "access": "Enquire through ANFF for training or fee-for-service work. Confirm eligibility and tool availability with the hub.",
     "overview": "Open-access cleanroom serving researchers and industry.",
@@ -1661,7 +1702,7 @@
       "https://nanomelbourne.com/about-us/governance-and-network/monash-university/",
       "https://nanomelbourne.com/services/lithography/"
     ],
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-23",
     "stage": "Existing",
     "hubs": [
       {
@@ -1714,13 +1755,35 @@
         "label": "EVG 520 IS · hot embossing",
         "detail": "MCN lists 50 nm for hot embossing. Confirm stamp design and substrate compatibility.",
         "url": "https://nanomelbourne.com/services/lithography/",
-        "reviewed": "2026-12-19",
+        "reviewed": "2026-12-23",
         "feature": 50,
         "id": "melbourne-centre-for-nanofabrication-spec-03",
         "evidenceLevel": "A",
         "scope": "attributed",
         "featureKind": "reported-feature",
-        "capabilityRefs": []
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Hot embossing"
+          }
+        ]
+      },
+      {
+        "label": "EVG 6200 and SUSS MA6 · mask lithography",
+        "detail": "MCN reports a 1 µm feature using mask lithography followed by metal lift-off. Confirm the process conditions. The separate PhableR-100C pitch specification is excluded.",
+        "url": "https://nanomelbourne.com/services/lithography/",
+        "reviewed": "2026-12-23",
+        "feature": 1000,
+        "featureKind": "reported-feature",
+        "id": "melbourne-centre-for-nanofabrication-spec-04",
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Photolithography"
+          }
+        ]
       }
     ],
     "accessModes": [
@@ -1868,15 +1931,12 @@
     "name": "Quantum Diamond Foundry",
     "host": "Quantum Brilliance",
     "type": "Commercial",
-    "fabrication": [
-      "Diamond synthesis",
-      "Diamond device fabrication"
-    ],
+    "fabrication": [],
     "optical": [],
     "electrical": [],
     "equipment": [],
-    "access": "Commercial supply. External tool access unknown.",
-    "overview": "Commercial quantum-grade diamond foundry opened in Melbourne in November 2025. The operator’s 2026 update reports diamond growth, processing, characterisation and qualified external suppliers. The current precise site and onsite tool ownership are unconfirmed.",
+    "access": "Contact Quantum Brilliance about supply. External tool access is unconfirmed.",
+    "overview": "Quantum Brilliance opened its Melbourne foundry in November 2025. In November 2026 the operator described work with manufacturers and processing partners on material qualification and metrology. The split between in-house and supplier production is unresolved.",
     "sources": [
       "https://quantumbrilliance.com/news/quantum-brilliance-opens-worlds-first-commercial-quantum-diamond-foundry-in-australia/",
       "https://quantumbrilliance.com/blog/a-year-inside-the-worlds-first-commercial-quantum-diamond-foundry/",
@@ -1884,7 +1944,7 @@
       "https://assets.innovationvictoria.com/assets/Breakthrough-Victoria-2026-Annual-Report.pdf#page=25",
       "https://assets.innovationvictoria.com/assets/Breakthrough-Victoria-2026-Annual-Report.pdf#page=92"
     ],
-    "reviewed": "2026-12-22",
+    "reviewed": "2026-12-23",
     "stage": "Existing",
     "category": "Semiconductor fabrication",
     "brand": "QB",
@@ -1897,7 +1957,7 @@
     "accessModes": [
       "Access unconfirmed"
     ],
-    "reviewNote": "The operator confirms diamond material production and processing; current site-specific tool models and the extent of outsourced manufacturing remain unconfirmed. No additional Fab is inferred from partner locations.",
+    "reviewNote": "Local diamond synthesis and diamond device fabrication remain unconfirmed at the current site. The 2025 opening and 2026 investor report name different locations. Neither relocation nor shared tooling with La Trobe has been established.",
     "fundingAliases": [
       "Quantum Brilliance"
     ]
@@ -4214,28 +4274,12 @@
     "city": "Hobart",
     "name": "ACROSS · Microfluidic Chip Fabrication",
     "host": "University of Tasmania",
-    "overview": "UTAS documented in-house PDMS and PMMA microchip fabrication and SU-8/dry-film templates in its 2018 equipment inventory. The centre remains active in 2026; the current fabrication room and instrument availability are unconfirmed.",
+    "overview": "UTAS documents in-house microfluidic chip fabrication in its 2 May 2018 inventory. A 2026 university update confirms ongoing work at ACROSS. Current fabrication, room location and tool availability remain unconfirmed.",
     "access": "External access arrangements unknown.",
-    "fabrication": [
-      "Spin coating",
-      "Embossing",
-      "Lamination",
-      "3D printing",
-      "Microfluidic chip fabrication"
-    ],
-    "optical": [
-      "Optical profiler: Wyko NT9100",
-      "Fluorescence microscope: Nikon Eclipse",
-      "Spectrometer: Ocean Optics USB2000+"
-    ],
+    "fabrication": [],
+    "optical": [],
     "electrical": [],
-    "equipment": [
-      "Spin coater",
-      "UV lamp",
-      "Laminator",
-      "Embosser",
-      "3D printer: Miicraft and Felix 3.0"
-    ],
+    "equipment": [],
     "sources": [
       "https://www.utas.edu.au/across/resources",
       "https://www.utas.edu.au/across/about",
@@ -4243,7 +4287,7 @@
     ],
     "type": "University",
     "stage": "Existing",
-    "reviewed": "2026-12-22",
+    "reviewed": "2026-12-23",
     "category": "Microfluidics & materials",
     "brand": "UTAS",
     "address": {
@@ -4259,13 +4303,14 @@
         "label": "Wyko NT9100",
         "detail": "2018 operator inventory lists this surface profiler for in-house microfluidic chips. Current availability and measurement range remain unconfirmed.",
         "url": "https://www.utas.edu.au/across/resources",
-        "reviewed": "2026-12-22",
+        "reviewed": "2026-12-23",
         "evidenceLevel": "A",
         "id": "across-microfluidic-chip-fabrication-spec-01",
-        "scope": "attributed",
+        "scope": "site-unconfirmed",
         "capabilityRefs": []
       }
-    ]
+    ],
+    "reviewNote": "Historical inventory (2018) for PDMS and PMMA chips and SU-8 or dry-film templates included a spin coater, UV lamp, laminator, embosser, Miicraft and Felix 3.0 printers, Wyko NT9100 profiler, Nikon Eclipse microscope and Ocean Optics USB2000+ spectrometer. Confirm current equipment before planning work."
   },
   {
     "id": "opal-silicon-irradiation-service",
@@ -5068,20 +5113,37 @@
     "name": "School of Physics Cleanrooms",
     "host": "University of Melbourne · Parkville",
     "type": "University",
-    "overview": "Materials fabrication and a separate particle detector assembly cleanroom grouped by school. Some infrastructure may be shared with MCFP.",
+    "overview": "The School of Physics lists lithography, deposition, diamond growth and characterisation at Parkville. Its detector assembly rooms remain in this group. Tool sharing with MCFP and the room assignment for each process are unresolved.",
     "access": "Direct cleanroom access terms unknown.",
     "sources": [
-      "https://physics.unimelb.edu.au/research/facilities-and-services"
+      "https://physics.unimelb.edu.au/research/facilities-and-services",
+      "https://unimelb.ilab.agilent.com/service_center/show_external/4585?name=school-of-physics-fabrication-and-characterisation-facilities"
     ],
     "fabrication": [
       "Pulsed laser deposition",
       "Wire bonding",
-      "Detector assembly"
+      "Detector assembly",
+      "Electron beam lithography (EBL)",
+      "Photolithography",
+      "E-beam evaporation",
+      "Thermal evaporation",
+      "Wet processing",
+      "Rapid thermal annealing",
+      "Annealing",
+      "Laser cutting",
+      "Diamond polishing",
+      "Plasma-assisted CVD"
     ],
     "optical": [
-      "UV Raman spectrometer"
+      "UV Raman spectrometer",
+      "Optical cryostat",
+      "Confocal microscopy",
+      "Photoluminescence spectroscopy"
     ],
-    "electrical": [],
+    "electrical": [
+      "Hall effect",
+      "Deep level transient spectroscopy"
+    ],
     "equipment": [
       "Focused ion beam microscope",
       "AFM: UHV AFM/STM",
@@ -5089,7 +5151,7 @@
       "Pulsed laser deposition system"
     ],
     "stage": "Existing",
-    "reviewed": "2026-12-19",
+    "reviewed": "2026-12-23",
     "category": "Semiconductor fabrication",
     "brand": "UM",
     "address": {
@@ -5101,7 +5163,47 @@
     "accessModes": [
       "Access unconfirmed"
     ],
-    "reviewNote": "The school lists UV Raman, UHV AFM/STM and pulsed laser deposition. Instrument settings and cleanroom allocation require confirmation."
+    "reviewNote": "The school’s iLab directory lists processes and rooms separately. Confirm instrument models, current availability and individual room assignments with the operator.",
+    "specs": [
+      {
+        "label": "School of Physics · lithography",
+        "detail": "The school lists electron beam lithography and photolithography in its fabrication services. Wafer size and feature limits are unconfirmed.",
+        "url": "https://unimelb.ilab.agilent.com/service_center/show_external/4585?name=school-of-physics-fabrication-and-characterisation-facilities",
+        "reviewed": "2026-12-23",
+        "id": "school-of-physics-cleanrooms-spec-01",
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Electron beam lithography (EBL)"
+          },
+          {
+            "field": "fabrication",
+            "label": "Photolithography"
+          }
+        ]
+      },
+      {
+        "label": "School of Physics · diamond growth",
+        "detail": "The school lists plasma-assisted CVD for diamond growth. It gives no substrate diameter or growth recipe.",
+        "url": "https://unimelb.ilab.agilent.com/service_center/show_external/4585?name=school-of-physics-fabrication-and-characterisation-facilities",
+        "reviewed": "2026-12-23",
+        "material": [
+          "Diamond"
+        ],
+        "materialRole": "unspecified",
+        "id": "school-of-physics-cleanrooms-spec-02",
+        "evidenceLevel": "A",
+        "scope": "attributed",
+        "capabilityRefs": [
+          {
+            "field": "fabrication",
+            "label": "Plasma-assisted CVD"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "centre-for-atomaterials-and-nanomanufacturing",
@@ -5901,24 +6003,26 @@
       "Furnaces: Labec 1500 and STF1200"
     ],
     "stage": "Existing",
-    "overview": "The quantum-materials group lists optical characterisation, physics cleanroom ion-beam etching and vacuum-lab growth tools. Shared MAU lithography and microscopy, and the Seki CVD already listed under ANFF UTS, are not repeated. The contact location is not a verified tool-room address.",
+    "overview": "UTS documents ion-beam etching and tube-furnace growth. TMOS describes nanophotonics and optical characterisation at UTS. The specific tool models come from a 2023 university publication. Current availability, room assignments and independence from ANFF UTS remain unconfirmed.",
     "access": "Contact the research group; external access not established.",
     "sources": [
-      "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics",
-      "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics/facilities",
-      "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities/wide-bandgap-nanophotonicsfacilities"
+      "https://www.uts.edu.au/globalassets/sites/default/files/2023-10/40526-rio-defence-flyer-communications-systems.pdf#page=2",
+      "https://tmos.org.au/research/equipment-register/",
+      "https://tmos.org.au/wp-content/uploads/2023/05/TMOS-Ann-Rep-2020_FA-3.pdf#page=58"
     ],
-    "reviewed": "2026-12-20",
+    "reviewed": "2026-12-23",
     "category": "Semiconductor fabrication",
     "brand": "UTS",
     "address": {
-      "address": "Level 4, UTS Building 4, Ultimo NSW 2007 (group contact)",
+      "address": "UTS Building 4, 745 Harris Street, Ultimo NSW 2007 (group reference only, current rooms unconfirmed)",
       "level": "Contact",
-      "url": "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics"
+      "url": "https://www.australiancarbonsociety.org/research-group_003.html",
+      "support": "https://www.uts.edu.au/about/locations-facilities/campus/buildings"
     },
     "accessModes": [
       "Contact for access"
-    ]
+    ],
+    "reviewNote": "Archived group pages document the former laboratory listings. The verified university publication and TMOS sources support attribution to UTS. The equipment inventory excludes overlapping MAU and ANFF tools."
   },
   {
     "id": "rmit-combs-photonic-integration-labs",

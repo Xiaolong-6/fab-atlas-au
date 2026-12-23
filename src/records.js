@@ -32,13 +32,15 @@ function addressHTML(d) {
   const a = d.address
   if (!a?.url) return 'Exact site address unconfirmed.' + locationActions(d)
   return (
-    a.address +
+    esc(a.address) +
     '<div class="addressMeta"><span class="pill">' +
-    a.level +
+    esc(a.level) +
     '</span><a target="_blank" rel="noopener" href="' +
-    a.url +
+    esc(a.url) +
     '">Address source ↗</a>' +
-    (a.support ? '<a target="_blank" rel="noopener" href="' + a.support + '">Context ↗</a>' : '') +
+    (a.support
+      ? '<a target="_blank" rel="noopener" href="' + esc(a.support) + '">Context ↗</a>'
+      : '') +
     '</div>' +
     locationActions(d)
   )
@@ -50,7 +52,7 @@ export function initReference() {
   $('about').onclick = () =>
     show(
       'About the data',
-      '<p>Fabs searches group members and shows one matching record per documented physical fabrication group. Other includes overlapping records, supporting services and unresolved sites; projects are not existing fabs. Availability and independent room counts are unconfirmed.</p><p><a href="census/">Counting decisions and evidence →</a><br><a href="discovery/">New Fab discovery →</a><br><a href="monitor/">Source monitoring →</a></p><p>Map markers indicate location precision, not operational status. Confirm access with the operator. Map data © OpenStreetMap contributors (ODbL).</p>' +
+      '<p>Fabs searches group members and shows one matching record per documented physical fabrication group. Other includes overlapping records, supporting services and unresolved sites. Projects cover planned work and upgrades. Availability and independent room counts are unconfirmed.</p><p><a href="census/">Counting decisions and evidence →</a><br><a href="discovery/">New Fab discovery →</a><br><a href="monitor/">Source monitoring →</a></p><p>Map markers show location precision. Historical (H) and reference (R) markers identify earlier locations or associated facilities. Confirm the current laboratory and visitor access with the operator. Map data © OpenStreetMap contributors (ODbL).</p>' +
         note
     )
   $('hubs').onclick = () => {
@@ -144,7 +146,8 @@ export function card({ d, hits, specs, groupRepresentative }, s, options) {
       .join('')}
     ${project ? '<span class="pill project">' + d.stage + '</span>' : ''}</div>
     <div class="focusName">${esc(groupRepresentative?.census?.classification || d.census?.classification || d.category)}</div>
-    ${groupRepresentative && groupRepresentative.id !== d.id ? '<p class="small">Matched group member · ' + esc(groupRepresentative.name) + '</p>' : ''}
+    ${groupRepresentative && groupRepresentative.id !== d.id ? '<p class="small">Matched group member · Represented by ' + esc(groupRepresentative.name) + ' (' + esc(groupRepresentative.type) + ')</p>' : ''}
+    ${d.census?.operationStatus ? '<p class="small">Operations · ' + esc(d.census.operationStatus) + '</p>' : ''}
     ${s.caps.size ? '<p class="matchCount">' + hits.length + ' of ' + s.caps.size + ' documented</p>' : ''}
     ${project ? '<p class="small">Planned capabilities</p>' : ''}
     ${specs ? '<div class="specHits">' + specs.map((t) => '<b>' + esc(t.label) + '</b><br>' + esc([metrics(t).join(' · ') || t.detail, evidenceQualifier(t)].filter(Boolean).join(' · '))).join('<br>') + '</div>' : ''}
@@ -154,14 +157,38 @@ export function card({ d, hits, specs, groupRepresentative }, s, options) {
     <div class="row bottom">${placeOf(d) && window.L ? '<button class="link locate">Map</button>' : ''}<button class="link">View details →</button></div>
   </article>`
 }
-function fields(d) {
+export function fields(d) {
+  const stageFields = isProject(d)
+    ? {
+        'Milestone review': d.milestoneReviewDue
+          ? 'Review due ' +
+            esc(d.milestoneReviewDue) +
+            '. Project status remains unchanged until review.'
+          : '—',
+        'Planned scope': d.planned?.map(esc).join('<br>'),
+        Milestones: d.milestones?.map(esc).join('<br>'),
+      }
+    : {
+        Fabrication: d.fabrication.map(esc).join('<br>'),
+        'Optical characterisation': d.optical.map(esc).join('<br>'),
+        'Electrical characterisation': d.electrical.map(esc).join('<br>'),
+        'Other equipment': d.equipment.map(esc).join('<br>'),
+      }
   return {
     'Census classification':
       esc(d.census?.classification || 'Unknown') +
       (d.census?.countGroup
         ? '<br><a href="fabs/' + esc(d.census.countGroup) + '/">Physical Fab group →</a>'
         : ''),
-    Stage: d.stage,
+    Stage: esc(d.stage),
+    ...(d.census?.operationStatus || d.census?.operationNote
+      ? {
+          'Operations review': [d.census.operationStatus, d.census.operationNote]
+            .filter(Boolean)
+            .map(esc)
+            .join('<br>'),
+        }
+      : {}),
     Specialisation: d.category,
     'ANFF node / hub': hubKeys(d).join('<br>') || '—',
     Location: d.host + ' · ' + d.city,
@@ -169,17 +196,7 @@ function fields(d) {
     'Facility type': d.type,
     Overview: esc(d.overview),
     'Recent updates': d.updates?.map(esc).join('<br>') || '—',
-    'Milestone review': d.milestoneReviewDue
-      ? 'Review due ' +
-        esc(d.milestoneReviewDue) +
-        '; project status unchanged until evidence is reviewed.'
-      : '—',
-    'Planned scope': d.planned?.join('<br>') || '—',
-    Milestones: d.milestones?.join('<br>') || '—',
-    Fabrication: d.fabrication.join('<br>'),
-    'Optical characterisation': d.optical.join('<br>'),
-    'Electrical characterisation': d.electrical.join('<br>'),
-    'Other equipment': d.equipment.join('<br>'),
+    ...stageFields,
     'External access': esc(d.accessModes.join(' · ')) + '<br>' + esc(d.access || 'Unknown'),
     'Technical specifications': specHTML(d, esc),
     'Source checks': summary(d),

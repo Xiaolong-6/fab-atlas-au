@@ -157,10 +157,15 @@ article{padding:16px 18px}
 .geoPin.contact,.legend i.contact{--tone:#8a4596}
 
 .geoPin.area,.legend i.area{--tone:#a75908}
+.geoPin.historical,.legend i.historical{--tone:#745036}
+.geoPin.reference,.legend i.reference{--tone:#4d6270}
+.geoPin.historical span,.geoPin.reference span{font-size:13px;width:auto;height:auto;background:none}
+.pinList .pinRole{display:block;color:#624215;font-weight:700}
 
 .legend{flex-wrap:wrap}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{background:var(--tone);height:10px;width:10px;border-radius:50%}
+.legend i.historical,.legend i.reference{height:16px;width:16px;color:#fff;text-align:center;font:bold 10px/16px Arial}
 
 .geoPin{display:grid;place-items:center;background:var(--tone);border:2px solid white;color:white;border-radius:50%;box-shadow:0 2px 6px #09283e4d;font:bold 14px Arial}
 

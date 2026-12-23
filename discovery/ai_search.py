@@ -397,9 +397,11 @@ def run(facilities,audit,old,now,key,router_key=None,limit=MAX_DAY,transport=pos
             if router.stop or not router.remaining or router.clock()>=router.deadline:break
     watch['lastRun']={'at':now,'attempts':[x for x in attempts if x['queryId'].startswith('review:')]} if any(x['queryId'].startswith('review:') for x in attempts) else watch.get('lastRun')
     state=migrate(snapshot(),audit,now)
+    state['lastRun']['triageCandidates']=len(batch)
     state['lastRun']['triageClassified']=len(new_labels)
     state['lastRun']['triageStatus']='not configured' if not router_key else 'no candidates' if not batch else 'classified' if len(new_labels)==len(batch) else 'partial classification' if new_labels else router.status
     state['lastRun']['triageDiagnostics']=[x['result'] for x in router.attempts] if router else []
+    state['lastRun']['triageBatchSizes']=[x['requested'] for x in router.attempts] if router else []
     if 'routerProbe' in old:state['routerProbe']=old['routerProbe']
     verify(state,facilities)
     if checkpoint:checkpoint(state)
@@ -442,6 +444,10 @@ def verify(state,facilities):
     if last:
         assert len(last['attempts'])<=MAX_DAY and len({a['queryId'] for a in last['attempts']})==len(last['attempts'])
         assert all(0<=a['results']<=5 for a in last['attempts']) and 0<=last['triageCalls']<=free_models.MAX_CALLS
+        if 'triageBatchSizes' in last:
+            assert len(last['triageBatchSizes'])==last['triageCalls']==len(last['triageDiagnostics'])
+            assert all(1<=n<=free_models.BATCH_SIZE for n in last['triageBatchSizes'])
+            assert 0<=last['triageClassified']<=last['triageCandidates']
     return True
 
 def main():

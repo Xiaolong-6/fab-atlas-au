@@ -87,13 +87,19 @@ test('source coverage and inventory scope',()=>{
 test('bind material, capacity and spectral filters to a single specification',()=>{
  const qmf=ids.get('queensland-microtechnology-facility')
  assert.equal(matchingSpecs(qmf,{material:'Sapphire',wafer:'≥ 300 mm'}).length,0)
- assert.equal(matchingSpecs(qmf,{material:'SiC',wafer:'≥ 300 mm'}).length,0)
- assert.match(matchingSpecs(qmf,{material:'SiC',wafer:'≥ 150 mm'})[0].label,/STS Multiplex/)
+ const epi={material:'SiC',wafer:'≥ 300 mm'}
+ assert.match(matchingSpecs(qmf,epi)[0].label,/EpiFlx/)
+ assert.equal(matchingSpecs(qmf,{...epi,materialRole:'substrate'}).length,0)
+ assert.equal(matchingSpecs(qmf,{...epi,materialRole:'film/coating'}).length,1)
+ assert.equal(matchingSpecs(qmf,{...epi,material:'Silicon',materialRole:'substrate'}).length,1)
+ assert.equal(matchingSpecs(qmf,{...epi,material:'Silicon',materialRole:'film/coating'}).length,0)
+ assert.equal(matchingSpecs(qmf,{...epi,metrology:'≥ 300 mm'}).length,0)
+ assert.match(matchingSpecs(qmf,{material:'SiC',materialRole:'substrate',wafer:'≥ 150 mm'})[0].label,/STS Multiplex/)
  assert.match(matchingSpecs(qmf,{metrology:'≥ 300 mm'})[0].label,/VUV-VASE/)
- assert.equal(matchingSpecs(qmf,{wafer:'≥ 300 mm'}).length,0)
+ assert.equal(matchingSpecs(qmf,{wafer:'≥ 300 mm'}).length,1)
  assert(!run('',{caps:['fabrication.photolithography'],wafer:'≥ 200 mm'}).includes(qmf.id))
  assert(run('',{caps:['fabrication.photolithography'],wafer:'≥ 150 mm'}).includes(qmf.id))
- assert(!run('',{caps:['fabrication.sic-epitaxy'],wafer:'≥ 150 mm'}).includes(qmf.id))
+ assert(run('',{caps:['fabrication.sic-epitaxy'],wafer:'≥ 300 mm'}).includes(qmf.id))
  const st=ids.get('anff-queensland-st-lucia')
  assert.equal(matchingSpecs(st,{metrology:'≥ 200 mm'})[0].label,'J.A. Woollam RC2')
  assert(!matchingSpecs(st,{metrology:'≥ 150 mm'}).some(t=>t.label.includes('Semiprobe')))
@@ -175,9 +181,35 @@ test('all structured specifications declare scope and parameter semantics',()=>{
  const a=facets(facilities)
  assert(a.wafer.includes('≥ 300 mm'))
  assert(a.metrology.includes('≥ 300 mm'))
- assert(a.instrument.includes('Transmission spectroscopy & ellipsometry'))
+ assert(!a.instrument.includes('Transmission spectroscopy & ellipsometry'))
+ const legacy=facets(facilities,true)
+ assert(legacy.instrument.includes('Transmission spectroscopy & ellipsometry'))
+ assert.equal(readURL('?wavelength=5000+nm',legacy,ids,options).wavelength,'5000 nm')
+ for(const [key,values] of Object.entries(a))if(key!=='access')for(const v of values)
+  assert(facilities.some(d=>matchingSpecs(d,{[key]:v})?.length),key+' '+v)
+
  assert(!matchingSpecs(ids.get('optofab-adelaide'),{instrument:'Transmission spectroscopy & ellipsometry'}).length)
  const state=readURL('?wafer=%E2%89%A5+300+mm&room=Class+1%2C000',a,ids,options)
  assert.equal(state.wafer,'≥ 300 mm');assert.equal(state.room,'ISO 6')
- assert(metrics(ids.get('queensland-microtechnology-facility').specs[1]).some(x=>x.includes('chamber capacity')))
+ const values=metrics(ids.get('queensland-microtechnology-facility').specs[1])
+ for(const text of ['Silicon (substrate)','SiC (film/coating)','300 mm process wafer diameter'])assert(values.includes(text))
+ for(const d of facilities)for(const t of d.specs||[]){
+  if(t.materialRole==='mixed')assert.deepEqual(Object.keys(t.materialRoles).sort(),[...t.material].sort())
+  if(t.diameterKind==='process')assert(t.capabilityRefs.length,t.id)
+ }
+})
+test('documented capability and process queries select the correct operation',()=>{
+ const qmf='queensland-microtechnology-facility'
+ const aibn='anff-queensland-st-lucia'
+ const mcn='melbourne-centre-for-nanofabrication'
+ const physics='school-of-physics-cleanrooms'
+ assert.deepEqual(run('',{caps:['fabrication.ebeam-evaporation'],wafer:'≥ 150 mm'}),[qmf])
+ assert.deepEqual(run('',{caps:['fabrication.rie'],wafer:'≥ 200 mm'}),[aibn])
+ assert.deepEqual(run('',{caps:['fabrication.sic-epitaxy'],material:'Silicon',materialRole:'substrate',wafer:'≥ 300 mm'}),[qmf])
+ assert(!run('',{caps:['fabrication.sic-epitaxy'],material:'AlN',wafer:'≥ 300 mm'}).includes(qmf))
+ assert(run('',{caps:['fabrication.hot-embossing'],feature:'≤ 50 nm'}).includes(mcn))
+ for(const id of [mcn,physics])assert(run('',{caps:['fabrication.photolithography']}).includes(id))
+ assert(run('EBL').includes(physics))
+ const projects=readURL('?stage=Projects&wafer=%E2%89%A5+150+mm&materialRole=substrate',facets(facilities),ids,options)
+ assert(!projects.materialRole&&!projects.wafer)
 })

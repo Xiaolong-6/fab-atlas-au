@@ -74,27 +74,47 @@ The test uses 1366 px and 390 px viewports. It blocks third-party map tiles whil
 2. Keep the existing `id` on edits. For new entries choose a unique, stable, lowercase hyphenated ID. Maintain existing public URLs. Reordering records changes default list order.
 3. Populate the fields in the [data dictionary](DATA.md). Use plain text and trusted public HTTPS links. Review any submitted content before inclusion. Keep all four capability arrays present even when empty. Use an existing `accessModes` label and explain eligibility in `access`.
 4. Record the review date for the evidence actually checked. Keep each specification’s date and source separate. Add each specification URL to the facility’s `sources` array so the checker can see it. Resolve redirects to an official page that still supports the claim.
-5. For a project, maintain `planned`, `highlight` and `milestones`. Keep `fabrication`, `optical`, `electrical` and `equipment` empty. Do not add operational parameters for planned instruments. On documented commissioning, update stage and access, move only confirmed capabilities into operational fields, and remove obsolete planning fields. The static renderer checks for `planned` when choosing its layout.
-6. Update `src/locations.js` only with supporting location evidence. Use the same ID as the record. Check the pin source, address and site qualifier separately. Omit an unsupported point. For a new city also update `loc` in `src/data.js`, `cityPoints` in `src/map.js` and any count-based checks.
+5. For a project, maintain `planned`, `highlight` and `milestones`. Keep `fabrication`, `optical`, `electrical` and `equipment` empty. Do not add operational parameters for planned instruments. On documented commissioning, update stage and access, move only confirmed capabilities into operational fields, and remove obsolete planning fields. Both renderers choose the layout from `stage`. An empty planning array does not change an existing facility into a project.
+6. Update `data/geography.json` only with supporting location evidence. Apply `pinRole` to historical or reference locations. Use the same ID as the record. Check the pin source, address and site qualifier separately. Omit an unsupported point. For a new city also update `loc` in `src/data.js`, `cityPoints` in `src/map.js` and any count-based checks.
 7. For census changes, update the active registry, corresponding facility records and monitoring contracts; document the evidence in a dated research batch. Run `python3 -B -m census`. Keep past versions immutable.
 8. Register independently reviewed evidence contracts for every added or changed facility ID in `monitoring/contracts.json`. Validate scope and anchors. Run tests and inspect the generated full page, card, map and exports. Review the diff before committing. A legitimate change to node memberships or coverage may require updating an explicit survey invariant in the tests or About panel.
 
+For a superseded monitoring contract, archive its exact definition in `monitoring/retired-contracts.json` with a reason, review date and replacement IDs for the same record. Never reuse IDs. The synchroniser validates prior definitions and retains the original readings. New rules remain pending until an eligible check. Decision URLs are monitored for readability even if no evidence rule applies.
+
 ### Example of a single specification
 
-This example illustrates the existing Griffith reactor entry. Keep the equipment context with the diameter. Do not apply a reactor capacity to the whole cleanroom.
+The Griffith process diameter applies to the silicon wafer for this specific deposition. Keep the substrate and film roles attached to their own materials.
 
 ```json
 {
   "label": "SPT EpiFlx · SiC epitaxy",
-  "detail": "Reactor capacity up to 300 mm. Typical SiC thickness 20 nm–1 µm. Confirm the substrate and batch with QMF.",
+  "detail": "EpiFlx deposits 3C-SiC films on silicon wafers up to 300 mm. Typical film thickness is 20 nm–1 µm. The diameter applies only to silicon substrates for this operation. Confirm recipe and batch availability with QMF.",
   "url": "https://anff-qld.org.au/facilities/deposition/",
-  "reviewed": "2026-12-19",
+  "reviewed": "2026-12-23",
   "diameter": 300,
-  "diameterKind": "chamber",
+  "material": [
+    "Silicon",
+    "SiC"
+  ],
+  "id": "queensland-microtechnology-facility-spec-02",
+  "evidenceLevel": "A",
   "scope": "attributed",
+  "diameterKind": "process",
   "materialRole": "mixed",
-  "capabilityRefs": [{"field":"fabrication","label":"SiC epitaxy"}],
-  "material": ["Silicon", "SiC", "AlN"]
+  "capabilityRefs": [
+    {
+      "field": "fabrication",
+      "label": "SiC epitaxy"
+    }
+  ],
+  "materialRoles": {
+    "Silicon": "substrate",
+    "SiC": "film"
+  },
+  "additionalUrls": [
+    "https://researchinfrastructureportal.griffith.edu.au/l/425695",
+    "https://anff.org.au/wp-content/uploads/2024/06/Appendix-10.11-ANFF-Equipment-List.pdf#page=4"
+  ]
 }
 ```
 

@@ -45,6 +45,10 @@ export function readURL(search, allowed, byId, options) {
   }
   if (s.panel !== 'data') s.tab = ''
   if (s.phase) s.stage = 'Projects'
+  if (s.stage === 'Projects')
+    for (const key of Object.keys(filterTitles)) {
+      if (key !== 'access' || s.access !== 'Project only') s[key] = ''
+    }
   if (
     s.city &&
     s.region &&

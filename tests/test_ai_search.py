@@ -40,12 +40,20 @@ class AiSearchTests(TestCase):
         self.assertEqual(a.canonical('https://www.example.org/release/?utm_source=x&award=GA12345#p'),a.canonical('https://example.org/release?award=GA12345'))
         for url in ('http://example.org/x','https://user:pass@example.org/','https://10.0.0.1/x','https://abc.local/x','https://example.org/x?token=abc','https://example.org:8080/x','javascript:alert(1)'):
             self.assertIsNone(a.canonical(url))
+    def two_gap_fixture(self):
+        # Keep the three-query dedup case independent of production gap rotation.
+        audit=copy.deepcopy(self.audit)
+        for r in audit['monitor']['facilities']:
+            if r['facilityId'] in {'across-microfluidic-chip-fabrication','monash-applied-microfluidics-bioengineering-lab'}:
+                r['failover']={'scope':'documentary','blockedPrimary':['https://www.utas.edu.au/across/resources' if r['facilityId'].startswith('across-') else 'https://www.monash.edu/engineering/amblab/facilities']}
+            else:r['failover']={'scope':'facility'}
+        return audit
     def test_free_only_payload_and_dedup(self):
         state=a.empty();calls=[]
         def mock(endpoint,key,payload):
             calls.append((endpoint,payload))
             return {'results':[{'url':'https://example.org/fab?utm_source=a','title':'Australian photonics fabrication facility','content':'New Australian photonics microfabrication facility receives government grant and investment. Australian Centre for Research on Separation Science ACROSS University of Tasmania and Monash Applied Microfluidics and Bioengineering Lab have microfabrication facilities. Micro-X in Adelaide has CNT field-emitter fabrication.'},{'url':'https://www.example.org/fab','title':'Australian photonics fabrication facility','content':'New Australian photonics microfabrication facility receives government grant and investment. Australian Centre for Research on Separation Science ACROSS University of Tasmania and Monash Applied Microfluidics and Bioengineering Lab have microfabrication facilities. Micro-X in Adelaide has CNT field-emitter fabrication.'}]}
-        result=a.run(self.facilities,self.audit,state,NOW,'fake',limit=3,transport=mock)
+        result=a.run(self.facilities,self.two_gap_fixture(),state,NOW,'fake',limit=3,transport=mock)
         self.assertEqual(result['budget']['monthAttempts'],3)
         self.assertEqual(len(result['candidates']),1)
         self.assertTrue(result['candidates'][0]['reviewRequired'])
@@ -76,7 +84,7 @@ class AiSearchTests(TestCase):
         r=dict(url='https://example.org/news',title='Australian finance funding facility',content='Revolving credit facility for a restaurant.')
         self.assertIsNone(a.candidate(r,q,self.facilities,set(),NOW))
     def test_gap_search_avoids_blocked_primary_domains(self):
-        queries=a.plan(self.facilities,self.audit,a.empty(),NOW,4)
+        queries=a.plan(self.facilities,self.two_gap_fixture(),a.empty(),NOW,4)
         byid={q['id']:q for q in queries}
         self.assertIn('utas.edu.au',byid['facility:across-microfluidic-chip-fabrication']['excludeDomains'])
         self.assertIn('monash.edu',byid['facility:monash-applied-microfluidics-bioengineering-lab']['excludeDomains'])

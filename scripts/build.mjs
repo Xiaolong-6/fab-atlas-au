@@ -1,7 +1,9 @@
 // The same source records feed the interactive explorer and the crawlable pages.
 import {mkdirSync,readFileSync,writeFileSync,existsSync,cpSync,rmSync} from 'node:fs'
-import {correction,csv,facilityRows} from '../src/exports.js'
-import {inventory,specHTML} from '../src/catalog.js'
+import {correction,csv,facilityRows,pinFields} from '../src/exports.js'
+import {pinLabel} from '../src/map.js'
+import {isProject} from '../src/data.js'
+import {inventory,specHTML,scopeLabels,evidenceQualifier} from '../src/catalog.js'
 import {places,setPlaces} from '../src/locations.js'
 import {esc,safeHref} from '../src/text.js'
 import {execFileSync} from 'node:child_process'
@@ -68,21 +70,54 @@ function list(items,prefix){
 const link=(url,label)=>`<a href="${esc(url)}">${esc(label)}</a>`
 const block=(title,body)=>`<div class="box fact"><h2>${esc(title)}</h2>${body||'<span class="unknown">Unknown</span>'}</div>`
 const tags=items=>'<div class="tags">'+items.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'
+function operationsReview(decision) {
+  const values = [decision.operationStatus, decision.operationNote].filter(Boolean)
+  return values.length ? block('Operations review', values.map(esc).join('<br>')) : ''
+}
+function monitorFields(m) {
+  const active = m?.failover?.active
+  return {
+    monitorStatus: m?.status || 'unverified',
+    monitorAt: rawAudit.monitor?.at || null,
+    effectiveStatus: m?.failover?.scope || m?.recentStatus || m?.status || 'unverified',
+    activeReadAt: active?.lastRead || null,
+    expiresAt: active?.expiresAt || null,
+    activeSource: active?.url || null,
+    route: m?.failover?.route || null,
+  }
+}
+function monitorHTML(fields, id) {
+  const labels = {
+    facility: 'Facility-specific evidence', project: 'Project-specific evidence',
+    documentary: 'Documentary evidence only', unverified: 'No current matching evidence',
+  }
+  const lines = [
+    '<strong>' + esc(labels[fields.effectiveStatus]) + '</strong>',
+    'Monitoring snapshot · ' + esc(fields.monitorAt || 'Pending'),
+  ]
+  if (fields.activeSource) {
+    lines.push('Last matched reading · ' + esc(fields.activeReadAt || 'Unknown'),
+      'Expires · ' + esc(fields.expiresAt || 'Unknown'),
+      link(fields.activeSource, 'Source ↗') + ' · ' + esc(fields.route))
+  }
+  lines.push(link('../../monitor/#' + id, 'Review source evidence →'))
+  return lines.join('<br>')
+}
 const {options,indexed}=buildIndex(records)
 for(const {d,keys} of indexed){
   const p=places[d.id],addr=d.address
   const monitor=monitorByFacility.get(d.id),decision=censusById.get(d.id)
-  const monitoring=monitor?'Latest check: '+esc(rawAudit.monitor.at)+'<br><strong>'+esc({facility:'Facility-specific evidence',project:'Project-specific evidence',documentary:'Documentary only',unverified:'Unverified this run'}[monitor.status])+'</strong><br>'+link('../../monitor/#'+d.id,'View source evidence and check status →'):link('../../monitor/','Automated monitoring →')
+  const monitoring=monitor?monitorHTML(monitorFields(monitor),d.id):link('../../monitor/','Automated monitoring →')
   const address=addr?.address?esc(addr.address)+'<br><small>'+esc(addr.level)+'</small>'+link(addr.url,'Address source ↗')+(addr.support?link(addr.support,'Context ↗'):''):'Site address unconfirmed'
-  const pin=p?'<small>'+esc(p.level)+'</small>'+link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.query||p.coords.join(',')),'Google Maps ↗')+link(p.source,'Pin source ↗'):''
+  const pin=p?'<small>'+esc(pinLabel(p))+'</small>'+link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.query||p.coords.join(',')),'Google Maps ↗')+link(p.source,'Pin source ↗'):''
   const fab=[...keys].filter(k=>options.get(k).field==='fabrication').map(k=>link('../../techniques/'+slug(k.slice(12))+'/',options.get(k).label)).join('')
   const desc=[d.host,d.city,d.overview||d.highlight].join(' · ')
   page('facilities/'+d.id+'/',d.name+' · '+d.city,desc,`
     <div class="actions">${link('../../cities/'+slug(d.city)+'/',d.city)}<span class="pill">${esc(d.stage)}</span><small>${esc(d.type)}</small></div>
     <h1>${esc(d.name)}</h1><p>${esc(d.host)} · ${esc(d.category)}</p>
     <div class="actions">${link('../../?facility='+d.id,'Open in explorer')}${link(correction(d),'Report error ↗')}</div>
-    <div class="facts">${block('Census classification',esc(decision.classification)+'<p>'+esc(decision.rationale)+'</p>'+(decision.countGroup?link('../../fabs/'+decision.countGroup+'/', 'Physical Fab group →'):''))}${block('Overview',esc(d.overview||d.highlight))}${block('Location',address+pin)}
-    ${d.planned?block('Planned scope',tags(d.planned))+block('Milestones',d.milestones.map(esc).join('<br>')+(d.milestoneReviewDue?'<p>Review due '+esc(d.milestoneReviewDue)+'; status unchanged pending evidence.</p>':'')):block('Fabrication',fab)+['Optical characterisation','Electrical characterisation','Other equipment'].map((t,i)=>{const a=[d.optical,d.electrical,d.equipment][i];return block(t,a.length?tags(a):'')}).join('')}
+    <div class="facts">${block('Census classification',esc(decision.classification)+'<p>'+esc(decision.rationale)+'</p>'+(decision.countGroup?link('../../fabs/'+decision.countGroup+'/', 'Physical Fab group →'):''))}${operationsReview(decision)}${block('Overview',esc(d.overview||d.highlight))}${block('Location',address+pin)}
+    ${isProject(d)?block('Planned scope',tags(d.planned))+block('Milestones',d.milestones.map(esc).join('<br>')+(d.milestoneReviewDue?'<p>Review due '+esc(d.milestoneReviewDue)+'; status unchanged pending evidence.</p>':'')):block('Fabrication',fab)+['Optical characterisation','Electrical characterisation','Other equipment'].map((t,i)=>{const a=[d.optical,d.electrical,d.equipment][i];return block(t,a.length?tags(a):'')}).join('')}
     ${block('External access',tags(d.accessModes)+'<p>'+esc(d.access||'Unknown')+'</p>')}
     ${(d.updates?.length?block('Recent updates',d.updates.map(esc).join('<br>')):'')+block('Technical specifications',specHTML(d,esc))}${block('Automated source monitoring',monitoring)}${block('Evidence sources','<small>Curated evidence review '+esc(d.reviewed)+'</small>'+d.sources.map((u,i)=>link(u,(i+1)+' · '+new URL(u).hostname+' ↗')).join(''))}</div>
     <p class="hint">Unknown means the available documentation did not confirm this capability. Confirm availability and visitor access with the operator.</p>`)
@@ -96,22 +131,33 @@ for(const city of new Set(records.map(d=>d.city))){
 for(const [k,o] of options){
   if(o.field==='fabrication')collection('techniques/'+slug(k.slice(12))+'/',o.label+' in Australia',indexed.filter(r=>r.keys.has(k)).map(r=>r.d),'cap='+encodeURIComponent(k))
 }
-// Keep previously published links useful after qualifying the CAN listing.
-for(const key of ['3d-laser-nanoprinting','laser-patterning']){
-  if(!options.has('fabrication.'+key)){
-    const can=records.find(d=>d.id==='centre-for-atomaterials-and-nanomanufacturing')
-    if(can)page('techniques/'+key+'/', 'Fabrication status under review',can.reviewNote,
-      '<h1>Fabrication status under review</h1><p>'+esc(can.reviewNote)+'</p>'+link('../../facilities/'+can.id+'/',can.name))
-  }
+// Preserve published technique URLs when their last active capability is withdrawn.
+const legacyTechniques = {
+  '3d-laser-nanoprinting': 'centre-for-atomaterials-and-nanomanufacturing',
+  'laser-patterning': 'centre-for-atomaterials-and-nanomanufacturing',
+  'diamond-synthesis': 'quantum-diamond-foundry',
+  embossing: 'across-microfluidic-chip-fabrication',
+}
+for(const [key,id] of Object.entries(legacyTechniques)){
+  if(paths.has('techniques/'+key+'/index.html')) continue
+  const record=recordById.get(id)
+  const title=key.replaceAll('-', ' ')+' · Fabrication status under review'
+  page('techniques/'+key+'/',title,record.reviewNote,
+    '<h1>'+esc(title)+'</h1><p>'+esc(record.reviewNote)+'</p>'+link('../../facilities/'+id+'/',record.name))
 }
 const items=inventory(records)
-write('facilities.csv',csv(facilityRows(records)))
+write('facilities.csv',csv(facilityRows(records.map(d=>({...d,census:censusById.get(d.id)})))))
 write('equipment.csv',csv(items))
 write('equipment.json',JSON.stringify(items,null,2))
 page('equipment/','Equipment and specifications','Browse equipment records and linked specifications in Australia.',
   '<h1>Equipment and specifications</h1><p>Inventory entries link to facility records. Specifications identify cited evidence and attribution; indexed or conflicting sources are labelled. Shared equipment and related entries can appear more than once.</p>'+
   '<div class="actions"><input id="lookup" type="search" placeholder="Search equipment, facility or city" aria-label="Search equipment"><small id="inventoryCount">'+items.length+' entries</small>'+link('../equipment.csv','CSV ↓')+link('../equipment.json','JSON ↓')+'</div>'+
-  items.sort((a,b)=>a.instrument.localeCompare(b.instrument)).map(t=>'<div class="box directoryItem"><small>'+esc(t.category)+' · '+esc(t.city)+' · '+esc(t.reviewed)+'</small><h2>'+esc(t.instrument)+'</h2><p>'+esc(t.description)+'</p>'+link('../facilities/'+t.facilityId+'/',t.facility)+(t.specId?t.sources.map((url,i)=>link(url,'Source '+(i+1)+' ↗')).join(' '):'')+'</div>').join('')+
+  items.sort((a,b)=>a.instrument.localeCompare(b.instrument)).map(t=>{
+    const evidence = t.specId
+      ? tags([evidenceQualifier(t) || t.evidence, scopeLabels[t.scope] || 'Scope unconfirmed'])
+      : ''
+    return '<div class="box directoryItem"><small>'+esc(t.category)+' · '+esc(t.city)+' · '+esc(t.reviewed)+'</small><h2>'+esc(t.instrument)+'</h2>'+evidence+'<p>'+esc(t.description)+'</p>'+link('../facilities/'+t.facilityId+'/'+(t.specId?'#'+t.specId:''),t.facility)+(t.specId?t.sources.map((url,i)=>link(url,'Source '+(i+1)+' ↗')).join(' '):'')+'</div>'
+  }).join('')+
   '<script type="module" src="../inventory.js"></script>')
 const repairRoot='research/v2.5.1/'
 const sourceReview=JSON.parse(readFileSync(repairRoot+'source-review.json'))
@@ -119,8 +165,34 @@ const repairSummary=JSON.parse(readFileSync(repairRoot+'summary.json'))
 const countedGroups=censusData.groups
 const groupRows=countedGroups.map(g=>{
  const r=recordById.get(g.representativeId),m=monitorByFacility.get(r.id)
- return {...g,name:r.name,city:r.city,host:r.host,monitorStatus:m?.status||'unverified',monitorAt:rawAudit.monitor?.at}
+ const decision = censusById.get(g.representativeId)
+ return {
+   ...g, name:r.name, city:r.city, host:r.host, representativeType:r.type,
+   operationStatus:decision.operationStatus, operationNote:decision.operationNote,
+   ...pinFields(r.id), ...monitorFields(m),
+ }
 })
+// Preserve each decision–source association, even for shared documents.
+// Matching a different record's anchors never validates this decision.
+const citations = censusRows.flatMap(d => {
+ const monitor=monitorByFacility.get(d.facilityId)
+ const active=monitor?.failover?.active
+ return d.evidenceUrls.map(url => {
+   const reading=rawAudit.sources[url] || rawAudit.supplementarySources[url]
+   if(!reading || reading.retired)throw Error('Missing active census citation '+url)
+   const evidence=monitor.evidence.filter(e=>e.url===url)
+   return {
+     facilityId:d.facilityId,countGroup:d.countGroup,url,
+     sourceList:recordById.get(d.facilityId).sources.includes(url)?'record primary':rawAudit.sources[url]?'another record primary':'supplementary',
+     result:reading.result,lastAttempt:reading.lastAttempt||null,lastRead:reading.read||null,
+     contracts:evidence.map(e=>e.contractId),recentScopes:[...new Set(evidence.filter(e=>e.recentMatch).map(e=>e.scope))],
+     activeForRecord:active?.url===url,activeUrl:active?.url||null,activeScope:active?.scope||null,
+     activeCitedByDecision:active ? d.evidenceUrls.includes(active.url) : null,
+   }
+ })
+})
+write('census-sources.json',JSON.stringify({version:releaseMeta.version,at:rawAudit.monitor.at,citations},null,2))
+write('census-sources.csv',csv(citations))
 write('census.json',JSON.stringify(censusData,null,2))
 write('census.csv',csv(censusRows.map(r=>({...r,evidenceUrls:r.evidenceUrls.join(' | ')}))))
 write('fab-groups.json',JSON.stringify({schemaVersion:censusData.schemaVersion,version:censusData.version,reviewedAt:censusData.reviewedAt,groups:groupRows},null,2))
@@ -129,15 +201,18 @@ for(const g of groupRows){
  const members=g.memberIds.map(id=>recordById.get(id))
  page('fabs/'+g.id+'/',g.name+' · Fab group','Documented physical fabrication group: '+g.name,
  '<h1>'+esc(g.name)+'</h1><p>'+esc(g.city)+' · '+esc(g.classification)+'</p><p class="hint">Group '+esc(g.id)+' · One provisional physical fabrication group, not a confirmed count of cleanrooms or operating status.</p>'+
- '<div class="actions">'+link('../../census/','Fab census')+link('../../monitor/#'+g.representativeId,'Latest evidence: '+g.monitorStatus)+'</div><h2>Member records</h2>'+list(members,'../../')+
+ '<div class="actions">'+link('../../census/','Fab census')+'</div>'+
+ '<div class="facts">'+operationsReview(g)+block('Representative monitoring',monitorHTML(g,g.representativeId))+'</div>'+
+ '<h2>Member records</h2>'+list(members,'../../')+
  '<h2>Counting evidence</h2>'+g.memberIds.map(id=>{const r=censusById.get(id);return block(r.name,esc(r.rationale)+'<div class="actions">'+r.evidenceUrls.map((u,i)=>link(u,'Source '+(i+1)+' ↗')).join('')+'</div>')}).join(''))
 }
 page('census/','Australian fab census','Documentary census of Australian fabrication groups and separately classified directory records.',
  '<h1>Australian fab census</h1><p class="hint">V'+esc(releaseMeta.version)+' · Classification reviewed '+esc(censusData.reviewedAt)+' · Preliminary, not a count of all operating fabs or individual cleanrooms.</p>'+
  '<div class="totals"><div><b>'+censusSummary.documentedFabGroups+'</b>Fab groups</div><div><b>'+censusSummary.classes['Semiconductor/general fab']+'</b>Semiconductor / general</div><div><b>'+censusSummary.classes['Specialised device fab']+'</b>Specialised</div><div><b>'+censusSummary.projectRecords+'</b>Projects</div></div>'+
  '<p>'+censusSummary.otherRecords+' other records (including shared facilities) are excluded from the Fab count. Each provisional physical group has a stable ID and one representative.</p>'+
- '<div class="actions">'+link('../fab-groups.csv','Fab groups CSV ↓')+link('../fab-groups.json','Fab groups JSON ↓')+link('../census.csv','All decisions CSV ↓')+link('../census.json','Census JSON ↓')+link('../monitor/','Monitoring →')+link('../discovery/','Discovery →')+'</div>'+
- '<h2>Physical Fab groups</h2>'+groupRows.map(g=>'<div class="box directoryItem"><a href="../fabs/'+esc(g.id)+'/">'+esc(g.name)+'</a><small>'+esc(g.city)+' · '+esc(g.classification)+' · '+g.memberIds.length+' record(s)</small></div>').join('')+
+ '<div class="actions">'+link('../fab-groups.csv','Fab groups CSV ↓')+link('../fab-groups.json','Fab groups JSON ↓')+link('../census.csv','All decisions CSV ↓')+link('../census.json','Census JSON ↓')+link('../census-sources.csv','Citation checks CSV ↓')+link('../census-sources.json','Citation checks JSON ↓')+link('../monitor/','Monitoring →')+link('../discovery/','Discovery →')+'</div>'+
+ '<p>Citation checks connect each decision to its exact URLs. A readable page can lack the required evidence. An alternative source can identify a facility without supporting every claim in the decision.</p>'+
+ '<h2>Physical Fab groups</h2>'+groupRows.map(g=>'<div class="box directoryItem"><a href="../fabs/'+esc(g.id)+'/">'+esc(g.name)+'</a><small>'+esc(g.city)+' · '+esc(g.classification)+' · '+g.memberIds.length+' record(s)'+(g.operationStatus?' · '+esc(g.operationStatus):'')+'</small></div>').join('')+
  '<h2>Other records and projects</h2>'+Object.entries(censusSummary.classes).filter(([c])=>!['Semiconductor/general fab','Specialised device fab'].includes(c)).map(([c,n])=>'<details class="box directoryItem"><summary>'+esc(c)+' · '+n+'</summary>'+censusRows.filter(r=>r.classification===c).map(r=>'<div class="directoryItem">'+link('../facilities/'+r.facilityId+'/',r.name)+'<p>'+esc(r.rationale)+'</p>'+(r.countGroup?link('../fabs/'+r.countGroup+'/','Related physical group'):'')+'</div>').join('')+'</details>').join(''))
 const latestAudit=rawAudit.runs[0]
 const auditBrief=Object.fromEntries(['at','events','read','total','recovery','releaseProbe'].filter(k=>latestAudit[k]!==undefined).map(k=>[k,latestAudit[k]]))
@@ -146,7 +221,7 @@ const health=JSON.parse(readFileSync('automation/health-state.json'))
 const aiRepair=JSON.parse(readFileSync('maintenance/ai-repair-state.json'))
 write('automation-health.json',JSON.stringify(health,null,2))
 write('ai-repair.json',JSON.stringify(aiRepair,null,2))
-buildMonitor({health,aiRepair,monitor:rawAudit.monitor,aiState:JSON.parse(readFileSync('discovery/ai-state.json')),write,page,esc,link,csv})
+buildMonitor({health,aiRepair,groupRows,monitor:rawAudit.monitor,aiState:JSON.parse(readFileSync('discovery/ai-state.json')),write,page,esc,link,csv})
 buildMaintenance({releaseMeta,records,state:existsSync('maintenance/state.json')?JSON.parse(readFileSync('maintenance/state.json')):null,write,page,esc,link,csv})
 const fundingEvents=JSON.parse(execFileSync('python3',['-B','-m','discovery.events','--json'],{encoding:'utf8'}))
 write('funding-events.json',JSON.stringify(fundingEvents,null,2))

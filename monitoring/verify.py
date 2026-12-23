@@ -64,6 +64,8 @@ def verify(data,facilities):
             assert e['anchorGroups']==c['anchors']
             assert c['id'] not in seen; seen.add(c['id'])
             r=readings[c['url']]
+            assert e['lastRead']==r.get('read')
+            assert e['nextAttempt']==r.get('nextAttempt')
             matched=r['result']=='ok' and c['id'] in r.get('contractMatches',[]) and c['id'] not in r.get('pendingContracts',[])
             assert (e['result']=='matched')==matched
             if c['id'] in r.get('pendingContracts',[]):assert e['result']=='not yet checked'
@@ -72,6 +74,7 @@ def verify(data,facilities):
             assert e['recentMatch']==bool(recent)
         if 'failover' in monitor['summary']:
             assert row['failover']==failover.choose(primary_urls,row['evidence'],readings,monitor['at'])
+            assert row['recentStatus']==row['failover']['scope']
         assert row['status']==next((s for s in ('facility','project','documentary') if s in scopes),'unverified')
     assert seen==set(contracts)
     assert monitor['summary']['recordsWithReadablePrimary']==sum(r['primaryRead']>0 for r in monitor['facilities'])
@@ -80,6 +83,7 @@ def verify(data,facilities):
     from census import validate,counted_ids
     validate(facilities)
     counted=counted_ids()
+    assert monitor['summary']['coverage']==dict(Counter(r['status'] for r in monitor['facilities']))
     assert monitor['summary']['documentedFabGroups']==len(counted)
     if 'failover' in monitor['summary']:
         assert monitor['summary']['failover']==failover.summary(monitor['facilities'],counted)

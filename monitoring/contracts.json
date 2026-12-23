@@ -152,35 +152,6 @@
       ]
     },
     {
-      "id": "anff-queensland-st-lucia:1",
-      "facilityId": "anff-queensland-st-lucia",
-      "url": "https://anff-qld.org.au/instrument/",
-      "scope": "facility",
-      "anchors": [
-        [
-          "st lucia"
-        ],
-        [
-          "make and model"
-        ]
-      ]
-    },
-    {
-      "id": "anff-queensland-st-lucia:2",
-      "facilityId": "anff-queensland-st-lucia",
-      "url": "https://cope.centre.uq.edu.au/lab-facilities/device-fabrication",
-      "scope": "facility",
-      "anchors": [
-        [
-          "device fabrication"
-        ],
-        [
-          "cleanroom",
-          "clean room"
-        ]
-      ]
-    },
-    {
       "id": "anff-queensland-long-pocket:1",
       "facilityId": "anff-queensland-long-pocket",
       "url": "https://anff-qld.org.au/instrument/",
@@ -206,36 +177,6 @@
         [
           "training",
           "induction"
-        ]
-      ]
-    },
-    {
-      "id": "central-analytical-research-facility:1",
-      "facilityId": "central-analytical-research-facility",
-      "url": "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility",
-      "scope": "facility",
-      "anchors": [
-        [
-          "central analytical research facility"
-        ],
-        [
-          "fabrication",
-          "microscopy"
-        ]
-      ]
-    },
-    {
-      "id": "central-analytical-research-facility:2",
-      "facilityId": "central-analytical-research-facility",
-      "url": "https://science.qld.gov.au/research/capability-directory/central-analytical-research-facility",
-      "scope": "facility",
-      "anchors": [
-        [
-          "central analytical research facility"
-        ],
-        [
-          "microscopy",
-          "fabrication"
         ]
       ]
     },
@@ -3043,23 +2984,6 @@
       ]
     },
     {
-      "id": "quantum-diamond-foundry:253-10",
-      "facilityId": "quantum-diamond-foundry",
-      "url": "https://quantumbrilliance.com/blog/diamond-is-to-quantum-what-silicon-was-to-microelectronics/",
-      "scope": "facility",
-      "anchors": [
-        [
-          "quantum diamond foundry in melbourne"
-        ],
-        [
-          "processing partners"
-        ],
-        [
-          "manufacturing processes"
-        ]
-      ]
-    },
-    {
       "id": "sundrive-solar-pilot-production-facility:253-11",
       "facilityId": "sundrive-solar-pilot-production-facility",
       "url": "https://arena.gov.au/knowledge-bank/sundrive-solar-20mw-pilot-facility-knowledge-sharing-report/",
@@ -3107,29 +3031,6 @@
         ],
         [
           "kurnell"
-        ]
-      ]
-    },
-    {
-      "id": "sundrive-solar-pilot-production-facility:253-14",
-      "facilityId": "sundrive-solar-pilot-production-facility",
-      "url": "https://jobs.lever.co/sundrivesolar/c2e7a85e-9f0d-4048-8772-40624711f609",
-      "scope": "facility",
-      "anchors": [
-        [
-          "sundrive"
-        ],
-        [
-          "kurnell"
-        ],
-        [
-          "pilot line"
-        ],
-        [
-          "plating lines"
-        ],
-        [
-          "patterning tools"
         ]
       ]
     },
@@ -3633,56 +3534,6 @@
       ]
     },
     {
-      "id": "uts-quantum-materials-nanophotonics:1",
-      "facilityId": "uts-quantum-materials-nanophotonics",
-      "url": "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics",
-      "scope": "facility",
-      "anchors": [
-        [
-          "quantum materials"
-        ],
-        [
-          "nanophotonics"
-        ],
-        [
-          "facilities",
-          "laboratory",
-          "lab"
-        ]
-      ]
-    },
-    {
-      "id": "uts-quantum-materials-nanophotonics:2",
-      "facilityId": "uts-quantum-materials-nanophotonics",
-      "url": "https://www.uts.edu.au/about/locations-facilities/quantum-materials-and-nanophotonics/facilities",
-      "scope": "facility",
-      "anchors": [
-        [
-          "ion beam",
-          "ion-beam"
-        ],
-        [
-          "photoluminescence",
-          "confocal"
-        ]
-      ]
-    },
-    {
-      "id": "uts-quantum-materials-nanophotonics:3",
-      "facilityId": "uts-quantum-materials-nanophotonics",
-      "url": "https://www.uts.edu.au/about/locations-facilities/microstructural-analysis-unit/our-facilities/wide-bandgap-nanophotonicsfacilities",
-      "scope": "documentary",
-      "anchors": [
-        [
-          "nanophotonics"
-        ],
-        [
-          "wide bandgap",
-          "wide-bandgap"
-        ]
-      ]
-    },
-    {
       "id": "rmit-combs-photonic-integration-labs:1",
       "facilityId": "rmit-combs-photonic-integration-labs",
       "url": "https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/combs-lab-launch",
@@ -3902,26 +3753,6 @@
         ],
         [
           "electron ion beam chemistry laboratory"
-        ]
-      ]
-    },
-    {
-      "id": "central-analytical-research-facility:266-qut-group-facilities",
-      "facilityId": "central-analytical-research-facility",
-      "url": "https://nmotta5.wixsite.com/ssqnano/uhv-scanning-probe-microscope",
-      "scope": "facility",
-      "anchors": [
-        [
-          "central analytical research facility"
-        ],
-        [
-          "surface science queensland"
-        ],
-        [
-          "focused ion beam microscope"
-        ],
-        [
-          "qut"
         ]
       ]
     },
@@ -4325,6 +4156,298 @@
         ],
         [
           "manufactured at its tonsley facility"
+        ]
+      ]
+    },
+    {
+      "id": "anff-queensland-st-lucia:304-aibn",
+      "facilityId": "anff-queensland-st-lucia",
+      "url": "https://anff-qld.org.au/access/inductions-and-training/",
+      "scope": "facility",
+      "anchors": [
+        [
+          "aibn"
+        ],
+        [
+          "building 75"
+        ],
+        [
+          "aibn uq hub cleanroom induction",
+          "l2e aibn cleanrooms"
+        ]
+      ]
+    },
+    {
+      "id": "anff-queensland-st-lucia:304-aibn-rie",
+      "facilityId": "anff-queensland-st-lucia",
+      "url": "https://anff-qld.org.au/facilities/etching/",
+      "scope": "facility",
+      "anchors": [
+        [
+          "aibn"
+        ],
+        [
+          "building 75",
+          "bldg 75"
+        ],
+        [
+          "plasmapro 80",
+          "plasma pro 80"
+        ],
+        [
+          "reactive ion etching",
+          "rie"
+        ]
+      ]
+    },
+    {
+      "id": "central-analytical-research-facility:304-context-266-qut-group-facilities",
+      "facilityId": "central-analytical-research-facility",
+      "url": "https://nmotta5.wixsite.com/ssqnano/uhv-scanning-probe-microscope",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "central analytical research facility"
+        ],
+        [
+          "surface science queensland"
+        ],
+        [
+          "focused ion beam microscope"
+        ],
+        [
+          "qut"
+        ]
+      ]
+    },
+    {
+      "id": "central-analytical-research-facility:304-context-1",
+      "facilityId": "central-analytical-research-facility",
+      "url": "https://www.qut.edu.au/research/why-qut/infrastructure/central-analytical-research-facility",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "central analytical research facility"
+        ],
+        [
+          "fabrication",
+          "microscopy"
+        ]
+      ]
+    },
+    {
+      "id": "central-analytical-research-facility:304-context-2",
+      "facilityId": "central-analytical-research-facility",
+      "url": "https://science.qld.gov.au/research/capability-directory/central-analytical-research-facility",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "central analytical research facility"
+        ],
+        [
+          "microscopy",
+          "fabrication"
+        ]
+      ]
+    },
+    {
+      "id": "central-analytical-research-facility:304-organic-devices",
+      "facilityId": "central-analytical-research-facility",
+      "url": "https://www.qut.edu.au/research/study-with-us/student-topics/topics/organic-thin-film-transistors-for-sensors-bioelectronic-interfaces-and-bionics",
+      "scope": "facility",
+      "anchors": [
+        [
+          "central analytical research facility"
+        ],
+        [
+          "gardens point"
+        ],
+        [
+          "system of glove boxes"
+        ],
+        [
+          "fabrication of organic electronic devices"
+        ]
+      ]
+    },
+    {
+      "id": "school-of-physics-cleanrooms:304-ilab",
+      "facilityId": "school-of-physics-cleanrooms",
+      "url": "https://unimelb.ilab.agilent.com/service_center/show_external/4585?name=school-of-physics-fabrication-and-characterisation-facilities",
+      "scope": "facility",
+      "anchors": [
+        [
+          "university of melbourne"
+        ],
+        [
+          "school of physics"
+        ],
+        [
+          "electron beam lithography"
+        ],
+        [
+          "photolithography"
+        ],
+        [
+          "david caro building"
+        ]
+      ]
+    },
+    {
+      "id": "uts-quantum-materials-nanophotonics:304-uts-equipment",
+      "facilityId": "uts-quantum-materials-nanophotonics",
+      "url": "https://www.uts.edu.au/globalassets/sites/default/files/2023-10/40526-rio-defence-flyer-communications-systems.pdf#page=2",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "intlvac"
+        ],
+        [
+          "labec"
+        ],
+        [
+          "stf 1200",
+          "stf1200"
+        ]
+      ]
+    },
+    {
+      "id": "quantum-diamond-foundry:304-context-253-10",
+      "facilityId": "quantum-diamond-foundry",
+      "url": "https://quantumbrilliance.com/blog/diamond-is-to-quantum-what-silicon-was-to-microelectronics/",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "quantum diamond foundry in melbourne"
+        ],
+        [
+          "processing partners"
+        ],
+        [
+          "manufacturing processes"
+        ]
+      ]
+    },
+    {
+      "id": "sundrive-solar-pilot-production-facility:304-context-253-14",
+      "facilityId": "sundrive-solar-pilot-production-facility",
+      "url": "https://jobs.lever.co/sundrivesolar/c2e7a85e-9f0d-4048-8772-40624711f609",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "sundrive"
+        ],
+        [
+          "kurnell"
+        ],
+        [
+          "pilot line"
+        ],
+        [
+          "plating lines"
+        ],
+        [
+          "patterning tools"
+        ]
+      ]
+    },
+    {
+      "id": "sundrive-solar-pilot-production-facility:304-operator",
+      "facilityId": "sundrive-solar-pilot-production-facility",
+      "url": "https://www.sundrivesolar.com/sundrive-solar-and-space-machines-company-partner-to-develop-australian-made-solar-arrays-for-spacecraft",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "sundrive"
+        ],
+        [
+          "kurnell facility"
+        ],
+        [
+          "1 october 2026"
+        ],
+        [
+          "space machines company"
+        ]
+      ]
+    },
+    {
+      "id": "sundrive-solar-pilot-production-facility:304-project",
+      "facilityId": "sundrive-solar-pilot-production-facility",
+      "url": "https://arena.gov.au/projects/commercialisation-of-sundrive-copper-metallisation/",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "sundrive"
+        ],
+        [
+          "kurnell"
+        ],
+        [
+          "pilot manufacturing line"
+        ],
+        [
+          "copper metallisation"
+        ]
+      ]
+    },
+    {
+      "id": "monash-applied-microfluidics-bioengineering-lab:304-monash-lens",
+      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+      "url": "https://lens.monash.edu/the-sperm-sorting-syringe-that-offers-hope-in-the-fertility-stakes/",
+      "scope": "documentary",
+      "anchors": [
+        [
+          "applied microfluidics and bioengineering"
+        ],
+        [
+          "amb lab"
+        ],
+        [
+          "reza nosrati"
+        ],
+        [
+          "department of mechanical and aerospace engineering"
+        ]
+      ]
+    },
+    {
+      "id": "monash-applied-microfluidics-bioengineering-lab:304-room",
+      "facilityId": "monash-applied-microfluidics-bioengineering-lab",
+      "url": "https://www.monash.edu/engineering/amblab/contact",
+      "scope": "facility",
+      "anchors": [
+        [
+          "3101b"
+        ],
+        [
+          "microfabrication lab"
+        ],
+        [
+          "new horizons"
+        ]
+      ]
+    },
+    {
+      "id": "sundrive-solar-pilot-production-facility:304-kurnell",
+      "facilityId": "sundrive-solar-pilot-production-facility",
+      "url": "https://arena.gov.au/assets/2025/06/SunDrive-20MW-Pilot-Facility-Knowledge-Sharing-Report.pdf#page=5",
+      "scope": "facility",
+      "anchors": [
+        [
+          "sundrive"
+        ],
+        [
+          "kurnell pilot line"
+        ],
+        [
+          "copper plating tool"
+        ],
+        [
+          "commissioning"
+        ],
+        [
+          "solar cell metallisation"
         ]
       ]
     }

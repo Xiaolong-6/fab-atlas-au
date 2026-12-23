@@ -6,7 +6,7 @@ function cell(value) {
   const s = Array.isArray(value) ? value.join(' | ') : String(value ?? '')
   return (
     '"' +
-    (typeof value === 'string' && /^[\s]*[=+@-]/.test(s) ? "'" : '') +
+    (typeof value !== 'number' && /^\s*[=+@-]/.test(s) ? "'" : '') +
     s.replaceAll('"', '""') +
     '"'
   )
@@ -21,11 +21,33 @@ export function csv(rows) {
     '\r\n'
   )
 }
+export function pinFields(id) {
+  const pin = places[id]
+  return {
+    latitude: pin?.coords[0],
+    longitude: pin?.coords[1],
+    pinKind: pin?.kind,
+    pinRole: pin?.pinRole,
+    pinPrecision: pin?.level,
+    pinSource: pin?.source,
+  }
+}
+function membership(d) {
+  return {
+    matchedId: d.id,
+    countGroup: d.census?.countGroup,
+    representativeId: d.census?.representativeId,
+    countsTowardDocumentedFab: d.census?.countsTowardDocumentedFab,
+    classification: d.census?.classification,
+    operationStatus: d.census?.operationStatus,
+    operationNote: d.census?.operationNote,
+  }
+}
 export function facilityRows(records) {
   return records.map((d) => {
-    const pin = places[d.id]
     return {
       id: d.id,
+      ...membership(d),
       name: d.name,
       city: d.city,
       host: d.host,
@@ -50,10 +72,7 @@ export function facilityRows(records) {
       address: d.address?.address,
       addressLevel: d.address?.level,
       addressSource: d.address?.url,
-      latitude: pin?.coords[0],
-      longitude: pin?.coords[1],
-      pinPrecision: pin?.level,
-      pinSource: pin?.source,
+      ...pinFields(d.id),
       specifications: d.specs?.map(
         (t) =>
           t.label + ' — ' + t.detail + ' (' + [t.url, ...(t.additionalUrls || [])].join(' | ') + ')'
@@ -61,9 +80,16 @@ export function facilityRows(records) {
     }
   })
 }
+export function selectionRows(records, kind, format) {
+  if (kind === 'equipment') {
+    const byId = new Map(records.map((d) => [d.id, membership(d)]))
+    return inventory(records).map((t) => ({ ...t, ...byId.get(t.facilityId) }))
+  }
+  if (format === 'csv') return facilityRows(records)
+  return records.map((d) => ({ ...d, ...pinFields(d.id) }))
+}
 export function exportRows(records, kind, format) {
-  const rows =
-    kind === 'equipment' ? inventory(records) : format === 'csv' ? facilityRows(records) : records
+  const rows = selectionRows(records, kind, format)
   const link = document.createElement('a')
   link.href = URL.createObjectURL(
     new Blob([format === 'csv' ? csv(rows) : JSON.stringify(rows, null, 2)], {
