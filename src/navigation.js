@@ -1,3 +1,20 @@
+import { selectionQuery } from './state.js'
+
+// Native links support opening a new tab and copying a filtered URL.
+const links = [...document.querySelectorAll('header nav a, [data-selection]')].map((a) => [
+  a,
+  a.getAttribute('href').split('#'),
+])
+let lastQuery
+export function syncSelectionLinks() {
+  const query = selectionQuery(location.search)
+  if (query === lastQuery) return
+  lastQuery = query
+  for (const [a, [path, hash]] of links)
+    a.setAttribute('href', path + query + (hash ? '#' + hash : ''))
+}
+syncSelectionLinks()
+
 // The same native disclosure is available on interactive and static pages.
 const menu = document.getElementById('resourceMenu')
 const toggle = menu.querySelector('summary')
@@ -8,7 +25,7 @@ document.addEventListener('keydown', (event) => {
   }
 })
 document.addEventListener('click', (event) => {
-  if (!menu.contains(event.target) || event.target.closest('a,button')) menu.open = false
+  if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false
 })
 document.addEventListener('focusin', (event) => {
   if (!menu.contains(event.target)) menu.open = false

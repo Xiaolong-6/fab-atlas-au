@@ -1,18 +1,18 @@
-import './navigation.js'
+import { syncSelectionLinks } from './navigation.js'
 import { $, esc, modal } from './ui.js'
-import { facilities, censusInfo, loadRecords, isProject, sourceUpdates, loc } from './data.js'
-import { groups, buildIndex, results, inScope, tokens, contains, normalise } from './search.js'
-import { filterKeys, readURL, syncURL } from './state.js'
+import { facilities, censusInfo, loadRecords, isProject, loc } from './data.js'
+import { groups, results, inScope, tokens, contains, normalise } from './search.js'
+import { filterKeys, legacyDestination, syncURL } from './state.js'
 import { facets, filterTitles, technical } from './catalog.js'
-import { breakdownTarget, dataPanel } from './insights.js'
-import { card, initReference, showHubs, details } from './records.js'
+import { directoryIndex, applyFilter, retired } from './selection.js'
+import { card, initReference, details } from './records.js'
 import { initAtlas, renderMap, locate, highlightMap, resizeMap } from './map.js'
 
 let s,
   byId,
   options,
   indexed,
-  allowed,
+  read,
   matches = [],
   typing = false,
   searchTimer = 0
@@ -26,32 +26,10 @@ const titles = {
   node: 'ANFF node',
   phase: 'Project stage',
 }
-const unique = (a) => [...new Set(a)].sort()
-// Preserve old shared capability URLs even if their last evidence has been
-// moved to a historical note. A retired filter must not expand to all results.
-const retired = new Map([
-  ['fabrication.diamond-synthesis', 'Diamond synthesis'],
-  ['fabrication.embossing', 'Embossing'],
-  ['optical.spectrometer', 'Spectrometer'],
-  ['equipment.uv-lamp', 'UV lamp'],
-  ['equipment.laminator', 'Laminator'],
-  ['equipment.embosser', 'Embosser'],
-])
-const read = (query = location.search) =>
-  readURL(query, allowed, byId, new Map([...retired, ...options]))
 function init() {
-  byId = new Map(facilities.map((d) => [d.id, d]))
-  ;({ options, indexed } = buildIndex(facilities))
+  const { allowed, ...index } = directoryIndex(facilities)
+  ;({ byId, options, indexed, read } = index)
   const visible = facets(facilities)
-  allowed = {
-    ...facets(facilities, true),
-    city: unique(facilities.map((d) => d.city)),
-    region: unique(facilities.map((d) => d.region)),
-    category: unique(facilities.map((d) => d.category)),
-    type: unique(facilities.flatMap((d) => d.type.split(' · '))),
-    node: unique(facilities.flatMap((d) => (d.hubs || []).map((h) => h.node))),
-    phase: unique(facilities.filter(isProject).map((d) => d.stage)),
-  }
   for (const key of filterKeys) {
     $(key).setAttribute('aria-label', titles[key])
     $(key).replaceChildren(
@@ -72,7 +50,6 @@ function init() {
     ' other records · ' +
     projects +
     ' projects'
-  for (const button of document.querySelectorAll('#resourceMenu button')) button.disabled = false
   initReference()
   initAtlas(facilities, {
     city: (v) => filter('city', v),
@@ -80,32 +57,20 @@ function init() {
     details: openDetails,
   })
   s = read()
+  syncURL(s, true)
   drawOptions()
   render()
-  panel()
-  syncURL(s, true)
+  syncDetails()
   window.onpopstate = () => {
     typing = false
     if ($('drawerModal').open) $('drawerModal').close()
     s = read()
     render()
-    panel()
+    syncDetails()
   }
 }
 function filter(key, value) {
-  s[key] = value
-  if (key === 'region' && value && loc[s.city] !== value) s.city = ''
-  if (key === 'city' && value && loc[value] !== s.region) s.region = ''
-  if (key === 'node' && value) s.type = 'ANFF'
-  if (key === 'type' && value !== 'ANFF') s.node = ''
-  if (key === 'stage') s.phase = ''
-  if (key === 'phase' && value) s.stage = 'Projects'
-  if (s.stage === 'Projects') {
-    s.caps.clear()
-    for (const k of technical) s[k] = ''
-    if (s.access !== 'Project only') s.access = ''
-  }
-  if (s.stage === 'Existing' && s.access === 'Project only') s.access = ''
+  applyFilter(s, key, value)
   change()
 }
 function change(patch = {}, replace = false) {
@@ -169,6 +134,7 @@ function layout() {
   if (changed && view !== 'list') requestAnimationFrame(resizeMap)
 }
 function render() {
+  syncSelectionLinks()
   if (searchTimer) {
     cancelAnimationFrame(searchTimer)
     searchTimer = 0
@@ -251,17 +217,14 @@ function render() {
     s.map
   )
 }
-function panel() {
+function syncDetails() {
   if (s.facility) details(byId.get(s.facility))
-  else if (s.panel === 'hubs') showHubs()
-  else if (s.panel === 'updates') sourceUpdates()
-  else if (s.panel === 'data') dataPanel(s.tab, matches, s, indexed)
   else if (modal.open) modal.close()
 }
 function openDetails(id) {
   Object.assign(s, { facility: id, panel: '', tab: '' })
   syncURL(s)
-  panel()
+  syncDetails()
 }
 function showOnMap(id) {
   if (modal.open) modal.close()
@@ -312,22 +275,6 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('button')
   if (!b) return
   const p = b.dataset
-  if (p.panel) {
-    if (b.closest('#resourceMenu')) $('resourceMenu').querySelector('summary').focus()
-    Object.assign(s, { facility: '', panel: p.panel, tab: p.panelTab || '' })
-    syncURL(s)
-    panel()
-  }
-  if (p.tab) {
-    s.tab = p.tab
-    syncURL(s, true)
-    panel()
-  }
-  if (p.breakdown) {
-    modal.close()
-    Object.assign(s, { panel: '', tab: '' })
-    filter(...breakdownTarget(s, p.breakdown, p.value))
-  }
   if (p.stage !== undefined) filter('stage', p.stage)
   if (p.view) change({ view: p.view })
   if (p.match) change({ match: p.match })
@@ -336,7 +283,6 @@ document.addEventListener('click', (e) => {
     s.caps.delete(p.drop)
     change()
   }
-  if (p.record) openDetails(p.record)
   if (p.locate) showOnMap(p.locate)
 })
 $('cards').onclick = (e) => {
@@ -363,14 +309,17 @@ mobile.onchange = () => {
   layout()
   requestAnimationFrame(resizeMap)
 }
-loadRecords(init)
-  .then(() => {
-    render()
-    if (s.facility) panel()
-  })
-  .catch((error) => {
-    console.error(error)
-    $('cards').innerHTML =
-      '<div class="box empty">Directory could not load. <button id="retry">Retry</button></div>'
-    $('retry').onclick = () => location.reload()
-  })
+const destination = legacyDestination(location.search)
+if (destination) location.replace(destination)
+else
+  loadRecords(init)
+    .then(() => {
+      render()
+      if (s.facility) syncDetails()
+    })
+    .catch((error) => {
+      console.error(error)
+      $('cards').innerHTML =
+        '<div class="box empty">Directory could not load. <button id="retry">Retry</button></div>'
+      $('retry').onclick = () => location.reload()
+    })
