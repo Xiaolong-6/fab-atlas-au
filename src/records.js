@@ -52,65 +52,67 @@ export function initReference() {
   $('about').onclick = () =>
     show(
       'About the data',
-      '<p>Fabs searches group members and shows one matching record per documented physical fabrication group. Other includes overlapping records, supporting services and unresolved sites. Projects cover planned work and upgrades. Availability and independent room counts are unconfirmed.</p><p><a href="census/">Counting decisions and evidence →</a><br><a href="discovery/">New Fab discovery →</a><br><a href="monitor/">Source monitoring →</a></p><p>Map markers show location precision. Historical (H) and reference (R) markers identify earlier locations or associated facilities. Confirm the current laboratory and visitor access with the operator. Map data © OpenStreetMap contributors (ODbL).</p>' +
+      '<p>Fabs searches group members and shows one matching record per documented physical fabrication group. Other includes overlapping records, supporting services and unresolved sites. Projects cover planned work and upgrades. Availability and independent room counts are unconfirmed.</p><p><a href="census/">Counting decisions and evidence →</a><br><a href="discovery/">Fab discovery →</a><br><a href="monitor/">Facility monitoring →</a></p><p>Map markers show location precision. Historical (H) and reference (R) markers identify earlier locations or associated facilities. Confirm the current laboratory and visitor access with the operator. Map data © OpenStreetMap contributors (ODbL).</p>' +
         note
     )
-  $('hubs').onclick = () => {
-    const groups = new Map()
-    for (const [i, d] of facilities.entries())
-      for (const h of d.hubs || []) {
-        if (!groups.has(h.node)) groups.set(h.node, new Map())
-        const bucket = groups.get(h.node)
-        if (!bucket.has(h.host)) bucket.set(h.host, [])
-        bucket.get(h.host).push(i)
-      }
-    const blocks = [...groups]
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(
-        ([node, hosts]) =>
-          '<section class="nodeGroup" style="display:block"><div class=row><h3>' +
-          node +
-          ' · ' +
-          hosts.size +
-          '</h3><a target="_blank" rel="noopener" href="https://anff.org.au/locations/' +
-          node.toLowerCase() +
-          '-node/">Node source</a></div>' +
-          [...hosts]
-            .map(
-              ([host, ids]) =>
-                '<div class=hubCard><b>' +
-                host +
-                '</b>' +
-                ids
-                  .map(
-                    (i) =>
-                      '<button data-record="' +
-                      facilities[i].id +
-                      '">' +
-                      facilities[i].name +
-                      '</button>'
-                  )
-                  .join('') +
-                '<small>' +
-                [...new Set(ids.map((i) => facilities[i].city))].join(', ') +
-                '</small></div>'
-            )
-            .join('') +
-          '</section>'
-      )
-      .join('')
-    show(
-      'ANFF · 22 institutional hubs',
-      '<p>Reviewed 18 December 2026 across eight nodes. Choose a facility to open its record and evidence. Each row represents one institution within a node.</p><div class=hubgrid>' +
-        blocks +
-        '</div>' +
-        '<h3>How the count works</h3><p>UQ has several sites and services within one Queensland hub. Sydney Nano Foundry covers NSW and OptoFab fibre work in one record. ANU provides separate ACT and OptoFab services. MCN is counted once with Monash. Victoria University is a joint venture member without a separate location in the Victorian directory.</p>' +
-        '<a target="_blank" href="https://anff.org.au/wp-content/uploads/2026/10/ANFF-2026-Casebook.pdf#page=4" rel="noopener">ANFF 2026 Casebook · national network</a>' +
-        '<a href="https://anff.org.au/wp-content/uploads/2025/05/access_and_pricing_policy.pdf" target="_blank" rel="noopener">ANFF access and pricing policy</a>' +
-        '<a href="https://www.ansto.gov.au/media/9687/download#page=14" target="_blank" rel="noopener">National semiconductor roadmap · infrastructure map</a>',
-      true
+}
+export function showHubs() {
+  const groups = new Map()
+  for (const [i, d] of facilities.entries())
+    for (const h of d.hubs || []) {
+      if (!groups.has(h.node)) groups.set(h.node, new Map())
+      const bucket = groups.get(h.node)
+      if (!bucket.has(h.host)) bucket.set(h.host, [])
+      bucket.get(h.host).push(i)
+    }
+  const blocks = [...groups]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(
+      ([node, hosts]) =>
+        '<section class="nodeGroup" style="display:block"><div class=row><h3>' +
+        esc(node) +
+        ' · ' +
+        hosts.size +
+        '</h3><a target="_blank" rel="noopener" href="https://anff.org.au/locations/' +
+        encodeURIComponent(node.toLowerCase()) +
+        '-node/">Node source</a></div>' +
+        [...hosts]
+          .map(
+            ([host, ids]) =>
+              '<div class=hubCard><b>' +
+              esc(host) +
+              '</b>' +
+              ids
+                .map(
+                  (i) =>
+                    '<button data-record="' +
+                    esc(facilities[i].id) +
+                    '">' +
+                    esc(facilities[i].name) +
+                    '</button>'
+                )
+                .join('') +
+              '<small>' +
+              esc([...new Set(ids.map((i) => facilities[i].city))].join(', ')) +
+              '</small></div>'
+          )
+          .join('') +
+        '</section>'
     )
-  }
+    .join('')
+  show(
+    'ANFF · ' + new Set(facilities.flatMap(hubKeys)).size + ' institutional hubs',
+    '<p>Reviewed 18 December 2026 across ' +
+      groups.size +
+      ' nodes. Choose a facility to open its record and evidence. Each row represents one institution within a node.</p><div class=hubgrid>' +
+      blocks +
+      '</div>' +
+      '<h3>How the count works</h3><p>UQ has several sites and services within one Queensland hub. Sydney Nano Foundry covers NSW and OptoFab fibre work in one record. ANU provides separate ACT and OptoFab services. MCN is counted once with Monash. Victoria University is a joint venture member without a separate location in the Victorian directory.</p>' +
+      '<a target="_blank" href="https://anff.org.au/wp-content/uploads/2026/10/ANFF-2026-Casebook.pdf#page=4" rel="noopener">ANFF 2026 Casebook · national network</a>' +
+      '<a href="https://anff.org.au/wp-content/uploads/2025/05/access_and_pricing_policy.pdf" target="_blank" rel="noopener">ANFF access and pricing policy</a>' +
+      '<a href="https://www.ansto.gov.au/media/9687/download#page=14" target="_blank" rel="noopener">National semiconductor roadmap · infrastructure map</a>',
+    true
+  )
 }
 export function card({ d, hits, specs, groupRepresentative }, s, options) {
   const project = isProject(d)

@@ -1,10 +1,11 @@
+import './navigation.js'
 import { $, esc, modal } from './ui.js'
-import { facilities, censusInfo, loadRecords, isProject, hubKeys, loc } from './data.js'
+import { facilities, censusInfo, loadRecords, isProject, sourceUpdates, loc } from './data.js'
 import { groups, buildIndex, results, inScope, tokens, contains, normalise } from './search.js'
 import { filterKeys, readURL, syncURL } from './state.js'
 import { facets, filterTitles, technical } from './catalog.js'
 import { breakdownTarget, dataPanel } from './insights.js'
-import { card, initReference, details } from './records.js'
+import { card, initReference, showHubs, details } from './records.js'
 import { initAtlas, renderMap, locate, highlightMap, resizeMap } from './map.js'
 
 let s,
@@ -71,7 +72,7 @@ function init() {
     ' other records · ' +
     projects +
     ' projects'
-  $('hubs').textContent = 'ANFF hubs · ' + new Set(facilities.flatMap(hubKeys)).size
+  for (const button of document.querySelectorAll('#resourceMenu button')) button.disabled = false
   initReference()
   initAtlas(facilities, {
     city: (v) => filter('city', v),
@@ -252,6 +253,8 @@ function render() {
 }
 function panel() {
   if (s.facility) details(byId.get(s.facility))
+  else if (s.panel === 'hubs') showHubs()
+  else if (s.panel === 'updates') sourceUpdates()
   else if (s.panel === 'data') dataPanel(s.tab, matches, s, indexed)
   else if (modal.open) modal.close()
 }
@@ -292,11 +295,6 @@ $('query').onblur = () => (typing = false)
 $('sort').onchange = (e) => change({ sort: e.target.value })
 $('findCap').oninput = drawOptions
 $('reset').onclick = reset
-$('dataCenter').onclick = () => {
-  Object.assign(s, { panel: 'data', tab: '' })
-  syncURL(s)
-  panel()
-}
 $('drawer').onclick = () => {
   $('drawerContent').append($('filters'))
   $('drawerModal').showModal()
@@ -311,11 +309,15 @@ document.addEventListener('change', ({ target: t }) => {
   }
 })
 document.addEventListener('click', (e) => {
-  if (!e.target.closest('#resourceMenu')) $('resourceMenu').open = false
   const b = e.target.closest('button')
   if (!b) return
-  if (b.closest('#resourceMenu')) $('resourceMenu').open = false
   const p = b.dataset
+  if (p.panel) {
+    if (b.closest('#resourceMenu')) $('resourceMenu').querySelector('summary').focus()
+    Object.assign(s, { facility: '', panel: p.panel, tab: p.panelTab || '' })
+    syncURL(s)
+    panel()
+  }
   if (p.tab) {
     s.tab = p.tab
     syncURL(s, true)
@@ -364,7 +366,7 @@ mobile.onchange = () => {
 loadRecords(init)
   .then(() => {
     render()
-    if (s.facility || s.panel) panel()
+    if (s.facility) panel()
   })
   .catch((error) => {
     console.error(error)

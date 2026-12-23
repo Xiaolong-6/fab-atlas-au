@@ -28,7 +28,7 @@ The explorer and the generated pages consume the same curated records. The weekl
 | Change a process alias or matching rule | `src/search.js` for keywords and capabilities, `src/catalog.js` for specification filters and inventory |
 | Change the UI or a shared URL | `src/index.html`, `src/atlas.css`, `src/app.js`, `src/state.js`, `src/ui.js` and `src/records.js` |
 | Change statistics, exports or correction links | `src/insights.js`, `src/exports.js` and `src/inventory.js` |
-| Change crawlable pages or documentation | `scripts/build.mjs`, `docs/guide.html` and `src/atlas.css` |
+| Change Resources navigation, report sections or documentation | `scripts/resources.mjs`, `src/navigation.js`, `scripts/build.mjs`, each report’s `page.mjs`, `docs/guide.html` and `src/atlas.css` |
 | Change source monitoring | `monitoring/reader.py`, [monitoring/](../monitoring/README.md), `test_check.py` and `test_monitoring.py`. The explorer reads `data/audit.json` and optional dated evidence from `data/independent.json` in `src/data.js`. |
 | Inspect published data edits | `scripts/history.mjs` compares successive Git snapshots of `data/facilities.json` with permanent IDs. |
 | Update institution icons | `data/brands.json`, `scripts/refresh_marks.py`, `data/marks.json` and the exceptions in `src/records.js`; reuse existing brand keys across records. |

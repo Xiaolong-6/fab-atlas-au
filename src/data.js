@@ -58,37 +58,37 @@ export async function loadRecords(onReady) {
   facilities.push(
     ...records.map((d) => ({ ...d, region: loc[d.city], census: decisions.get(d.id) }))
   )
-  const button = $('updates')
-  button.title = 'Source snapshot: ' + dateLabel(brief?.at)
-  button.disabled = false
-  button.onclick = async () => {
-    show('Source updates', '<p>Loading detailed source history…</p>')
-    try {
-      sourceLoad ??= Promise.all(
-        ['audit', 'independent', 'reviewed-sources'].map((k) =>
-          loadJSON(k + '.json').catch(() => null)
-        )
-      )
-      const [report, review, notes] = await sourceLoad
-      if (!report?.runs) {
-        sourceLoad = null
-        throw Error('Source history unavailable')
-      }
-      audit = report
-      independent = review
-      reviewedSources = notes?.sources || {}
-      if ($('modal')?.open && $('modal-title')?.textContent === 'Source updates') reportView()
-    } catch {
-      if ($('modal')?.open && $('modal-title')?.textContent === 'Source updates')
-        show(
-          'Source updates',
-          '<p>Source history unavailable. Reopen to retry.</p><a href="monitor/">Monitoring report</a>'
-        )
-    }
-  }
+  $('updates').title = 'Source snapshot · ' + dateLabel(brief?.at)
+  $('hubs').querySelector('b').textContent =
+    'ANFF hubs · ' + new Set(facilities.flatMap(hubKeys)).size
   onReady()
   // Logos are decorative; neither dataset loading nor first render blocks on them.
   marks = await loadJSON('marks.json').catch(() => ({}))
+}
+export async function sourceUpdates() {
+  show('Source updates', '<p>Loading detailed source history…</p>')
+  try {
+    sourceLoad ??= Promise.all(
+      ['audit', 'independent', 'reviewed-sources'].map((k) =>
+        loadJSON(k + '.json').catch(() => null)
+      )
+    )
+    const [report, review, notes] = await sourceLoad
+    if (!report?.runs) {
+      sourceLoad = null
+      throw Error('Source history unavailable')
+    }
+    audit = report
+    independent = review
+    reviewedSources = notes?.sources || {}
+    if ($('modal')?.open && $('modal-title')?.textContent === 'Source updates') reportView()
+  } catch {
+    if ($('modal')?.open && $('modal-title')?.textContent === 'Source updates')
+      show(
+        'Source updates',
+        '<p>Source history unavailable. Reopen to retry.</p><a href="monitor/">Monitoring report</a>'
+      )
+  }
 }
 const dateLabel = (s) =>
   s
@@ -179,7 +179,10 @@ function independentSummary(run) {
 function reportView() {
   const runs = audit.runs
   const intro =
-    '<p><a href="discovery/">Fab discovery and review queue →</a></p><p><a href="maintenance/">Automated source maintenance →</a></p><p><a href="monitor/">Automated facility monitoring and review queue →</a></p><p><a href="sources/">V2.5.1: source-by-source review and repaired links →</a></p><p>Weekly checks compare official webpage text. Dated review notes and supporting documents are separate from the automatic totals. Indexed sources may reflect older versions. Changes in wording or equipment terms need human review. Access errors do not establish that a facility or instrument is unavailable.</p>'
+    '<p>Weekly checks compare text on official websites. A change in wording needs review. An access error does not establish that a facility or instrument is unavailable.</p>' +
+    '<p class="hint">Dated reviews and supporting documents are separate from automatic totals. Indexed pages may be older.</p>' +
+    '<div class="actions"><a href="monitor/">Evidence by facility</a><a href="sources/">Source review archive</a><a href="maintenance/">Maintenance queue</a></div>' +
+    '<h3>Checks by date</h3>'
   const panels = runs.map((run, i) => {
     const entries = Object.entries(run.events)
     const supported = entries.filter(
@@ -187,9 +190,7 @@ function reportView() {
     ).length
     const changes = entries.filter(([, state]) => state === 'changed').length
     return (
-      '<details ' +
-      (i === 0 ? 'open' : '') +
-      '><summary>' +
+      '<details><summary>' +
       dateLabel(run.at) +
       ' · ' +
       run.at.slice(11, 16) +

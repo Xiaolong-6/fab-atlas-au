@@ -38,7 +38,7 @@ export function readURL(search, allowed, byId, options) {
     match: ['any'],
     map: ['street'],
     view: ['map', 'list', 'split'],
-    panel: ['data'],
+    panel: ['data', 'hubs', 'updates'],
     tab: ['Overview', 'Downloads', 'History', 'Contribute'],
   })) {
     if (values.includes(p.get(key))) s[key] = p.get(key)

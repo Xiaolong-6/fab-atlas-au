@@ -99,7 +99,7 @@ function stats(matches, ds, state, indexed) {
     '<div class="totals">' +
     counts.map(([n, t]) => '<div><b>' + n + '</b>' + t + '</div>').join('') +
     '</div>' +
-    '<p><a href="census/">Australian fab census and counting method →</a> · <a href="sources/">Source verification →</a></p>' +
+    '<p><a href="census/">Australian fab census and counting method →</a> · <a href="sources/">Source review archive →</a></p>' +
     scope +
     '<p class="hint">Select a row to narrow these results. Access modes can overlap.</p>' +
     '<div class="charts">' +
@@ -121,7 +121,7 @@ function stats(matches, ds, state, indexed) {
 function downloads(ds) {
   const tools = inventory(ds)
   return (
-    '<p>Download your current selection in list order or choose the full directory below. CSV uses UTF-8. JSON retains nested evidence and source URLs.</p>' +
+    '<h3>Current selection</h3><p>Export the filtered results in list order. CSV uses UTF-8. JSON retains nested evidence and source URLs.</p>' +
     [
       ['facilities', ds.length, 'Facility records'],
       ['equipment', tools.length, 'Equipment & specifications'],
@@ -150,24 +150,32 @@ function downloads(ds) {
           '</div>'
       )
       .join('') +
-    '<h3>Complete datasets</h3><div class="actions">' +
+    '<h3>Complete datasets</h3>' +
     [
-      'fab-groups.csv',
-      'fab-groups.json',
-      'census.csv',
-      'census.json',
-      'discovery.csv',
-      'discovery.json',
-      'funding-events.json',
-      'facilities.csv',
-      'facilities.json',
-      'equipment.csv',
-      'equipment.json',
-      'history.json',
+      ['facilities', 'Facilities and projects'],
+      ['equipment', 'Equipment and specifications'],
+      ['fab-groups', 'Physical Fab groups'],
+      ['census', 'Census decisions'],
+      ['census-sources', 'Census citations'],
+      ['monitor', 'Facility monitoring'],
+      ['discovery', 'Discovery leads'],
+      ['funding-events', 'Financing events', ['json']],
+      ['history', 'Directory edits', ['json']],
     ]
-      .map((file) => '<a download href="' + file + '">' + file + ' ↓</a>')
+      .map(
+        ([file, label, formats = ['csv', 'json']]) =>
+          '<div class="row downloadRow"><b>' +
+          label +
+          '</b>' +
+          formats
+            .map(
+              (format) =>
+                `<a download href="${file}.${format}" aria-label="${label} ${format.toUpperCase()}">${format.toUpperCase()} ↓</a>`
+            )
+            .join('') +
+          '</div>'
+      )
       .join('') +
-    '</div>' +
     '<p class="hint">Equipment rows describe inventory entries and source-linked specifications. They are not counts of unique instruments. Empty fields indicate missing evidence. Coordinates derived from OpenStreetMap contributors (ODbL), Mapcarta and cited plans. Respect the original sources and attribution requirements.</p>'
   )
 }
@@ -223,7 +231,7 @@ export function dataPanel(tab, matches, state, indexed) {
     Overview: () => stats(matches, ds, state, indexed),
     Downloads: () => downloads(ds),
     History: () =>
-      '<p>Published record edits since permanent IDs were introduced, within the latest 100 dataset revisions. Source updates tracks external page changes separately.</p><div id="revisions">Loading history…</div><div class="actions"><a href="https://github.com/Xiaolong-6/fab-atlas-au/commits/main/data/facilities.json" target="_blank" rel="noopener">All dataset commits ↗</a><button id="sourceHistory" class="link">Source updates</button></div>',
+      '<p>Published record edits since permanent IDs were introduced, within the latest 100 dataset revisions. For changes to external websites, see Source updates.</p><div id="revisions">Loading history…</div><div class="actions"><a href="https://github.com/Xiaolong-6/fab-atlas-au/commits/main/data/facilities.json" target="_blank" rel="noopener">All dataset commits ↗</a><button data-panel="updates" class="link">Source updates</button></div>',
     Contribute: () =>
       '<h3>Correct a listing</h3><p>Choose a record to open a prefilled public GitHub issue. Add an official source and review the draft before submitting. Include public information only.</p><select aria-label="Facility to correct" id="fixRecord">' +
       ds.map((d) => '<option value="' + d.id + '">' + esc(d.name) + '</option>').join('') +
@@ -252,7 +260,6 @@ export function dataPanel(tab, matches, state, indexed) {
   )
   if (section === 'History') {
     revisions(ds)
-    $('sourceHistory').onclick = () => $('updates').click()
   }
   if (section === 'Contribute')
     $('fixRecord').onchange = (e) =>
