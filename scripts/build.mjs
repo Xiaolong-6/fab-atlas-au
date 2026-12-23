@@ -12,6 +12,7 @@ import {buildMonitor} from '../monitoring/page.mjs'
 import {buildMaintenance} from '../maintenance/page.mjs'
 import {census} from '../census/build.mjs'
 import {createHash} from 'node:crypto'
+import {report, resourceMenu} from './resources.mjs'
 import {buildDiscovery} from '../discovery/page.mjs'
 const base='https://xiaolong-6.github.io/fab-atlas-au/'
 const records=JSON.parse(readFileSync('data/facilities.json'))
@@ -25,7 +26,7 @@ if(!existsSync('data/audit.json'))throw Error('Missing audit snapshot: run pytho
 if(!existsSync('discovery/state.json'))throw Error('Missing operational state: run python3 -B -m scripts.ops_store restore')
 const rawAudit=JSON.parse(readFileSync('data/audit.json'))
 const monitorByFacility=new Map((rawAudit.monitor?.facilities||[]).map(r=>[r.facilityId,r]))
-const moduleFiles=['app.js','data.js','search.js','state.js','catalog.js','insights.js','records.js','map.js','locations.js','ui.js','exports.js','inventory.js','text.js']
+const moduleFiles=['app.js','navigation.js','data.js','search.js','state.js','catalog.js','insights.js','records.js','map.js','locations.js','ui.js','exports.js','inventory.js','text.js']
 const sourcePath=f=>moduleFiles.includes(f)||['index.html','atlas.css'].includes(f)?'src/'+f:['facilities.json','audit.json','marks.json','independent.json','geography.json','reviewed-sources.json'].includes(f)?'data/'+f:f
 // Fresh output, not a second curated source. All legacy public URLs remain stable.
 rmSync('public',{recursive:true,force:true})
@@ -33,11 +34,12 @@ mkdirSync('public')
 cpSync('assets','public/assets',{recursive:true})
 for(const file of [...moduleFiles,'atlas.css','facilities.json','audit.json','marks.json','independent.json','geography.json','reviewed-sources.json'])cpSync(sourcePath(file),'public/'+file)
 const releaseMeta=JSON.parse(readFileSync('version.json'))
-const revision=createHash('sha256').update([...moduleFiles,'index.html','atlas.css','facilities.json','census/registry.json','audit.json','marks.json','independent.json','geography.json','reviewed-sources.json','version.json','src/text.js','census/build.mjs','scripts/build.mjs'].map(f=>readFileSync(sourcePath(f))).reduce((a,b)=>Buffer.concat([a,b]),Buffer.alloc(0))).digest('hex').slice(0,16)
+const revision=createHash('sha256').update([...moduleFiles,'index.html','atlas.css','facilities.json','census/registry.json','audit.json','marks.json','independent.json','geography.json','reviewed-sources.json','version.json','src/text.js','census/build.mjs','scripts/build.mjs','scripts/resources.mjs'].map(f=>readFileSync(sourcePath(f))).reduce((a,b)=>Buffer.concat([a,b]),Buffer.alloc(0))).digest('hex').slice(0,16)
 const releaseDir='release/'+revision+'/'
 const versioned=f=>releaseDir+f
-const html=readFileSync('src/index.html','utf8').replace('href="atlas.css"','href="'+versioned('atlas.css')+'"').replace('src="app.js"','src="'+versioned('app.js')+'"')
+const html=readFileSync('src/index.html','utf8').replace('<!-- resources -->',resourceMenu()).replace('href="atlas.css"','href="'+versioned('atlas.css')+'"').replace('src="app.js"','src="'+versioned('app.js')+'"')
 
+const mark=html.match(/<nav>(<svg.*?<\/svg>)/)[1]
 const slug=v=>v.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const urls=[]
 const paths=new Set()
@@ -61,7 +63,11 @@ function page(path,title,desc,body){
   write(path+'index.html',`<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${esc(title)} | Fab Atlas Australia</title><meta name="description" content="${esc(desc)}">
   ${meta(path,title,desc)}<link rel="stylesheet" href="${root}${versioned("atlas.css")}"></head>
-  <body class="archive"><header><nav><a href="${root}" class="wordmark">Fab Atlas <small>Australia</small></a><a href="${root}" class="push">← Explorer</a></nav></header>
+  <body class="archive">
+  <header><nav><a href="${root}" class="wordmark">${mark}Fab Atlas<span>Australia</span></a>
+    <a href="${root}" class="push">← Explorer</a>${resourceMenu(root,path)}</nav></header>
+  <noscript><style>.needsJS{display:none!important}</style></noscript>
+  <script type="module" src="${root}${versioned('navigation.js')}"></script>
   <main>${body}</main></body></html>`)
 }
 function list(items,prefix){
@@ -151,14 +157,23 @@ write('equipment.csv',csv(items))
 write('equipment.json',JSON.stringify(items,null,2))
 page('equipment/','Equipment and specifications','Browse equipment records and linked specifications in Australia.',
   '<h1>Equipment and specifications</h1><p>Inventory entries link to facility records. Specifications identify cited evidence and attribution; indexed or conflicting sources are labelled. Shared equipment and related entries can appear more than once.</p>'+
-  '<div class="actions"><input id="lookup" type="search" placeholder="Search equipment, facility or city" aria-label="Search equipment"><small id="inventoryCount">'+items.length+' entries</small>'+link('../equipment.csv','CSV ↓')+link('../equipment.json','JSON ↓')+'</div>'+
+  `<div id="inventoryTools" class="actions">
+    <input class="needsJS" id="lookup" type="search" placeholder="Search equipment, facility or city" aria-label="Search equipment">
+    <select class="needsJS" id="inventoryCategory" aria-label="Equipment category">
+      <option value="">All categories</option><option value="electrical">Electrical</option>
+      <option value="optical">Optical</option><option value="equipment">Other equipment</option>
+      <option value="specification">Specifications</option>
+    </select>
+    <small id="inventoryCount" aria-live="polite">${items.length} entries</small>
+    ${link('../equipment.csv','Full CSV ↓')}${link('../equipment.json','Full JSON ↓')}
+  </div>`+
   items.sort((a,b)=>a.instrument.localeCompare(b.instrument)).map(t=>{
     const evidence = t.specId
       ? tags([evidenceQualifier(t) || t.evidence, scopeLabels[t.scope] || 'Scope unconfirmed'])
       : ''
-    return '<div class="box directoryItem"><small>'+esc(t.category)+' · '+esc(t.city)+' · '+esc(t.reviewed)+'</small><h2>'+esc(t.instrument)+'</h2>'+evidence+'<p>'+esc(t.description)+'</p>'+link('../facilities/'+t.facilityId+'/'+(t.specId?'#'+t.specId:''),t.facility)+(t.specId?t.sources.map((url,i)=>link(url,'Source '+(i+1)+' ↗')).join(' '):'')+'</div>'
+    return '<div class="box directoryItem"><small data-category="'+esc(t.category)+'">'+esc(t.category)+' · '+esc(t.city)+' · '+esc(t.reviewed)+'</small><h2>'+esc(t.instrument)+'</h2>'+evidence+'<p>'+esc(t.description)+'</p>'+link('../facilities/'+t.facilityId+'/'+(t.specId?'#'+t.specId:''),t.facility)+(t.specId?t.sources.map((url,i)=>link(url,'Source '+(i+1)+' ↗')).join(' '):'')+'</div>'
   }).join('')+
-  '<script type="module" src="../inventory.js"></script>')
+  '<script type="module" src="../'+versioned('inventory.js')+'"></script>')
 const repairRoot='research/v2.5.1/'
 const sourceReview=JSON.parse(readFileSync(repairRoot+'source-review.json'))
 const repairSummary=JSON.parse(readFileSync(repairRoot+'summary.json'))
@@ -206,14 +221,44 @@ for(const g of groupRows){
  '<h2>Member records</h2>'+list(members,'../../')+
  '<h2>Counting evidence</h2>'+g.memberIds.map(id=>{const r=censusById.get(id);return block(r.name,esc(r.rationale)+'<div class="actions">'+r.evidenceUrls.map((u,i)=>link(u,'Source '+(i+1)+' ↗')).join('')+'</div>')}).join(''))
 }
+function groupSection(classification, id, nav, title) {
+  const groups = groupRows.filter(g => g.classification === classification)
+    .sort((a,b) => a.city.localeCompare(b.city) || a.name.localeCompare(b.name))
+  const body = groups.map(g => `<div class="directoryItem box">
+    ${link('../fabs/'+g.id+'/',g.name)}
+    <small>${esc(g.city)} · ${g.memberIds.length} ${g.memberIds.length===1?'record':'records'}${g.operationStatus?' · '+esc(g.operationStatus):''}</small>
+  </div>`).join('')
+  return {id, nav, title:title+' · '+groups.length, body}
+}
+const otherClasses = Object.entries(censusSummary.classes)
+  .filter(([name])=>!['Semiconductor/general fab','Specialised device fab'].includes(name))
+  .map(([name,n])=>`<details class="box directoryItem"><summary>${esc(name)} · ${n}</summary>
+    ${censusRows.filter(r=>r.classification===name).map(r=>`<div class="directoryItem">
+      ${link('../facilities/'+r.facilityId+'/',r.name)}<p>${esc(r.rationale)}</p>
+      ${r.countGroup?link('../fabs/'+r.countGroup+'/','Related physical group'):''}
+    </div>`).join('')}</details>`).join('')
+const censusDownloads = [
+  ['fab-groups','Physical Fab groups'], ['census','All decisions'], ['census-sources','Citation checks']
+].map(([file,label])=>`<div class="row downloadRow"><b>${label}</b>
+  ${['csv','json'].map(format=>`<a href="../${file}.${format}" aria-label="${label} ${format.toUpperCase()}">${format.toUpperCase()} ↓</a>`).join('')}</div>`).join('')
 page('census/','Australian fab census','Documentary census of Australian fabrication groups and separately classified directory records.',
- '<h1>Australian fab census</h1><p class="hint">V'+esc(releaseMeta.version)+' · Classification reviewed '+esc(censusData.reviewedAt)+' · Preliminary, not a count of all operating fabs or individual cleanrooms.</p>'+
- '<div class="totals"><div><b>'+censusSummary.documentedFabGroups+'</b>Fab groups</div><div><b>'+censusSummary.classes['Semiconductor/general fab']+'</b>Semiconductor / general</div><div><b>'+censusSummary.classes['Specialised device fab']+'</b>Specialised</div><div><b>'+censusSummary.projectRecords+'</b>Projects</div></div>'+
- '<p>'+censusSummary.otherRecords+' other records (including shared facilities) are excluded from the Fab count. Each provisional physical group has a stable ID and one representative.</p>'+
- '<div class="actions">'+link('../fab-groups.csv','Fab groups CSV ↓')+link('../fab-groups.json','Fab groups JSON ↓')+link('../census.csv','All decisions CSV ↓')+link('../census.json','Census JSON ↓')+link('../census-sources.csv','Citation checks CSV ↓')+link('../census-sources.json','Citation checks JSON ↓')+link('../monitor/','Monitoring →')+link('../discovery/','Discovery →')+'</div>'+
- '<p>Citation checks connect each decision to its exact URLs. A readable page can lack the required evidence. An alternative source can identify a facility without supporting every claim in the decision.</p>'+
- '<h2>Physical Fab groups</h2>'+groupRows.map(g=>'<div class="box directoryItem"><a href="../fabs/'+esc(g.id)+'/">'+esc(g.name)+'</a><small>'+esc(g.city)+' · '+esc(g.classification)+' · '+g.memberIds.length+' record(s)'+(g.operationStatus?' · '+esc(g.operationStatus):'')+'</small></div>').join('')+
- '<h2>Other records and projects</h2>'+Object.entries(censusSummary.classes).filter(([c])=>!['Semiconductor/general fab','Specialised device fab'].includes(c)).map(([c,n])=>'<details class="box directoryItem"><summary>'+esc(c)+' · '+n+'</summary>'+censusRows.filter(r=>r.classification===c).map(r=>'<div class="directoryItem">'+link('../facilities/'+r.facilityId+'/',r.name)+'<p>'+esc(r.rationale)+'</p>'+(r.countGroup?link('../fabs/'+r.countGroup+'/','Related physical group'):'')+'</div>').join('')+'</details>').join(''))
+  `<h1>Australian fab census</h1>
+   <p>Each physical Fab group counts once, with a stable ID and one representative. These preliminary counts do not establish how many fabs operate today or how many cleanrooms they have.</p>
+   <p class="hint">V${esc(releaseMeta.version)} · Classification reviewed ${esc(censusData.reviewedAt)}</p>
+   <div class="totals">
+     <div><b>${censusSummary.documentedFabGroups}</b>Fab groups</div>
+     <div><b>${censusSummary.classes['Semiconductor/general fab']}</b>Semiconductor / general</div>
+     <div><b>${censusSummary.classes['Specialised device fab']}</b>Specialised</div>
+     <div><b>${censusSummary.projectRecords}</b>Projects</div>
+   </div>` + report([
+    groupSection('Semiconductor/general fab','general','Semiconductor / general','Semiconductor and general Fabs'),
+    groupSection('Specialised device fab','specialised','Specialised Fabs','Specialised device Fabs'),
+    {id:'other',title:'Other records and projects',nav:'Other & projects',
+     body:`<p>${censusSummary.otherRecords} other records, including shared facilities, and ${censusSummary.projectRecords} projects are excluded from the Fab count.</p>`+otherClasses},
+    {id:'census-downloads',title:'Census downloads',body:
+      '<p>Citation checks connect each decision to its exact URLs. A readable page may lack the required evidence. An alternative source can identify a facility without supporting every claim.</p>'+
+      censusDownloads+'<div class="actions">'+link('../monitor/','Facility monitoring →')+link('../discovery/','Fab discovery →')+'</div>'}
+  ]))
 const latestAudit=rawAudit.runs[0]
 const auditBrief=Object.fromEntries(['at','events','read','total','recovery','releaseProbe'].filter(k=>latestAudit[k]!==undefined).map(k=>[k,latestAudit[k]]))
 write(releaseDir+'audit-summary.json',JSON.stringify(auditBrief))
@@ -229,19 +274,29 @@ buildDiscovery({reviewWatch:JSON.parse(execFileSync('python3',['-B','-m','discov
 const sourceById=new Map(records.map(d=>[d.id,d]))
 write('source-review.json',JSON.stringify({summary:repairSummary,records:sourceReview},null,2))
 write('source-review.csv',csv(sourceReview.map(r=>({...r,affectedFacilityIds:r.affectedFacilityIds.join(' | '),relatedFacilityIds:(r.relatedFacilityIds||[]).join(' | '),alternatives:r.alternatives.map(a=>a.url+' ['+a.mode+'] '+a.scope).join(' | '),activeReplacementUrls:r.activeReplacementUrls.join(' | ')}))))
-page('sources/','Source verification · V2.5.1','Source-by-source review of the 55 incomplete V2.5 checks; replacement evidence, remaining limitations and independent automated results.',
-  '<h1>Source verification</h1><p>V2.5.1 · 19 December 2026. A dated documentary review of all 55 incomplete V2.5 source checks. Public web retrieval may use cached snapshots, and indexed documents are not live readings.</p>'+
-  '<div class="totals"><div><b>'+repairSummary.reviewedSources+'</b>Original failures reviewed</div><div><b>'+repairSummary.replacementOriginalUrls+'</b>Original URLs replaced</div><div><b>'+repairSummary.affectedFacilityRecords+'</b>Facility records reviewed</div><div><b>'+repairSummary.documentedFabGroups+'</b>Fab groups (unchanged)</div></div>'+
-  '<p><strong>'+ (latestAudit.recovery?'Targeted recovery (prior observations retained)':latestAudit.releaseProbe?.mode==='registry reconciliation'?'Registry reconciliation (prior bot readings; no new requests)':'Automated source check') +':</strong> '+latestAudit.read+'/'+latestAudit.total+' readable · '+esc(latestAudit.at.slice(0,10))+' '+esc(latestAudit.at.slice(11,16))+' UTC. These totals count successful automated reads only; the review below does not change them.</p>'+
-  '<p>V2.5 baseline: 164/219 readable, 55 incomplete. The review retained 39 original sources with relevant body evidence, seven with indexed, alternate or context-only evidence, and replaced nine active URLs. Replacement does not certify commissioning, independent fab identity, tool availability or live access.</p>'+
-  '<div class="actions">'+link('../monitor/','Automated facility monitoring →')+link('../census/','Census →')+link('../source-review.csv','CSV ↓')+link('../source-review.json','JSON ↓')+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/research/v2.5.1','Review dossier ↗')+'</div>'+
-  '<h2>Review results</h2>'+
-  sourceReview.map(r=>'<details class="box directoryItem"><summary><b>'+r.id+'. '+esc(r.title)+'</b> · '+esc(r.decision)+'</summary><p><strong>V2.5 result:</strong> '+esc(r.baselineResult)+' · <strong>Evidence:</strong> '+esc(r.evidenceMode)+(r.snapshotAge?' · snapshot '+esc(r.snapshotAge):'')+'</p>'+
+function reviewSection(id,title,items) {
+  const body = items.map(r=>'<details class="box directoryItem"><summary><b>'+r.id+'. '+esc(r.title)+'</b> · '+esc(r.decision)+'</summary><p><strong>V2.5 result:</strong> '+esc(r.baselineResult)+' · <strong>Evidence:</strong> '+esc(r.evidenceMode)+(r.snapshotAge?' · snapshot '+esc(r.snapshotAge):'')+'</p>'+
     '<p>'+esc(r.evidence)+'</p><p>'+link(r.originalUrl,'Original: '+new URL(r.originalUrl).hostname+' ↗')+'</p>'+
     (r.alternatives.length?'<h3>Supporting or replacement evidence</h3>'+r.alternatives.map(a=>'<p>'+link(a.url,new URL(a.url).hostname+' ↗')+' · '+esc(a.mode)+' — '+esc(a.scope)+'</p>').join(''):'')+
     (r.activeReplacementUrls.length?'<div class="actions">'+r.activeReplacementUrls.map((u,i)=>link(u,'Active replacement '+(i+1)+' ↗')).join('')+'</div>':'')+
     '<div class="actions">'+[...new Set([...r.affectedFacilityIds,...(r.relatedFacilityIds||[])])].map(id=>link('../facilities/'+id+'/',sourceById.get(id)?.name||id)).join('')+'</div><small>'+esc(r.countEffect)+'</small></details>').join('')
-)
+  return {id, nav:title, title:title+' · '+items.length, body}
+}
+page('sources/','Source verification archive · V2.5.1','Source-by-source review of the 55 incomplete V2.5 checks and replacement evidence.',
+  '<h1>Source verification archive</h1><p>This review covers the 55 incomplete checks from V2.5. For the latest evidence, see '+link('../monitor/','facility monitoring')+'.</p>'+
+  '<p class="hint">V2.5.1 · 19 December 2026 · Counts reflect the directory at the time of review.</p>'+
+  '<div class="totals"><div><b>'+repairSummary.reviewedSources+'</b>Original failures reviewed</div><div><b>'+repairSummary.replacementOriginalUrls+'</b>Original URLs replaced</div><div><b>'+repairSummary.affectedFacilityRecords+'</b>Facility records reviewed</div><div><b>'+repairSummary.documentedFabGroups+'</b>Fab groups at review</div></div>'+
+  '<div class="actions">'+link('../source-review.csv','Review CSV ↓')+link('../source-review.json','Review JSON ↓')+'</div>'+
+  report([
+    reviewSection('retained','Retained sources',sourceReview.filter(r=>r.decision.startsWith('Retain'))),
+    reviewSection('replaced','Replaced sources',sourceReview.filter(r=>r.decision.startsWith('Replace'))),
+    {id:'method',title:'Review method',body:
+      '<p>In V2.5, 164 of 219 sources were readable. Of the 55 incomplete checks, reviewers retained 39 sources with relevant body evidence and seven with indexed, alternate or context-only evidence. They replaced nine active URLs.</p>'+
+      '<p>Public web retrieval may use cached snapshots. Indexed documents are not live readings. Replacement cannot certify commissioning, independent fab identity, tool availability or live access.</p>'+
+      '<div class="actions">'+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/research/v2.5.1','Review dossier ↗')+link('../census/','Current Fab census →')+'</div>'+
+      '<h3>Latest automated check</h3>'+
+      '<p><strong>'+ (latestAudit.recovery?'Targeted recovery (prior observations retained)':latestAudit.releaseProbe?.mode==='registry reconciliation'?'Registry reconciliation (prior bot readings; no new requests)':'Automated source check') +':</strong> '+latestAudit.read+'/'+latestAudit.total+' readable · '+esc(latestAudit.at.slice(0,10))+' '+esc(latestAudit.at.slice(11,16))+' UTC. These totals count successful automated reads only; the historical review does not change them.</p>'}
+  ]))
 page('guide/','User guide','Browse the census, find facilities, check evidence and download data.',readFileSync('docs/guide.html','utf8')+'<p class="hint">'+link('../license/','License and third-party rights')+'</p>')
 page('license/','License and third-party rights','MITNC-1.0 license and third-party rights for Fab Atlas Australia.',`<h1>License and third-party rights</h1><p>Fab Atlas Australia original material is distributed under MITNC-1.0, to the extent the copyright holder holds those rights. Third-party content retains its own rights and licenses.</p><div class="actions">${link('../LICENSE.txt','Full MITNC-1.0 license')}${link('../THIRD_PARTY_NOTICES.txt','Third-party notices')}${link('../assets/leaflet/LICENSE','Leaflet BSD 2-Clause license')}</div><p>This is a custom source-available license, not an OSI-approved open-source license. The reservation of rights and crawler directives are distinct from technical access control. This project has no host-root robots.txt policy under its control.</p><p>${link('../robots-host-root.example.txt','Host-root robots.txt example')} · ${link('../sitemap.xml','Sitemap')}</p>`)
 write('LICENSE.txt',readFileSync('LICENSE','utf8'))
@@ -254,7 +309,6 @@ write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http
 write('robots-host-root.example.txt',readFileSync('docs/robots-host-root.example.txt','utf8'))
 for(const d of records)if(!existsSync('public/facilities/'+d.id+'/index.html'))throw Error(d.id)
 console.log('Built',records.length,'profiles and',urls.length,'sitemap URLs')
-const mark=html.match(/<nav>(<svg.*?<\/svg>)/)[1]
 const map=html.match(/<svg id=overview[\s\S]*?<\/svg>/)[0]
 write('social.html',`<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#103846;color:white;display:flex;align-items:center;font:600 36px Arial;height:630px}div{padding-left:67px;width:580px}h1{font-size:57px;line-height:1.13;letter-spacing:-2px}small{color:#55dfc2}#overview{width:530px}svg{vertical-align:middle}</style><div>${mark} Fab Atlas <small>Australia</small><h1>Semiconductor cleanrooms &amp; micro/nanofabrication</h1><small>${censusSummary.documentedFabGroups} documented Fab groups</small></div>${map}`)
 

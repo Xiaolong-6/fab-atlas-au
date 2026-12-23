@@ -66,6 +66,12 @@ test('URL roundtrip and invalid fields',()=>{
   assert.equal(legacy.city,'Brisbane')
   assert.equal(legacy.caps.size,1)
   assert.deepEqual(parse(encode(legacy)),legacy)
+  for(const panel of ['updates','hubs']){
+    const resource=parse('?panel='+panel+'&tab=Downloads&city=Brisbane')
+    assert.equal(resource.panel,panel)
+    assert.equal(resource.tab,'')
+    assert.deepEqual(parse(encode(resource)),resource)
+  }
   const valid=parse('?panel=data&tab=Downloads&facility='+facilities[0].id+'&selected=ignored')
   assert.equal(valid.panel,'data')
   assert.equal(valid.tab,'Downloads')
