@@ -98,13 +98,9 @@ summary{cursor:pointer;font-size:14px;font-weight:bold}
 .focusName{font-size:13px;font-weight:bold;color:#496771;margin-top:8px}
 .meta{margin:10px 0}
 article{padding:16px 18px}
-.nodeGroup{margin:18px 0;padding:16px;border:1px solid #dfe8eb;border-radius:10px}
-.nodeGroup h3{margin:0;font-size:18px}
 .hubCard{border-top:1px solid #e6eeee;padding:10px 0}
-.hubCard button{text-align:left;margin:6px 0;color:#00796e}
-.hubCard small{display:block}
-.hubgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.hubgrid a{margin:0}
+.reportSection .hubCard h3{margin:0}
+.hubCard small{display:block;margin:2px 0 7px}
 .city text{font-size:14px}
 .city .num{font-size:13px}
 .city:focus-visible circle{stroke:#f6b744;stroke-width:4}
@@ -113,7 +109,6 @@ article{padding:16px 18px}
 }
 
 @media(max-width:760px){nav{flex-wrap:wrap;height:auto;padding:10px 0}
-.hubgrid{display:block}
 .stageRow{gap:7px}
 #stages button{padding:6px 9px}
 .maphead small{font-size:12px}
@@ -226,7 +221,7 @@ article{padding:16px 18px}
 
 .viewTabs button[aria-pressed=true]{color:white;background:#00786d}
 
-#overview{display:block;width:100%;max-height:calc(100vh - 230px);min-height:230px;cursor:default}
+#mapPanel #overview{display:block;width:100%;max-height:calc(100vh - 230px);min-height:230px;cursor:default}
 
 #overview[hidden],#mapPanel:not(.street) .legend span:not(#cityLegend),#mapPanel.street #cityLegend{display:none}
 
@@ -242,7 +237,7 @@ article{padding:16px 18px}
 
 #overview .city text{font-size:14px}
 
-@media(max-width:800px){#overview{max-height:390px}
+@media(max-width:800px){#mapPanel #overview{max-height:390px}
 .viewTabs{margin:0 10px 9px}
 }
 
@@ -426,26 +421,25 @@ button:disabled{opacity:.55;cursor:default}
 #technical a{font-weight:600;text-decoration:none}
 #technical[open] summary{color:var(--teal)}
 /* Data views use the filtered results. */
-.tabs{margin-bottom:20px;flex-wrap:wrap}
 .charts,.totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:12px}
 .totals{grid-template-columns:repeat(4,1fr);gap:10px}
 .totals div{display:grid;align-content:start;padding:14px;background:#e6f4f1;color:#365950;font-size:13px;border-radius:10px}
 .totals b{font-size:26px;line-height:1.25;color:#075b50}
 .chart{padding:14px;margin-bottom:12px}
 .chart h3{margin:0 0 10px}
-.chart button{display:grid;width:100%;grid-template-columns:45% 1fr 30px;padding:7px 3px;text-align:left;font-weight:500;line-height:1.35}
+.archive .chart a{display:grid;align-items:center;width:100%;grid-template-columns:45% 1fr 30px;margin:0;font-size:14px;padding:7px 3px;text-align:left;font-weight:500;line-height:1.35}
 .chart b{text-align:right}
-.chart button:hover{background:#edf6f6}
+.archive .chart a:hover{background:#edf6f6}
 .chart i{border-radius:3px;height:9px;background:linear-gradient(to right,#087f70 var(--pct),#e8eff0 var(--pct))}
 .downloadRow{justify-content:end;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
 .downloadRow b{margin-right:auto}
-#fixRecord{margin:18px 0;width:100%}
+#fixRecord{margin:4px 0;width:100%}
+#selectionSummary{font-weight:600;color:var(--ink)}
 @media(max-width:800px){
  nav{column-gap:5px}
- .tabs button{flex:1 1 43%;padding:8px 10px}
  .totals{grid-template-columns:1fr 1fr}
  .charts{display:block}
- .chart button{min-height:40px}
+ .archive .chart a{min-height:40px}
  .downloadRow:has(button) b{width:100%}
 }
 
@@ -505,15 +499,15 @@ button:disabled{opacity:.55;cursor:default}
 .resourceLinks{position:absolute;right:0;top:calc(100% + 7px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(760px,95vw);max-height:calc(100dvh - 80px);overflow:auto;overscroll-behavior:contain;padding:18px 14px;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #123d5020}
 .resourceHeading{color:#476270;text-transform:uppercase;font-size:11px;letter-spacing:1.3px;font-weight:700}
 .resourceLinks .resourceHeading{margin:0 10px 6px;padding:0 0 8px;border-bottom:1px solid var(--line)}
-#resourceMenu .resourceLinks :is(a,button){display:block;width:100%;margin:0;padding:10px;color:var(--ink);font-size:15px;line-height:1.4;border-radius:7px;text-align:left;text-decoration:none}
+#resourceMenu .resourceLinks a{display:block;width:100%;margin:0;padding:10px;color:var(--ink);font-size:15px;line-height:1.4;border-radius:7px;text-align:left;text-decoration:none}
 .resourceLinks small{display:block;color:#546a75;font-size:12px;font-weight:400;margin-top:3px}
-#resourceMenu .resourceLinks :is(a,button):is(:hover,:focus-visible,[aria-current]){background:var(--mint);color:#00675e}
+#resourceMenu .resourceLinks a:is(:hover,:focus-visible,[aria-current]){background:var(--mint);color:#00675e}
 .resourceLinks [aria-current] b:after{content:' ✓'}
 @media(max-width:735px){
  .resourceLinks{width:min(310px,95vw);grid-template-columns:1fr;padding:12px;gap:10px}
  .resourceLinks small{display:none}
  .resourceLinks .resourceHeading{margin:0 10px;padding:0 0 5px}
- #resourceMenu .resourceLinks :is(a,button){padding:10px;min-height:42px}
+ #resourceMenu .resourceLinks a{padding:10px;min-height:42px}
 }
 @media(max-width:800px){
  body:not(.archive) nav{flex-wrap:nowrap;gap:7px;min-height:60px;width:95%}

@@ -32,7 +32,7 @@ The optional [AI-assisted discovery pipeline](discovery/README.md) searches inde
 - **Facility evidence:** inspect each physical group, location, capabilities and source citations.
 - **Data exports:** download the census, facility records, equipment inventory and monitoring reports.
 
-[User guide](https://xiaolong-6.github.io/fab-atlas-au/guide/) · [Equipment directory](https://xiaolong-6.github.io/fab-atlas-au/equipment/) · [Downloads](https://xiaolong-6.github.io/fab-atlas-au/?panel=data&tab=Downloads)
+[User guide](https://xiaolong-6.github.io/fab-atlas-au/guide/) · [Equipment directory](https://xiaolong-6.github.io/fab-atlas-au/equipment/) · [Downloads](https://xiaolong-6.github.io/fab-atlas-au/downloads/)
 
 ## Evidence and maintenance
 
@@ -57,7 +57,7 @@ Original material is distributed under a custom source-available license with ex
 
 ## Contributing
 
-Know of a missing fab, a duplicate, a relocated facility or an inaccurate capability? [Suggest a correction](https://xiaolong-6.github.io/fab-atlas-au/?panel=data&tab=Contribute) with the facility name, location and a verifiable public source.
+Know of a missing fab, a duplicate, a relocated facility or an inaccurate capability? [Suggest a correction](https://xiaolong-6.github.io/fab-atlas-au/data/#contribute) with the facility name, location and a verifiable public source.
 
 ## Documentation and development
 

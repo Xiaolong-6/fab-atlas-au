@@ -12,6 +12,7 @@ import {buildMonitor} from '../monitoring/page.mjs'
 import {buildMaintenance} from '../maintenance/page.mjs'
 import {census} from '../census/build.mjs'
 import {createHash} from 'node:crypto'
+import {buildDirectoryPages} from './directory-pages.mjs'
 import {report, resourceMenu} from './resources.mjs'
 import {buildDiscovery} from '../discovery/page.mjs'
 const base='https://xiaolong-6.github.io/fab-atlas-au/'
@@ -26,7 +27,7 @@ if(!existsSync('data/audit.json'))throw Error('Missing audit snapshot: run pytho
 if(!existsSync('discovery/state.json'))throw Error('Missing operational state: run python3 -B -m scripts.ops_store restore')
 const rawAudit=JSON.parse(readFileSync('data/audit.json'))
 const monitorByFacility=new Map((rawAudit.monitor?.facilities||[]).map(r=>[r.facilityId,r]))
-const moduleFiles=['app.js','navigation.js','data.js','search.js','state.js','catalog.js','insights.js','records.js','map.js','locations.js','ui.js','exports.js','inventory.js','text.js']
+const moduleFiles=['app.js','navigation.js','selection.js','updates.js','data.js','search.js','state.js','catalog.js','insights.js','records.js','map.js','locations.js','ui.js','exports.js','inventory.js','text.js']
 const sourcePath=f=>moduleFiles.includes(f)||['index.html','atlas.css'].includes(f)?'src/'+f:['facilities.json','audit.json','marks.json','independent.json','geography.json','reviewed-sources.json'].includes(f)?'data/'+f:f
 // Fresh output, not a second curated source. All legacy public URLs remain stable.
 rmSync('public',{recursive:true,force:true})
@@ -34,7 +35,7 @@ mkdirSync('public')
 cpSync('assets','public/assets',{recursive:true})
 for(const file of [...moduleFiles,'atlas.css','facilities.json','audit.json','marks.json','independent.json','geography.json','reviewed-sources.json'])cpSync(sourcePath(file),'public/'+file)
 const releaseMeta=JSON.parse(readFileSync('version.json'))
-const revision=createHash('sha256').update([...moduleFiles,'index.html','atlas.css','facilities.json','census/registry.json','audit.json','marks.json','independent.json','geography.json','reviewed-sources.json','version.json','src/text.js','census/build.mjs','scripts/build.mjs','scripts/resources.mjs'].map(f=>readFileSync(sourcePath(f))).reduce((a,b)=>Buffer.concat([a,b]),Buffer.alloc(0))).digest('hex').slice(0,16)
+const revision=createHash('sha256').update([...moduleFiles,'index.html','atlas.css','facilities.json','census/registry.json','audit.json','marks.json','independent.json','geography.json','reviewed-sources.json','version.json','src/text.js','census/build.mjs','scripts/build.mjs','scripts/resources.mjs','scripts/hubs.mjs','scripts/directory-pages.mjs'].map(f=>readFileSync(sourcePath(f))).reduce((a,b)=>Buffer.concat([a,b]),Buffer.alloc(0))).digest('hex').slice(0,16)
 const releaseDir='release/'+revision+'/'
 const versioned=f=>releaseDir+f
 const html=readFileSync('src/index.html','utf8').replace('<!-- resources -->',resourceMenu()).replace('href="atlas.css"','href="'+versioned('atlas.css')+'"').replace('src="app.js"','src="'+versioned('app.js')+'"')
@@ -259,6 +260,7 @@ page('census/','Australian fab census','Documentary census of Australian fabrica
       '<p>Citation checks connect each decision to its exact URLs. A readable page may lack the required evidence. An alternative source can identify a facility without supporting every claim.</p>'+
       censusDownloads+'<div class="actions">'+link('../monitor/','Facility monitoring →')+link('../discovery/','Fab discovery →')+'</div>'}
   ]))
+buildDirectoryPages({page,records,runs:rawAudit.runs,versioned})
 const latestAudit=rawAudit.runs[0]
 const auditBrief=Object.fromEntries(['at','events','read','total','recovery','releaseProbe'].filter(k=>latestAudit[k]!==undefined).map(k=>[k,latestAudit[k]]))
 write(releaseDir+'audit-summary.json',JSON.stringify(auditBrief))
@@ -303,7 +305,7 @@ write('LICENSE.txt',readFileSync('LICENSE','utf8'))
 write('THIRD_PARTY_NOTICES.txt',readFileSync('THIRD_PARTY_NOTICES.md','utf8'))
 const title='Australian Semiconductor Cleanrooms & Micro/Nanofabrication Facilities'
 const description='Explore Australian fabrication, optical and electrical characterisation, external access and planned projects.'
-write('index.html',html.replace('<body>',meta('',title,description)+'<body>').replace('<div id=cards></div>','<div id=cards>'+list(groupRows.map(g=>recordById.get(g.representativeId)),'')+'</div>').replace('Documented Fab groups, other records and projects across Australia.',censusSummary.documentedFabGroups+' documented Fab groups · '+censusSummary.otherRecords+' other records · '+censusSummary.projectRecords+' projects').replace('<noscript>','<noscript><style>.toolbar,#stages,#filterSlot,#mapPanel,.bar,nav button{display:none!important}#workspace{display:block}</style>'))
+write('index.html',html.replace('<body>',meta('',title,description)+'<body>').replace('<div id=cards></div>','<div id=cards>'+list(groupRows.map(g=>recordById.get(g.representativeId)),'')+'</div>').replace('Documented Fab groups, other records and projects across Australia.',censusSummary.documentedFabGroups+' documented Fab groups · '+censusSummary.otherRecords+' other records · '+censusSummary.projectRecords+' projects').replace('<noscript>','<noscript><style>.toolbar,#stages,#filterSlot,#mapPanel,.bar{display:none!important}#workspace{display:block}</style>'))
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'</urlset>')
 // A project-path robots.txt is not an origin-level policy. Publish a clearly named template instead.
 write('robots-host-root.example.txt',readFileSync('docs/robots-host-root.example.txt','utf8'))

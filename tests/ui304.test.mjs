@@ -103,7 +103,39 @@ test('filtered exports retain matched IDs, group identity, pin precision and rol
   )
 })
 
-test('published profiles, evidence labels, group snapshots and discovery CSV agree with source data', (t) => {
+function checkResourcePages(load) {
+  const routes = [
+    'census/', 'equipment/', 'hubs/',
+    'monitor/', 'updates/', 'discovery/',
+    'data/', 'downloads/', 'guide/',
+  ]
+  const sitemap = load('sitemap.xml')
+  for (const route of ['', ...routes]) {
+    const file = route + 'index.html'
+    const html = load(file)
+    const header = html.match(/<header\b[^>]*>.*?<\/header>/s)?.[0] || ''
+    const menu = header.match(/<details id="resourceMenu"[^>]*>.*?<\/details>/s)?.[0] || ''
+    assert.doesNotMatch(menu, /<button\b|data-panel\b|aria-haspopup="dialog"|\bneedsJS\b/, file)
+    const links = [...menu.matchAll(/<a\b[^>]*>/g)].map(([a]) => ({
+      href: a.match(/\bhref="([^"]+)"/)?.[1],
+      current: a.includes('aria-current="page"'),
+    }))
+    assert.deepEqual(
+      links,
+      routes.map((path) => ({ href: (route ? '../' : '') + path, current: route === path })),
+      file + ' Resources links'
+    )
+    if (!route) continue
+    assert.match(header, /<a href="\.\.\/" class="wordmark">/, file)
+    assert.match(header, /<a href="\.\.\/" class="push">← Explorer<\/a>/, file)
+    assert.doesNotMatch(html, /<dialog\b|role="dialog"/, file)
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+    assert(canonical?.endsWith('/' + route), file + ' canonical URL')
+    assert(sitemap.includes('<loc>' + canonical + '</loc>'), file + ' sitemap entry')
+  }
+}
+
+test('published resources, profiles, evidence labels, group snapshots and discovery CSV', (t) => {
   // The builder recreates public/. Run in an isolated copy, never in the working tree.
   const cwd = mkdtempSync(join(tmpdir(), 'atlas-ui-'))
   t.after(() => rmSync(cwd, { recursive: true, force: true }))
@@ -113,6 +145,7 @@ test('published profiles, evidence labels, group snapshots and discovery CSV agr
   }
   execFileSync(process.execPath, ['scripts/build.mjs'], { cwd })
   const load = (name) => readFileSync(join(cwd, 'public', name), 'utf8')
+  checkResourcePages(load)
   const rowsFromCSV = (name) =>
     JSON.parse(
       execFileSync(

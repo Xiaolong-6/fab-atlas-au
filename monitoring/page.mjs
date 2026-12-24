@@ -75,7 +75,7 @@ export function buildMonitor({monitor,groupRows=[],aiState,health,aiRepair,write
     '<p>'+link('https://github.com/Xiaolong-6/fab-atlas-au/blob/main/research/v2.6.6/403-review.json','403 review ledger ↗')+'</p></details>'+
     healthSection+indexEvidence+
     '<div class="actions">'+link('../sources/','Source review archive')+
-    '<a class="needsJS" href="../?panel=updates">Source updates</a>'+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/monitoring','Method & policy ↗')+'</div>'
+    '<a data-selection href="../updates/">Source updates</a>'+link('https://github.com/Xiaolong-6/fab-atlas-au/tree/main/monitoring','Method & policy ↗')+'</div>'
 
   page('monitor/','Automated facility monitoring · V'+esc(monitor.version),'Weekly monitoring of facility-specific evidence and primary source health.',
     '<h1>Automated facility monitoring</h1>'+

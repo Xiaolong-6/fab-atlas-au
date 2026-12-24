@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {buildIndex,results} from '../src/search.js'
 import {places,setPlaces} from '../src/locations.js'
 setPlaces(JSON.parse(readFileSync('data/geography.json')).places)
-import {encode,readURL} from '../src/state.js'
+import {encode,readURL,selectionQuery,legacyDestination} from '../src/state.js'
 const facilities=JSON.parse(readFileSync('data/facilities.json'))
 const ids=new Map(facilities.map(d=>[d.id,d]))
 const {indexed,options}=buildIndex(facilities)
@@ -218,4 +218,18 @@ test('documented capability and process queries select the correct operation',()
  assert(run('EBL').includes(physics))
  const projects=readURL('?stage=Projects&wafer=%E2%89%A5+150+mm&materialRole=substrate',facets(facilities),ids,options)
  assert(!projects.materialRole&&!projects.wafer)
+})
+test('Resources carry explorer filters into permanent URLs without forwarding panel state',()=>{
+  const filters='?stage=Fabs&city=Perth&cap=fabrication.ald&cap=fabrication.photolithography&match=any&view=list'
+  const legacy=filters+'&panel=data&tab=History&source=ignored'
+  assert.equal(selectionQuery(legacy),filters)
+  assert.equal(legacyDestination(legacy),'data/'+filters+'#history')
+  assert.equal(legacyDestination('?panel=data&tab=Contribute'),'data/#contribute')
+  assert.equal(legacyDestination('?panel=data&tab=Downloads'),'downloads/')
+  assert.equal(legacyDestination('?panel=data&tab=unexpected'),'data/')
+  assert.equal(legacyDestination('?panel=hubs&tab=Downloads'),'hubs/')
+  assert.equal(legacyDestination('?panel=updates&q=thin%20film'),'updates/?q=thin+film')
+  assert.equal(legacyDestination('?panel=compare'),'')
+  assert.equal(legacyDestination('?panel=updates&facility='+facilities[0].id),'')
+  assert.equal(legacyDestination('?panel=//example.org'),'')
 })

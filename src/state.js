@@ -73,3 +73,25 @@ export function syncURL(s, replace = false) {
   if (location.pathname + location.search !== url)
     history[replace ? 'replaceState' : 'pushState'](null, '', url)
 }
+
+// Retain repeated capability filters. Never pass dialog state or unrelated query parameters on.
+const selectionKeys = new Set([...filterKeys, 'q', 'stage', 'sort', 'match', 'map', 'view', 'cap'])
+export function selectionQuery(search) {
+  const params = new URLSearchParams(search)
+  for (const key of [...params.keys()]) if (!selectionKeys.has(key)) params.delete(key)
+  const query = params.toString()
+  return query ? '?' + query : ''
+}
+
+export function legacyDestination(search) {
+  const params = new URLSearchParams(search)
+  if (params.get('facility')) return ''
+  const panel = params.get('panel')
+  const query = selectionQuery(params)
+  if (panel === 'hubs' || panel === 'updates') return panel + '/' + query
+  if (panel !== 'data') return ''
+  const tab = params.get('tab')
+  if (tab === 'Downloads') return 'downloads/' + query
+  const hash = tab === 'History' || tab === 'Contribute' ? '#' + tab.toLowerCase() : ''
+  return 'data/' + query + hash
+}
