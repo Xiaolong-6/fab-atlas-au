@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "day": "2026-12-24",
-  "dayReserved": 36,
+  "day": "2026-12-26",
+  "dayReserved": 15,
   "month": "2026-12",
-  "monthReserved": 135,
+  "monthReserved": 150,
   "reservations": {
-    "51493436855-1": 36
+    "51882998169-1": 15
   }
 }
